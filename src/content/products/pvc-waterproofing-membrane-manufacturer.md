@@ -225,3 +225,5 @@ From 50,000 sqm industrial plants to complex metro tunnel linings, our PVC membr
 | **Type P** | Reinforced | Internal Polyester Scrim | **Exposed roofing (Mechanically Fastened)** |
 | **Type L** | Fleece-backed | Fabric/Fleece Backing | **Fully Adhered systems** and renovations |
 | **Type G** | Glass Fiber | Internal Glass Fiber | Systems requiring enhanced dimensional stability |
+
+[PVC Roofing Membrane Specifications: TDS Checklist](/blog/pvc-roofing-membrane-specifications-tds-checklist/)

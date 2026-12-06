@@ -9,6 +9,8 @@
   Used by: /contact/ full form and the site-wide CTA quick form.
 -->
 <script>
+  import { getInquiryAttribution } from '@/utils/inquiryAttribution';
+
   (function () {
     const forms = document.querySelectorAll<HTMLFormElement>('form[data-ajax]');
     const trackingWindow = window as Window & {
@@ -57,7 +59,9 @@
         product: String(fd.get('Specific Product') || fd.get('Product') || ''),
         intent: String(fd.get('Inquiry Intent') || 'contact_form'),
         source: String(fd.get('Source Page') || window.location.pathname),
-        language: document.documentElement.lang
+        language: document.documentElement.lang,
+        landing_page: String(fd.get('Landing Page') || ''),
+        referrer_host: String(fd.get('Referrer Host') || '')
       };
       Object.assign(params, extra);
       trackingWindow.__track?.(name, params);
@@ -70,6 +74,23 @@
         e.preventDefault();
         if (form.dataset.sending) return false;
         form.dataset.sending = '1';
+        const { landingPage, referrerHost } = getInquiryAttribution();
+        const attribution = [
+          ['Landing Page', landingPage],
+          ['Referrer Host', referrerHost],
+          ['Source Page', String(new FormData(form).get('Source Page') || window.location.pathname)]
+        ];
+        for (const [name, value] of attribution) {
+          let field = form.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+          if (!field && !value) continue;
+          if (!field) {
+            field = document.createElement('input');
+            field.type = 'hidden';
+            field.name = name;
+            form.appendChild(field);
+          }
+          field.value = value;
+        }
         var btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
         if (btn) btn.disabled = true;
         clearMessages(form);

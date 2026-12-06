@@ -42,7 +42,7 @@ hero_tags:
 
 spec_table:
   - label: "Standard"
-    value: "GB 27789-2011 / ASTM D6878"
+    value: "GB 27789-2011"
   - label: "Type Options"
     value: "H (Homogeneous) / L (Fabric-Backed) / P (Reinforced)"
   - label: "Thickness"
@@ -211,8 +211,8 @@ standards_mapping:
     en: "EN 12316-2"
   - property: "Compliance Status"
     gb: "GB 27789-2011"
-    astm: "Equivalent"
-    en: "Equivalent"
+    astm: "Confirm with product TDS"
+    en: "Confirm with product TDS"
 
 supply_info:
   - title: "MOQ"

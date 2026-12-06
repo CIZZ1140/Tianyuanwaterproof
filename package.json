@@ -9,6 +9,7 @@
     "build": "astro build && node scripts/verify-full-localization.mjs",
     "postbuild": "node indexnow_push.js",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro"
   },
   "dependencies": {

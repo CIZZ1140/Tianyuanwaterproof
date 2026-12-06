@@ -80,6 +80,7 @@ for(const path of localizedPaths) {
     pages.push({path:`/${locale}${path}`,images:images.length,tables:tables.length,forms:forms.length,ids:ids.length,layoutParity:true,interactionParity:true,numericParity:true});
   }
 }
-await mkdir('reports/full-localization',{recursive:true});
-await writeFile('reports/full-localization/validation.json',JSON.stringify({dictionaries:dictionaryReport,pages},null,2)+'\n');
+const reportDirectory = '.astro/validation';
+await mkdir(reportDirectory,{recursive:true});
+await writeFile(`${reportDirectory}/localization.json`,JSON.stringify({dictionaries:dictionaryReport,pages},null,2)+'\n');
 console.log(`PASS: ${pages.length} full localized pages; identical module IDs, layout classes, images, tables, technical numbers and interaction scripts.`);

@@ -1,9 +1,9 @@
 # Full-page localization in six translated languages
 
 English is the only layout/content source. Thai `/th/`, Vietnamese `/vi/`, Spanish `/es/` Brazilian Portuguese `/pt-br/`, French `/fr/` and Arabic `/ar/` each
-have all 70 published English pages: 26 product details, category/catalog pages,
-applications, projects, blog articles and pagination, technical resources,
-contact/about, policies and the sitemap. `src/i18n/page-paths.json` is the full
+mirror the published English pages for products, categories, applications, projects,
+blog articles and pagination, technical resources, contact/about, policies and
+the sitemap. `src/i18n/page-paths.json` is the full
 manifest. The build rejects a newly published English page missing from it.
 
 ## Rendering contract
@@ -57,21 +57,23 @@ Never remove modules or technical rows to work around missing translations.
 
 ## Verification
 
-Run `npx astro check`, `npx astro build` and
-`node scripts/verify-full-localization.mjs`. The parity check covers all 420 localized pages:
+Use Node.js 24 (see `.nvmrc`). Run `npm ci`, `npm run check` and `npm run build`.
+The build runs the parity check for every localized page. It covers
 module IDs, layout classes, source image sets, table/row counts, technical numbers
 and measurement units, interaction scripts, canonical/alternate URLs, supported
-links and inquiry locale fields. `reports/full-localization/validation.json`
-records the result. Browser QA additionally covers desktop/mobile home/product
+links and inquiry locale fields. The current result is written to
+`.astro/validation/localization.json`. IndexNow submission requires
+`INDEXNOW_ENABLED=1`. CI sets it to `0`. Browser QA also covers desktop/mobile home/product
 layouts, gallery switching, catalog filtering, cross-language links and inquiry
 preselection without submitting a production message.
 
-Every language URL has its own canonical and reciprocal en/th/vi/es/pt-br/x-default links.
-The sitemap contains 350 URLs (70 per language). Keep the existing Formspree endpoint, Turnstile,
+Every language URL has its own canonical and reciprocal language alternates,
+including `x-default`. Read the current sitemap URL count from the generated
+`dist/sitemap-0.xml`. Keep the existing Formspree endpoint, Turnstile,
 field names and option values compatible with the English inquiry flow.
 
 Spanish uses broadly understood Latin American purchasing terminology (cotización), with generic `es` language targeting. The Spanish flag identifies the language picker; it does not restrict search targeting to Spain. Original English layout and technical data remain the source.
 
 Brazilian Portuguese uses the `pt-br` route/language tag and Brazilian flag, with native purchasing vocabulary such as orçamento and manta asfáltica. Language tags are case-insensitive; `pt-br` denotes Brazilian Portuguese.
 
-French and Arabic each mirror all 70 English pages: seven languages total, 490 sitemap URLs. Arabic uses `dir="rtl"` with isolated Latin model codes, standards, dimensions and numeric values; technical table cells without Arabic retain LTR direction. Download editions use Arabic shaping and direction isolation for technical values.
+Arabic uses `dir="rtl"` with isolated Latin model codes, standards, dimensions and numeric values. Technical table cells without Arabic retain LTR direction. Download editions use Arabic shaping and direction isolation for technical values.

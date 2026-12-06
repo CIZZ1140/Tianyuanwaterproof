@@ -244,21 +244,35 @@ const whatsappLink = 'https://wa.me/' + site.whatsapp.replace(/\D/g, '') + '?tex
 					}
 				}, true);
 
-				// Quote / TDS intent clicks (links into /contact/?intent=...). Navigation is
-				// delayed ~150ms so the event beacon is not cut off by the page unload.
+				// Keep article referrals and inquiry-link clicks separate from form success.
+				const localePrefix = /^\/(?:th|vi|es|pt-br|fr|ar)(?=\/)/;
+				const inquiryEvents = new Map([
+					['quote', 'quote_click'],
+					['tds', 'tds_request'],
+					['Request TDS and Factory Quote', 'tds_quote_click']
+				]);
 				document.addEventListener('click', function(e) {
 					if (!GA4_ID) return;
 					const target = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-					if (!target || !/^\/(?:th\/|vi\/)?contact\//.test(target.getAttribute('href') || '')) return;
-					const q = new URL(target.href).searchParams;
-					const intent = q.get('intent');
-					if (intent !== 'quote' && intent !== 'tds') return;
-					e.preventDefault();
-					window.__track(intent === 'quote' ? 'quote_click' : 'tds_request', {
+					if (!target) return;
+					const destination = new URL(target.href);
+					if (destination.origin !== window.location.origin) return;
+					const page = window.location.pathname.replace(localePrefix, '');
+					const path = destination.pathname.replace(localePrefix, '');
+					const q = destination.searchParams;
+					const eventName = path === '/contact/' ? inquiryEvents.get(q.get('intent')) : null;
+					const articleProductClick = /^\/blog\/[^/]+\/$/.test(page) && /^\/products\/[^/]+\/$/.test(path);
+					if (!eventName && !articleProductClick) return;
+					window.__track(eventName || 'article_product_click', {
 						product: q.get('product') || '',
-						category: q.get('category') || ''
+						category: q.get('category') || '',
+						source: window.location.pathname,
+						destination: destination.pathname
 					});
-					setTimeout(function() { window.location.href = target.href; }, 150);
+					if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
+						(target.target && target.target !== '_self') || target.hasAttribute('download')) return;
+					e.preventDefault();
+					setTimeout(function() { window.location.assign(destination.href); }, 150);
 				}, true);
 
 				// Email clicks (EmailLink reveals the real mailto: address at runtime).
@@ -331,6 +345,11 @@ const whatsappLink = 'https://wa.me/' + site.whatsapp.replace(/\D/g, '') + '?tex
 					setTimeout(loadAnalytics, 30000);
 				});
 			})();
+		</script>
+		<script>
+			import { getInquiryAttribution } from '@/utils/inquiryAttribution';
+
+			getInquiryAttribution();
 		</script>
 	</body>
 </html>
