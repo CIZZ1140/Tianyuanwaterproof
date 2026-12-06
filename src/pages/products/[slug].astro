@@ -232,7 +232,7 @@ const benefitIcons = [ShieldCheck, Ruler, Snowflake, Sun];
 const installationIcons = [Hammer, Droplets, Ruler, Flame, Package, ClipboardCheck];
 const packagingIcons = [Package, Truck, Box, Factory, FileText, FlaskConical];
 
-const hasBody = entry.body && entry.body.replace(/---[\s\S]*?---/, "").trim().length > 0;
+const hasBody = (entry.body ?? "").replace(/---[\s\S]*?---/, "").trim().length > 0;
 const isSimpleTechnicalTable = technicalData.every(row => !row.unit && !row.standard && !row.requirement);
 const coatingFact = specTable.find(row => row.label === "Available Grades") ?? specTable[0];
 const technicalProps = { data, title, technicalData, technicalDataHybrid, isBitumenTapeIndexTable, isButylTapeIndexTable, isEpoxyFloorIndexTable, isJsGradeTable, isLaminatedShingleIndexTable, isNonCuringIndexTable, isPolymerAsphaltGradeTable, isPolyureaGradeTable, isPuCatalogTable, isSimpleTechnicalTable, isSprayAsphaltIndexTable, isThreeTabShingleIndexTable, isTpeTapeIndexTable };

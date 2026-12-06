@@ -10,6 +10,7 @@ export const applications = [
       { title: 'APP Modified Bitumen Membrane', href: '/products/app-modified-bitumen-waterproofing-membrane-manufacturer/' },
       { title: 'TPO Roofing Membrane', href: '/products/tpo-waterproofing-membrane-manufacturer/' },
       { title: 'PVC Roofing Membrane', href: '/products/pvc-waterproofing-membrane-manufacturer/' },
+      { title: 'EPDM Waterproofing Membrane', href: '/products/epdm-waterproofing-membrane-wholesale/' },
       { title: 'Self-Adhesive Bitumen Membrane', href: '/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/' },
       { title: 'PU Waterproof Coating', href: '/products/polyurethane-waterproof-coating-factory/' }
     ],

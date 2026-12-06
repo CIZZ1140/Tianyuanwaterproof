@@ -78,6 +78,7 @@ const selection = {
     checks: ['Lap orientation and water runoff', 'Substrate and sealant compatibility', 'Joint movement and exposure']
   }
 }[app.slug];
+if (!selection) throw new Error(`Missing system selection for application: ${app.slug}`);
 
 const isRoof = app.slug === 'roof-waterproofing';
 const roofSystems = [

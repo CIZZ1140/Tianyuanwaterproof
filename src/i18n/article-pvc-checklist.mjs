@@ -8,7 +8,7 @@ export function refinePvcChecklist(document,path,locale){
   visit(document,node=>{
     if(node.tagName!=='p')return;
     const children=node.childNodes||[];
-    const index=children.findIndex(n=>n.tagName==='a'&&attr(n,'href')?.endsWith('/products/pvc-waterproofing-membrane-manufacturer/'));
+    const index=children.findIndex(n=>n.tagName==='a'&&attr(n,'href')?.split('#')[0].endsWith('/products/pvc-waterproofing-membrane-manufacturer/'));
     if(index<0)return;
     if(children[index-1]?.nodeName==='#text')children[index-1].value=prefixes[locale][0];
     if(children[index+1]?.nodeName==='#text')children[index+1].value=prefixes[locale][1]+children[index+1].value.trimStart();

@@ -74,7 +74,7 @@ This checklist is for importers, distributors and project procurement teams eval
 
 Before comparing performance numbers, check the product name, code and document revision. Ask the supplier to identify the configuration being quoted: reinforced or unreinforced construction, backing, nominal thickness, surface colour and intended application. A family brochure can cover several products; its most favourable values may not describe the one on your quotation.
 
-Tianyuan's [PVC waterproofing membrane product page](/products/pvc-waterproofing-membrane-manufacturer/) lists available options for a supply discussion. For an order, ask which current TDS, relevant test reports and installation instructions Tianyuan can supply for the proposed configuration. Request the document list with the quotation; confirm any unavailable evidence before technical acceptance.
+Tianyuan's [PVC waterproofing membrane product page](/products/pvc-waterproofing-membrane-manufacturer/#technical-specifications) lists available options for a supply discussion. For an order, ask which current TDS, relevant test reports and installation instructions Tianyuan can supply for the proposed configuration. Request the document list with the quotation; confirm any unavailable evidence before technical acceptance.
 
 A practical review separates the following document roles:
 
@@ -162,7 +162,7 @@ These are enquiry fields, not a statement of Tianyuan's current MOQ, stock, cert
 
 ## Send the project requirements with your enquiry
 
-[Contact Tianyuan to discuss the proposed PVC configuration and available documents](/contact/) with:
+[Request a PVC TDS and factory quote](/contact/?category=Polymer+Membranes&product=PVC+Waterproofing+Membrane&intent=Request+TDS+and+Factory+Quote&source=%2Fblog%2Fpvc-roofing-membrane-specifications-tds-checklist%2F) with:
 
 - Project country, city, roofing use and relevant drawings.
 - Deck, insulation, existing layers and intended attachment method.

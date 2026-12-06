@@ -1,5 +1,5 @@
 ---
-title: "Single-Component PU Waterproof Coating | Type I & II"
+title: "Single-Component Polyurethane Waterproof Coating Manufacturer"
 displayName: "Single-Component PU Waterproof Coating"
 category: "waterproof-coatings"
 detail_layout: coating-v1
@@ -8,7 +8,7 @@ coating_details:
   - image: /images/coating-singlepu-application-v1.webp
     title: Protected concrete waterproofing — application illustration
     alt: 'Illustration: Protected concrete waterproofing'
-  intro: Single-component, moisture-curing PU coating for protected concrete waterproofing. Available in Type I and Type II grades.
+  intro: "Single-component, moisture-curing polyurethane coating for protected concrete. Compare Type I and Type II, then request the grade-specific TDS and a factory quote."
   overview: For below-grade concrete, wet areas, balconies and protected roofs. Choose a grade to suit the required strength and movement.
   notice: A protective finish is required for roof applications. Confirm substrate moisture limits and primer selection before use.
   highlights:
@@ -20,7 +20,7 @@ coating_details:
     text: Liquid application follows corners, drains and pipe penetrations.
 featured: true
 order: 65
-meta_description: "Factory-direct single-component PU waterproof coating in Type I and Type II grades for protected below-grade, wet-area and roofing systems. Request a quote or TDS."
+meta_description: "Factory-direct single-component polyurethane waterproof coating for protected concrete. Compare Type I and II grades and request a TDS and quote."
 product_category: "Waterproof Coatings"
 main_image: "https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp"
 image: "https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp"

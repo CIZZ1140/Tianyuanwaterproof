@@ -1,4 +1,12 @@
 ---
+type TechnicalRow = {
+  label: string;
+  unit?: string;
+  standard?: string;
+  requirement?: string;
+  value?: string;
+};
+
 const { data, title, technicalData, technicalDataHybrid, isBitumenTapeIndexTable, isButylTapeIndexTable, isEpoxyFloorIndexTable, isJsGradeTable, isLaminatedShingleIndexTable, isNonCuringIndexTable, isPolymerAsphaltGradeTable, isPolyureaGradeTable, isPuCatalogTable, isSimpleTechnicalTable, isSprayAsphaltIndexTable, isThreeTabShingleIndexTable, isTpeTapeIndexTable } = Astro.props;
 ---
 
@@ -19,7 +27,7 @@ const { data, title, technicalData, technicalDataHybrid, isBitumenTapeIndexTable
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
-                {technicalData.map(row => (
+                {technicalData.map((row: TechnicalRow) => (
                   <tr class="hover:bg-blue-50/20 transition-colors">
                     <td class="px-6 py-4 font-bold text-slate-800">{row.label}</td>
                     {!isSimpleTechnicalTable && <td class="px-6 py-4 text-slate-600 font-medium">{row.unit || "—"}</td>}
@@ -52,7 +60,7 @@ const { data, title, technicalData, technicalDataHybrid, isBitumenTapeIndexTable
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
-                {technicalDataHybrid.map(row => (
+                {technicalDataHybrid.map((row: TechnicalRow) => (
                   <tr class="hover:bg-blue-50/20 transition-colors">
                     <td class="px-6 py-4 font-bold text-slate-800">{row.label}</td>
                     <td class="px-6 py-4 text-slate-600 font-medium">{row.unit || "—"}</td>
