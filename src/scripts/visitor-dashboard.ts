@@ -69,6 +69,7 @@ let params = readFilters();
 const table = document.querySelector<HTMLTableSectionElement>('#visits')!;
 const timeline = document.querySelector<HTMLOListElement>('#timeline')!;
 const refreshStatus = document.querySelector<HTMLElement>('#refresh-status')!;
+const periodLabel = document.querySelector<HTMLElement>('#active-period')!;
 const detailStatus = document.querySelector<HTMLElement>('#detail-status')!;
 const older = document.querySelector<HTMLButtonElement>('#older')!;
 const latest = document.querySelector<HTMLButtonElement>('#latest')!;
@@ -136,7 +137,7 @@ function openVisit(id: string, view: string, row: HTMLTableRowElement) {
   timeline.replaceChildren();
   detailStatus.textContent = '正在读取会话';
   void details();
-  if (matchMedia('(max-width:880px)').matches) detailTitle.scrollIntoView({ block: 'start' });
+  if (matchMedia('(max-width:1080px)').matches) detailTitle.scrollIntoView({ block: 'start' });
 }
 
 function renderOverview(data: DashboardData) {
@@ -153,6 +154,7 @@ function renderOverview(data: DashboardData) {
     return new Option(label, label);
   }));
   productTable.replaceChildren();
+  const maxSessions = Math.max(1, ...data.products.map(product => product.sessions));
   for (const product of data.products) {
     const row = productTable.insertRow();
     const select = document.createElement('button');
@@ -166,7 +168,14 @@ function renderOverview(data: DashboardData) {
       table.scrollIntoView({ block: 'nearest' });
     });
     cell(row, '').append(select);
-    cell(row, String(product.sessions));
+    const volume = document.createElement('span');
+    volume.className = 'volume';
+    const meter = document.createElement('meter');
+    meter.max = maxSessions;
+    meter.value = product.sessions;
+    meter.setAttribute('aria-hidden', 'true');
+    volume.append(meter, String(product.sessions));
+    cell(row, '').append(volume);
     cell(row, String(product.clicks));
   }
   productsEmpty.hidden = data.products.length > 0;
@@ -193,7 +202,7 @@ function renderVisits(visits: Visit[]) {
     cell(row, visit.entry ? '' : '—', 'path').append(visit.entry ? pageLink(visit.entry) : '');
     const browse = document.createElement('button');
     browse.type = 'button';
-    browse.className = 'visit-button';
+    browse.className = 'page-count';
     browse.dataset.browse = '';
     browse.textContent = String(visit.pages);
     browse.setAttribute('aria-label', '查看这次会话浏览的 ' + visit.pages + ' 个页面');
@@ -292,11 +301,18 @@ async function refresh(force = false) {
     pageEnd = data.rows.at(-1);
     older.hidden = !data.more;
     latest.hidden = !before;
+    const start = query.get('start')!;
+    const end = query.get('end')!;
+    periodLabel.textContent = query.get('reference')
+      ? '跨日期查找询价编号'
+      : (start === end ? start : start + ' 至 ' + end) + ' · 北京时间';
     refreshStatus.textContent = '更新于 ' + clock.format(new Date());
+    refreshStatus.parentElement!.dataset.state = 'online';
     await details();
   } catch (error) {
     if (id === requestId) {
       refreshStatus.textContent = error instanceof Error ? error.message : '暂时无法读取数据';
+      refreshStatus.parentElement!.dataset.state = 'error';
       if (!empty.hidden) empty.textContent = refreshStatus.textContent;
     }
   } finally {
