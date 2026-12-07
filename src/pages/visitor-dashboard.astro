@@ -1,0 +1,88 @@
+---
+import { authorize, headers } from '../lib/visitor-dashboard';
+export const prerender = false;
+const denied = authorize(Astro.request);
+if (denied) return denied;
+for (const [key, value] of Object.entries(headers)) Astro.response.headers.set(key, value);
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>访客与询盘 | 天元防水</title>
+  </head>
+  <body>
+    <header><strong>天元防水</strong><span>tyuanwaterproof.com</span></header>
+    <main>
+      <div class="heading"><h1>访客与询盘</h1><span id="refresh-status" role="status">正在连接</span></div>
+      <form id="filters" class="filters">
+        <label>日期（北京时间）<input name="date" type="date" required /></label>
+        <label>来源<input name="source" type="search" maxlength="150" placeholder="例如 Google" /></label>
+        <label>浏览页面<input name="page" type="search" maxlength="150" placeholder="输入页面路径关键词" /></label>
+        <label>询价编号<input name="reference" type="search" maxlength="39" placeholder="TY-…" /></label>
+        <label>联系状态<select name="status">
+          <option value="">全部</option><option value="whatsapp">已点 WhatsApp</option><option value="email">已点邮件</option>
+          <option value="pending">待确认收件</option><option value="confirmed">已确认收件</option><option value="none">未记录联系动作</option>
+        </select></label>
+        <button type="submit">筛选</button>
+      </form>
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-title"><h2>访客会话</h2><button id="latest" type="button" hidden>返回最新</button></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>来访时间</th><th>来源</th><th>入口页</th><th>浏览页数</th><th>联系状态</th></tr></thead>
+            <tbody id="visits"></tbody>
+          </table></div>
+          <p id="empty">正在读取访客记录</p>
+          <button id="older" type="button" hidden>查看更早的会话</button>
+        </section>
+        <section class="panel">
+          <h2>会话详情</h2>
+          <p id="detail-status">选择一条会话查看访问轨迹。</p>
+          <ol id="timeline"></ol>
+        </section>
+      </div>
+    </main>
+    <script src="../scripts/visitor-dashboard.ts"></script>
+  </body>
+</html>
+<style is:global>
+  :root{color-scheme:light;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#132b35;background:#eef4f4}
+  *{box-sizing:border-box}
+  body{margin:0}
+  header{padding:18px clamp(16px,4vw,48px);background:#073c43;color:white;display:flex;gap:18px;align-items:center}
+  header span{font-size:.85rem;color:#c6e0e2}
+  main{max-width:1550px;margin:auto;padding:clamp(16px,3vw,44px)}
+  .heading,.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  h1{font-size:clamp(23px,4vw,34px);margin:0 0 14px}
+  h2{font-size:20px;margin:0 0 12px}
+  p,#refresh-status{color:#4d656d;line-height:1.5}
+  #refresh-status{font-size:.85rem;text-align:right}
+  .filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:8px 0 20px}
+  label{display:grid;gap:6px;min-width:132px;flex:1;font-size:.85rem;color:#38545c}
+  input,select,button{font:inherit;border:1px solid #a7bdc0;border-radius:7px;padding:9px 11px;background:white;color:#173038;min-width:0}
+  button{cursor:pointer}
+  button:hover{background:#edf8f6}
+  .filters button{background:#086a68;border-color:#086a68;color:white}
+  .grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px;align-items:start}
+  .panel{background:white;border:1px solid #d6e3e4;border-radius:13px;padding:18px;min-width:0}
+  .table-wrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;text-align:left;font-size:.9rem}
+  th{background:#eef4f4;white-space:nowrap}
+  th,td{padding:12px 9px;border-bottom:1px solid #e2ebeb}
+  tr.selected td{background:#e4f6f1}
+  .visit-button{border:0;padding:0;background:transparent;color:#006461;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .path{overflow-wrap:anywhere;max-width:210px}
+  .badge{display:inline-block;border-radius:5px;padding:3px 7px;background:#edf2f3;color:#38545c}
+  .badge.confirmed{background:#def4e5;color:#195e39}
+  .badge.pending{background:#fff2d9;color:#754a09}
+  ol{padding:0 0 0 13px}
+  li{list-style:none;border-left:2px solid #9acdc8;padding:0 0 18px 16px;position:relative;overflow-wrap:anywhere}
+  li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:#087976}
+  li time{margin-right:9px;font-variant-numeric:tabular-nums;color:#4d656d}
+  li p{font-size:.84rem;margin:4px 0}
+  li button,#older{margin-top:7px;font-size:.86rem}
+  @media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>

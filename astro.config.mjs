@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+import vercel from '@astrojs/vercel';
 import { languageAlternates, localeOf } from './src/i18n/routes.mjs';
 import fullPageLocalization from './src/i18n/localize-html.mjs';
 
@@ -9,6 +10,7 @@ export default defineConfig({
   base: '/',
   trailingSlash: 'always',
   output: 'static',
+  adapter: vercel(),
   i18n: { defaultLocale: 'en', locales: ['en', 'th', 'vi', 'es', 'pt-br', 'fr', 'ar'], routing: { prefixDefaultLocale: false } },
   // Legacy URL redirects live in vercel.json, not here: a static build can only
   // emit meta-refresh HTML for a redirect, which returns 200 and passes no link
@@ -17,6 +19,7 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   integrations: [tailwind(), sitemap({
+    filter: page => !new URL(page).pathname.includes('/visitor-dashboard'),
     // Dates represent substantive page edits, not the date of every deployment.
     serialize(item) {
       const updatedPages = new Set([

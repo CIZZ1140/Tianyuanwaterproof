@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS visitor_events (
+  id uuid PRIMARY KEY,
+  session_id uuid NOT NULL,
+  kind text NOT NULL CHECK (kind IN ('page', 'click', 'whatsapp', 'email', 'form')),
+  path text NOT NULL,
+  target text NOT NULL DEFAULT '',
+  source text NOT NULL DEFAULT '',
+  channel text NOT NULL,
+  received_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  confirmed_at timestamptz
+);
+
+CREATE INDEX IF NOT EXISTS visitor_events_received ON visitor_events (received_at, session_id);
+CREATE INDEX IF NOT EXISTS visitor_events_session ON visitor_events (session_id, received_at, id);
