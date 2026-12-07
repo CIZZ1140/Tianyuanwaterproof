@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { database, idPattern, sameOrigin } from '../../lib/visitor-dashboard';
+import { database, idPattern, sameOrigin, visitorContext } from '../../lib/visitor-dashboard';
 
 export const prerender = false;
 const kinds = new Set(['page', 'click', 'whatsapp', 'email', 'form']);
@@ -27,9 +27,10 @@ export const POST: APIRoute = async ({ request }) => {
     const cleanSource = typeof source === 'string' && /^[a-z0-9.-]{1,150}$/i.test(source) ? source : '';
     const cleanChannel = ['direct', 'referral', 'search', 'paid', 'internal'].includes(channel) ? channel : 'direct';
     const cleanTitle = kind === 'page' && typeof title === 'string' ? title.trim().slice(0, 160) : '';
+    const { country, device } = visitorContext(request.headers);
     await sql`
-      INSERT INTO visitor_events (id, session_id, kind, path, target, source, channel, title)
-      VALUES (${id}, ${session}, ${kind}, ${path}, ${cleanTarget}, ${cleanSource}, ${cleanChannel}, ${cleanTitle})
+      INSERT INTO visitor_events (id, session_id, kind, path, target, source, channel, title, country, device)
+      VALUES (${id}, ${session}, ${kind}, ${path}, ${cleanTarget}, ${cleanSource}, ${cleanChannel}, ${cleanTitle}, ${country}, ${device})
       ON CONFLICT (id) DO NOTHING
     `;
     return new Response(null, { status: 204 });

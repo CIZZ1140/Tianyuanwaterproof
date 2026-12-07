@@ -54,7 +54,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
             <button type="button" data-status="pending" aria-pressed="false">待确认收件</button>
           </div>
           <div class="table-wrap"><table>
-            <thead><tr><th>来访时间</th><th>来源</th><th>入口页</th><th>浏览页数</th><th>联系状态</th></tr></thead>
+            <thead><tr><th>来访时间</th><th>来源</th><th title="根据访问网络估算">国家／地区</th><th>设备</th><th>入口页</th><th>浏览页数</th><th>联系状态</th></tr></thead>
             <tbody id="visits"></tbody>
           </table></div>
           <p id="empty">正在读取访客记录</p>
@@ -139,6 +139,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
   table{border-collapse:collapse;width:100%;text-align:left;font-size:.9rem}
   th{background:#eef4f4;white-space:nowrap}
   th,td{padding:12px 9px;border-bottom:1px solid #e2ebeb}
+  td.visitor-context{white-space:nowrap}
   tr.selected td{background:#e4f6f1}
   .visit-button{border:0;padding:0;background:transparent;color:#006461;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
   .path{overflow-wrap:anywhere;max-width:210px}

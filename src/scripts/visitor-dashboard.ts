@@ -1,5 +1,6 @@
 type Visit = {
   session_id: string; started_at: string; cursor_at: string; source: string; channel: string;
+  country: string | null; device: string | null;
   entry: string; pages: number; contacted: boolean; whatsapp: boolean; email: boolean; confirmed: boolean; pending: boolean;
 };
 type VisitEvent = {
@@ -24,6 +25,8 @@ const sources = document.querySelector<HTMLDataListElement>('#visitor-sources')!
 const pages = document.querySelector<HTMLDataListElement>('#visitor-pages')!;
 const productNames: Record<string, string> = JSON.parse(filter.dataset.productNames || '{}');
 const channels: Record<string, string> = { direct: '直接访问', referral: '引荐', search: '自然搜索', paid: '广告', internal: '站内跳转' };
+const devices: Record<string, string> = { mobile: '手机', desktop: '电脑', tablet: '平板' };
+const regions = new Intl.DisplayNames('zh-CN', { type: 'region', fallback: 'none' });
 const productLabels: Record<string, string> = {
   'laminated-asphalt-shingles-manufacturer': '层压沥青瓦',
   '3-tab-asphalt-shingles-wholesale': '三片式沥青瓦',
@@ -185,6 +188,8 @@ function renderVisits(visits: Visit[]) {
     time.addEventListener('click', () => openVisit(visit.session_id, 'all', row));
     cell(row, '').append(time);
     cell(row, [visit.source, channels[visit.channel]].filter(Boolean).join(' · '));
+    cell(row, visit.country ? regions.of(visit.country) || visit.country : '未知', 'visitor-context');
+    cell(row, devices[visit.device || ''] || '未知', 'visitor-context');
     cell(row, visit.entry ? '' : '—', 'path').append(visit.entry ? pageLink(visit.entry) : '');
     const browse = document.createElement('button');
     browse.type = 'button';

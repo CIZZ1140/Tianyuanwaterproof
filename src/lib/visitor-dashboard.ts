@@ -28,3 +28,20 @@ export function sameOrigin(request: Request) {
     : new URL(request.url).origin;
   return request.headers.get('origin') === origin;
 }
+
+export function visitorContext(headers: Headers) {
+  const code = headers.get('x-vercel-ip-country')?.toUpperCase() || '';
+  const country = /^[A-Z]{2}$/.test(code) && code !== 'ZZ' && code !== 'XX' ? code : '';
+  const userAgent = headers.get('user-agent') || '';
+  const mobileHint = headers.get('sec-ch-ua-mobile');
+  let device = '';
+  if (/iPad|Tablet|Kindle|Silk\/|PlayBook/i.test(userAgent) ||
+      (/Android/i.test(userAgent) && !/Mobile|Phone/i.test(userAgent) && mobileHint !== '?1')) {
+    device = 'tablet';
+  } else if (mobileHint === '?1' || /Mobile|iPhone|iPod|Windows Phone/i.test(userAgent)) {
+    device = 'mobile';
+  } else if (/Windows NT|Macintosh|CrOS|X11|Linux x86/i.test(userAgent)) {
+    device = 'desktop';
+  }
+  return { country, device };
+}

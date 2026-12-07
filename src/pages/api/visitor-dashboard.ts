@@ -54,6 +54,8 @@ export const GET: APIRoute = async ({ request, url }) => {
           (array_agg(path ORDER BY received_at, id) FILTER (WHERE kind = 'page'))[1] AS entry,
           (array_agg(source ORDER BY received_at, id))[1] AS source,
           (array_agg(channel ORDER BY received_at, id))[1] AS channel,
+          (array_agg(country ORDER BY received_at, id) FILTER (WHERE country <> ''))[1] AS country,
+          (array_agg(device ORDER BY received_at, id) FILTER (WHERE device <> ''))[1] AS device,
           count(*) FILTER (WHERE kind = 'page')::int AS pages,
           bool_or(kind IN ('whatsapp','email','form')) AS contacted,
           bool_or(kind = 'whatsapp') AS whatsapp,
