@@ -12,3 +12,4 @@ CREATE TABLE IF NOT EXISTS visitor_events (
 
 CREATE INDEX IF NOT EXISTS visitor_events_received ON visitor_events (received_at, session_id);
 CREATE INDEX IF NOT EXISTS visitor_events_session ON visitor_events (session_id, received_at, id);
+ALTER TABLE visitor_events ADD COLUMN IF NOT EXISTS title text NOT NULL DEFAULT '';

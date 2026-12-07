@@ -27,7 +27,8 @@ if (import.meta.env.PUBLIC_VISITOR_DASHBOARD === 'true' && navigator.doNotTrack 
       : source ? 'referral' : 'direct';
 
   function track(kind: Kind, target = '', id = crypto.randomUUID()) {
-    const body = JSON.stringify({ id, session: session(), kind, target, path: location.pathname, source, channel });
+    const title = kind === 'page' ? document.title.slice(0, 160) : '';
+    const body = JSON.stringify({ id, session: session(), kind, target, path: location.pathname, source, channel, title });
     const blob = new Blob([body], { type: 'application/json' });
     if (!navigator.sendBeacon?.('/api/visitor-events/', blob)) {
       void fetch('/api/visitor-events/', { method: 'POST', body: blob, keepalive: true }).catch(() => {});

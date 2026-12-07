@@ -17,7 +17,7 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.text();
     if (body.length > 2048) return new Response(null, { status: 413 });
-    const { id, session, kind, path, target, source, channel } = JSON.parse(body);
+    const { id, session, kind, path, target, source, channel, title } = JSON.parse(body);
     if (typeof id !== 'string' || typeof session !== 'string' || !idPattern.test(id) || !idPattern.test(session) ||
         !kinds.has(kind) || typeof path !== 'string' || !pathPattern.test(path)) {
       return new Response(null, { status: 400 });
@@ -26,9 +26,10 @@ export const POST: APIRoute = async ({ request }) => {
       /^(button|download|external|#[a-z0-9_-]{1,80})$/i.test(target)) ? target : '';
     const cleanSource = typeof source === 'string' && /^[a-z0-9.-]{1,150}$/i.test(source) ? source : '';
     const cleanChannel = ['direct', 'referral', 'search', 'paid', 'internal'].includes(channel) ? channel : 'direct';
+    const cleanTitle = kind === 'page' && typeof title === 'string' ? title.trim().slice(0, 160) : '';
     await sql`
-      INSERT INTO visitor_events (id, session_id, kind, path, target, source, channel)
-      VALUES (${id}, ${session}, ${kind}, ${path}, ${cleanTarget}, ${cleanSource}, ${cleanChannel})
+      INSERT INTO visitor_events (id, session_id, kind, path, target, source, channel, title)
+      VALUES (${id}, ${session}, ${kind}, ${path}, ${cleanTarget}, ${cleanSource}, ${cleanChannel}, ${cleanTitle})
       ON CONFLICT (id) DO NOTHING
     `;
     return new Response(null, { status: 204 });
