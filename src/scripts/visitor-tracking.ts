@@ -61,10 +61,12 @@ if (import.meta.env.PUBLIC_VISITOR_DASHBOARD === 'true' && navigator.doNotTrack 
     const key = kind === 'email' ? 'subject' : 'text';
     const originalText = link.searchParams.get(key);
     link.searchParams.set(key, originalText ? originalText + ' [' + reference + ']' : '[' + reference + ']');
-    control.href = link.href;
+    // Mail clients may interpret plus signs literally in a mailto subject.
+    const trackedHref = kind === 'email' ? link.href.replace(/\+/g, '%20') : link.href;
+    control.href = trackedHref;
     track(kind, '', id);
     setTimeout(() => {
-      if (control.href === link.href) control.setAttribute('href', originalHref);
+      if (control.href === trackedHref) control.setAttribute('href', originalHref);
     }, 0);
   }, true);
 }
