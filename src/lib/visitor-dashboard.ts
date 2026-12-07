@@ -11,7 +11,8 @@ export function database() {
 
 export function authorize(request: Request) {
   const password = process.env.VISITOR_DASHBOARD_PASSWORD;
-  if (!password || password.length < 24) return new Response('看板尚未配置', { status: 503, headers });
+  if (!password) return new Response('看板尚未配置登录密码', { status: 503, headers });
+  if (password.length < 24) return new Response('看板登录密码需要至少 24 个字符', { status: 503, headers });
   const expected = Buffer.from('Basic ' + Buffer.from('dashboard:' + password).toString('base64'));
   const supplied = Buffer.from(request.headers.get('authorization') || '');
   if (supplied.length === expected.length && timingSafeEqual(supplied, expected)) return null;
@@ -22,5 +23,8 @@ export function authorize(request: Request) {
 }
 
 export function sameOrigin(request: Request) {
-  return request.headers.get('origin') === new URL(request.url).origin;
+  const origin = process.env.VERCEL_ENV === 'production'
+    ? 'https://www.tyuanwaterproof.com'
+    : new URL(request.url).origin;
+  return request.headers.get('origin') === origin;
 }
