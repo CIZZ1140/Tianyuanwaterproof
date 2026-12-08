@@ -23,7 +23,8 @@ export const POST: APIRoute = async ({ request }) => {
       return new Response(null, { status: 400 });
     }
     const cleanTarget = typeof target === 'string' && (pathPattern.test(target) ||
-      /^(button|download|external|#[a-z0-9_-]{1,80})$/i.test(target)) ? target : '';
+      /^(button|download|external|quote|tds|menu|language|#[a-z0-9_-]{1,80})$/i.test(target) ||
+      (target.startsWith('download:') && pathPattern.test(target.slice(9)))) ? target : '';
     const cleanSource = typeof source === 'string' && /^[a-z0-9.-]{1,150}$/i.test(source) ? source : '';
     const cleanChannel = ['direct', 'referral', 'search', 'paid', 'internal'].includes(channel) ? channel : 'direct';
     const cleanTitle = kind === 'page' && typeof title === 'string' ? title.trim().slice(0, 160) : '';

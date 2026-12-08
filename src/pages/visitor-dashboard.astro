@@ -18,6 +18,11 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>访客与询盘 | 天元防水</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('tianyuan-dashboard-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
   </head>
   <body>
     <header class="topbar">
@@ -29,6 +34,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
         <nav aria-label="看板导航">
           <a href="#sessions">访客会话</a><a href="#performance">产品表现</a><a href="#history">历史汇总</a>
         </nav>
+        <button type="button" id="theme-toggle" class="site-link" aria-pressed="false">深色模式</button>
         <a class="site-link" href="/" target="_blank" rel="noopener">打开独立站 <ArrowUpRight size={15} aria-hidden="true" /></a>
       </div>
     </header>
@@ -54,6 +60,8 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
         <label data-custom-date hidden>结束日期<input name="end" type="date" required disabled /></label>
         <label>来源<input name="source" type="search" list="visitor-sources" autocomplete="off" placeholder="全部来源" /></label>
         <datalist id="visitor-sources"></datalist>
+        <label>国家／地区<select name="country"><option value="">全部国家／地区</option><option value="unknown">未知</option></select></label>
+        <label>设备<select name="device"><option value="">全部设备</option><option value="mobile">手机</option><option value="desktop">电脑</option><option value="tablet">平板</option><option value="unknown">未知</option></select></label>
         <label>浏览过的页面<input name="page" type="search" list="visitor-pages" autocomplete="off" placeholder="全部页面 · 搜索标题或路径" /></label>
         <datalist id="visitor-pages"></datalist>
         <label>询价编号<input name="reference" type="search" maxlength="39" placeholder="TY-…" /></label>
@@ -82,7 +90,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
             <button type="button" data-status="pending" aria-pressed="false">待确认收件</button>
           </div>
           <div class="table-wrap"><table>
-            <thead><tr><th>来访时间</th><th>来源</th><th title="根据访问网络估算">国家／地区</th><th>设备</th><th>入口页</th><th>浏览页数</th><th>联系状态</th></tr></thead>
+            <thead><tr><th>来访时间</th><th>来源</th><th title="根据访问网络估算">国家／地区</th><th>设备</th><th>入口页</th><th>浏览／点击</th><th>联系状态</th></tr></thead>
             <tbody id="visits"></tbody>
           </table></div>
           <p id="empty">正在读取访客记录</p>
@@ -95,6 +103,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
             <button type="button" data-mode="pages" aria-pressed="false">浏览页面</button>
           </div>
           <p id="detail-status">选择一条会话查看访问轨迹。</p>
+          <dl id="activity-summary" class="activity-summary" hidden></dl>
           <ol id="timeline"></ol>
         </section>
       </div>
@@ -274,4 +283,68 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
     .history-totals { grid-template-columns: repeat(2,minmax(0,1fr)) }
   }
   @media (max-width: 365px) { .site-link { display: none } }
+  #theme-toggle { background: transparent; color: #dce8f5; }
+  #theme-toggle:hover { background: #20334d; }
+  .activity-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 12px; margin: 0 0 20px; padding: 12px 0; border-block: 1px solid var(--border); font-size: .85rem }
+  .activity-summary dt, .secondary-value { color: var(--muted); font-size: .8rem }
+  .activity-summary dd { margin: 3px 0 0; overflow-wrap: anywhere }
+  .activity-summary .wide { grid-column: 1 / -1 }
+  .secondary-value { display: block; margin-top: 4px }
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --surface: #fff;
+    --surface-raised: #f4f7fb;
+    --border: #d6e0eb;
+    --text: #172e48;
+    --muted: #506782;
+    --accent: #11667d;
+    color: var(--text);
+    background: #eef3f8;
+  }
+  :root:not([data-theme="dark"]) body { background: #eef3f8 }
+  :root:not([data-theme="dark"]) .topbar { background: #142940; border-color: #213c59 }
+  :root:not([data-theme="dark"]) .topbar :is(a, small) { color: #e2eaf5 }
+  :root:not([data-theme="dark"]) .topbar .site-link { border-color: #516881 }
+  :root:not([data-theme="dark"]) .hero { min-height: 168px; padding-block: 24px; border-color: #c9daea; background: #e8f0f8 }
+  :root:not([data-theme="dark"]) .hero-eyebrow { color: #325d78 }
+  :root:not([data-theme="dark"]) .hero-meta { color: #506782 }
+  :root:not([data-theme="dark"]) .hero-visual { opacity: .6 }
+  :root:not([data-theme="dark"]) .hero-visual::before { background: repeating-linear-gradient(0deg,#4d78971a 0 1px,transparent 1px 25px),repeating-linear-gradient(90deg,#4d78971a 0 1px,transparent 1px 25px) }
+  :root:not([data-theme="dark"]) .orbit { border-color: #7f9eb5; box-shadow: none }
+  :root:not([data-theme="dark"]) .orbit::after { background: #4492a7; box-shadow: none }
+  :root:not([data-theme="dark"]) .orbit-core { color: #286984; background: #d5e7f2; border-color: #acc9dc; box-shadow: none }
+  :root:not([data-theme="dark"]) .live-status { background: #fff; border-color: #bcd1e2; color: #294c67 }
+  :root:not([data-theme="dark"]) .live-status[data-state="online"] .status-dot { background: #258968; box-shadow: none }
+  :root:not([data-theme="dark"]) :is(input,select,button) { border-color: #c7d5e5; background: #fff }
+  :root:not([data-theme="dark"]) input::placeholder { color: #5b718a }
+  :root:not([data-theme="dark"]) :is(a,.visit-button):hover { color: #06485b }
+  :root:not([data-theme="dark"]) .topbar a:hover { color: #fff }
+  :root:not([data-theme="dark"]) .filters button { color: #fff; background: #146778; border-color: #146778 }
+  :root:not([data-theme="dark"]) .filters button:hover { background: #0d5363 }
+  :root:not([data-theme="dark"]) .metric { --metric-color: #136781; background: #fff; border-color: var(--border) }
+  :root:not([data-theme="dark"]) .metric:hover { border-color: var(--metric-color) }
+  :root:not([data-theme="dark"]) .metric-contacted { --metric-color: #594597 }
+  :root:not([data-theme="dark"]) .metric-confirmed { --metric-color: #166c53 }
+  :root:not([data-theme="dark"]) .metric-icon { background: #edf3f9; border-color: #d3dfec }
+  :root:not([data-theme="dark"]) table { font-size: .93rem }
+  :root:not([data-theme="dark"]) th { background: #e9f0f7; color: #3e5672; font-size: .82rem }
+  :root:not([data-theme="dark"]) :is(th,td) { border-color: #dbe5ef }
+  :root:not([data-theme="dark"]) tbody tr:nth-child(even) td { background: #f7f9fc }
+  :root:not([data-theme="dark"]) tbody tr:hover td, :root:not([data-theme="dark"]) tr.selected td { background: #e6f2fa }
+  :root:not([data-theme="dark"]) tr.selected td:first-child { box-shadow: inset 3px 0 #24849d }
+  :root:not([data-theme="dark"]) td.visitor-context, :root:not([data-theme="dark"]) .path a { color: #29455f }
+  :root:not([data-theme="dark"]) .visit-button { background: transparent }
+  :root:not([data-theme="dark"]) .page-count { background: #e9f3f7; color: #155973; border-color: #c0d7e4 }
+  :root:not([data-theme="dark"]) .tabs button[aria-pressed="true"] { background: #dceef6; color: #124d62; border-color: #a4c8d7 }
+  :root:not([data-theme="dark"]) .badge { background: #e8edf5; color: #415a74 }
+  :root:not([data-theme="dark"]) .badge.pending { background: #fff0d6; color: #775214 }
+  :root:not([data-theme="dark"]) .badge.confirmed { background: #e0f3e9; color: #185f48 }
+  :root:not([data-theme="dark"]) .detail-panel { background: #fff }
+  :root:not([data-theme="dark"]) li { border-color: #b8d2e1 }
+  :root:not([data-theme="dark"]) li::before { background: #388aa2; box-shadow: 0 0 0 3px #e0eef5 }
+  :root:not([data-theme="dark"]) li time { color: #506782 }
+  :root:not([data-theme="dark"]) .history-totals div { background: #f0f5fa }
+  :root:not([data-theme="dark"]) .history-totals dd { color: #155973 }
+  :root:not([data-theme="dark"]) .volume meter::-webkit-meter-bar { background: #e3eaf3 }
+  @media (max-width: 650px) { #theme-toggle { display: inline-flex } .topbar .site-link[href="/"] { display: none } }
 </style>

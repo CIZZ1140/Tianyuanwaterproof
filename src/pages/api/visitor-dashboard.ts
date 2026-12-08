@@ -20,11 +20,15 @@ export const GET: APIRoute = async ({ request, url }) => {
   const status = url.searchParams.get('status') || '';
   const page = url.searchParams.get('page') || '';
   const source = url.searchParams.get('source') || '';
+  const country = url.searchParams.get('country') || '';
+  const device = url.searchParams.get('device') || '';
   const reference = (url.searchParams.get('reference') || '').trim().replace(/^TY-/i, '');
   const before = url.searchParams.get('before') || '';
   const beforeSession = url.searchParams.get('beforeSession') || '';
   if ((session && !idPattern.test(session)) || !validDate(start) || !validDate(end) || start > end ||
       page.length > 300 || source.length > 165 ||
+      (country && country !== 'unknown' && !/^[A-Z]{2}$/.test(country)) ||
+      !['', 'unknown', 'mobile', 'desktop', 'tablet'].includes(device) ||
       (reference && !idPattern.test(reference)) ||
       (before && (Number.isNaN(Date.parse(before)) || !idPattern.test(beforeSession)))) {
     return json({ error: '查询参数无效，请检查日期或询价编号' }, 400);
@@ -52,11 +56,13 @@ export const GET: APIRoute = async ({ request, url }) => {
         SELECT v.session_id, min(received_at) AS started_at, max(received_at) AS last_at,
           max(received_at)::text AS cursor_at,
           (array_agg(path ORDER BY received_at, id) FILTER (WHERE kind = 'page'))[1] AS entry,
+          (array_agg(path ORDER BY received_at DESC, id DESC) FILTER (WHERE kind = 'page'))[1] AS last_page,
           (array_agg(source ORDER BY received_at, id))[1] AS source,
           (array_agg(channel ORDER BY received_at, id))[1] AS channel,
           (array_agg(country ORDER BY received_at, id) FILTER (WHERE country <> ''))[1] AS country,
           (array_agg(device ORDER BY received_at, id) FILTER (WHERE device <> ''))[1] AS device,
           count(*) FILTER (WHERE kind = 'page')::int AS pages,
+          count(*) FILTER (WHERE kind IN ('click','whatsapp','email'))::int AS clicks,
           bool_or(kind IN ('whatsapp','email','form')) AS contacted,
           bool_or(kind = 'whatsapp') AS whatsapp,
           bool_or(kind = 'email') AS email,
@@ -68,6 +74,8 @@ export const GET: APIRoute = async ({ request, url }) => {
       ), scoped AS (
       SELECT * FROM sessions WHERE nullif(${reference}, '') IS NOT NULL OR (
         (${page} = '' OR matches_page)
+        AND (${country} = '' OR coalesce(country, 'unknown') = ${country})
+        AND (${device} = '' OR coalesce(device, 'unknown') = ${device})
         AND CASE
           WHEN starts_with(${source}, 'channel:') THEN channel = substr(${source}, 9)
           WHEN starts_with(${source}, 'domain:') THEN source = substr(${source}, 8)
@@ -110,6 +118,8 @@ export const GET: APIRoute = async ({ request, url }) => {
         coalesce((SELECT jsonb_agg(page_options ORDER BY path) FROM page_options), '[]') AS pages,
         coalesce((SELECT jsonb_agg(DISTINCT source) FILTER (WHERE source <> '') FROM visitor_events
           JOIN period USING (session_id)), '[]') AS sources,
+        coalesce((SELECT jsonb_agg(DISTINCT country) FILTER (WHERE country <> '') FROM visitor_events
+          JOIN period USING (session_id)), '[]') AS countries,
         coalesce((SELECT jsonb_agg(products ORDER BY sessions DESC, clicks DESC, path) FROM products), '[]') AS products
     `;
     return json({ ...result, rows: result.rows.slice(0, 50), more: result.rows.length > 50 });

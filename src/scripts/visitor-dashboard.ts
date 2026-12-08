@@ -1,6 +1,7 @@
 type Visit = {
   session_id: string; started_at: string; cursor_at: string; source: string; channel: string;
   country: string | null; device: string | null;
+  last_at: string; last_page: string | null; clicks: number;
   entry: string; pages: number; contacted: boolean; whatsapp: boolean; email: boolean; confirmed: boolean; pending: boolean;
 };
 type VisitEvent = {
@@ -8,7 +9,7 @@ type VisitEvent = {
 };
 type PageOption = { path: string; title: string | null };
 type DashboardData = {
-  rows: Visit[]; more: boolean; pages: PageOption[]; sources: string[];
+  rows: Visit[]; more: boolean; pages: PageOption[]; sources: string[]; countries: string[];
   overview: { sessions: number; contacted: number; confirmed: number };
   products: (PageOption & { sessions: number; clicks: number })[];
 };
@@ -21,12 +22,28 @@ const endInput = filter.querySelector<HTMLInputElement>('[name=end]')!;
 const pageInput = filter.querySelector<HTMLInputElement>('[name=page]')!;
 const sourceInput = filter.querySelector<HTMLInputElement>('[name=source]')!;
 const statusInput = filter.querySelector<HTMLSelectElement>('[name=status]')!;
+const countryInput = filter.querySelector<HTMLSelectElement>('[name=country]')!;
+const deviceInput = filter.querySelector<HTMLSelectElement>('[name=device]')!;
 const sources = document.querySelector<HTMLDataListElement>('#visitor-sources')!;
 const pages = document.querySelector<HTMLDataListElement>('#visitor-pages')!;
 const productNames: Record<string, string> = JSON.parse(filter.dataset.productNames || '{}');
 const channels: Record<string, string> = { direct: '直接访问', referral: '引荐', search: '自然搜索', paid: '广告', internal: '站内跳转' };
 const devices: Record<string, string> = { mobile: '手机', desktop: '电脑', tablet: '平板' };
 const regions = new Intl.DisplayNames('zh-CN', { type: 'region', fallback: 'none' });
+const regionName = (country: string) => regions.of(country) || country;
+const themeToggle = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+function updateThemeButton() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  themeToggle.textContent = dark ? '浅色模式' : '深色模式';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+}
+themeToggle.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('tianyuan-dashboard-theme', theme); } catch {}
+  updateThemeButton();
+});
+updateThemeButton();
 const productLabels: Record<string, string> = {
   'laminated-asphalt-shingles-manufacturer': '层压沥青瓦',
   '3-tab-asphalt-shingles-wholesale': '三片式沥青瓦',
@@ -59,7 +76,7 @@ function readFilters() {
   const channel = Object.keys(channels).find(key => channels[key] === source);
   const host = Array.from(sources.options).some(option => option.value === source) && !channel;
   return new URLSearchParams({
-    start, end, status: statusInput.value,
+    start, end, status: statusInput.value, country: countryInput.value, device: deviceInput.value,
     source: channel ? 'channel:' + channel : host ? 'domain:' + source : source,
     page: pageValues.get(pageInput.value) || pageInput.value.trim(),
     reference: String(new FormData(filter).get('reference') || '').trim()
@@ -71,6 +88,7 @@ const timeline = document.querySelector<HTMLOListElement>('#timeline')!;
 const refreshStatus = document.querySelector<HTMLElement>('#refresh-status')!;
 const periodLabel = document.querySelector<HTMLElement>('#active-period')!;
 const detailStatus = document.querySelector<HTMLElement>('#detail-status')!;
+const activitySummary = document.querySelector<HTMLElement>('#activity-summary')!;
 const older = document.querySelector<HTMLButtonElement>('#older')!;
 const latest = document.querySelector<HTMLButtonElement>('#latest')!;
 const empty = document.querySelector<HTMLElement>('#empty')!;
@@ -135,6 +153,7 @@ function openVisit(id: string, view: string, row: HTMLTableRowElement) {
   row.querySelector(view === 'pages' ? '[data-browse]' : '[data-visit]')?.setAttribute('aria-pressed', 'true');
   detailTabs.hidden = false;
   timeline.replaceChildren();
+  activitySummary.hidden = true;
   detailStatus.textContent = '正在读取会话';
   void details();
   if (matchMedia('(max-width:1080px)').matches) detailTitle.scrollIntoView({ block: 'start' });
@@ -146,6 +165,15 @@ function renderOverview(data: DashboardData) {
   document.querySelector('#confirmed-total')!.textContent = data.overview.confirmed.toLocaleString('zh-CN');
   const sourceOptions = [...Object.values(channels), ...data.sources.filter(source => source !== 'deployment-check').sort()];
   sources.replaceChildren(...sourceOptions.map(value => new Option(value, value)));
+  if (document.activeElement !== countryInput) {
+    const selection = countryInput.value;
+    const values = new Set(data.countries);
+    if (selection && selection !== 'unknown') values.add(selection);
+    const options = [...values].map(code => new Option(regionName(code), code))
+      .sort((a, b) => a.text.localeCompare(b.text, 'zh-CN'));
+    countryInput.replaceChildren(new Option('全部国家／地区', ''), ...options, new Option('未知', 'unknown'));
+    countryInput.value = selection;
+  }
   pageValues.clear();
   pages.replaceChildren(...data.pages.map(({path, title}) => {
     const name = pageName(path, title);
@@ -195,11 +223,25 @@ function renderVisits(visits: Visit[]) {
     time.textContent = (activeRange !== 'today' ? calendar.format(start).slice(5) + ' ' : '') + clock.format(start);
     time.setAttribute('aria-pressed', String(visit.session_id === selected && mode === 'all'));
     time.addEventListener('click', () => openVisit(visit.session_id, 'all', row));
-    cell(row, '').append(time);
-    cell(row, [visit.source, channels[visit.channel]].filter(Boolean).join(' · '));
-    cell(row, visit.country ? regions.of(visit.country) || visit.country : '未知', 'visitor-context');
+    const timing = cell(row, '');
+    timing.append(time);
+    if (visit.last_at && visit.last_at !== visit.started_at) {
+      const lastTime = document.createElement('small');
+      lastTime.className = 'secondary-value';
+      lastTime.textContent = '最后 ' + clock.format(new Date(visit.last_at));
+      timing.append(lastTime);
+    }
+    cell(row, visit.channel === 'direct' && !visit.source ? '直接访问 · 来源未识别' : [visit.source, channels[visit.channel]].filter(Boolean).join(' · '));
+    cell(row, visit.country ? regionName(visit.country) : '未知', 'visitor-context');
     cell(row, devices[visit.device || ''] || '未知', 'visitor-context');
-    cell(row, visit.entry ? '' : '—', 'path').append(visit.entry ? pageLink(visit.entry) : '');
+    const entry = cell(row, visit.entry ? '' : '—', 'path');
+    if (visit.entry) entry.append(pageLink(visit.entry));
+    if (visit.last_page && visit.last_page !== visit.entry) {
+      const lastPage = document.createElement('small');
+      lastPage.className = 'secondary-value';
+      lastPage.append('最后浏览 ', pageLink(visit.last_page));
+      entry.append(lastPage);
+    }
     const browse = document.createElement('button');
     browse.type = 'button';
     browse.className = 'page-count';
@@ -208,7 +250,10 @@ function renderVisits(visits: Visit[]) {
     browse.setAttribute('aria-label', '查看这次会话浏览的 ' + visit.pages + ' 个页面');
     browse.setAttribute('aria-pressed', String(visit.session_id === selected && mode === 'pages'));
     browse.addEventListener('click', () => openVisit(visit.session_id, 'pages', row));
-    cell(row, '').append(browse);
+    const clicks = document.createElement('small');
+    clicks.className = 'secondary-value';
+    clicks.textContent = visit.clicks + ' 次点击';
+    cell(row, '').append(browse, clicks);
     const status = document.createElement('span');
     status.className = 'badge ' + (visit.confirmed ? 'confirmed' : visit.contacted ? 'pending' : '');
     const actions = [visit.whatsapp && 'WhatsApp', visit.email && '邮件'].filter(Boolean).join('、');
@@ -232,18 +277,60 @@ async function details() {
     const visible = mode === 'pages' ? events.filter(event => event.kind === 'page') : events;
     detailStatus.textContent = visible.length ? '按访问时间排序 · ' + visible.length + ' 条' : '这次会话暂无相关记录。';
     const names: Record<string, string> = { page: '浏览页面', click: '站内点击', whatsapp: '点击 WhatsApp', email: '点击邮件', form: '表单提交成功' };
-    const targets: Record<string, string> = { button: '按钮', external: '外部链接', download: '下载' };
+    const targets: Record<string, string> = {
+      button: '点击按钮', external: '打开外部链接', download: '下载资料', quote: '打开询价表单',
+      tds: '申请技术资料（TDS）', menu: '打开导航菜单', language: '切换语言'
+    };
+    const visits = events.filter(event => event.kind === 'page');
+    const last = visits.at(-1);
+    const fullTime = (event: VisitEvent) => {
+      const time = new Date(event.received_at);
+      return calendar.format(time).slice(5) + ' ' + clock.format(time);
+    };
+    activitySummary.replaceChildren();
+    if (events.length) {
+      const facts: [string, string | Node][] = [
+        ['首次记录', fullTime(events[0])],
+        ['最后活动', fullTime(events.at(-1)!)],
+        ['最后浏览页', last ? pageLink(last.path, last.title) : '未记录页面浏览']
+      ];
+      for (const [label, value] of facts) {
+        const group = document.createElement('div');
+        group.classList.toggle('wide', label === '最后浏览页');
+        const term = document.createElement('dt');
+        term.textContent = label;
+        const description = document.createElement('dd');
+        description.append(value);
+        group.append(term, description);
+        activitySummary.append(group);
+      }
+    }
+    activitySummary.hidden = events.length === 0;
     for (const event of visible) {
       const item = document.createElement('li');
       const time = document.createElement('time');
       time.textContent = clock.format(new Date(event.received_at));
-      item.append(time, names[event.kind] || event.kind);
+      const download = event.target.startsWith('download:') ? event.target.slice(9) : '';
+      const action = event.kind === 'click'
+        ? (download ? '下载或打开技术资料' : targets[event.target] || (event.target.startsWith('/') ? '点击站内链接' : '站内点击'))
+        : names[event.kind] || event.kind;
+      item.append(time, action);
       const path = document.createElement('p');
       path.className = 'page-detail';
       path.append(pageLink(event.path, event.title));
       const target = document.createElement('small');
-      target.textContent = event.path + (event.target ? ' → ' + (targets[event.target] || event.target) : '');
+      target.textContent = event.path;
       path.append(target);
+      const destination = download || (event.target.startsWith('/') ? event.target : '');
+      if (destination) {
+        const targetInfo = document.createElement('small');
+        targetInfo.append('目标 ', pageLink(destination));
+        path.append(targetInfo);
+      } else if (event.target.startsWith('#')) {
+        const targetInfo = document.createElement('small');
+        targetInfo.textContent = '页面位置 ' + event.target;
+        path.append(targetInfo);
+      }
       item.append(path);
       if (event.kind === 'whatsapp' || event.kind === 'email') {
         const ref = document.createElement('p');
@@ -339,6 +426,7 @@ filter.addEventListener('submit', event => {
   timeline.replaceChildren();
   setMode('all');
   detailTabs.hidden = true;
+  activitySummary.hidden = true;
   detailStatus.textContent = '选择一条会话查看访问轨迹。';
   document.querySelectorAll<HTMLButtonElement>('#visit-tabs [data-status]').forEach(button =>
     button.setAttribute('aria-pressed', String(button.dataset.status === statusInput.value)));

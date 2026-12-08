@@ -42,16 +42,23 @@ if (import.meta.env.PUBLIC_VISITOR_DASHBOARD === 'true' && navigator.doNotTrack 
     const control = event.target.closest('a[href], button, [role="button"]');
     if (!control) return;
     if (!(control instanceof HTMLAnchorElement)) {
-      track('click', 'button');
+      const label = (control.getAttribute('aria-label') || '').toLowerCase();
+      track('click', /language|语言/.test(label) ? 'language' : /menu|菜单/.test(label) ? 'menu' : 'button');
       return;
     }
     const link = new URL(control.href, location.href);
     const kind = link.protocol === 'mailto:' ? 'email'
       : link.hostname === 'wa.me' || link.hostname === 'api.whatsapp.com' ? 'whatsapp' : null;
     if (!kind) {
-      const target = control.hasAttribute('download') ? 'download'
-        : link.origin !== location.origin ? 'external'
+      let target = 'external';
+      if (link.origin === location.origin) {
+        const intent = link.searchParams.get('intent');
+        target = link.pathname.endsWith('/contact/') && (intent === 'quote' || intent === 'tds') ? intent
+          : control.hasAttribute('download') || /\.pdf$/i.test(link.pathname) ? 'download:' + link.pathname
           : link.pathname === location.pathname && link.hash ? link.hash : link.pathname;
+      } else if (control.hasAttribute('download') || /\.pdf$/i.test(link.pathname)) {
+        target = 'download';
+      }
       track('click', target);
       return;
     }
