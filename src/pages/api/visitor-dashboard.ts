@@ -84,6 +84,7 @@ export const GET: APIRoute = async ({ request, url }) => {
         AND (${country} = '' OR coalesce(country, 'unknown') = ${country})
         AND (${device} = '' OR coalesce(device, 'unknown') = ${device})
         AND CASE
+          WHEN ${source} = 'channel:direct' THEN channel = 'direct' AND utm_source IS NULL
           WHEN starts_with(${source}, 'channel:') THEN channel = substr(${source}, 9)
           WHEN starts_with(${source}, 'domain:') THEN source = substr(${source}, 8)
           WHEN starts_with(${source}, 'utm:') THEN utm_source = substr(${source}, 5)
