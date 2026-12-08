@@ -46,9 +46,9 @@ const {
       <img
         src={logoSrc}
         alt={logoAlt}
-        class:list={["h-10 w-[46px] shrink-0 object-contain xl:w-[52px]", { "site-header-seal": logoSrc === "/images/logo-88.webp" }]}
-        width="46"
-        height="40"
+        class:list={["h-[46px] w-[58px] shrink-0 object-contain xl:h-[50px] xl:w-16", { "site-header-seal": logoSrc === "/images/logo-88.webp" }]}
+        width="58"
+        height="46"
       />
       <span class="text-[20px] font-bold tracking-tight text-white">
         {brandName}
@@ -153,11 +153,17 @@ const {
 </header>
 <style>
   .site-header-seal { object-fit: cover; object-position: center 40%; }
+  @media (max-width: 380px) {
+    .site-header-grid { padding-inline: 12px; gap: 8px; }
+    .site-header-brand { gap: 8px; }
+    .site-header-brand img { width: 52px; height: 42px; }
+    .site-header-brand span { font-size: 17px; }
+  }
   /* Compact desktop chrome together so all three languages keep one row. */
   @media (min-width: 900px) and (max-width: 1535px) {
     .site-header-grid { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; padding-inline: 20px; }
     .site-header-brand { gap: 8px; white-space: nowrap; }
-    .site-header-brand img { width: 48px; height: 38px; }
+    .site-header-brand img { width: 58px; height: 46px; }
     .site-header-brand span { font-size: 18px; }
     .site-header-nav { display: flex; flex-wrap: nowrap; gap: 12px; }
     .site-header-nav > div > a { font-size: 13px; }
@@ -168,7 +174,7 @@ const {
   }
   @media (min-width: 900px) and (max-width: 1099px) {
     .site-header-grid { gap: 8px; padding-inline: 12px; }
-    .site-header-brand img { width: 40px; height: 32px; }
+    .site-header-brand img { width: 48px; height: 38px; }
     .site-header-brand span { font-size: 15px; }
     .site-header-nav { gap: 8px; }
     .site-header-nav > div > a { font-size: 12px; }
@@ -177,7 +183,7 @@ const {
     .site-header-actions :global(.language-switcher > summary) { padding-inline: 8px; gap: 5px; font-size: 12px; }
   }
   @media (min-width: 900px) and (max-width: 979px) {
-    .site-header-brand img { width: 38px; height: 30px; }
+    .site-header-brand img { width: 46px; height: 36px; }
     .site-header-brand span { font-size: 14px; }
     .site-header-nav { gap: 4px; }
     .site-header-nav > div > a { font-size: 11px; }
