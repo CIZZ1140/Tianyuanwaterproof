@@ -59,6 +59,9 @@ export const GET: APIRoute = async ({ request, url }) => {
           (array_agg(path ORDER BY received_at DESC, id DESC) FILTER (WHERE kind = 'page'))[1] AS last_page,
           (array_agg(source ORDER BY received_at, id))[1] AS source,
           (array_agg(channel ORDER BY received_at, id))[1] AS channel,
+          (array_agg(utm_source ORDER BY received_at, id) FILTER (WHERE utm_source <> ''))[1] AS utm_source,
+          (array_agg(utm_medium ORDER BY received_at, id) FILTER (WHERE utm_source <> ''))[1] AS utm_medium,
+          (array_agg(utm_campaign ORDER BY received_at, id) FILTER (WHERE utm_source <> ''))[1] AS utm_campaign,
           (array_agg(country ORDER BY received_at, id) FILTER (WHERE country <> ''))[1] AS country,
           (array_agg(device ORDER BY received_at, id) FILTER (WHERE device <> ''))[1] AS device,
           count(*) FILTER (WHERE kind = 'page')::int AS pages,
@@ -68,6 +71,10 @@ export const GET: APIRoute = async ({ request, url }) => {
           bool_or(kind = 'email') AS email,
           bool_or(kind IN ('whatsapp','email') AND confirmed_at IS NULL) AS pending,
           bool_or(kind = 'form' OR confirmed_at IS NOT NULL) AS confirmed,
+          bool_or(kind = 'click' AND (target IN ('tds','quote','download') OR starts_with(target,'download:') OR target ~ '^/([a-z-]+/)?products/[^/]+/?$')) AS key_click,
+          bool_or(kind = 'click' AND target = 'tds') AS requested_tds,
+          bool_or(kind = 'click' AND target = 'quote') AS opened_quote,
+          bool_or(kind = 'click' AND (target = 'download' OR starts_with(target, 'download:'))) AS opened_download,
           bool_or(kind = 'page' AND path = ${page}) AS matches_page
         FROM visitor_events v JOIN active USING (session_id)
         GROUP BY v.session_id
@@ -79,12 +86,14 @@ export const GET: APIRoute = async ({ request, url }) => {
         AND CASE
           WHEN starts_with(${source}, 'channel:') THEN channel = substr(${source}, 9)
           WHEN starts_with(${source}, 'domain:') THEN source = substr(${source}, 8)
-          ELSE position(lower(${source}) in lower(coalesce(source,'') || ' ' || channel)) > 0
+          WHEN starts_with(${source}, 'utm:') THEN utm_source = substr(${source}, 5)
+          ELSE position(lower(${source}) in lower(concat_ws(' ',source,channel,utm_source,utm_medium,utm_campaign))) > 0
         END)
       ), filtered AS (
         SELECT * FROM scoped WHERE nullif(${reference}, '') IS NOT NULL OR CASE ${status}
           WHEN 'pending' THEN pending
           WHEN 'contacted' THEN contacted
+          WHEN 'engaged' THEN pages > 1 OR key_click OR contacted
           WHEN 'confirmed' THEN confirmed
           WHEN 'none' THEN NOT contacted
           WHEN 'whatsapp' THEN whatsapp
@@ -118,6 +127,8 @@ export const GET: APIRoute = async ({ request, url }) => {
         coalesce((SELECT jsonb_agg(page_options ORDER BY path) FROM page_options), '[]') AS pages,
         coalesce((SELECT jsonb_agg(DISTINCT source) FILTER (WHERE source <> '') FROM visitor_events
           JOIN period USING (session_id)), '[]') AS sources,
+        coalesce((SELECT jsonb_agg(DISTINCT utm_source) FILTER (WHERE utm_source <> '') FROM visitor_events
+          JOIN period USING (session_id)), '[]') AS campaign_sources,
         coalesce((SELECT jsonb_agg(DISTINCT country) FILTER (WHERE country <> '') FROM visitor_events
           JOIN period USING (session_id)), '[]') AS countries,
         coalesce((SELECT jsonb_agg(products ORDER BY sessions DESC, clicks DESC, path) FROM products), '[]') AS products

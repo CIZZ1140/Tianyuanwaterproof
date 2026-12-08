@@ -3,6 +3,7 @@ import { authorize, headers } from '../lib/visitor-dashboard';
 import { getCollection } from 'astro:content';
 import { Activity, ArrowUpRight, CheckCircle2, Globe2, Layers3, MousePointer2, Radio, Search, Waypoints } from 'lucide-astro';
 import { visitorHistory } from '../data/visitor-ga4-history';
+import { campaignChannels } from '../lib/visitor-campaign';
 export const prerender = false;
 const denied = authorize(Astro.request);
 if (denied) return denied;
@@ -66,7 +67,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
         <datalist id="visitor-pages"></datalist>
         <label>询价编号<input name="reference" type="search" maxlength="39" placeholder="TY-…" /></label>
         <label>联系状态<select name="status">
-          <option value="">全部</option><option value="contacted">已发起联系</option><option value="whatsapp">已点 WhatsApp</option><option value="email">已点邮件</option>
+          <option value="">全部</option><option value="engaged">有互动</option><option value="contacted">已发起联系</option><option value="whatsapp">已点 WhatsApp</option><option value="email">已点邮件</option>
           <option value="pending">待确认收件</option><option value="confirmed">已确认收件</option><option value="none">未记录联系动作</option>
         </select></label>
         <button type="submit"><Search size={16} aria-hidden="true" /> 应用筛选</button>
@@ -87,6 +88,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
           <div class="panel-title"><h2>访客会话</h2><button id="latest" type="button" hidden>返回最新</button></div>
           <div id="visit-tabs" class="tabs" aria-label="会话快捷筛选">
             <button type="button" data-status="" aria-pressed="true">全部</button>
+            <button type="button" data-status="engaged" aria-pressed="false" title="浏览多页、点击产品或资料、打开询价表单或发起联系">有互动</button>
             <button type="button" data-status="pending" aria-pressed="false">待确认收件</button>
           </div>
           <div class="table-wrap"><table>
@@ -97,6 +99,11 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
           <button id="older" type="button" hidden>查看更早的会话</button>
         </section>
         <section class="panel detail-panel">
+          <div class="tabs" aria-label="右侧面板">
+            <button type="button" data-side="session" aria-pressed="true" aria-controls="session-panel">会话详情</button>
+            <button type="button" data-side="campaign" aria-pressed="false" aria-controls="campaign-panel">生成渠道链接</button>
+          </div>
+          <div id="session-panel">
           <div class="detail-heading"><Waypoints size={21} stroke-width={1.7} aria-hidden="true" /><h2 id="detail-title">会话详情</h2></div>
           <div id="detail-tabs" class="tabs" aria-label="会话详情类型" hidden>
             <button type="button" data-mode="all" aria-pressed="true">全部动作</button>
@@ -105,6 +112,24 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
           <p id="detail-status">选择一条会话查看访问轨迹。</p>
           <dl id="activity-summary" class="activity-summary" hidden></dl>
           <ol id="timeline"></ol>
+          </div>
+          <div id="campaign-panel" hidden>
+            <form id="campaign-form" class="campaign-form">
+              <label>目标页面<select name="destination" required>
+                <option value="/">首页</option><option value="/products/">产品列表</option><option value="/contact/">联系页</option>
+                {Object.entries(productNames).sort((a, b) => a[1].localeCompare(b[1])).map(([slug, name]) =>
+                  <option value={`/products/${slug}/`}>{name}</option>
+                )}
+              </select></label>
+              <label>来源<select name="campaignSource">
+                {campaignChannels.map(channel => <option value={channel.source}>{channel.label}</option>)}
+              </select></label>
+              <label>活动名称（选填）<input name="campaignName" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,63}" placeholder="例如 tpo-dec" /></label>
+              <label>渠道链接<input id="campaign-link" readonly aria-describedby="campaign-feedback" /></label>
+              <button class="copy-link" type="submit">复制链接</button>
+              <small id="campaign-feedback" role="status">活动名可用英文字母、数字、短横线和下划线。</small>
+            </form>
+          </div>
         </section>
       </div>
       <section class="panel lower" id="performance">
@@ -289,6 +314,12 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
   .activity-summary dt, .secondary-value { color: var(--muted); font-size: .8rem }
   .activity-summary dd { margin: 3px 0 0; overflow-wrap: anywhere }
   .activity-summary .wide { grid-column: 1 / -1 }
+  .campaign-form { display: grid; gap: 12px; padding-top: 6px }
+  .campaign-form small { color: var(--muted) }
+  .campaign-form .copy-link { background: #146778; color: white; font-weight: 700 }
+  .campaign-form .copy-link:hover { background: #0d5363 }
+  .campaign-form input[readonly] { font-size: .82rem }
+  .campaign-source { font-weight: 650 }
   .secondary-value { display: block; margin-top: 4px }
   :root:not([data-theme="dark"]) {
     color-scheme: light;
@@ -321,6 +352,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
   :root:not([data-theme="dark"]) .topbar a:hover { color: #fff }
   :root:not([data-theme="dark"]) .filters button { color: #fff; background: #146778; border-color: #146778 }
   :root:not([data-theme="dark"]) .filters button:hover { background: #0d5363 }
+  :root:not([data-theme="dark"]) .campaign-form .copy-link { color: white; background: #146778; border-color: #146778 }
   :root:not([data-theme="dark"]) .metric { --metric-color: #136781; background: #fff; border-color: var(--border) }
   :root:not([data-theme="dark"]) .metric:hover { border-color: var(--metric-color) }
   :root:not([data-theme="dark"]) .metric-contacted { --metric-color: #594597 }

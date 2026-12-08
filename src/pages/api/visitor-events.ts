@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { campaignTag } from '../../lib/visitor-campaign';
 import { database, idPattern, sameOrigin, visitorContext } from '../../lib/visitor-dashboard';
 
 export const prerender = false;
@@ -17,7 +18,7 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.text();
     if (body.length > 2048) return new Response(null, { status: 413 });
-    const { id, session, kind, path, target, source, channel, title } = JSON.parse(body);
+    const { id, session, kind, path, target, source, channel, title, utmSource, utmMedium, utmCampaign } = JSON.parse(body);
     if (typeof id !== 'string' || typeof session !== 'string' || !idPattern.test(id) || !idPattern.test(session) ||
         !kinds.has(kind) || typeof path !== 'string' || !pathPattern.test(path)) {
       return new Response(null, { status: 400 });
@@ -29,9 +30,11 @@ export const POST: APIRoute = async ({ request }) => {
     const cleanChannel = ['direct', 'referral', 'search', 'paid', 'internal'].includes(channel) ? channel : 'direct';
     const cleanTitle = kind === 'page' && typeof title === 'string' ? title.trim().slice(0, 160) : '';
     const { country, device } = visitorContext(request.headers);
+    const tagSource = kind === 'page' ? campaignTag(utmSource).toLowerCase() : '';
     await sql`
-      INSERT INTO visitor_events (id, session_id, kind, path, target, source, channel, title, country, device)
-      VALUES (${id}, ${session}, ${kind}, ${path}, ${cleanTarget}, ${cleanSource}, ${cleanChannel}, ${cleanTitle}, ${country}, ${device})
+      INSERT INTO visitor_events (id, session_id, kind, path, target, source, channel, title, country, device, utm_source, utm_medium, utm_campaign)
+      VALUES (${id}, ${session}, ${kind}, ${path}, ${cleanTarget}, ${cleanSource}, ${cleanChannel}, ${cleanTitle}, ${country}, ${device},
+        ${tagSource}, ${tagSource ? campaignTag(utmMedium).toLowerCase() : ''}, ${tagSource ? campaignTag(utmCampaign) : ''})
       ON CONFLICT (id) DO NOTHING
     `;
     return new Response(null, { status: 204 });

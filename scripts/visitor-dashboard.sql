@@ -15,3 +15,6 @@ CREATE INDEX IF NOT EXISTS visitor_events_session ON visitor_events (session_id,
 ALTER TABLE visitor_events ADD COLUMN IF NOT EXISTS title text NOT NULL DEFAULT '';
 ALTER TABLE visitor_events ADD COLUMN IF NOT EXISTS country text NOT NULL DEFAULT '';
 ALTER TABLE visitor_events ADD COLUMN IF NOT EXISTS device text NOT NULL DEFAULT '';
+ALTER TABLE visitor_events ADD COLUMN IF NOT EXISTS utm_source text NOT NULL DEFAULT '';
+ALTER TABLE visitor_events ADD COLUMN IF NOT EXISTS utm_medium text NOT NULL DEFAULT '';
+ALTER TABLE visitor_events ADD COLUMN IF NOT EXISTS utm_campaign text NOT NULL DEFAULT '';

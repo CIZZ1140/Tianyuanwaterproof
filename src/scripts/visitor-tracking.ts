@@ -1,3 +1,5 @@
+import { campaignTag } from '../lib/visitor-campaign';
+
 if (import.meta.env.PUBLIC_VISITOR_DASHBOARD === 'true' && navigator.doNotTrack !== '1' &&
     !('globalPrivacyControl' in navigator && navigator.globalPrivacyControl === true)) {
   type Kind = 'page' | 'click' | 'whatsapp' | 'email' | 'form';
@@ -28,7 +30,11 @@ if (import.meta.env.PUBLIC_VISITOR_DASHBOARD === 'true' && navigator.doNotTrack 
 
   function track(kind: Kind, target = '', id = crypto.randomUUID()) {
     const title = kind === 'page' ? document.title.slice(0, 160) : '';
-    const body = JSON.stringify({ id, session: session(), kind, target, path: location.pathname, source, channel, title });
+    const tags = kind === 'page' ? {
+      utmSource: campaignTag(params.get('utm_source')), utmMedium: campaignTag(params.get('utm_medium')),
+      utmCampaign: campaignTag(params.get('utm_campaign'))
+    } : {};
+    const body = JSON.stringify({ id, session: session(), kind, target, path: location.pathname, source, channel, title, ...tags });
     const blob = new Blob([body], { type: 'application/json' });
     if (!navigator.sendBeacon?.('/api/visitor-events/', blob)) {
       void fetch('/api/visitor-events/', { method: 'POST', body: blob, keepalive: true }).catch(() => {});

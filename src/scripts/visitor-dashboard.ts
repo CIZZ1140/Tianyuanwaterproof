@@ -1,7 +1,11 @@
+import { campaignChannels, campaignTag } from '../lib/visitor-campaign';
+
 type Visit = {
   session_id: string; started_at: string; cursor_at: string; source: string; channel: string;
   country: string | null; device: string | null;
   last_at: string; last_page: string | null; clicks: number;
+  utm_source: string | null; utm_medium: string | null; utm_campaign: string | null;
+  key_click: boolean; requested_tds: boolean; opened_quote: boolean; opened_download: boolean;
   entry: string; pages: number; contacted: boolean; whatsapp: boolean; email: boolean; confirmed: boolean; pending: boolean;
 };
 type VisitEvent = {
@@ -9,7 +13,7 @@ type VisitEvent = {
 };
 type PageOption = { path: string; title: string | null };
 type DashboardData = {
-  rows: Visit[]; more: boolean; pages: PageOption[]; sources: string[]; countries: string[];
+  rows: Visit[]; more: boolean; pages: PageOption[]; sources: string[]; countries: string[]; campaign_sources: string[];
   overview: { sessions: number; contacted: number; confirmed: number };
   products: (PageOption & { sessions: number; clicks: number })[];
 };
@@ -25,6 +29,8 @@ const statusInput = filter.querySelector<HTMLSelectElement>('[name=status]')!;
 const countryInput = filter.querySelector<HTMLSelectElement>('[name=country]')!;
 const deviceInput = filter.querySelector<HTMLSelectElement>('[name=device]')!;
 const sources = document.querySelector<HTMLDataListElement>('#visitor-sources')!;
+const campaignLabels = new Map<string, string>(campaignChannels.map(({ source, label }) => [source, label]));
+const campaignSourceValues = new Map<string, string>();
 const pages = document.querySelector<HTMLDataListElement>('#visitor-pages')!;
 const productNames: Record<string, string> = JSON.parse(filter.dataset.productNames || '{}');
 const channels: Record<string, string> = { direct: '直接访问', referral: '引荐', search: '自然搜索', paid: '广告', internal: '站内跳转' };
@@ -74,10 +80,11 @@ function readFilters() {
   const [start, end] = dateRange(rangeInput.value);
   const source = sourceInput.value.trim();
   const channel = Object.keys(channels).find(key => channels[key] === source);
+  const campaignSource = campaignSourceValues.get(source);
   const host = Array.from(sources.options).some(option => option.value === source) && !channel;
   return new URLSearchParams({
     start, end, status: statusInput.value, country: countryInput.value, device: deviceInput.value,
-    source: channel ? 'channel:' + channel : host ? 'domain:' + source : source,
+    source: channel ? 'channel:' + channel : campaignSource ? 'utm:' + campaignSource : host ? 'domain:' + source : source,
     page: pageValues.get(pageInput.value) || pageInput.value.trim(),
     reference: String(new FormData(filter).get('reference') || '').trim()
   });
@@ -93,6 +100,44 @@ const older = document.querySelector<HTMLButtonElement>('#older')!;
 const latest = document.querySelector<HTMLButtonElement>('#latest')!;
 const empty = document.querySelector<HTMLElement>('#empty')!;
 const detailTabs = document.querySelector<HTMLElement>('#detail-tabs')!;
+const sideButtons = document.querySelectorAll<HTMLButtonElement>('[data-side]');
+const sessionPanel = document.querySelector<HTMLElement>('#session-panel')!;
+const campaignPanel = document.querySelector<HTMLElement>('#campaign-panel')!;
+function selectSide(side: string) {
+  sessionPanel.hidden = side !== 'session';
+  campaignPanel.hidden = side !== 'campaign';
+  sideButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.side === side)));
+}
+sideButtons.forEach(button => button.addEventListener('click', () => selectSide(button.dataset.side || 'session')));
+const campaignForm = document.querySelector<HTMLFormElement>('#campaign-form')!;
+const campaignLink = document.querySelector<HTMLInputElement>('#campaign-link')!;
+const campaignFeedback = document.querySelector<HTMLElement>('#campaign-feedback')!;
+function updateCampaignLink() {
+  const form = new FormData(campaignForm);
+  const channel = campaignChannels.find(item => item.source === form.get('campaignSource')) || campaignChannels[0];
+  const link = new URL(String(form.get('destination')), 'https://www.tyuanwaterproof.com');
+  link.searchParams.set('utm_source', channel.source);
+  link.searchParams.set('utm_medium', channel.medium);
+  const campaign = campaignTag(form.get('campaignName'));
+  if (campaign) link.searchParams.set('utm_campaign', campaign);
+  campaignLink.value = link.href;
+  campaignFeedback.textContent = '活动名可用英文字母、数字、短横线和下划线。';
+}
+campaignForm.addEventListener('input', updateCampaignLink);
+campaignForm.addEventListener('change', updateCampaignLink);
+campaignForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  updateCampaignLink();
+  try {
+    await navigator.clipboard.writeText(campaignLink.value);
+    campaignFeedback.textContent = '链接已复制。';
+  } catch {
+    campaignLink.focus();
+    campaignLink.select();
+    campaignFeedback.textContent = '已选中链接，请手动复制。';
+  }
+});
+updateCampaignLink();
 const detailTitle = document.querySelector<HTMLElement>('#detail-title')!;
 const history = document.querySelector<HTMLDetailsElement>('#history')!;
 const productTable = document.querySelector<HTMLTableSectionElement>('#product-performance')!;
@@ -145,6 +190,7 @@ function setMode(value: string) {
 }
 
 function openVisit(id: string, view: string, row: HTMLTableRowElement) {
+  selectSide('session');
   selected = id;
   setMode(view);
   table.querySelectorAll('.selected').forEach(item => item.classList.remove('selected'));
@@ -164,7 +210,13 @@ function renderOverview(data: DashboardData) {
   document.querySelector('#contact-total')!.textContent = data.overview.contacted.toLocaleString('zh-CN');
   document.querySelector('#confirmed-total')!.textContent = data.overview.confirmed.toLocaleString('zh-CN');
   const sourceOptions = [...Object.values(channels), ...data.sources.filter(source => source !== 'deployment-check').sort()];
-  sources.replaceChildren(...sourceOptions.map(value => new Option(value, value)));
+  campaignSourceValues.clear();
+  const campaignOptions = [...new Set([...campaignLabels.keys(), ...data.campaign_sources])].map(code => {
+    const label = campaignLabels.get(code) || '渠道标记 · ' + code;
+    campaignSourceValues.set(label, code);
+    return label;
+  });
+  sources.replaceChildren(...[...sourceOptions, ...campaignOptions].map(value => new Option(value, value)));
   if (document.activeElement !== countryInput) {
     const selection = countryInput.value;
     const values = new Set(data.countries);
@@ -231,7 +283,20 @@ function renderVisits(visits: Visit[]) {
       lastTime.textContent = '最后 ' + clock.format(new Date(visit.last_at));
       timing.append(lastTime);
     }
-    cell(row, visit.channel === 'direct' && !visit.source ? '直接访问 · 来源未识别' : [visit.source, channels[visit.channel]].filter(Boolean).join(' · '));
+    const attribution = cell(row, '');
+    const referrer = visit.channel === 'direct' && !visit.source ? '直接访问 · 来源未识别' : [visit.source, channels[visit.channel]].filter(Boolean).join(' · ');
+    if (visit.utm_source) {
+      const label = document.createElement('span');
+      label.className = 'campaign-source';
+      label.textContent = campaignLabels.get(visit.utm_source) || visit.utm_source;
+      attribution.append(label);
+      const metadata = document.createElement('small');
+      metadata.className = 'secondary-value';
+      metadata.textContent = [visit.utm_medium, visit.utm_campaign, visit.source].filter(Boolean).join(' · ');
+      if (metadata.textContent) attribution.append(metadata);
+    } else {
+      attribution.textContent = referrer;
+    }
     cell(row, visit.country ? regionName(visit.country) : '未知', 'visitor-context');
     cell(row, devices[visit.device || ''] || '未知', 'visitor-context');
     const entry = cell(row, visit.entry ? '' : '—', 'path');
@@ -257,7 +322,10 @@ function renderVisits(visits: Visit[]) {
     const status = document.createElement('span');
     status.className = 'badge ' + (visit.confirmed ? 'confirmed' : visit.contacted ? 'pending' : '');
     const actions = [visit.whatsapp && 'WhatsApp', visit.email && '邮件'].filter(Boolean).join('、');
-    status.textContent = visit.confirmed ? (visit.pending ? '已确认 · 另有待确认' : '已确认收件') : actions ? '已点' + actions : '未记录联系动作';
+    status.textContent = visit.confirmed ? (visit.pending ? '已确认 · 另有待确认' : '已确认收件')
+      : actions ? '已点' + actions
+      : visit.requested_tds ? '申请 TDS' : visit.opened_quote ? '打开询价表单' : visit.opened_download ? '点击资料'
+      : visit.key_click ? '点击产品' : visit.pages > 1 ? '浏览 ' + visit.pages + ' 页' : '未记录联系动作';
     cell(row, '').append(status);
   }
   empty.hidden = visits.length > 0;
