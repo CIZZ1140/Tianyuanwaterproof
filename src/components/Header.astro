@@ -42,15 +42,15 @@ const {
 <header role="banner" class="sticky top-0 z-[110] w-full border-b border-white/5 bg-[#0E2A47] text-white shadow-sm xl:z-50">
   <div class="site-header-grid mx-auto grid min-h-[76px] max-w-[1680px] grid-cols-[auto_auto] items-center gap-4 px-5 md:px-8 xl:grid-cols-[280px_minmax(0,1fr)_auto] 2xl:px-16">
     <!-- Logo -->
-    <a href={homeHref} class="site-header-brand flex shrink-0 items-center gap-3">
+    <a href={homeHref} class="site-header-brand flex shrink-0 items-center gap-2.5">
       <img
         src={logoSrc}
         alt={logoAlt}
-        class="h-11 w-11 rounded-full bg-white object-contain p-1"
-        width="44"
-        height="44"
+        class:list={["h-10 w-[46px] shrink-0 object-contain xl:w-[52px]", { "site-header-seal": logoSrc === "/images/logo-88.webp" }]}
+        width="46"
+        height="40"
       />
-      <span class="text-[20px] font-extrabold tracking-tight text-white">
+      <span class="text-[20px] font-bold tracking-tight text-white">
         {brandName}
       </span>
     </a>
@@ -152,11 +152,12 @@ const {
   </div>
 </header>
 <style>
+  .site-header-seal { object-fit: cover; object-position: center 40%; }
   /* Compact desktop chrome together so all three languages keep one row. */
   @media (min-width: 900px) and (max-width: 1535px) {
     .site-header-grid { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; padding-inline: 20px; }
     .site-header-brand { gap: 8px; white-space: nowrap; }
-    .site-header-brand img { width: 40px; height: 40px; }
+    .site-header-brand img { width: 48px; height: 38px; }
     .site-header-brand span { font-size: 18px; }
     .site-header-nav { display: flex; flex-wrap: nowrap; gap: 12px; }
     .site-header-nav > div > a { font-size: 13px; }
@@ -167,7 +168,7 @@ const {
   }
   @media (min-width: 900px) and (max-width: 1099px) {
     .site-header-grid { gap: 8px; padding-inline: 12px; }
-    .site-header-brand img { width: 34px; height: 34px; }
+    .site-header-brand img { width: 40px; height: 32px; }
     .site-header-brand span { font-size: 15px; }
     .site-header-nav { gap: 8px; }
     .site-header-nav > div > a { font-size: 12px; }
@@ -176,7 +177,7 @@ const {
     .site-header-actions :global(.language-switcher > summary) { padding-inline: 8px; gap: 5px; font-size: 12px; }
   }
   @media (min-width: 900px) and (max-width: 979px) {
-    .site-header-brand img { width: 32px; height: 32px; }
+    .site-header-brand img { width: 38px; height: 30px; }
     .site-header-brand span { font-size: 14px; }
     .site-header-nav { gap: 4px; }
     .site-header-nav > div > a { font-size: 11px; }
