@@ -5943,5 +5943,10 @@
   "Close the order with a traceable acceptance record. Match the accepted product code to the quotation, TDS revision, sample or agreed appearance reference, roll labels and packing list. Record thickness definition, tolerance, inspection arrangements and documents accompanying delivery. A change in backing, reinforcement or roll dimensions should trigger a review of the affected documents and quantities.": "Chốt đơn với hồ sơ nghiệm thu truy xuất được. Đối chiếu mã sản phẩm đã chấp thuận với báo giá, phiên bản TDS, mẫu hoặc chuẩn ngoại quan thống nhất, nhãn cuộn và phiếu đóng gói. Ghi định nghĩa độ dày, dung sai, phương án kiểm tra và tài liệu giao hàng. Thay đổi lớp lót, gia cường hoặc kích thước phải dẫn đến rà soát hồ sơ và số lượng liên quan.",
   "Request for quotation — project location and drawings; roof build-up and attachment; field-sheet and detail-sheet quantities separately; reinforcement and backing description; thickness definition and tolerance; roll dimensions and color; compatible accessories; required evidence; packing, delivery terms and destination. Please identify exclusions, substitutions and outstanding technical questions in your offer.": "Yêu cầu báo giá — vị trí và bản vẽ; cấu tạo mái và liên kết; số lượng riêng cho màng mái chính và màng xử lý chi tiết; mô tả gia cường và lớp lót; định nghĩa và dung sai độ dày; kích thước và màu; phụ kiện tương thích; bằng chứng yêu cầu; đóng gói, điều kiện giao hàng và nơi nhận. Vui lòng nêu mục loại trừ, thay thế và vấn đề kỹ thuật chưa giải quyết.",
   "AI-generated illustration of a white TPO membrane roll and procurement documents": "Hình minh họa bằng AI về cuộn màng TPO trắng và hồ sơ mua hàng",
-  "AI-generated product illustration.": "Hình minh họa sản phẩm được tạo bằng AI."
+  "AI-generated product illustration.": "Hình minh họa sản phẩm được tạo bằng AI.",
+  "Explore the SBS / APP Roof in 3D": "Khám phá mái chống thấm SBS / APP dưới dạng 3D",
+  "See how torch-applied membranes meet roof edges, drains, and pipes.": "Xem cách màng khò nóng tiếp giáp với mép mái, phễu thoát nước và đường ống.",
+  "Open 3D roof model": "Mở mô hình mái 3D",
+  "The 3D model could not load. Please try again.": "Không thể tải mô hình 3D. Vui lòng thử lại.",
+  "See This Membrane in Use": "Xem ứng dụng của màng này"
 }

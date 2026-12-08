@@ -109,6 +109,10 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 const data = entry.data as any;
+const roofMembrane = new Map([
+  ["sbs-bitumen-waterproofing-membrane-manufacturer", "sbs"],
+  ["app-modified-bitumen-waterproofing-membrane-manufacturer", "app"],
+]).get(entry.slug);
 const coatingLayout = data.category === "waterproof-coatings" && data.detail_layout === "coating-v1";
 
 const title = normalizeString(data.displayName || data.title, "Product Detail");
@@ -487,6 +491,12 @@ const breadcrumbLd = {
       {applications.length > 0 && (
         <section class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
           <h2 class="text-xl font-black text-slate-950 sm:text-2xl mb-8 tracking-tight">Applications</h2>
+          {roofMembrane && (
+            <a class="mb-6 inline-flex rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-bold text-[#0E2A47] hover:bg-blue-100"
+              href={"/applications/roof-waterproofing/?roof-membrane=" + roofMembrane + "#bitumen-roof-3d"}>
+              See This Membrane in Use
+            </a>
+          )}
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {applications.slice(0, 5).map((item, index) => {
               const Icon = getCardIcon(item, applicationIcons, index);

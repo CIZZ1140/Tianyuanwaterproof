@@ -5946,5 +5946,10 @@
   "Close the order with a traceable acceptance record. Match the accepted product code to the quotation, TDS revision, sample or agreed appearance reference, roll labels and packing list. Record thickness definition, tolerance, inspection arrangements and documents accompanying delivery. A change in backing, reinforcement or roll dimensions should trigger a review of the affected documents and quantities.": "สรุปคำสั่งซื้อด้วยบันทึกเกณฑ์รับสินค้าที่ตรวจสอบย้อนกลับได้ เทียบรหัสผลิตภัณฑ์ที่ยอมรับกับใบเสนอราคา ฉบับแก้ไข TDS ตัวอย่างหรือเกณฑ์รูปลักษณ์ที่ตกลง ฉลากม้วน และรายการบรรจุ บันทึกนิยามความหนา ค่าความคลาดเคลื่อน แผนตรวจสอบ และเอกสารส่งมอบ เมื่อเปลี่ยนชั้นรอง วัสดุเสริมแรง หรือขนาดม้วน ให้ทบทวนเอกสารและปริมาณที่ได้รับผลกระทบ",
   "Request for quotation — project location and drawings; roof build-up and attachment; field-sheet and detail-sheet quantities separately; reinforcement and backing description; thickness definition and tolerance; roll dimensions and color; compatible accessories; required evidence; packing, delivery terms and destination. Please identify exclusions, substitutions and outstanding technical questions in your offer.": "คำขอใบเสนอราคา — สถานที่และแบบโครงการ โครงสร้างหลังคาและวิธียึด ปริมาณแผ่นพื้นที่หลักและแผ่นงานรายละเอียดแยกกัน วัสดุเสริมแรงและชั้นรอง นิยามความหนาและค่าความคลาดเคลื่อน ขนาดและสี อุปกรณ์ที่เข้ากันได้ หลักฐานที่ต้องการ การบรรจุ เงื่อนไขส่งมอบและปลายทาง โปรดระบุรายการไม่รวม วัสดุทดแทน และประเด็นทางเทคนิคที่ยังไม่ได้ข้อยุติ",
   "AI-generated illustration of a white TPO membrane roll and procurement documents": "ภาพประกอบที่สร้างด้วย AI แสดงม้วนเมมเบรน TPO สีขาวและเอกสารจัดซื้อ",
-  "AI-generated product illustration.": "ภาพประกอบผลิตภัณฑ์ที่สร้างด้วย AI"
+  "AI-generated product illustration.": "ภาพประกอบผลิตภัณฑ์ที่สร้างด้วย AI",
+  "Explore the SBS / APP Roof in 3D": "สำรวจหลังคากันซึม SBS / APP แบบ 3D",
+  "See how torch-applied membranes meet roof edges, drains, and pipes.": "ดูวิธีเชื่อมต่อแผ่นกันซึมแบบเป่าไฟกับขอบหลังคา จุดระบายน้ำ และท่อ",
+  "Open 3D roof model": "เปิดแบบจำลองหลังคา 3D",
+  "The 3D model could not load. Please try again.": "ไม่สามารถโหลดแบบจำลอง 3D ได้ โปรดลองอีกครั้ง",
+  "See This Membrane in Use": "ดูการใช้งานแผ่นกันซึมนี้"
 }

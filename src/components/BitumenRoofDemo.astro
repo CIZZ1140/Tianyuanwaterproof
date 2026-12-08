@@ -1,0 +1,56 @@
+<section id="bitumen-roof-3d" class="scroll-mt-28 border-b border-slate-200 bg-slate-50 py-10 md:py-16" aria-labelledby="bitumen-roof-3d-title">
+  <div class="container-wrap">
+    <h2 id="bitumen-roof-3d-title" class="text-3xl font-black text-[#0E2A47]">Explore the SBS / APP Roof in 3D</h2>
+    <p class="mt-3 text-slate-700">See how torch-applied membranes meet roof edges, drains, and pipes.</p>
+    <button type="button" data-start-roof aria-controls="bitumen-roof-demo" class="mt-5 rounded-lg bg-[#0E2A47] px-5 py-3 font-bold text-white hover:bg-slate-700">Open 3D roof model</button>
+    <p role="status" data-roof-error hidden class="mt-3 text-slate-700">The 3D model could not load. Please try again.</p>
+    <div id="bitumen-roof-demo" class="roof-demo mt-6" lang="en" dir="ltr" translate="no" hidden>
+<h3 class="roof-heading">How SBS / APP Membranes Are Used on a Concrete Roof</h3><p>See where the membranes go and how they connect at roof edges, drains, pipes and equipment curbs.</p>
+<div class="grid"><section class="stage" id="stage" aria-label="Interactive 3D roof model">
+
+<div id="node-caption" class="node-caption" hidden></div><div class="bar bottom"><button id="highlight" aria-pressed="false" aria-controls="stage">Highlight the Membrane</button><button id="explode">Explode Layers</button><button id="reset">Reset View</button></div>
+<p class="err" id="fallback" hidden>This browser could not display the 3D model.</p>
+</section><aside class="side"><nav class="choice" id="views" aria-label="Roof Views"></nav><div aria-live="polite"><h4 id="title"></h4><p id="description"></p></div><p id="highlight-key" class="highlight-key" hidden><span class="chip" aria-hidden="true"></span> Charcoal shows the waterproofing membrane.</p><ul class="layers">
+<li><i class="chip" style="--swatch:#4c5354"></i>Mineral-Surfaced Cap Sheet</li>
+<li><i class="chip" style="--swatch:#444440"></i>Base Sheet</li>
+<li><i class="chip" style="--swatch:#75533e"></i>Bitumen Primer</li>
+<li><i class="chip" style="--swatch:#ad987b"></i>Leveling Screed</li>
+<li><i class="chip" style="--swatch:#b9b7a9"></i>Concrete Deck</li>
+</ul><nav class="products" id="products" aria-label="Related Product Information"></nav></aside></div>
+<p class="minor">Select a numbered marker to inspect a roof detail. Drag to rotate and scroll or pinch to zoom. This illustration shows a typical two-ply torch-applied assembly. Layer thicknesses, spacing and falls are exaggerated. Insulation and vapor control are outside the scope of this view. Confirm details with the selected product documentation and project drawings.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const start = document.querySelector<HTMLButtonElement>('[data-start-roof]');
+  const demo = document.querySelector<HTMLElement>('#bitumen-roof-demo');
+  const error = document.querySelector<HTMLElement>('[data-roof-error]');
+  async function openRoof() {
+    if (!start || !demo || !error || start.disabled || !demo.hidden) return;
+    start.disabled = true;
+    error.hidden = true;
+    try {
+      const { mountBitumenRoof } = await import('../scripts/bitumen-roof.js');
+      demo.hidden = false;
+      mountBitumenRoof(demo);
+      start.hidden = true;
+      demo.querySelector<HTMLButtonElement>('#highlight')?.focus({ preventScroll: true });
+    } catch {
+      demo.hidden = true;
+      error.hidden = false;
+      start.disabled = false;
+    }
+  }
+  start?.addEventListener('click', openRoof);
+  const product = new URLSearchParams(location.search).get('roof-membrane');
+  if (product === 'sbs' || product === 'app') void openRoof();
+</script>
+<style is:global>
+.roof-demo {
+  color:#24302e;
+  font:15px/1.55 "Segoe UI",Arial,sans-serif;
+  .roof-heading{font-size:clamp(28px,4vw,48px);line-height:1.12;margin:0;letter-spacing:-.05em}h4{font-size:22px;margin:0}p{color:#51605c;margin:8px 0 14px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 274px;gap:16px}.stage{height:clamp(510px,70vh,700px);position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fffcf6,#e6e4da);border:1px solid #d8d9ce;border-radius:13px}.stage canvas{position:absolute;inset:0;touch-action:none}.bar{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px}.bar.bottom{top:auto;bottom:12px}button{font:inherit;color:inherit;background:#fff;border:1px solid #cdd4ce;border-radius:7px;padding:7px 11px;cursor:pointer}button[aria-pressed=true]{background:#224539;color:#fff;border-color:#224539}button:focus-visible,a:focus-visible{outline:3px solid #bf673d;outline-offset:2px}.side{border:1px solid #d8d9ce;border-radius:13px;background:#fff;padding:16px}.choice{display:grid;gap:6px;margin-bottom:16px}.choice button{text-align:left}.layers{list-style:none;padding:0;margin:14px 0;display:grid;gap:5px}.layers li{display:flex;align-items:center;gap:8px}.chip{width:16px;height:10px;border-radius:2px;background:var(--swatch);border:1px solid #0002}.tag{position:absolute;z-index:1;transform:translate(-50%,-50%);padding:4px 7px;border-radius:4px;background:#fff;color:#253831;box-shadow:0 2px 4px #0002;font-size:12px;white-space:nowrap;pointer-events:none}.tag{transform:translateY(-50%);z-index:2;font-size:12px;font-weight:600;border:1px solid #cdd4ce;padding:4px 8px}.layer-leader{position:absolute;z-index:1;height:1px;background:#6a857a;transform-origin:left center;pointer-events:none}.layer-leader::before{content:"";position:absolute;left:0;top:-2px;width:5px;height:5px;border-radius:50%;background:#406657}.node-caption{position:absolute;top:12px;left:12px;z-index:2;max-width:calc(100% - 24px);padding:6px 10px;background:#fff;border:1px solid #cdd4ce;border-radius:6px;color:#224539;font-size:12px;font-weight:600;pointer-events:none}.node-caption[hidden]{display:none}.highlight-key{display:flex;align-items:center;gap:8px;background:#eeeff1;color:#2b2e33;padding:8px;border-radius:6px;font-size:13px}.highlight-key[hidden]{display:none}.highlight-key .chip{background:#3e4044;flex:none}.side:has(.highlight-key:not([hidden])) .layers li:nth-child(-n+2) .chip{background:#3e4044}.side:has(.highlight-key:not([hidden])) .layers li:nth-child(n+3) .chip{background:#c1c4c8}.opening-tag{position:absolute;z-index:2;transform:translate(8px,-115%);border:1px solid #45665a;border-radius:5px;padding:3px 6px;background:#e8f2eb;color:#214838;font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none}.opening-tag[hidden],.tag[hidden],.layer-leader[hidden],.roof-marker[hidden]{display:none}.roof-marker{position:absolute;z-index:1;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;width:31px;height:31px;border:2px solid #fff;border-radius:50%;background:#93472e;color:white;font-weight:700;box-shadow:0 2px 6px #0005}.roof-marker[aria-pressed=true]{background:#224539;border-color:#faf6eb}.minor,summary{font-size:13px;color:#55605b}.err{position:absolute;left:20px;top:45%}a{color:#81432c}.products{display:grid;gap:5px;border-top:1px solid #dad8d0;padding-top:10px}@media(max-width:760px){.grid{grid-template-columns:1fr}.stage{height:clamp(430px,65svh,560px)}.choice{grid-template-columns:1fr 1fr}}
+
+}
+</style>
