@@ -3,7 +3,6 @@ import Layout from '@/layouts/Layout.astro';
 import { ArrowRight, ArrowUpRight, Check, ChevronRight } from 'lucide-astro';
 import { applications as cards } from '@/data/site';
 import CTA from '@/components/CTA.astro';
-import BitumenRoofDemo from '@/components/BitumenRoofDemo.astro';
 import { applications } from '@/data/applications';
 export function getStaticPaths() { return applications.map((app) => ({ params: { slug: app.slug }, props: { app } })); }
 const { app } = Astro.props;
@@ -331,8 +330,6 @@ const applicationSchema = {
       </div>
     </section>
   )}
-
-  {app.slug === 'roof-waterproofing' && <BitumenRoofDemo />}
 
   <section id="technical-resources" class="scroll-mt-28 py-10 md:py-16" aria-labelledby="products-title">
     <div class="container-wrap">
