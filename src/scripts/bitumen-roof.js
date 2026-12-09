@@ -8,7 +8,7 @@ export function mountBitumenRoof(demo){
     ['Roof Overview','Use Highlight the Membrane to identify the waterproofing sheets, then select a numbered detail to see how the sheets meet the surrounding roof components.',[.2,-.15,-.27],10,[8,6.8,11]],
     ['Parapet Flashing','The base and cap flashing turn up the wall. The lighter patch identifies the corner reinforcement.',[-4.91,1.19,-4.03],3.7,[3.05,2.25,4.7]],
     ['Roof Drain Cutaway','The roof falls toward the drain. The cutaway shows the membrane between the drain flange and clamping ring, above the open drain outlet.',[1.66,.46,.84],3.3,[2.4,2.1,5]],
-    ['Cap Sheet End Lap','The cutaway shows the end of one cap sheet overlapping the next. In Explode Layers, the base-sheet seams are offset from the cap-sheet seams. The model does not specify lap widths.',[-1.19,.78,.48],2.7,[2.6,2.35,4.5]],
+    ['Cap Sheet End Lap','The upper cap sheet overlaps the end of the lower cap sheet. Both sheets lie flat and bond across the overlap. The small cutaway reveals the lower sheet beneath the upper sheet.',[-1.23,.83,.49],1.76,[2.1,2.25,4.8]],
     ['Pipe Flashing Cutaway','The pipe passes through a separate opening in the concrete deck. From top to bottom, the cutaway shows the sleeve seal, the base flange and the reinforcing membrane where it meets the roof field.',[-2.57,.72,-.52],3.4,[2.35,1.85,5]],
     ['Equipment Curb Flashing','The equipment sits on a raised curb. The flashing follows the roof fall at the base, turns up the four sides and terminates beneath the metal cover.',[3.86,1.03,-2.08],3.75,[2.85,2,5]]
   ];
@@ -245,17 +245,17 @@ export function mountBitumenRoof(demo){
       if(Math.abs(x-px)<.25||Math.abs(x-dx)<.31)continue;
       lapLine(groups[3],.012,7.05,x,-.65,.785);
     }
-    // The cutaway shows two flat sheets overlapping at the same roof location.
-    const lapDetail=new T.Group();
+    // Reveal just the end of the lower sheet. Keep the upper sheet level
+    // with the surrounding membrane so the lap reads as a closed joint.
+    const lap = { left: -1.57, right: -.91, back: .34, seam: .44, front: .605 };
+    const lapDetail = new T.Group();
     scene.add(lapDetail);
-    const lapLower=mat(0x81838a,{side:T.DoubleSide});
-    const lapUpper=mat(0x44474c,{side:T.DoubleSide});
-    for(const [left,right,back,front,y,depth,material] of [
-      [-1.72,-.70,.32,.77,.782,.021,lapLower],
-      [-1.72,-.70,.32,.49,.803,.020,lapUpper]
-    ]){
-      plate(lapDetail,left,right,back,front,y,depth,material,false,'all').castShadow=false;
-    }
+    const lapLower = granule.clone();
+    lapLower.color.setHex(0x62666b);
+    const lapUpper = granule;
+    const lapDepth = .022;
+    plate(lapDetail, lap.left, lap.right, lap.back, lap.front, capTop - 2 * lapDepth, lapDepth, lapLower, false, 'all').castShadow = false;
+    plate(lapDetail, lap.left, lap.right, lap.back, lap.seam, capTop - lapDepth, lapDepth, lapUpper, false, 'all').castShadow = false;
     box(wall,11.30,1.73,.39,.18,1.035,-4.58,concrete);
     box(wall,11.45,.068,.55,.18,1.934,-4.57,trim);
     box(wall,11.45,.112,.037,.18,1.856,-4.296,trim);
@@ -397,7 +397,7 @@ export function mountBitumenRoof(demo){
       const dir=new T.Vector3(dx-x,0,dz-z).normalize();
       drainArrows.add(new T.ArrowHelper(dir,new T.Vector3(x,capTop+fall(x,z)+.045,z),.48,0x63a9b3,.13,.085));
     }
-    const markerPoints=[[-4.91,1.29,-4.302],[dx,1.04,dz],[-1.16,.91,.44],[-2.57,1.86,-.80],[3.86,1.07,-2.00]]
+    const markerPoints=[[-4.91,1.29,-4.302],[dx,1.04,dz],[-1.23,.88,.44],[-2.57,1.86,-.80],[3.86,1.07,-2.00]]
       .map(point=>new T.Vector3(...point));
     const markers=views.slice(1).map(([name],i)=>{
       const marker=document.createElement('button');
@@ -428,6 +428,21 @@ export function mountBitumenRoof(demo){
       stage.append(tag);
       return {tag,x,z};
     });
+    const lapCenter = (lap.left + lap.right) / 2;
+    const lapLabels = [
+      { text: 'Upper cap sheet', z: .403, height: capTop, offset: -44 },
+      { text: 'Lower cap sheet', z: .537, height: capTop - lapDepth, offset: 44 }
+    ].map(({text,z,height,offset})=>{
+      const tag=document.createElement('span');
+      tag.className='tag lap-label';
+      tag.textContent=text;
+      const line=document.createElement('span');
+      line.className='layer-leader lap-leader';
+      line.setAttribute('aria-hidden','true');
+      tag.hidden=line.hidden=true;
+      stage.append(line,tag);
+      return {tag,line,z,height,offset};
+    });
     function cutPlanes(left,right,back,front){
       return [
         new T.Plane(new T.Vector3(-1,0,0),left),
@@ -438,7 +453,7 @@ export function mountBitumenRoof(demo){
     }
     const sectionPlanes={
       2:cutPlanes(dx-.48,dx+.49,dz+.015,3.66),
-      3:cutPlanes(-1.72,-.70,.32,.77),
+      3:cutPlanes(lap.left, lap.right, lap.back, lap.front),
       4:cutPlanes(px-.34,px+.45,pz+.008,3.66)
     };
     const sectionMeshes=[];
@@ -544,9 +559,28 @@ export function mountBitumenRoof(demo){
         projected.copy(markerPoints[i]).project(camera);
         const x=(projected.x*.5+.5)*stage.clientWidth;
         const y=(.5-projected.y*.5)*stage.clientHeight;
-        marker.hidden=exploded||Math.abs(projected.z)>1||x<20||y<20||x>stage.clientWidth-20||y>stage.clientHeight-20||(active!==i+1&&occluded(markerPoints[i]));
+        marker.hidden=exploded||(active===3&&i===2)||Math.abs(projected.z)>1||x<20||y<20||x>stage.clientWidth-20||y>stage.clientHeight-20||(active!==i+1&&occluded(markerPoints[i]));
         marker.style.left=x+'px';marker.style.top=y+'px';
       });
+      for(const {tag,line,z,height,offset} of lapLabels){
+        layerPoint.set(lapCenter,height+fall(lapCenter,z),z);
+        projected.copy(layerPoint).project(camera);
+        const x=(.5+.5*projected.x)*stage.clientWidth;
+        const y=(.5-.5*projected.y)*stage.clientHeight;
+        const visible=active===3&&!exploded&&Math.abs(projected.z)<=1&&x>=0&&y>=0&&x<=stage.clientWidth&&y<=stage.clientHeight;
+        tag.hidden=line.hidden=!visible;
+        if(!visible)continue;
+        const labelWidth=tag.offsetWidth;
+        const middle=T.MathUtils.clamp(x+(offset<0?72:-72),labelWidth/2+10,stage.clientWidth-labelWidth/2-10);
+        const labelY=T.MathUtils.clamp(y+offset,36,stage.clientHeight-50);
+        const lineY=labelY-(offset>0?1:-1)*tag.offsetHeight/2;
+        tag.style.left=middle+'px';
+        tag.style.top=labelY+'px';
+        line.style.left=x+'px';
+        line.style.top=y+'px';
+        line.style.width=Math.hypot(middle-x,lineY-y)+'px';
+        line.style.transform='rotate('+Math.atan2(lineY-y,middle-x)+'rad)';
+      }
       for(const {tag,x,z} of openingTags){
         layerPoint.set(x,capTop+groups[4].position.y+fall(x,z),z);
         projected.copy(layerPoint).project(camera);
