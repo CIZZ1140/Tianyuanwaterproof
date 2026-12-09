@@ -388,13 +388,12 @@ const breadcrumbLd = {
               <a href={contactHref("quote")} class="inline-flex w-full items-center justify-center rounded-xl bg-blue-700 px-10 py-3.5 text-sm font-black text-white shadow-xl shadow-blue-700/20 transition hover:bg-blue-800 sm:w-auto">Get Factory Quote</a>
               <a href={productWhatsappHref} target="_blank" rel="noopener" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-emerald-100 bg-emerald-50 px-8 py-3.5 text-sm font-black text-emerald-700 transition hover:bg-emerald-100 sm:w-auto"><MessageCircle class="h-4 w-4" /> Chat on WhatsApp</a>
               <a href={contactHref("tds")} class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-blue-100 bg-blue-50 px-8 py-3.5 text-sm font-black text-blue-800 transition hover:bg-blue-100 sm:w-auto"><FileText class="h-4 w-4" /> Request TDS</a>
+              {roofMembrane && (
+                <a href={"/3d/bitumen-roof/?roof-membrane=" + roofMembrane} class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-blue-100 bg-blue-50 px-8 py-3.5 text-sm font-black text-blue-800 transition hover:bg-blue-100 sm:w-auto">
+                  <Box class="h-4 w-4" aria-hidden="true" /> View in 3D
+                </a>
+              )}
             </div>
-            {roofMembrane && (
-              <a class="mt-3 inline-flex rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-bold text-[#0E2A47] hover:bg-blue-100"
-                href={"/3d/bitumen-roof/?roof-membrane=" + roofMembrane}>
-                See This Membrane in Use
-              </a>
-            )}
             
             <p class="mt-4 text-[11px] font-medium text-slate-600 italic">{coatingLayout ? "Start with your application and approximate quantity. Ask us about product selection, pricing and packaging." : "For project-specific pricing, send your technical requirements and destination port."}</p>
 
