@@ -260,14 +260,18 @@ const whatsappLink = 'https://wa.me/' + site.whatsapp.replace(/\D/g, '') + '?tex
 					const page = window.location.pathname.replace(localePrefix, '');
 					const path = destination.pathname.replace(localePrefix, '');
 					const q = destination.searchParams;
-					const eventName = path === '/contact/' ? inquiryEvents.get(q.get('intent')) : null;
-					const articleProductClick = /^\/blog\/[^/]+\/$/.test(page) && /^\/products\/[^/]+\/$/.test(path);
-					if (!eventName && !articleProductClick) return;
-					window.__track(eventName || 'article_product_click', {
-						product: q.get('product') || '',
+					const productSlug = path.match(/^\/products\/([^/]+)\/$/)?.[1];
+					const articleProduct = productSlug && /^\/blog\/[^/]+\/$/.test(page);
+					const blogCatalog = page === '/blog/' && path === '/products/' && target.hasAttribute('data-blog-catalog');
+					const eventName = path === '/contact/' ? inquiryEvents.get(q.get('intent'))
+						: articleProduct ? 'article_product_click' : blogCatalog ? 'blog_product_click' : null;
+					if (!eventName) return;
+					window.__track(eventName, {
+						product: q.get('product') || productSlug || '',
 						category: q.get('category') || '',
 						source: window.location.pathname,
-						destination: destination.pathname
+						destination: destination.pathname,
+						placement: target.closest('[data-article-products]')?.getAttribute('data-article-products') || ''
 					});
 					if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
 						(target.target && target.target !== '_self') || target.hasAttribute('download')) return;

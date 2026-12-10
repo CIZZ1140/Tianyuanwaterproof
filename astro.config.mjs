@@ -2,8 +2,28 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
-import { languageAlternates, localeOf } from './src/i18n/routes.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { basePath, languageAlternates } from './src/i18n/routes.mjs';
 import fullPageLocalization from './src/i18n/localize-html.mjs';
+
+// Record substantive changes for pages whose content has no date field.
+const lastModified = new Map([
+  ['/blog/', '2026-12-10'],
+  ['/3d/bitumen-roof/', '2026-12-09'],
+  ['/categories/waterproof-coatings/', '2026-11-02'],
+  ['/products/metal-roof-steel-structure-waterproof-coating/', '2026-12-10'],
+  ['/products/polyurethane-waterproof-coating-factory/', '2026-12-10']
+]);
+
+const blogDirectory = new URL('./src/content/blog/', import.meta.url);
+for (const file of readdirSync(blogDirectory).filter(name => name.endsWith('.md'))) {
+  const source = readFileSync(new URL(file, blogDirectory), 'utf8');
+  const frontmatter = source.match(/^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/)?.[1];
+  const updated = frontmatter?.match(/^updatedDate:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+  const published = frontmatter?.match(/^publishDate:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+  const date = updated || published;
+  if (date) lastModified.set(`/blog/${file.slice(0, -3)}/`, date);
+}
 
 export default defineConfig({
   site: 'https://www.tyuanwaterproof.com',
@@ -22,18 +42,11 @@ export default defineConfig({
     filter: page => !new URL(page).pathname.includes('/visitor-dashboard'),
     // Dates represent substantive page edits, not the date of every deployment.
     serialize(item) {
-      const updatedPages = new Set([
-        '/blog/tunnel-waterproofing-membrane-selection/',
-        '/blog/sbs-membrane-basement-foundation-waterproofing/',
-        '/categories/waterproof-coatings/'
-      ]);
-      if (updatedPages.has(new URL(item.url).pathname)) {
-        item.lastmod = '2026-11-02';
-      }
       const path = new URL(item.url).pathname;
+      const date = lastModified.get(basePath(path));
+      if (date) item.lastmod = date;
       const alternates = languageAlternates(path);
       if (alternates.length) item.links = alternates.map(link => ({ lang: link.hreflang, url: new URL(link.href, 'https://www.tyuanwaterproof.com').href }));
-      if (localeOf(path) !== 'en') item.lastmod = ['es','pt-br','fr','ar'].includes(localeOf(path)) ? '2026-11-03' : '2026-11-02';
       return item;
     }
   }), fullPageLocalization()]

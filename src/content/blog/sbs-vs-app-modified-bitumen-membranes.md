@@ -4,7 +4,9 @@ seoTitle: "SBS vs APP Membranes: Roof Selection & Buying Guide"
 description: "Compare SBS and APP membranes by climate, roof build-up, surfacing and installation. Check test data and quotation scope before choosing a waterproofing system."
 category: "product-guides"
 publishDate: 2026-07-10
-updatedDate: 2026-10-28
+updatedDate: 2026-12-10
+coverImage: "https://img.tyuanwaterproof.com/products/sbs-torch-membrane-main.webp"
+coverAlt: "SBS modified bitumen membrane rolls on a pallet in a warehouse"
 author: "Tianyuan Waterproof Technical Team"
 draft: false
 tags: ["SBS Membrane", "APP Membrane", "Bitumen Waterproofing", "Roofing", "B2B Procurement"]

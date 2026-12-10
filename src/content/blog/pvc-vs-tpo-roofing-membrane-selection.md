@@ -6,6 +6,7 @@ category: "roofing"
 coverImage: "https://img.tyuanwaterproof.com/blog/pvc-vs-tpo/pvc-vs-tpo-cover-v3.webp"
 coverAlt: "AI-generated illustration of PVC and TPO membrane rolls with separate sample pieces"
 publishDate: 2026-10-21
+updatedDate: 2026-12-10
 author: "Tianyuan Waterproof Technical Team"
 draft: false
 tags: ["PVC roofing", "TPO roofing", "single-ply membranes", "B2B procurement"]

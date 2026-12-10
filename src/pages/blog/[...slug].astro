@@ -1,10 +1,11 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, render, getEntry } from 'astro:content';
 import { ArrowLeft, ArrowRight, CalendarDays, Clock3, UserRound } from 'lucide-astro';
 
 import Layout from '../../layouts/Layout.astro';
 import CTA from '../../components/CTA.astro';
 import { productImage, productImageSet } from '../../utils/productImages';
+import { blogProducts } from '../../data/blogProducts';
 
 export async function getStaticPaths() {
   const articles = await getCollection('blog', ({ data }) => !data.draft);
@@ -26,6 +27,11 @@ if (!validArticle) {
 
 const rendered = validArticle ? await render(validArticle) : undefined;
 const Content = rendered?.Content;
+const relatedProducts = validArticle ? await Promise.all((blogProducts[validArticle.slug] ?? []).map(async productSlug => {
+  const product = await getEntry('products', productSlug);
+  if (!product) throw new Error(`Unknown product ${productSlug} for blog article ${validArticle.slug}`);
+  return product;
+})) : [];
 
 const categoryMeta = {
   roofing: { label: 'Roofing', className: 'bg-blue-100 text-blue-700' },
@@ -170,6 +176,17 @@ const faqJsonLd = validArticle?.data.faqs?.length
                   <p class="mt-6 text-lg leading-8 text-slate-600">
                     {validArticle.data.description}
                   </p>
+                  {relatedProducts.length > 0 && (
+                    <ul data-article-products="intro" aria-label="Related Products" class="mt-5 flex flex-wrap gap-3">
+                      {relatedProducts.map(product => (
+                        <li>
+                          <a href={`/products/${product.slug}/`} class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-blue-200 px-3 py-2 text-sm font-bold text-brand hover:bg-blue-50">
+                            {product.data.displayName || product.data.title} <ArrowRight size={15} aria-hidden="true" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
                   {
                     validArticle.data.coverImage && (
@@ -196,6 +213,21 @@ const faqJsonLd = validArticle?.data.faqs?.length
                   >
                     <Content />
                   </div>
+
+                  {relatedProducts.length > 0 && (
+                    <section data-article-products="footer" class="mt-12 border-t border-slate-200 pt-8">
+                      <h2 class="text-xl font-black text-navy">Related Products</h2>
+                      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+                        {relatedProducts.map(product => (
+                          <li>
+                            <a href={`/products/${product.slug}/`} class="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-bold text-brand hover:border-brand hover:bg-white">
+                              {product.data.displayName || product.data.title} <ArrowRight size={16} class="shrink-0" aria-hidden="true" />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
 
                   <div class="mt-12 border-t border-slate-200 pt-8">
                     <p class="text-sm font-bold uppercase tracking-[0.16em] text-brand">Need Technical Support?</p>

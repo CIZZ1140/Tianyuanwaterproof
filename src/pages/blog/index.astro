@@ -21,10 +21,13 @@ const firstPageArticles = articles.slice(0, PAGE_SIZE);
 const totalPages = Math.ceil(articles.length / PAGE_SIZE);
 const featuredArticle = articles[0];
 
+const topics = [
+  { id: 'roofing-systems', title: 'Roofing Systems', description: 'Guides for flat roofs, exposed roof membranes, mineral granule finishes and hot-climate waterproofing.', Icon: Building2, slugs: ['pvc-vs-tpo-roofing-membrane-selection', 'sbs-vs-app-modified-bitumen-membranes', 'tpo-walkway-pad-selection-guide'] },
+  { id: 'basement-foundation', title: 'Basement & Foundation', description: 'Selection guidance for underground waterproofing, basement membranes and foundation protection systems.', Icon: Layers3, slugs: ['sbs-membrane-basement-foundation-waterproofing', 'self-adhesive-vs-torch-applied-membrane-comparison', 'tunnel-waterproofing-membrane-selection'] },
+  { id: 'product-guides', title: 'Product Guides', description: 'Compare SBS, APP, self-adhesive membranes, polymer membranes, coatings and waterproofing accessories.', Icon: BookOpen, slugs: ['pvc-roofing-membrane-specifications-tds-checklist', 'tpo-roofing-membrane-types-procurement-guide', '3mm-vs-4mm-sbs-waterproofing-membrane'] }
+];
 const topicCards = [
-  { title: 'Roofing Systems', description: 'Guides for flat roofs, exposed roof membranes, mineral granule finishes and hot-climate waterproofing.', href: '/blog/', Icon: Building2 },
-  { title: 'Basement & Foundation', description: 'Selection guidance for underground waterproofing, basement membranes and foundation protection systems.', href: '/blog/', Icon: Layers3 },
-  { title: 'Product Guides', description: 'Compare SBS, APP, self-adhesive membranes, polymer membranes, coatings and waterproofing accessories.', href: '/blog/', Icon: BookOpen },
+  ...topics.map(topic => ({ ...topic, href: `#${topic.id}` })),
   { title: 'Technical Resources', description: 'Installation, membrane thickness, reinforcement, surface finish and project RFQ preparation guidance.', href: '/technical/', Icon: FileText }
 ];
 
@@ -84,13 +87,18 @@ const blogSchema = {
               project teams and B2B buyers. Explore membrane selection,
               application systems, installation guidance and factory sourcing insights.
             </p>
-            <a
-              href="#latest-articles"
-              class="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#C05800] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#9E4700]"
-            >
-              Explore Latest Articles
-              <ArrowRight size={18} strokeWidth={2} />
-            </a>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#latest-articles"
+                class="inline-flex items-center gap-2 rounded-xl bg-[#C05800] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#9E4700]"
+              >
+                Explore Latest Articles
+                <ArrowRight size={18} strokeWidth={2} />
+              </a>
+              <a href="/products/" data-blog-catalog class="inline-flex items-center gap-2 rounded-xl border border-white/40 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">
+                View Products <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <div class="grid gap-4 sm:grid-cols-2">
@@ -157,6 +165,23 @@ const blogSchema = {
         }
       </div>
     </section>
+
+    {topics.map(topic => (
+      <section id={topic.id} class="scroll-mt-24 px-4 pb-8 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-[1680px] rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
+          <h2 class="text-2xl font-black text-navy">{topic.title}</h2>
+          <ul class="mt-4 grid gap-3 md:grid-cols-3">
+            {articles.filter(article => topic.slugs.includes(article.slug)).map(article => (
+              <li>
+                <a href={`/blog/${article.slug}/`} class="flex h-full min-h-11 items-center justify-between gap-3 rounded-lg border border-slate-200 px-4 py-3 font-bold text-brand hover:border-brand">
+                  {article.data.title} <ArrowRight size={16} class="shrink-0" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
 
     <section class="px-4 pb-4 pt-2 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-[1680px]">
