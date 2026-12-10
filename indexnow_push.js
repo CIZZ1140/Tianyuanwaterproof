@@ -4,8 +4,8 @@ import path from 'path';
 /**
  * IndexNow automation for tyuanwaterproof.com (Astro), wired up as `postbuild`.
  *
- * The URL list comes from the build's own dist/sitemap-0.xml rather than a hand-maintained
- * array, so every page Astro emits is covered without edits here.
+ * The URL list comes from the generated sitemap in the Vercel static output
+ * or the default Astro static output.
  *
  * SUBMISSION IS OPT-IN. Run builds as usual; IndexNow only fires when you ask for it:
  *
@@ -22,7 +22,7 @@ import path from 'path';
 const HOST = 'www.tyuanwaterproof.com';
 const KEY = '6c4d7285a9b34e56920f18a2d3c5b9f7';
 const BASE_URL = `https://${HOST}`;
-const SITEMAP = path.resolve('dist/sitemap-0.xml');
+const SITEMAPS = ['.vercel/output/static/sitemap-0.xml', 'dist/sitemap-0.xml'].map(file => path.resolve(file));
 
 const ENABLED = process.env.INDEXNOW_ENABLED === '1';
 const VERBOSE = process.env.INDEXNOW_VERBOSE === '1';
@@ -32,8 +32,9 @@ const VERBOSE = process.env.INDEXNOW_VERBOSE === '1';
 const ENDPOINTS = ['https://api.indexnow.org/indexnow', 'https://www.bing.com/indexnow'];
 
 function readSitemapUrls() {
-  if (!fs.existsSync(SITEMAP)) return null;
-  const xml = fs.readFileSync(SITEMAP, 'utf8');
+  const sitemap = SITEMAPS.find(file => fs.existsSync(file));
+  if (!sitemap) return null;
+  const xml = fs.readFileSync(sitemap, 'utf8');
   return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
 }
 
@@ -60,7 +61,7 @@ async function submit(endpoint, urlList) {
 async function pushToIndexNow() {
   const urlList = readSitemapUrls();
   if (!urlList || urlList.length === 0) {
-    console.log(`IndexNow: no URLs found at ${SITEMAP} — skipped.`);
+    console.log(`IndexNow: no URLs found at ${SITEMAPS.join(' or ')} — skipped.`);
     return;
   }
   

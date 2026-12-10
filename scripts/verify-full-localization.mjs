@@ -15,7 +15,8 @@ function content(node) { return node.nodeName==='#text'?node.value:(node.childNo
 const numbers=value=>(value.match(/\d+(?:[.,]\d+)*/g)||[]).sort();
 const layoutClasses=doc=>nodes(doc,n=>get(n,'class')&&!get(n,'aria-current')&&n.tagName!=='a'&&!['ml-auto shrink-0','lucide lucide-check ml-auto shrink-0'].includes(get(n,'class'))).map(n=>get(n,'class'));
 const dictionaryReport=[];
-const strings=await extractStrings('dist');
+const output=process.argv[2] || 'dist';
+const strings=await extractStrings(output);
 // Future English routes must be added to the locale manifest before publishing.
 const englishPaths=[];
 async function discover(directory,path='/') {
@@ -24,7 +25,7 @@ async function discover(directory,path='/') {
     if(item.isFile()&&item.name==='index.html') englishPaths.push(path);
   }
 }
-await discover('dist');
+await discover(output);
 assert.deepEqual([...localizedPaths].sort(),englishPaths.sort(),'Every published English page must have all supported language versions');
 for(const locale of translationLocales) {
   const dictionary=JSON.parse(await readFile(`src/i18n/full-${locale}.json`,'utf8'));
@@ -39,13 +40,13 @@ for(const locale of translationLocales) {
 }
 const pages=[];
 for(const path of localizedPaths) {
-  const english=parse(await readFile(outputFile('dist',path),'utf8'));
+  const english=parse(await readFile(outputFile(output,path),'utf8'));
   const images=nodes(english,n=>n.tagName==='img'&&!get(n,'src')?.startsWith('/flags/')).map(n=>[get(n,'src'),get(n,'srcset'),get(n,'sizes')]);
   const tables=nodes(english,n=>n.tagName==='table');
   const ids=nodes(english,n=>get(n,'id')).map(n=>get(n,'id'));
   const classes=layoutClasses(english);
   for(const locale of translationLocales) {
-    const doc=parse(await readFile(outputFile('dist',`/${locale}${path}`),'utf8'));
+    const doc=parse(await readFile(outputFile(output,`/${locale}${path}`),'utf8'));
     assert.equal(get(nodes(doc,n=>n.tagName==='html')[0],'lang'),locale);
     if(locale==='ar')assert.equal(get(nodes(doc,n=>n.tagName==='html')[0],'dir'),'rtl');
     assert.equal(get(nodes(doc,n=>n.tagName==='link'&&get(n,'rel')==='canonical')[0],'href'),`https://www.tyuanwaterproof.com/${locale}${path}`);
@@ -75,7 +76,7 @@ for(const path of localizedPaths) {
     }
     for(const link of nodes(doc,n=>n.tagName==='a'&&get(n,'href')?.startsWith('/docs/'))) {
       assert(get(link,'href').startsWith(`/docs/${locale}/`),`Unlocalized PDF ${get(link,'href')}`);
-      await access('dist'+new URL(get(link,'href'),'https://www.tyuanwaterproof.com').pathname);
+      await access(output+new URL(get(link,'href'),'https://www.tyuanwaterproof.com').pathname);
     }
     pages.push({path:`/${locale}${path}`,images:images.length,tables:tables.length,forms:forms.length,ids:ids.length,layoutParity:true,interactionParity:true,numericParity:true});
   }

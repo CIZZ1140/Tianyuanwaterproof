@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && node scripts/verify-full-localization.mjs",
+    "build": "node scripts/init-visitor-dashboard.mjs && astro build && node scripts/verify-full-localization.mjs .vercel/output/static",
     "postbuild": "node indexnow_push.js",
     "preview": "astro preview",
     "check": "astro check",
@@ -16,12 +16,15 @@
     "@astrojs/check": "0.9.9",
     "@astrojs/sitemap": "^3.7.3",
     "@astrojs/tailwind": "6.0.2",
+    "@astrojs/vercel": "^9.0.5",
     "@aws-sdk/client-s3": "^3.1063.0",
+    "@neondatabase/serverless": "^1.2.2",
     "astro": "5.18.2",
     "lucide-astro": "^0.556.0",
     "mime-types": "^3.0.2",
     "parse5": "7.3.0",
     "tailwindcss": "3.4.19",
+    "three": "0.187.0",
     "typescript": "5.9.3"
   }
 }

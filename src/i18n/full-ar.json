@@ -5958,5 +5958,10 @@
   "Close the order with a traceable acceptance record. Match the accepted product code to the quotation, TDS revision, sample or agreed appearance reference, roll labels and packing list. Record thickness definition, tolerance, inspection arrangements and documents accompanying delivery. A change in backing, reinforcement or roll dimensions should trigger a review of the affected documents and quantities.": "أغلق الطلب بسجل قبول قابل للتتبع. طابق رمز المنتج المقبول مع عرض السعر وإصدار TDS والعينة أو مرجع المظهر المتفق عليه وبطاقات اللفات وقائمة التعبئة. سجل تعريف السماكة والتفاوت المسموح به وترتيبات الفحص ومستندات التسليم. يجب أن يؤدي تغيير الطبقة الخلفية أو التسليح أو أبعاد اللفة إلى مراجعة المستندات والكميات المتأثرة.",
   "Request for quotation — project location and drawings; roof build-up and attachment; field-sheet and detail-sheet quantities separately; reinforcement and backing description; thickness definition and tolerance; roll dimensions and color; compatible accessories; required evidence; packing, delivery terms and destination. Please identify exclusions, substitutions and outstanding technical questions in your offer.": "طلب عرض سعر — الموقع والرسومات؛ تكوين السقف والتثبيت؛ كميات منفصلة لغشاء المساحة الرئيسية وغشاء التفاصيل؛ وصف التسليح والطبقة الخلفية؛ تعريف السماكة والتفاوت؛ الأبعاد واللون؛ الملحقات المتوافقة؛ الأدلة المطلوبة؛ التعبئة وشروط التسليم والوجهة. يرجى تحديد الاستثناءات والبدائل والأسئلة الفنية المفتوحة.",
   "AI-generated illustration of a white TPO membrane roll and procurement documents": "رسم توضيحي مولد بالذكاء الاصطناعي للفة غشاء TPO أبيض ومستندات شراء",
-  "AI-generated product illustration.": "رسم توضيحي للمنتج مولد بالذكاء الاصطناعي."
+  "AI-generated product illustration.": "رسم توضيحي للمنتج مولد بالذكاء الاصطناعي.",
+  "Explore the SBS / APP Roof in 3D": "استكشف السقف المعزول بأغشية SBS / APP بتقنية 3D",
+  "See how torch-applied membranes meet roof edges, drains, and pipes.": "تعرّف على طريقة اتصال الأغشية الملحومة باللهب بحواف السقف والمصارف والأنابيب.",
+  "Open 3D roof model": "افتح نموذج السقف بتقنية 3D",
+  "The 3D model could not load. Please try again.": "تعذّر تحميل نموذج 3D. يُرجى المحاولة مرة أخرى.",
+  "View in 3D": "عرض بتقنية 3D"
 }

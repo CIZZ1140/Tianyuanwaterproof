@@ -99,6 +99,10 @@ related_products:
     href: "/products/spray-polyurea-waterproofing-coating/"
 ---
 
-## Metal Roof & Steel Structure Waterproof Coating
+## Metal roof laps and flashings
 
-For metal roof sheets, gutters, flashing and junctions. Include substrate preparation, primer and detail reinforcement in the repair plan.
+- Check lap direction and movement before sealing.
+- Inspect loose fasteners and replace damaged washers as specified.
+- Check metal corrosion and adhesion before recoating.
+
+[Industrial & Metal Roofs](/applications/industrial-building/)

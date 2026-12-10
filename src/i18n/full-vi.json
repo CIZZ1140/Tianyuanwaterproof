@@ -1582,7 +1582,7 @@
   "EPDM (Ethylene-Propylene Diene Monomer) is a cured rubber membrane used where flexible sheet performance and weathering resistance are the deciding factors: exposed roofing, bridge decks, water infrastructure, and buried applications. Where modified bitumen and PVC membranes lose flexibility as plasticizers migrate or oxidation advances, EPDM’s saturated backbone stays chemically inert — there is simply no double bond left for UV, ozone, or oxygen to attack. That is why EPDM field service records in roofing routinely pass three decades while the sheet remains elastic enough to stretch past 450%.": "EPDM (Ethylene-Propylene Diene Monomer) là một màng cao su đã được lưu hóa, được sử dụng khi hiệu suất của tấm linh hoạt và khả năng chống chịu thời tiết là các yếu tố quyết định: mái lộ thiên, sàn cầu, cơ sở hạ tầng nước và các ứng dụng chôn ngầm. Khi màng bitum biến tính và PVC mất tính linh hoạt do chất dẻo di chuyển hoặc quá trình oxy hóa tiến triển, xương sống bão hòa của EPDM vẫn hóa học trơ — đơn giản là không còn liên kết đôi nào cho tia UV, ozone hoặc oxy tấn công. Đó là lý do các ghi chép dịch vụ thực tế về EPDM trong mái thường kéo dài hơn ba thập kỷ trong khi tấm vẫn đủ đàn hồi để căng vượt quá 450%.",
   "EPDM Installation Guide": "Hướng dẫn lắp đặt EPDM",
   "EPDM Membrane": "Màng EPDM",
-  "EPDM Rubber Membrane Manufacturer | Cold-Bonded Seams": "Nhà sản xuất màng cao su EPDM | Đường may liên kết lạnh",
+  "EPDM Rubber Membrane Manufacturer | Cold-Bonded Seams": "Nhà sản xuất màng cao su EPDM | Mối nối dán nguội",
   "EPDM Technical Data Sheet (TDS)": "Bảng dữ liệu kỹ thuật EPDM (TDS)",
   "EPDM Waterproofing Membrane": "Màng chống thấm EPDM",
   "EPDM in Water Infrastructure": "EPDM trong cơ sở hạ tầng nước",
@@ -3093,7 +3093,7 @@
   "PVC Technical Data Sheet (TDS)": "Bảng dữ liệu kỹ thuật PVC (TDS)",
   "PVC Tunnel Membrane": "Màng hầm PVC",
   "PVC Waterproofing Membrane": "Màng chống thấm PVC",
-  "PVC Waterproofing Membrane Manufacturer | Roofing & Tunnel": "Nhà sản xuất màng chống thấm PVC | Tấm lợp & Đường hầm",
+  "PVC Waterproofing Membrane Manufacturer | Roofing & Tunnel": "Nhà sản xuất màng chống thấm PVC | Mái và đường hầm",
   "PVC Waterproofing System Accessories": "Phụ kiện hệ thống chống thấm PVC",
   "PVC and HDPE membrane options for tunnel waterproofing, supported by product specifications, seam treatment guidance and technical documentation.": "Màng PVC và HDPE cho chống thấm đường hầm, kèm thông số sản phẩm, hướng dẫn xử lý mối nối và tài liệu kỹ thuật.",
   "PVC and TPO are both used for hot-air-welded single-ply roofs. For a commercial roof without unusual contamination, shortlist products that meet the same project requirements, then compare the complete installed system and supply cost. If grease, process chemicals or an existing roof are involved, resolve compatibility first. Neither material is the better choice for every roof.": "PVC và TPO đều được sử dụng cho mái đơn lớp hàn nhiệt. Đối với mái thương mại không bị ô nhiễm bất thường, chọn lọc các sản phẩm đáp ứng cùng yêu cầu dự án, sau đó so sánh toàn bộ hệ thống lắp đặt và chi phí cung cấp. Nếu liên quan đến mỡ, hóa chất quy trình hoặc mái hiện có, hãy giải quyết tương thích trước. Không vật liệu nào là lựa chọn tốt nhất cho mọi mái.",
@@ -4462,7 +4462,7 @@
   "TPO Walkway Pad, 2.0mm × 600mm, Embossed Anti-Slip Surface, Gray with Yellow Safety Border (Representative Configuration)": "Tấm lối đi TPO, 2.0mm × 600mm, bề mặt chống trượt nổi, màu xám với viền an toàn màu vàng (Cấu hình đại diện)",
   "TPO Walkway Pads: When, Where & How to Spec Roof Protection": "Tấm đi bộ TPO: Khi nào, Ở đâu & Cách Chỉ định Bảo vệ Mái",
   "TPO Waterproofing Membrane": "Màng chống thấm TPO",
-  "TPO Waterproofing Membrane Manufacturer | Cool Roof": "Nhà sản xuất màng chống thấm TPO | Mái nhà mát mẻ",
+  "TPO Waterproofing Membrane Manufacturer | Cool Roof": "Nhà sản xuất màng chống thấm TPO | Mái phản xạ nhiệt",
   "TPO Welding & Installation Guide": "Hướng dẫn Hàn & Lắp đặt TPO",
   "TPO and bitumen membrane supply for factory and warehouse roofs, with OEM packaging, product documentation and shipment coordination.": "Cung cấp màng TPO và bitum cho mái nhà máy và kho, với đóng gói OEM, tài liệu sản phẩm và điều phối vận chuyển.",
   "TPO and bitumen roof membranes, waterproof coatings and sealing tapes for factory roofs, warehouses, roof penetrations and junction details.": "Màng mái TPO và bitum, lớp phủ chống thấm và băng trám kín cho nhà máy, kho, vị trí xuyên mái và chi tiết tiếp giáp.",
@@ -5947,5 +5947,10 @@
   "Close the order with a traceable acceptance record. Match the accepted product code to the quotation, TDS revision, sample or agreed appearance reference, roll labels and packing list. Record thickness definition, tolerance, inspection arrangements and documents accompanying delivery. A change in backing, reinforcement or roll dimensions should trigger a review of the affected documents and quantities.": "Chốt đơn với hồ sơ nghiệm thu truy xuất được. Đối chiếu mã sản phẩm đã chấp thuận với báo giá, phiên bản TDS, mẫu hoặc chuẩn ngoại quan thống nhất, nhãn cuộn và phiếu đóng gói. Ghi định nghĩa độ dày, dung sai, phương án kiểm tra và tài liệu giao hàng. Thay đổi lớp lót, gia cường hoặc kích thước phải dẫn đến rà soát hồ sơ và số lượng liên quan.",
   "Request for quotation — project location and drawings; roof build-up and attachment; field-sheet and detail-sheet quantities separately; reinforcement and backing description; thickness definition and tolerance; roll dimensions and color; compatible accessories; required evidence; packing, delivery terms and destination. Please identify exclusions, substitutions and outstanding technical questions in your offer.": "Yêu cầu báo giá — vị trí và bản vẽ; cấu tạo mái và liên kết; số lượng riêng cho màng mái chính và màng xử lý chi tiết; mô tả gia cường và lớp lót; định nghĩa và dung sai độ dày; kích thước và màu; phụ kiện tương thích; bằng chứng yêu cầu; đóng gói, điều kiện giao hàng và nơi nhận. Vui lòng nêu mục loại trừ, thay thế và vấn đề kỹ thuật chưa giải quyết.",
   "AI-generated illustration of a white TPO membrane roll and procurement documents": "Hình minh họa bằng AI về cuộn màng TPO trắng và hồ sơ mua hàng",
-  "AI-generated product illustration.": "Hình minh họa sản phẩm được tạo bằng AI."
+  "AI-generated product illustration.": "Hình minh họa sản phẩm được tạo bằng AI.",
+  "Explore the SBS / APP Roof in 3D": "Khám phá mái chống thấm SBS / APP dưới dạng 3D",
+  "See how torch-applied membranes meet roof edges, drains, and pipes.": "Xem cách màng khò nóng tiếp giáp với mép mái, phễu thoát nước và đường ống.",
+  "Open 3D roof model": "Mở mô hình mái 3D",
+  "The 3D model could not load. Please try again.": "Không thể tải mô hình 3D. Vui lòng thử lại.",
+  "View in 3D": "Xem ở chế độ 3D"
 }

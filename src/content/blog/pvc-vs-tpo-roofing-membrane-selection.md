@@ -42,6 +42,8 @@ Whichever material you shortlist, use the same checks for roof attachment, teste
 
 Use this comparison alongside the [PVC membrane product options](/products/pvc-waterproofing-membrane-manufacturer/) and [TPO membrane product options](/products/tpo-waterproofing-membrane-manufacturer/). Confirm the roof-grade configuration in the quotation; a product family page may also cover materials intended for other applications.
 
+[PVC Roofing Membrane Specifications: TDS Checklist](/blog/pvc-roofing-membrane-specifications-tds-checklist/)
+
 
 
 <figure>

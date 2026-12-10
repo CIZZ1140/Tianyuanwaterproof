@@ -1,0 +1,161 @@
+import type { APIRoute } from 'astro';
+import { authorize, database, headers, idPattern, sameOrigin } from '../../lib/visitor-dashboard';
+
+export const prerender = false;
+const json = (data: unknown, status = 200) => Response.json(data, { status, headers });
+function validDate(value: string) {
+  const timestamp = Date.parse(value);
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(timestamp) &&
+    new Date(timestamp).toISOString().slice(0, 10) === value;
+}
+
+export const GET: APIRoute = async ({ request, url }) => {
+  const denied = authorize(request);
+  if (denied) return denied;
+  const sql = database();
+  if (!sql) return json({ error: '尚未配置数据库' }, 503);
+  const session = url.searchParams.get('session');
+  const start = url.searchParams.get('start') || url.searchParams.get('date') || '';
+  const end = url.searchParams.get('end') || start;
+  const status = url.searchParams.get('status') || '';
+  const page = url.searchParams.get('page') || '';
+  const source = url.searchParams.get('source') || '';
+  const country = url.searchParams.get('country') || '';
+  const device = url.searchParams.get('device') || '';
+  const reference = (url.searchParams.get('reference') || '').trim().replace(/^TY-/i, '');
+  const before = url.searchParams.get('before') || '';
+  const beforeSession = url.searchParams.get('beforeSession') || '';
+  if ((session && !idPattern.test(session)) || !validDate(start) || !validDate(end) || start > end ||
+      page.length > 300 || source.length > 165 ||
+      (country && country !== 'unknown' && !/^[A-Z]{2}$/.test(country)) ||
+      !['', 'unknown', 'mobile', 'desktop', 'tablet'].includes(device) ||
+      (reference && !idPattern.test(reference)) ||
+      (before && (Number.isNaN(Date.parse(before)) || !idPattern.test(beforeSession)))) {
+    return json({ error: '查询参数无效，请检查日期或询价编号' }, 400);
+  }
+  try {
+    if (session) {
+      const events = await sql`
+        SELECT id, kind, path, target, title, received_at, confirmed_at
+        FROM visitor_events WHERE session_id = ${session}
+        ORDER BY received_at, id
+      `;
+      return json(events);
+    }
+    const [result] = await sql`
+      WITH period AS (
+        SELECT session_id FROM visitor_events
+        WHERE received_at >= ${start}::date::timestamp AT TIME ZONE 'Asia/Shanghai'
+          AND received_at < (${end}::date + 1)::timestamp AT TIME ZONE 'Asia/Shanghai'
+        GROUP BY session_id
+      ), active AS (
+        SELECT session_id FROM period WHERE nullif(${reference}, '') IS NULL
+        UNION
+        SELECT session_id FROM visitor_events WHERE id = nullif(${reference}, '')::uuid
+      ), sessions AS (
+        SELECT v.session_id, min(received_at) AS started_at, max(received_at) AS last_at,
+          max(received_at)::text AS cursor_at,
+          (array_agg(path ORDER BY received_at, id) FILTER (WHERE kind = 'page'))[1] AS entry,
+          (array_agg(path ORDER BY received_at DESC, id DESC) FILTER (WHERE kind = 'page'))[1] AS last_page,
+          (array_agg(source ORDER BY received_at, id))[1] AS source,
+          (array_agg(channel ORDER BY received_at, id))[1] AS channel,
+          (array_agg(utm_source ORDER BY received_at, id) FILTER (WHERE utm_source <> ''))[1] AS utm_source,
+          (array_agg(utm_medium ORDER BY received_at, id) FILTER (WHERE utm_source <> ''))[1] AS utm_medium,
+          (array_agg(utm_campaign ORDER BY received_at, id) FILTER (WHERE utm_source <> ''))[1] AS utm_campaign,
+          (array_agg(country ORDER BY received_at, id) FILTER (WHERE country <> ''))[1] AS country,
+          (array_agg(device ORDER BY received_at, id) FILTER (WHERE device <> ''))[1] AS device,
+          count(*) FILTER (WHERE kind = 'page')::int AS pages,
+          count(*) FILTER (WHERE kind IN ('click','whatsapp','email'))::int AS clicks,
+          bool_or(kind IN ('whatsapp','email','form')) AS contacted,
+          bool_or(kind = 'whatsapp') AS whatsapp,
+          bool_or(kind = 'email') AS email,
+          bool_or(kind IN ('whatsapp','email') AND confirmed_at IS NULL) AS pending,
+          bool_or(kind = 'form' OR confirmed_at IS NOT NULL) AS confirmed,
+          bool_or(kind = 'click' AND (target IN ('tds','quote','download') OR starts_with(target,'download:') OR target ~ '^/([a-z-]+/)?products/[^/]+/?$')) AS key_click,
+          bool_or(kind = 'click' AND target = 'tds') AS requested_tds,
+          bool_or(kind = 'click' AND target = 'quote') AS opened_quote,
+          bool_or(kind = 'click' AND (target = 'download' OR starts_with(target, 'download:'))) AS opened_download,
+          bool_or(kind = 'page' AND path = ${page}) AS matches_page
+        FROM visitor_events v JOIN active USING (session_id)
+        GROUP BY v.session_id
+      ), scoped AS (
+      SELECT * FROM sessions WHERE nullif(${reference}, '') IS NOT NULL OR (
+        (${page} = '' OR matches_page)
+        AND (${country} = '' OR coalesce(country, 'unknown') = ${country})
+        AND (${device} = '' OR coalesce(device, 'unknown') = ${device})
+        AND CASE
+          WHEN ${source} = 'channel:direct' THEN channel = 'direct' AND utm_source IS NULL
+          WHEN starts_with(${source}, 'channel:') THEN channel = substr(${source}, 9)
+          WHEN starts_with(${source}, 'domain:') THEN source = substr(${source}, 8)
+          WHEN starts_with(${source}, 'utm:') THEN utm_source = substr(${source}, 5)
+          ELSE position(lower(${source}) in lower(concat_ws(' ',source,channel,utm_source,utm_medium,utm_campaign))) > 0
+        END)
+      ), filtered AS (
+        SELECT * FROM scoped WHERE nullif(${reference}, '') IS NOT NULL OR CASE ${status}
+          WHEN 'pending' THEN pending
+          WHEN 'contacted' THEN contacted
+          WHEN 'engaged' THEN pages > 1 OR key_click OR contacted
+          WHEN 'confirmed' THEN confirmed
+          WHEN 'none' THEN NOT contacted
+          WHEN 'whatsapp' THEN whatsapp
+          WHEN 'email' THEN email
+          ELSE true
+        END
+      ), listing AS (
+      SELECT * FROM filtered WHERE (nullif(${before}, '') IS NULL OR
+          (last_at, session_id) < (nullif(${before}, '')::timestamptz, nullif(${beforeSession}, '')::uuid))
+      ORDER BY last_at DESC, session_id DESC LIMIT 51
+      ), page_options AS (
+        SELECT path, max(nullif(title, '')) AS title
+        FROM visitor_events JOIN period USING (session_id) WHERE kind = 'page'
+        GROUP BY path
+      ), products AS (
+        SELECT path, max(nullif(title, '')) AS title,
+          count(DISTINCT session_id) FILTER (WHERE kind = 'page')::int AS sessions,
+          count(*) FILTER (WHERE kind IN ('whatsapp', 'email'))::int AS clicks
+        FROM visitor_events JOIN filtered USING (session_id)
+        WHERE path ~ '^/([a-z-]+/)?products/[^/]+/?$'
+          AND received_at >= ${start}::date::timestamp AT TIME ZONE 'Asia/Shanghai'
+          AND received_at < (${end}::date + 1)::timestamp AT TIME ZONE 'Asia/Shanghai'
+        GROUP BY path
+        HAVING bool_or(kind IN ('page','whatsapp','email'))
+        ORDER BY sessions DESC, clicks DESC, path LIMIT 15
+      )
+      SELECT
+        coalesce((SELECT jsonb_agg(listing ORDER BY last_at DESC, session_id DESC) FROM listing), '[]') AS rows,
+        (SELECT jsonb_build_object('sessions', count(*), 'contacted', count(*) FILTER (WHERE contacted),
+          'confirmed', count(*) FILTER (WHERE confirmed)) FROM scoped) AS overview,
+        coalesce((SELECT jsonb_agg(page_options ORDER BY path) FROM page_options), '[]') AS pages,
+        coalesce((SELECT jsonb_agg(DISTINCT source) FILTER (WHERE source <> '') FROM visitor_events
+          JOIN period USING (session_id)), '[]') AS sources,
+        coalesce((SELECT jsonb_agg(DISTINCT utm_source) FILTER (WHERE utm_source <> '') FROM visitor_events
+          JOIN period USING (session_id)), '[]') AS campaign_sources,
+        coalesce((SELECT jsonb_agg(DISTINCT country) FILTER (WHERE country <> '') FROM visitor_events
+          JOIN period USING (session_id)), '[]') AS countries,
+        coalesce((SELECT jsonb_agg(products ORDER BY sessions DESC, clicks DESC, path) FROM products), '[]') AS products
+    `;
+    return json({ ...result, rows: result.rows.slice(0, 50), more: result.rows.length > 50 });
+  } catch (error) {
+    console.error('Visitor dashboard read failed', String(error instanceof Error && 'code' in error ? error.code : error instanceof Error ? error.name : 'Unknown'));
+    return json({ error: '暂时无法读取访客数据' }, 503);
+  }
+};
+
+export const POST: APIRoute = async ({ request }) => {
+  const denied = authorize(request);
+  if (denied) return denied;
+  if (!sameOrigin(request)) return json({ error: '请求来源无效' }, 403);
+  const sql = database();
+  if (!sql) return json({ error: '尚未配置数据库' }, 503);
+  try {
+    const { id } = await request.json();
+    if (typeof id !== 'string' || !idPattern.test(id)) return json({ error: '编号无效' }, 400);
+    const rows = await sql`
+      UPDATE visitor_events SET confirmed_at = coalesce(confirmed_at, now())
+      WHERE id = ${id} AND kind IN ('whatsapp', 'email') RETURNING id
+    `;
+    return rows.length ? json({ ok: true }) : json({ error: '找不到联系记录' }, 404);
+  } catch {
+    return json({ error: '无法确认收件' }, 503);
+  }
+};

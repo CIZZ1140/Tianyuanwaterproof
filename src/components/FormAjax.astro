@@ -103,6 +103,7 @@
           .then(function (res) {
             if (res.ok) {
               fire(form, 'form_submit_success');
+              window.dispatchEvent(new Event('tianyuan:form-success'));
               showSuccess(form);
               return;
             }

@@ -1,0 +1,382 @@
+---
+import { authorize, headers } from '../lib/visitor-dashboard';
+import { getCollection } from 'astro:content';
+import { Activity, ArrowUpRight, CheckCircle2, Globe2, Layers3, MousePointer2, Radio, Search, Waypoints } from 'lucide-astro';
+import { visitorHistory } from '../data/visitor-ga4-history';
+import { campaignChannels } from '../lib/visitor-campaign';
+export const prerender = false;
+const denied = authorize(Astro.request);
+if (denied) return denied;
+for (const [key, value] of Object.entries(headers)) Astro.response.headers.set(key, value);
+const productNames = Object.fromEntries((await getCollection('products')).map(product =>
+  [product.slug, product.data.title.split(' | ')[0]]
+));
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>访客与询盘 | 天元防水</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('tianyuan-dashboard-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/visitor-dashboard/">
+          <span class="brand-mark"><Layers3 size={23} stroke-width={1.8} aria-hidden="true" /></span>
+          <span><strong>天元防水</strong><small>tyuanwaterproof.com</small></span>
+        </a>
+        <nav aria-label="看板导航">
+          <a href="#sessions">访客会话</a><a href="#performance">产品表现</a><a href="#history">历史汇总</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="site-link" aria-pressed="false">深色模式</button>
+        <a class="site-link" href="/" target="_blank" rel="noopener">打开独立站 <ArrowUpRight size={15} aria-hidden="true" /></a>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="dashboard-title">
+        <div class="hero-content">
+          <div class="hero-eyebrow"><Activity size={16} stroke-width={1.8} aria-hidden="true" /> 网站运营看板</div>
+          <h1 id="dashboard-title">访客与询盘</h1>
+          <div class="hero-meta">
+            <span class="live-status" data-state="connecting"><span class="status-dot"></span><span id="refresh-status" role="status">正在连接</span></span>
+            <span id="active-period"></span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true"><div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div><div class="orbit-core"><Globe2 size={62} stroke-width={1} /></div></div>
+      </section>
+      <form id="filters" class="filters panel" data-product-names={JSON.stringify(productNames)}>
+        <label>日期（北京时间）<select name="range">
+          <option value="today">今天</option><option value="yesterday">昨天</option>
+          <option value="7">近 7 天</option><option value="14">近 14 天</option>
+          <option value="30">近 30 天</option><option value="custom">自定义范围</option>
+        </select></label>
+        <label data-custom-date hidden>开始日期<input name="start" type="date" required disabled /></label>
+        <label data-custom-date hidden>结束日期<input name="end" type="date" required disabled /></label>
+        <label>来源<input name="source" type="search" list="visitor-sources" autocomplete="off" placeholder="全部来源" /></label>
+        <datalist id="visitor-sources"></datalist>
+        <label>国家／地区<select name="country"><option value="">全部国家／地区</option><option value="unknown">未知</option></select></label>
+        <label>设备<select name="device"><option value="">全部设备</option><option value="mobile">手机</option><option value="desktop">电脑</option><option value="tablet">平板</option><option value="unknown">未知</option></select></label>
+        <label>浏览过的页面<input name="page" type="search" list="visitor-pages" autocomplete="off" placeholder="全部页面 · 搜索标题或路径" /></label>
+        <datalist id="visitor-pages"></datalist>
+        <label>询价编号<input name="reference" type="search" maxlength="39" placeholder="TY-…" /></label>
+        <label>联系状态<select name="status">
+          <option value="">全部</option><option value="engaged">有互动</option><option value="contacted">已发起联系</option><option value="whatsapp">已点 WhatsApp</option><option value="email">已点邮件</option>
+          <option value="pending">待确认收件</option><option value="confirmed">已确认收件</option><option value="none">未记录联系动作</option>
+        </select></label>
+        <button type="submit"><Search size={16} aria-hidden="true" /> 应用筛选</button>
+      </form>
+      <div id="overview" class="overview" aria-label="会话概览">
+        <button type="button" data-status="" class="metric metric-sessions">
+          <span class="metric-icon"><Radio size={20} stroke-width={1.7} aria-hidden="true" /></span><span class="metric-label">访客会话</span><strong id="session-total">—</strong><ArrowUpRight class="metric-arrow" size={16} aria-hidden="true" />
+        </button>
+        <button type="button" data-status="contacted" class="metric metric-contacted">
+          <span class="metric-icon"><MousePointer2 size={20} stroke-width={1.7} aria-hidden="true" /></span><span class="metric-label">发起联系的会话</span><strong id="contact-total">—</strong><ArrowUpRight class="metric-arrow" size={16} aria-hidden="true" />
+        </button>
+        <button type="button" data-status="confirmed" class="metric metric-confirmed">
+          <span class="metric-icon"><CheckCircle2 size={20} stroke-width={1.7} aria-hidden="true" /></span><span class="metric-label">已确认询盘的会话</span><strong id="confirmed-total">—</strong><ArrowUpRight class="metric-arrow" size={16} aria-hidden="true" />
+        </button>
+      </div>
+      <div class="grid">
+        <section class="panel sessions-panel" id="sessions">
+          <div class="panel-title"><h2>访客会话</h2><button id="latest" type="button" hidden>返回最新</button></div>
+          <div id="visit-tabs" class="tabs" aria-label="会话快捷筛选">
+            <button type="button" data-status="" aria-pressed="true">全部</button>
+            <button type="button" data-status="engaged" aria-pressed="false" title="浏览多页、点击产品或资料、打开询价表单或发起联系">有互动</button>
+            <button type="button" data-status="pending" aria-pressed="false">待确认收件</button>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>来访时间</th><th>来源</th><th title="根据访问网络估算">国家／地区</th><th>设备</th><th>入口页</th><th>浏览／点击</th><th>联系状态</th></tr></thead>
+            <tbody id="visits"></tbody>
+          </table></div>
+          <p id="empty">正在读取访客记录</p>
+          <button id="older" type="button" hidden>查看更早的会话</button>
+        </section>
+        <section class="panel detail-panel">
+          <div class="tabs" aria-label="右侧面板">
+            <button type="button" data-side="session" aria-pressed="true" aria-controls="session-panel">会话详情</button>
+            <button type="button" data-side="campaign" aria-pressed="false" aria-controls="campaign-panel">生成渠道链接</button>
+          </div>
+          <div id="session-panel">
+          <div class="detail-heading"><Waypoints size={21} stroke-width={1.7} aria-hidden="true" /><h2 id="detail-title">会话详情</h2></div>
+          <div id="detail-tabs" class="tabs" aria-label="会话详情类型" hidden>
+            <button type="button" data-mode="all" aria-pressed="true">全部动作</button>
+            <button type="button" data-mode="pages" aria-pressed="false">浏览页面</button>
+          </div>
+          <p id="detail-status">选择一条会话查看访问轨迹。</p>
+          <dl id="activity-summary" class="activity-summary" hidden></dl>
+          <ol id="timeline"></ol>
+          </div>
+          <div id="campaign-panel" hidden>
+            <form id="campaign-form" class="campaign-form">
+              <label>目标页面<select name="destination" required>
+                <option value="/">首页</option><option value="/products/">产品列表</option><option value="/contact/">联系页</option>
+                {Object.entries(productNames).sort((a, b) => a[1].localeCompare(b[1])).map(([slug, name]) =>
+                  <option value={`/products/${slug}/`}>{name}</option>
+                )}
+              </select></label>
+              <label>来源<select name="campaignSource">
+                {campaignChannels.map(channel => <option value={channel.source}>{channel.label}</option>)}
+              </select></label>
+              <label>活动名称（选填）<input name="campaignName" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,63}" placeholder="例如 tpo-dec" /></label>
+              <label>渠道链接<input id="campaign-link" readonly aria-describedby="campaign-feedback" /></label>
+              <button class="copy-link" type="submit">复制链接</button>
+              <small id="campaign-feedback" role="status">活动名可用英文字母、数字、短横线和下划线。</small>
+            </form>
+          </div>
+        </section>
+      </div>
+      <section class="panel lower" id="performance">
+        <h2>产品页表现</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>产品页</th><th>浏览会话</th><th>该页联系点击</th></tr></thead>
+          <tbody id="product-performance"></tbody>
+        </table></div>
+        <p id="products-empty">正在读取产品页数据</p>
+      </section>
+      <details class="panel lower" id="history" data-start={visitorHistory.start} data-end={visitorHistory.end}>
+        <summary>GA4 历史汇总 <span>{visitorHistory.start} 至 {visitorHistory.end}</span></summary>
+        <p>上线前 30 天的固定报表，包含整个区间的统计。</p>
+        <dl class="history-totals">
+          <div><dt>会话开始事件</dt><dd>{visitorHistory.events.sessionStarts}</dd></div>
+          <div><dt>页面浏览</dt><dd>{visitorHistory.events.pageViews}</dd></div>
+          <div><dt>WhatsApp 点击</dt><dd>{visitorHistory.events.whatsappClicks}</dd></div>
+          <div><dt>表单提交成功</dt><dd>{visitorHistory.events.formSubmissions}</dd></div>
+        </dl>
+        <h2>历史浏览量前 10 个产品页</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>产品页</th><th>浏览量</th><th>活跃用户</th></tr></thead>
+          <tbody>{visitorHistory.products.map(([path, views, users]) => (
+            <tr><td><a href={path} target="_blank" rel="noopener">{productNames[path.split('/').at(-2)!] || path}</a></td><td>{views}</td><td>{users}</td></tr>
+          ))}</tbody>
+        </table></div>
+      </details>
+    </main>
+    <script src="../scripts/visitor-dashboard.ts"></script>
+  </body>
+</html>
+<style is:global>
+  :root {
+    color-scheme: dark;
+    font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: #edf4ff;
+    background: #090e1b;
+    --surface: #111a2b;
+    --surface-raised: #162236;
+    --border: #263650;
+    --text: #edf4ff;
+    --muted: #a2b4cf;
+    --accent: #6aebeb;
+  }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body { margin: 0; min-width: 0; background: radial-gradient(ellipse at 74% 0, #142540 0, #090e1b 42rem) }
+  a { color: var(--accent); text-underline-offset: 4px; overflow-wrap: anywhere }
+  a:hover { color: #a3ffff }
+  button, input, select { font: inherit }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+  .topbar { background: #0b1220; border-bottom: 1px solid var(--border) }
+  .topbar-inner { max-width: 1580px; margin: auto; min-height: 72px; padding: 12px clamp(16px, 3vw, 44px); display: flex; gap: 32px; align-items: center }
+  .brand { display: inline-flex; gap: 12px; align-items: center; flex: 0 0 auto; text-decoration: none; color: var(--text) }
+  .brand:hover { color: var(--text) }
+  .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: #a0ffff; background: #173747; border: 1px solid #337080 }
+  .brand strong, .brand small { display: block }
+  .brand strong { font-size: 1rem; letter-spacing: .06em }
+  .brand small { margin-top: 2px; color: var(--muted); font-size: .73rem; letter-spacing: .02em }
+  nav { display: flex; gap: 24px; align-items: center; margin-inline-start: auto }
+  nav a, .site-link { font-size: .85rem; color: var(--muted); text-decoration: none; white-space: nowrap }
+  .site-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px }
+  main { max-width: 1580px; margin: auto; padding: clamp(16px, 3vw, 44px); }
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden; min-height: 192px;
+    display: flex; align-items: center; padding: clamp(22px, 3.8vw, 50px); margin-bottom: 18px;
+    border-radius: 20px; border: 1px solid #314866;
+    background: radial-gradient(ellipse at 83% 40%, #204769 0%, transparent 52%), linear-gradient(113deg, #13233c 5%, #172c4b 100%);
+  }
+  .hero-content { position: relative; z-index: 1 }
+  .hero-eyebrow { display: flex; align-items: center; gap: 8px; color: #99dfeb; font-size: .84rem; letter-spacing: .05em }
+  h1 { font-size: clamp(2.05rem, 4.3vw, 3.75rem); line-height: 1.12; letter-spacing: .035em; margin: 12px 0 16px }
+  h2 { font-size: 1.1rem; margin: 0; letter-spacing: .02em }
+  .hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font-size: .8rem; color: #b4c6e0 }
+  .live-status { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #365775; background: #122642; padding: 5px 9px; border-radius: 999px }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #e8b872 }
+  .live-status[data-state="online"] .status-dot { background: #62edb6; box-shadow: 0 0 10px #62edb675 }
+  .live-status[data-state="error"] .status-dot { background: #ffa487 }
+  .hero-visual { position: absolute; inset: 0 0 0 50%; overflow: hidden; opacity: .85; pointer-events: none }
+  .hero-visual::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, #b5deff0e 0 1px, transparent 1px 25px), repeating-linear-gradient(90deg, #b5deff0e 0 1px, transparent 1px 25px); mask-image: linear-gradient(90deg, transparent, black 45%) }
+  .orbit, .orbit-core { position: absolute; top: 50%; left: 62%; transform: translate(-50%, -50%); border-radius: 50% }
+  .orbit { border: 1px solid #94daff46 }
+  .orbit-outer { width: 270px; height: 270px; box-shadow: 0 0 0 29px #94daff10, 0 0 0 57px #94daff08 }
+  .orbit-inner { width: 166px; height: 166px; border-style: dashed }
+  .orbit-core { width: 112px; height: 112px; display: grid; place-items: center; color: #a7ffff; background: linear-gradient(135deg,#397284,#21496d); border: 1px solid #80c8e38c; box-shadow: 0 0 48px #75eeff38, inset 0 0 20px #06193860 }
+  .orbit::after { content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #8effeb; box-shadow: 0 0 12px #8effeb }
+  .orbit-outer::after { top: 38px; right: 38px }
+  .orbit-inner::after { bottom: 14px; left: 24px; background: #c5adff }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 18px; min-width: 0 }
+  .panel-title, .detail-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px; min-height: 28px }
+  .detail-heading { justify-content: flex-start; color: var(--accent) }
+  .detail-heading h2 { color: var(--text) }
+  .filters { display: flex; gap: 11px; flex-wrap: wrap; align-items: end; margin: 0 0 16px }
+  label { display: grid; gap: 6px; min-width: min(130px, 100%); flex: 1; font-size: .8rem; color: var(--muted) }
+  input, select, button { min-width: 0; border: 1px solid #32445f; border-radius: 8px; padding: 9px 10px; background: #0c1424; color: var(--text) }
+  input, select { width: 100%; min-height: 39px }
+  input::placeholder { color: #8295b2 }
+  button { cursor: pointer }
+  button:hover { background: var(--surface-raised); border-color: #58718f }
+  .filters button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 39px; padding-inline: 14px; background: #83eee1; border-color: #83eee1; color: #091c28; font-weight: 700 }
+  .filters button:hover { background: #a3fff1 }
+  .overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px }
+  .metric { --metric-color: #7cebed; position: relative; display: grid; grid-template-columns: 42px 1fr; gap: 3px 12px; align-items: center; padding: 17px 20px; text-align: left; border-color: var(--border); border-radius: 14px; background: linear-gradient(128deg,#15243a,#10182a) }
+  .metric-contacted { --metric-color: #c4acff }
+  .metric-confirmed { --metric-color: #83e9ba }
+  .metric:hover { border-color: var(--metric-color) }
+  .metric-icon { display: grid; place-items: center; width: 42px; height: 42px; grid-row: span 2; border-radius: 11px; color: var(--metric-color); background: #22334b; border: 1px solid #344d68 }
+  .metric-label { color: var(--muted); font-size: .8rem; padding-right: 15px }
+  .metric strong { color: var(--metric-color); font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -.04em; line-height: 1.08; font-variant-numeric: tabular-nums }
+  .metric-arrow { position: absolute; top: 14px; right: 14px; color: var(--muted) }
+  .grid { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(292px, 1fr); gap: 16px; align-items: start }
+  .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px }
+  .tabs button { font-size: .82rem; padding: 6px 10px; color: var(--muted) }
+  .tabs button[aria-pressed="true"] { background: #173849; color: #a7fffb; border-color: #3f7e8f }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px }
+  table { border-collapse: collapse; width: 100%; text-align: left; font-size: .86rem }
+  .sessions-panel table { min-width: 690px }
+  th { background: #18263c; color: #b5c7e0; white-space: nowrap; font-weight: 600; font-size: .77rem }
+  th, td { padding: 12px 10px; border-bottom: 1px solid #23314a }
+  tbody tr:last-child td { border-bottom: 0 }
+  tbody tr:nth-child(even) td { background: #131e31 }
+  tbody tr:hover td, tr.selected td { background: #172c43 }
+  tr.selected td:first-child { box-shadow: inset 3px 0 #68dbeb }
+  td.visitor-context { white-space: nowrap; color: #cbd8eb }
+  .visit-button { border: 0; padding: 0; background: transparent; color: var(--accent); text-align: left }
+  .visit-button:hover { background: transparent; text-decoration: underline; text-underline-offset: 4px }
+  td:first-child .visit-button { font-variant-numeric: tabular-nums }
+  .path { overflow-wrap: anywhere; max-width: 235px; min-width: 135px }
+  .path a { color: #d0e7ff; text-decoration-thickness: 1px; text-decoration-color: #6599b4 }
+  .page-count { min-width: 28px; padding: 4px 7px; text-align: center; border: 1px solid #325271; border-radius: 6px; background: #13283e; color: #9edff6; font-variant-numeric: tabular-nums }
+  .page-count:hover { background: #204363; border-color: #71a6bc }
+  .badge { display: inline-block; border-radius: 6px; padding: 4px 7px; background: #243047; color: #c2cfe3; font-size: .75rem; white-space: nowrap }
+  .badge.confirmed { background: #123b38; color: #a1f8d4 }
+  .badge.pending { background: #413224; color: #ffd396 }
+  .lower { margin-top: 16px }
+  .lower h2 { margin-bottom: 13px }
+  p { color: var(--muted); line-height: 1.55 }
+  #empty, #products-empty, #detail-status { font-size: .85rem }
+  #empty, #products-empty { margin: 14px 0 2px }
+  .detail-panel { background: radial-gradient(ellipse at top right,#1a3045,transparent 100%), var(--surface) }
+  #detail-status { margin: 5px 0 14px }
+  #detail-status:only-child { margin-bottom: 0 }
+  ol { margin: 0; padding: 0 0 0 6px }
+  li { list-style: none; border-inline-start: 1px solid #426483; padding: 0 0 18px 16px; position: relative; overflow-wrap: anywhere }
+  li:last-child { padding-bottom: 4px }
+  li::before { content: ""; position: absolute; left: -5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #76dfea; box-shadow: 0 0 0 3px #24465a }
+  li time { margin-right: 9px; font-variant-numeric: tabular-nums; color: #adc4e2; font-size: .83rem }
+  li p { font-size: .84rem; margin: 5px 0 }
+  li button, #older { margin-top: 8px; font-size: .84rem }
+  .page-detail a, .page-detail small { display: block }
+  .page-detail small { margin-top: 2px }
+  .volume { display: inline-flex; align-items: center; gap: 9px }
+  .volume meter { width: clamp(38px, 8vw, 100px); height: 8px; accent-color: #75dfe4 }
+  .volume meter::-webkit-meter-bar { background: #203656; border: 0; border-radius: 20px }
+  .volume meter::-webkit-meter-optimum-value { background: linear-gradient(90deg,#4f9ee7,#75e0e2); border-radius: 20px }
+  summary { font-weight: 650; cursor: pointer }
+  summary span { font-size: .8rem; font-weight: 400; color: var(--muted); margin-inline-start: 8px }
+  .history-totals { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 14px 0 20px }
+  .history-totals div { background: #152338; border: 1px solid var(--border); border-radius: 9px; padding: 11px 13px }
+  .history-totals dt { color: var(--muted); font-size: .82rem }
+  .history-totals dd { margin: 4px 0 0; font-size: 1.45rem; font-variant-numeric: tabular-nums; color: #c6eaff }
+  @media (min-width: 1081px) { .detail-panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto } }
+  @media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr) } }
+  @media (max-width: 650px) {
+    .topbar-inner { min-height: 60px; gap: 10px; justify-content: space-between }
+    nav { display: none }
+    .hero { min-height: 165px; border-radius: 15px }
+    .hero-visual { left: 39%; opacity: .46 }
+    .hero-meta { gap: 6px }
+    .panel { padding: 12px }
+    .overview { gap: 7px }
+    .metric { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 8px }
+    .metric-icon { width: 31px; height: 31px }
+    .metric-label { font-size: .72rem; padding-right: 0; min-height: 2em }
+    .metric-arrow { display: none }
+    .history-totals { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  }
+  @media (max-width: 365px) { .site-link { display: none } }
+  #theme-toggle { background: transparent; color: #dce8f5; }
+  #theme-toggle:hover { background: #20334d; }
+  .activity-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 12px; margin: 0 0 20px; padding: 12px 0; border-block: 1px solid var(--border); font-size: .85rem }
+  .activity-summary dt, .secondary-value { color: var(--muted); font-size: .8rem }
+  .activity-summary dd { margin: 3px 0 0; overflow-wrap: anywhere }
+  .activity-summary .wide { grid-column: 1 / -1 }
+  .campaign-form { display: grid; gap: 12px; padding-top: 6px }
+  .campaign-form small { color: var(--muted) }
+  .campaign-form .copy-link { background: #146778; color: white; font-weight: 700 }
+  .campaign-form .copy-link:hover { background: #0d5363 }
+  .campaign-form input[readonly] { font-size: .82rem }
+  .campaign-source { font-weight: 650 }
+  .secondary-value { display: block; margin-top: 4px }
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --surface: #fff;
+    --surface-raised: #f4f7fb;
+    --border: #d6e0eb;
+    --text: #172e48;
+    --muted: #506782;
+    --accent: #11667d;
+    color: var(--text);
+    background: #eef3f8;
+  }
+  :root:not([data-theme="dark"]) body { background: #eef3f8 }
+  :root:not([data-theme="dark"]) .topbar { background: #142940; border-color: #213c59 }
+  :root:not([data-theme="dark"]) .topbar :is(a, small) { color: #e2eaf5 }
+  :root:not([data-theme="dark"]) .topbar .site-link { border-color: #516881 }
+  :root:not([data-theme="dark"]) .hero { min-height: 168px; padding-block: 24px; border-color: #c9daea; background: #e8f0f8 }
+  :root:not([data-theme="dark"]) .hero-eyebrow { color: #325d78 }
+  :root:not([data-theme="dark"]) .hero-meta { color: #506782 }
+  :root:not([data-theme="dark"]) .hero-visual { opacity: .6 }
+  :root:not([data-theme="dark"]) .hero-visual::before { background: repeating-linear-gradient(0deg,#4d78971a 0 1px,transparent 1px 25px),repeating-linear-gradient(90deg,#4d78971a 0 1px,transparent 1px 25px) }
+  :root:not([data-theme="dark"]) .orbit { border-color: #7f9eb5; box-shadow: none }
+  :root:not([data-theme="dark"]) .orbit::after { background: #4492a7; box-shadow: none }
+  :root:not([data-theme="dark"]) .orbit-core { color: #286984; background: #d5e7f2; border-color: #acc9dc; box-shadow: none }
+  :root:not([data-theme="dark"]) .live-status { background: #fff; border-color: #bcd1e2; color: #294c67 }
+  :root:not([data-theme="dark"]) .live-status[data-state="online"] .status-dot { background: #258968; box-shadow: none }
+  :root:not([data-theme="dark"]) :is(input,select,button) { border-color: #c7d5e5; background: #fff }
+  :root:not([data-theme="dark"]) input::placeholder { color: #5b718a }
+  :root:not([data-theme="dark"]) :is(a,.visit-button):hover { color: #06485b }
+  :root:not([data-theme="dark"]) .topbar a:hover { color: #fff }
+  :root:not([data-theme="dark"]) .filters button { color: #fff; background: #146778; border-color: #146778 }
+  :root:not([data-theme="dark"]) .filters button:hover { background: #0d5363 }
+  :root:not([data-theme="dark"]) .campaign-form .copy-link { color: white; background: #146778; border-color: #146778 }
+  :root:not([data-theme="dark"]) .metric { --metric-color: #136781; background: #fff; border-color: var(--border) }
+  :root:not([data-theme="dark"]) .metric:hover { border-color: var(--metric-color) }
+  :root:not([data-theme="dark"]) .metric-contacted { --metric-color: #594597 }
+  :root:not([data-theme="dark"]) .metric-confirmed { --metric-color: #166c53 }
+  :root:not([data-theme="dark"]) .metric-icon { background: #edf3f9; border-color: #d3dfec }
+  :root:not([data-theme="dark"]) table { font-size: .93rem }
+  :root:not([data-theme="dark"]) th { background: #e9f0f7; color: #3e5672; font-size: .82rem }
+  :root:not([data-theme="dark"]) :is(th,td) { border-color: #dbe5ef }
+  :root:not([data-theme="dark"]) tbody tr:nth-child(even) td { background: #f7f9fc }
+  :root:not([data-theme="dark"]) tbody tr:hover td, :root:not([data-theme="dark"]) tr.selected td { background: #e6f2fa }
+  :root:not([data-theme="dark"]) tr.selected td:first-child { box-shadow: inset 3px 0 #24849d }
+  :root:not([data-theme="dark"]) td.visitor-context, :root:not([data-theme="dark"]) .path a { color: #29455f }
+  :root:not([data-theme="dark"]) .visit-button { background: transparent }
+  :root:not([data-theme="dark"]) .page-count { background: #e9f3f7; color: #155973; border-color: #c0d7e4 }
+  :root:not([data-theme="dark"]) .tabs button[aria-pressed="true"] { background: #dceef6; color: #124d62; border-color: #a4c8d7 }
+  :root:not([data-theme="dark"]) .badge { background: #e8edf5; color: #415a74 }
+  :root:not([data-theme="dark"]) .badge.pending { background: #fff0d6; color: #775214 }
+  :root:not([data-theme="dark"]) .badge.confirmed { background: #e0f3e9; color: #185f48 }
+  :root:not([data-theme="dark"]) .detail-panel { background: #fff }
+  :root:not([data-theme="dark"]) li { border-color: #b8d2e1 }
+  :root:not([data-theme="dark"]) li::before { background: #388aa2; box-shadow: 0 0 0 3px #e0eef5 }
+  :root:not([data-theme="dark"]) li time { color: #506782 }
+  :root:not([data-theme="dark"]) .history-totals div { background: #f0f5fa }
+  :root:not([data-theme="dark"]) .history-totals dd { color: #155973 }
+  :root:not([data-theme="dark"]) .volume meter::-webkit-meter-bar { background: #e3eaf3 }
+  @media (max-width: 650px) { #theme-toggle { display: inline-flex } .topbar .site-link[href="/"] { display: none } }
+</style>

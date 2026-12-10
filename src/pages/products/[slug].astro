@@ -109,6 +109,10 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 const data = entry.data as any;
+const roofMembrane = new Map([
+  ["sbs-bitumen-waterproofing-membrane-manufacturer", "sbs"],
+  ["app-modified-bitumen-waterproofing-membrane-manufacturer", "app"],
+]).get(entry.slug);
 const coatingLayout = data.category === "waterproof-coatings" && data.detail_layout === "coating-v1";
 
 const title = normalizeString(data.displayName || data.title, "Product Detail");
@@ -384,6 +388,11 @@ const breadcrumbLd = {
               <a href={contactHref("quote")} class="inline-flex w-full items-center justify-center rounded-xl bg-blue-700 px-10 py-3.5 text-sm font-black text-white shadow-xl shadow-blue-700/20 transition hover:bg-blue-800 sm:w-auto">Get Factory Quote</a>
               <a href={productWhatsappHref} target="_blank" rel="noopener" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-emerald-100 bg-emerald-50 px-8 py-3.5 text-sm font-black text-emerald-700 transition hover:bg-emerald-100 sm:w-auto"><MessageCircle class="h-4 w-4" /> Chat on WhatsApp</a>
               <a href={contactHref("tds")} class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-blue-100 bg-blue-50 px-8 py-3.5 text-sm font-black text-blue-800 transition hover:bg-blue-100 sm:w-auto"><FileText class="h-4 w-4" /> Request TDS</a>
+              {roofMembrane && (
+                <a href={"/3d/bitumen-roof/?roof-membrane=" + roofMembrane} class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-blue-100 bg-blue-50 px-8 py-3.5 text-sm font-black text-blue-800 transition hover:bg-blue-100 sm:w-auto">
+                  <Box class="h-4 w-4" aria-hidden="true" /> View in 3D
+                </a>
+              )}
             </div>
             
             <p class="mt-4 text-[11px] font-medium text-slate-600 italic">{coatingLayout ? "Start with your application and approximate quantity. Ask us about product selection, pricing and packaging." : "For project-specific pricing, send your technical requirements and destination port."}</p>
