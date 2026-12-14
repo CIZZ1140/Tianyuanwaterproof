@@ -3,7 +3,7 @@ import { site } from '../data/site';
 import EmailLink from './EmailLink.astro';
 import Turnstile from './Turnstile.astro';
 import FormAjax from './FormAjax.astro';
-const { application } = Astro.props as { application?: string };
+const { application, defaultCategory } = Astro.props as { application?: string; defaultCategory?: string };
 const projectBrief = application ? `Project location:\nSubstrate or detail:\nEstimated area or quantity:\nProject requirements:\n` : undefined;
 const whatsappLink = "https://wa.me/" + site.whatsapp.replace(/\D/g, '') + "?text=Hi%2C%20I'm%20interested%20in%20your%20waterproofing%20materials.";
 ---
@@ -82,7 +82,7 @@ const whatsappLink = "https://wa.me/" + site.whatsapp.replace(/\D/g, '') + "?tex
               <label for="interested-product" class="block text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-1.5 ml-1">Interested Product</label>
               <select id="interested-product" name="Product" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C/polyline%3E%3C/svg%3E')] bg-[length:18px_18px] bg-[right_1rem_center] bg-no-repeat cursor-pointer">
                 <option value="">Select category...</option>
-                <option value="Bitumen Membranes">Bitumen Membranes</option>
+                <option value="Bitumen Membranes" selected={defaultCategory === 'Bitumen Membranes'}>Bitumen Membranes</option>
                 <option value="Polymer Membranes">Polymer Membranes</option>
                 <option value="Asphalt Shingles">Asphalt Shingles</option>
                 <option value="Waterproof Tapes">Waterproof Tapes</option>

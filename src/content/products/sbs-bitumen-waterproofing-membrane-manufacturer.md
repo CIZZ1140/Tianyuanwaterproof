@@ -1,30 +1,29 @@
 ---
-title: "SBS Bitumen Membrane Manufacturer | -25°C Cold-Climate"
+title: "SBS Waterproofing Membrane Manufacturer | 3mm, 4mm & 5mm"
 displayName: "SBS Waterproofing Membrane"
 category: "bitumen-membranes"
 featured: true
 order: 100
-meta_description: "SBS modified bitumen membrane that stays flexible at -25°C. PY, G or PYG reinforcement, 3-5mm, for roofing, basements and infrastructure. Bulk pricing."
+meta_description: "Compare 3mm, 4mm and 5mm SBS modified bitumen rolls for roofs and foundations. Check reinforcement, packing and MOQ, then request a factory quote and TDS."
 product_category: "Bitumen Membranes"
 main_image: "https://img.tyuanwaterproof.com/products/sbs-torch-membrane-main.webp"
 image: "https://img.tyuanwaterproof.com/products/sbs-torch-membrane-main.webp"
 
-hero_description: "TY-SHIELD™ SBS (Styrene-Butadiene-Styrene) modified bitumen waterproofing membrane for cold-climate roofing, basements, foundations, tunnels, and infrastructure. Available in polyester (PY), glass fiber (G), and glass-reinforced polyester (PYG) reinforcement, with PE film, fine sand, mineral granules, or aluminum foil surfaces across 3mm, 4mm, and 5mm thicknesses. Standard references and product documentation depend on the selected configuration; confirm the applicable TDS before specification."
+hero_description: "Tianyuan manufactures TY-SHIELD™ SBS modified bitumen rolls for roofs, basements and foundations. For a quote, tell us where the membrane will be used, how much you need and your destination port."
 product_summary: "SBS modified bitumen waterproofing membrane for roofing and below-grade systems where low-temperature flexibility, reinforcement selection and torch-applied installation are required. Choose the reinforcement, thickness, surface finish and performance grade according to the substrate, exposure condition and project specification."
-installation_summary: "Torch-applied membrane system. Use a clean, sound and compatible substrate; primer, lap dimensions, flame control and detailing must follow the selected configuration's TDS and project specification. Cold-bonding options are available for projects where open-flame work is restricted."
+installation_summary: "Use the installation instructions for the approved system, including its substrate, primer and lap requirements."
 
 hero_tags:
-  - "SBS Elastomeric"
-  - "GB/T 18242 Series"
   - "3mm / 4mm / 5mm"
-  - "PY / G / PYG"
+  - "1m × 10m (standard)"
   - "Torch-Applied"
-  - "-25°C Flexibility"
-  - "PE / Sand / Mineral / ALU"
-  - "OEM Available"
 
-technical_scope: "SBS PY II, 4mm, PE Film Surface"
-technical_disclaimer: "Performance values apply to the configuration above and the stated test methods. The table uses the former GB 18242-2008 requirements; documentation for supply to GB/T 18242-2025 is available through our technical team. Other grades and constructions have separate technical data sheets."
+quote_example:
+  title: "Example quote request"
+  text: "Please quote 4mm SBS PY Type II with a PE film finish for a basement project. We need 350 rolls delivered to [port]. Please confirm the roll weight, loading plan, lead time and matching TDS."
+
+technical_scope: "Reference values by thickness, reinforcement and grade (GB 18242-2008)"
+technical_disclaimer: "This table compares several configurations under the former standard. For GB/T 18242-2025, request the technical data sheet (TDS) and test report for the exact roll you plan to order."
 
 gallery:
   - image: "https://img.tyuanwaterproof.com/products/sbs-torch-membrane-main.webp"
@@ -56,9 +55,9 @@ spec_table:
   - label: "Lower Surface"
     value: "PE Film / PE + Fine Sand"
   - label: "Standard Roll Size"
-    value: "1m × 10m | Customizable available"
+    value: "1m × 10m (standard)"
   - label: "Installation Method"
-    value: "Torch-Applied (hot-melt) — cold-bonding also compatible"
+    value: "Torch application is standard. Confirm any alternative with the technical team."
   - label: "Low Temp Flexibility"
     value: "-20°C (Type I) / -25°C (Type II)"
 
@@ -68,7 +67,7 @@ quick_facts:
   - title: "Reinforcement selection"
     text: "PY, G and PYG reinforcement options support different requirements for elongation, dimensional stability and project configuration."
   - title: "Torch-applied system"
-    text: "Designed for hot-melt installation, with cold-bonding options available where open-flame work is restricted."
+    text: "Torch application is standard. Confirm any alternative with the technical team."
 
 applications:
   - title: "Metro & Tunnel Infrastructure"
@@ -80,67 +79,56 @@ applications:
 
 features: []
 
+reference_only: true
 technical_data:
   - label: "Soluble Content (3mm)"
     unit: "g/m²"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "≥ 2,100"
-    value: "≥ 2,100"
   - label: "Soluble Content (4mm)"
     unit: "g/m²"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "≥ 2,900"
-    value: "≥ 2,900"
   - label: "Soluble Content (5mm)"
     unit: "g/m²"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "≥ 3,500"
-    value: "≥ 3,500"
   - label: "Tensile Strength — Peak (PY Type II)"
     unit: "N/50mm"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "≥ 800"
-    value: "900+"
   - label: "Tensile Strength — Peak (PYG Type II)"
     unit: "N/50mm"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "≥ 900"
-    value: "Request configuration-specific test data"
   - label: "Elongation at Peak (PY Type II)"
     unit: "%"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "≥ 40"
-    value: "40–50%"
   - label: "Heat Resistance (Type I)"
     unit: "°C / 2h"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "90°C, ≤ 2mm slip"
-    value: "No flow or drip"
   - label: "Heat Resistance (Type II)"
     unit: "°C / 2h"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "105°C, ≤ 2mm slip"
-    value: "No flow or drip"
   - label: "Low Temp Flexibility (Type II)"
     unit: "°C"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "-25°C — No crack"
-    value: "No crack"
   - label: "Watertightness (PY)"
     unit: "MPa / min"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "0.3MPa, 30min"
-    value: "Impermeable"
   - label: "Seam Peeling Strength"
     unit: "N/mm"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "≥ 1.5"
-    value: "≥ 1.5"
   - label: "Mass Gain After Water Immersion (PE/S)"
     unit: "%"
-    standard: "GB/T 18242"
+    standard: "GB 18242-2008"
     requirement: "≤ 1.0"
-    value: "Request configuration-specific test data"
 
 application_guide:
   - title: "Surface Preparation"
@@ -148,13 +136,9 @@ application_guide:
   - title: "Priming"
     text: "Apply bitumen primer evenly and completely over all surfaces to be waterproofed. Allow the primer to dry fully before membrane installation — this ensures maximum adhesion between the substrate and the torch-applied membrane."
   - title: "Membrane Laying"
-    text: "Use the torch application (hot-melt) method: heat the lower PE film and bitumen coating with a controlled propane flame until the bitumen melts uniformly. Roll the membrane forward with steady pressure. For projects where open flame is restricted, cold-bonding adhesives are fully compatible."
+    text: "Torch application is standard. Confirm any alternative with the technical team."
   - title: "Seam & Detail Treatment"
-    text: "Maintain a minimum 100mm longitudinal lap and 150mm end lap. Roll all seams firmly to squeeze out a small bead of molten bitumen — this confirms a continuous, monolithic seal. On vertical surfaces, fix with metal battens and seal with compatible sealant."
-  - title: "Adhesion Methods"
-    text: "Select from full-adhesion (entire surface bonded), strip-adhesion (adhesive strips + mechanical fixing), or spot-adhesion based on substrate condition, wind uplift requirements, and project specification."
-  - title: "Protection Layer"
-    text: "After membrane installation is complete, construct the protection and isolation layer according to the waterproofing system design — typically cement mortar screed, protection boards, or drainage mats before backfilling or final surfacing."
+    text: "Use the installation instructions for the approved system, including its substrate, primer and lap requirements."
 
 guide_links:
   - title: "Troubleshooting: Why do bubbles appear in torch-applied SBS membrane?"
@@ -180,28 +164,10 @@ loading_data:
   - label: "Note"
     value: "Final loading depends on roll weight, reinforcement type, surface finish, pallet configuration, and destination-country weight limits."
 
-standards_mapping:
-  - property: "Tensile Strength"
-    gb: "≥ 800 N/50mm"
-    astm: "ASTM D6164"
-    en: "EN 12311-1"
-  - property: "Low Temp Flexibility"
-    gb: "-25°C"
-    astm: "Product-specific test data"
-    en: "Product-specific test data"
-  - property: "Heat Resistance"
-    gb: "90°C / 105°C"
-    astm: "ASTM D5147"
-    en: "EN 1110"
-  - property: "Compliance Status"
-    gb: "GB/T 18242"
-    astm: "Product-specific test documentation"
-    en: "Product-specific test documentation"
-
 supply_info:
   - title: "MOQ"
-    text: "1 × 20FT container per specification. Mixed container loading available."
-  - title: "Sample"
+    text: "One 20FT container per specification. Confirm quantities for mixed loads."
+  - title: "Sample arrangements"
     text: "Sample availability, format, and courier arrangements depend on the selected configuration and destination."
   - title: "Production Schedule"
     text: "Confirmed after specification, quantity, packaging, and deposit requirements are reviewed."
@@ -276,124 +242,29 @@ related_products:
 
 faqs:
   - question: "What is SBS modified bitumen waterproofing membrane?"
-    answer: "SBS (Styrene-Butadiene-Styrene) modified bitumen membrane is a reinforced waterproofing sheet where the bitumen is modified with a rubber-based thermoplastic elastomer. This modification gives the membrane true elastomeric properties — it stretches and recovers like rubber — making it ideal for structures subject to thermal movement, structural settlement, and cold-climate conditions. It is typically installed by torch application (hot-melt), though cold-bonding methods are also compatible."
+    answer: "SBS is a reinforced waterproofing sheet made with bitumen modified by styrene-butadiene-styrene. The reinforcement, surface finish and grade determine which roll to specify for a roof or foundation."
+  - question: "How much area does one SBS roll cover?"
+    answer: "A standard 1 m × 10 m SBS roll contains 10 m² of material. Net coverage depends on overlaps, cuts and the number of layers. For a quantity estimate, send the project area and layout."
+  - question: "What is the minimum order for SBS waterproofing membrane?"
+    answer: "Our standard minimum is one 20FT container per specification. For mixed loads, send the roll count for each specification and the destination port. We will confirm the loading plan and production schedule."
   - question: "When should I choose SBS instead of APP membrane?"
-    answer: "SBS is the preferred choice for cold-climate regions and structures subject to significant thermal movement. Its rubber modification provides low-temperature flexibility down to -25°C (Type II) — far superior to APP's -15°C. Choose SBS for tunnels, basements, foundations, and roofing in temperature-variable regions. Choose APP for hot-climate exposed roofing where heat resistance (130°C) is the priority. Both can be torch-applied and are compatible with cold-bonding."
+    answer: "Compare the low-temperature flexibility and heat resistance required by your project. Ask for both data sheets and check that the test methods and roll constructions are comparable."
   - question: "What is the difference between PY, G, and PYG reinforcement?"
     answer: "PY (Polyester Felt) offers the highest elongation and movement accommodation — the common choice for substrates with structural movement, tunnels, and below-grade waterproofing. G (Glass Fiber Felt) provides dimensional stability — suitable for stable substrates and multi-layer roof systems where thermal movement is minimal. PYG (Glass Fiber Reinforced Polyester) is a legacy composite classification from the former GB 18242-2008 standard, combining polyester with embedded glass strands; it was intended mainly for mechanically fastened single-layer roofing. Under the current GB/T 18242-2025 standard, PY and G are the principal reinforcement categories."
   - question: "Which surface finish should I choose?"
     answer: "PE Film is the standard for non-exposed layers in multi-layer systems and below-grade applications. Fine Sand (S) provides additional inter-layer bonding for multi-course roof systems and is specified for underground engineering. Mineral Granules (M) — slate chips — provide built-in UV protection for exposed roofing cap sheets. Aluminum Foil (ALU) provides the highest reflectivity and vapor barrier properties. Our spec table lists all compatible combinations by thickness."
   - question: "What is the difference between Type I and Type II SBS membrane?"
-    answer: "Type I is the standard performance grade: 90°C heat resistance, -20°C low-temperature flexibility, lower tensile strength (≥500 N/50mm PY). Suitable for general waterproofing in moderate climates. Type II is the high-performance grade: 105°C heat resistance, -25°C low-temperature flexibility, higher tensile strength (≥800 N/50mm PY / ≥900 PYG), and higher elongation (≥40%). Recommended for demanding civil engineering, cold-climate infrastructure, and projects requiring extended warranty coverage."
+    answer: "The former GB 18242-2008 reference values for low-temperature flexibility are -20°C for Type I and -25°C for Type II. These are test conditions, not outdoor service temperature guarantees. Check the applicable standard and TDS for your order."
   - question: "Can SBS membrane be cold-applied?"
-    answer: "Yes. While torch application is the standard and most reliable method, SBS membrane is fully compatible with cold-bonding adhesives. This is useful for projects where open-flame work is restricted — for example, over occupied buildings, near flammable materials, or in confined spaces. Select from full-adhesion, strip-adhesion, or spot-adhesion methods based on your substrate conditions and wind uplift requirements."
+    answer: "Use a cold-bonded system only if the selected roll, adhesive and substrate are approved together. If flames are restricted, ask us to check the system or quote a self-adhesive alternative."
   - question: "Do you offer OEM / private label for SBS membrane?"
     answer: "Yes. We support OEM and private-label programs, including custom roll printing, branded wrapper film, pallet marking, and selected specification adjustments. MOQ, mixed loading, sample availability, and preparation time depend on the product and order requirements; contact our export team for confirmation."
-
 ---
 
-### How to Choose the Right SBS Waterproofing Membrane for Your Project?
+Start with the layer shown on your drawings. Ask for a matching TDS for an exposed mineral cap sheet or a protected PE film layer. Confirm the thickness, reinforcement and test standard before comparing prices.
 
-**Direct Answer:** For cold climates (below -20°C) and heavy civil infrastructure, specify **SBS Type II (4mm/5mm)** with Polyester (PY) reinforcement. For a specified low-temperature flexibility of **-25°C**, request the applicable configuration-specific TDS and supporting test report. Select the membrane grade, reinforcement and installation system against the project specification.
+- [PY vs G vs PYG Reinforcement guide](/blog/py-g-pyg-sbs-membrane-reinforcement-guide/)
+- [SBS Membrane Type I vs Type II Guide](/blog/sbs-membrane-type-i-vs-type-ii-guide/)
+- [SBS container loading guide](/blog/how-many-rolls-of-sbs-membrane-fit-in-a-container/)
 
-<div class="not-prose my-10 overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
-  <table class="w-full min-w-[600px] border-collapse text-left text-sm">
-    <thead class="bg-slate-50 text-slate-900">
-      <tr class="border-b border-slate-200">
-        <th class="px-6 py-4 font-black uppercase tracking-tighter">Comparison Feature</th>
-        <th class="px-6 py-4 font-black uppercase tracking-tighter text-center">Standard SBS (Type I)</th>
-        <th class="px-6 py-4 font-black uppercase tracking-tighter text-center text-blue-700">TY-SHIELD™ SBS II (High Spec)</th>
-      </tr>
-    </thead>
-    <tbody class="divide-y divide-slate-100 bg-white text-slate-700">
-      <tr class="transition hover:bg-slate-50/50">
-        <td class="px-6 py-4 font-bold text-slate-900">Low Temp Flexibility</td>
-        <td class="px-6 py-4 text-center">-15°C to -20°C</td>
-        <td class="px-6 py-4 text-center font-black text-blue-800 bg-blue-50/30">-25°C (Guaranteed)</td>
-      </tr>
-      <tr class="transition hover:bg-slate-50/50">
-        <td class="px-6 py-4 font-bold text-slate-900">Tensile Strength</td>
-        <td class="px-6 py-4 text-center">≥ 500 N/50mm</td>
-        <td class="px-6 py-4 text-center font-black text-blue-800 bg-blue-50/30">≥ 800-900 N/50mm</td>
-      </tr>
-      <tr class="transition hover:bg-slate-50/50">
-        <td class="px-6 py-4 font-bold text-slate-900">Heat Resistance</td>
-        <td class="px-6 py-4 text-center">90°C</td>
-        <td class="px-6 py-4 text-center font-black text-blue-800 bg-blue-50/30">105°C</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="not-prose rounded-2xl border-2 border-blue-600/20 bg-blue-50/10 p-8 my-16 shadow-lg text-left">
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-<div class="max-w-2xl">
-<h2 class="text-2xl font-black uppercase tracking-tight text-slate-900 mb-4">SBS Membrane Pricing & Bulk Orders</h2>
-<p class="text-base text-slate-700 leading-relaxed mb-6">Looking for the latest <strong>SBS membrane price</strong>? As a direct manufacturer, our wholesale rates vary based on current bitumen market indices and your specific project configuration.</p>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-<div class="p-3 bg-white rounded-xl border border-blue-100 shadow-sm">
-<p class="text-xs font-black text-blue-700 uppercase mb-1">Factor 01</p>
-<p class="text-sm font-bold text-slate-900">Thickness (3mm-5mm)</p>
-</div>
-<div class="p-3 bg-white rounded-xl border border-blue-100 shadow-sm">
-<p class="text-xs font-black text-blue-700 uppercase mb-1">Factor 02</p>
-<p class="text-sm font-bold text-slate-900">Reinforcement (PY/G)</p>
-</div>
-<div class="p-3 bg-white rounded-xl border border-blue-100 shadow-sm">
-<p class="text-xs font-black text-blue-700 uppercase mb-1">Factor 03</p>
-<p class="text-sm font-bold text-slate-900">Order Quantity</p>
-</div>
-</div>
-</div>
-<div class="flex-shrink-0">
-<a href="/contact/" class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-8 py-4 text-base font-black text-white shadow-xl hover:bg-blue-800 transition-all hover:-translate-y-1">GET LATEST PRICE →</a>
-</div>
-</div>
-<p class="mt-6 text-xs text-slate-500 italic">* Our sales team will reply within 1 business day. Free samples available for project verification.</p>
-</div>
-
----
-
-<div class="not-prose my-12 space-y-10 text-left">
-  <!-- Title & Intro -->
-  <div class="border-l-4 border-blue-700 pl-6">
-    <h3 class="text-2xl font-black uppercase tracking-tight text-slate-900">Industrial-Grade Elastomeric Waterproofing for Global Infrastructure</h3>
-    <p class="mt-4 text-slate-600 leading-relaxed text-base">Tianyuan's <strong>SBS Modified Bitumen Membrane</strong> is a high-performance rubber-modified system engineered for structures subject to high thermal movement—including metro tunnels, foundations, and cold-region roofing. Available in customizable PY, G, and PYG reinforcement with PE film, sand, or mineral granule surfaces.</p>
-  </div>
-
-  <!-- Feature Grid -->
-  <div class="grid gap-4 sm:grid-cols-3">
-    <div class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-md">
-      <div class="mb-3 text-blue-700 font-black text-sm uppercase tracking-widest ">Engineered Resilience</div>
-      <p class="text-base font-bold text-slate-950 mb-2">Cold Flexibility</p>
-      <p class="text-sm text-slate-600 leading-relaxed">Retains elastomeric properties down to <span class="text-blue-700 font-bold">-25°C</span>, ensuring reliable sealing in cold climates.</p>
-    </div>
-    <div class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-md">
-      <div class="mb-3 text-blue-700 font-black text-sm uppercase tracking-widest ">Structural Compatibility</div>
-      <p class="text-base font-bold text-slate-950 mb-2">Anti-Cracking</p>
-      <p class="text-sm text-slate-600 leading-relaxed">Designed for projects where substrate movement and crack-bridging are critical safety requirements.</p>
-    </div>
-    <div class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-md">
-      <div class="mb-3 text-blue-700 font-black text-sm uppercase tracking-widest ">Technical Compliance</div>
-      <p class="text-base font-bold text-slate-950 mb-2">New GB Standard</p>
-      <p class="text-sm text-slate-600 leading-relaxed">Manufactured per <span class="text-blue-700 font-bold">GB/T 18242-2025</span> (Type II). Batch test reports available for project specification.</p>
-    </div>
-  </div>
-
-  <!-- Selection Tip Box -->
-  <div class="rounded-2xl bg-slate-50 p-8 border border-slate-200">
-    <h4 class="text-sm font-black uppercase text-slate-600 mb-6 tracking-widest">Expert Recommendation & Selection Tip</h4>
-    <div class="grid gap-10 sm:grid-cols-2">
-      <div>
-        <p class="text-base font-black text-slate-900 mb-2">Hot Climate or Exposed Roof?</p>
-        <p class="text-sm text-slate-500 leading-relaxed">See our <a href="/products/app-modified-bitumen-waterproofing-membrane-manufacturer/" class="text-blue-700 font-bold underline underline-offset-4 decoration-blue-200 hover:text-blue-800 transition-colors">APP Modified Bitumen Membrane</a> for 130°C heat resistance.</p>
-      </div>
-      <div class="border-t border-slate-200 pt-6 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-10">
-        <p class="text-base font-black text-slate-900 mb-2">No Open Flame Allowed?</p>
-        <p class="text-sm text-slate-500 leading-relaxed">Check our <a href="/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/" class="text-blue-700 font-bold underline underline-offset-4 decoration-blue-200 hover:text-blue-800 transition-colors">Self-Adhesive Bituminous Membrane</a> for safe, cold-applied installation.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-Contact our export team with your target reinforcement type, thickness, surface finish, performance grade, and destination port. We will confirm the applicable quotation, documentation, sample option, and production schedule.
+For a comparable price per m², request the roll dimensions, gross weight, rolls per pallet and freight terms. Confirm sample costs and delivery dates for your specification and port.
