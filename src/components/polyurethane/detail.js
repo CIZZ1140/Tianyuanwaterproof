@@ -1,3 +1,4 @@
+import { initRoll } from "../bitumen/selection.js";
 import scene from "./scene.html?raw";
 const root = document.querySelector("#coating-detail");
 if (root) {
@@ -9,7 +10,8 @@ if (root) {
     grade = $("#grade"),
     msg = $("#msg"),
     form = $("#request"),
-    both = $(".gradeText").textContent,
+    roll = root.dataset.roll,
+    both = $(".gradeText")?.textContent,
     product = $(".introquote p").textContent;
   const l = Object.fromEntries(
     all("#detail-labels span").map((el) => [el.dataset.key, el.textContent]),
@@ -39,8 +41,9 @@ if (root) {
         a.forEach((x) => x.setAttribute("aria-pressed", x === b));
         main.src = b.querySelector("img").src;
         main.alt = b.title;
-        main.classList.toggle("pack", !i);
-        $("#count").textContent = "0" + (i + 1) + " / 04";
+        if (roll) $("#caption").textContent = b.title;
+        else main.classList.toggle("pack", !i);
+        $("#count").textContent = "0" + (i + 1) + " / 0" + a.length;
       }),
   );
   $("#zoom").onclick = () => show(main.alt, "", main.src);
@@ -76,7 +79,7 @@ if (root) {
     msg.placeholder = kind.selectedIndex
       ? kind.selectedOptions[0].textContent
       : prompt;
-    all(".extra input[name]").forEach(input => {
+    all(".extra input[name]").forEach((input) => {
       if (input.name) drafts.set(input.name, input.value);
     });
     all(".extra").forEach((label, i) => {
@@ -120,8 +123,7 @@ if (root) {
   all(".switch button").forEach(
     (b, i) => (b.onclick = () => selectGrade(i + 1)),
   );
-  grade.onchange = () => selectGrade(grade.selectedIndex);
-  $("#clearGrade").onclick = () => selectGrade(0);
+
   msg.oninput = () => {
     autoExample = "";
     $("#check").textContent = "";
@@ -165,7 +167,7 @@ if (root) {
   function updateLinks() {
     const subject = [
       product,
-      gradeName(),
+      roll ? $(".summary").textContent : gradeName(),
       kind.selectedOptions[0].textContent,
     ].join(" · ");
     const body = encodeURIComponent(
@@ -210,7 +212,32 @@ if (root) {
   if (document.documentElement.lang === "en")
     form.addEventListener("formdata", (e) => e.formData.set("Language", "en"));
 
-  selectGrade(0);
+  if (roll) {
+    initRoll({
+      roll,
+      $,
+      all,
+      l,
+      grade,
+      product,
+      kind,
+      drafts,
+      ask,
+      show,
+      modal,
+      updateLinks,
+      updateDraft(draft) {
+        $("#example").textContent = draft;
+        if (autoExample && autoExample === msg.value)
+          msg.value = autoExample = draft;
+        else if (msg.value) $("#check").textContent = l.keep;
+      },
+    });
+  } else {
+    grade.onchange = () => selectGrade(grade.selectedIndex);
+    $("#clearGrade").onclick = () => selectGrade(0);
+    selectGrade(0);
+  }
   updateForm();
   const tabs = all(".jump a"),
     groups = all("#faqNav a"),
@@ -233,11 +260,18 @@ if (root) {
       $(".jump").getBoundingClientRect().top <= offset + 1,
     );
     tabs.forEach((a) => {
-      if (current === a && !a.classList.contains("on"))
-        a.parentElement.scrollLeft = Math.max(
-          0,
-          a.offsetLeft - a.parentElement.offsetLeft - 8,
-        );
+      if (current === a && !a.classList.contains("on")) {
+        const nav = a.parentElement;
+        const rtl = document.dir === "rtl";
+        const delta = rtl
+          ? a.getBoundingClientRect().right -
+            nav.getBoundingClientRect().right +
+            8
+          : a.getBoundingClientRect().left -
+            nav.getBoundingClientRect().left -
+            8;
+        nav.scrollLeft += delta;
+      }
       a.classList.toggle("on", a === current);
     });
     const currentFaq = active(groups) || groups[0];
@@ -250,7 +284,7 @@ if (root) {
       !!document.activeElement?.closest("form");
     const motion = $(".motion").getBoundingClientRect();
     $("#dock").hidden =
-      (motion.bottom > innerHeight - 100 && motion.top < innerHeight - 40) ||
+      (motion.bottom > 0 && motion.top < innerHeight - 40) ||
       !mobile.matches ||
       top > 0 ||
       bottom < innerHeight ||
@@ -271,6 +305,7 @@ if (root) {
     });
   refresh();
   const container = $(".motion");
+  new ResizeObserver(refresh).observe(container);
   async function launch() {
     if (container.querySelector("iframe")) return;
     const frame = document.createElement("iframe");
@@ -287,14 +322,24 @@ if (root) {
         const steps = all(".staticsteps article").map((el) =>
           ["h3", "p"].map((k) => el.querySelector(k).textContent),
         );
-        mount(frame.contentWindow, l, steps, product);
+        const options = roll
+          ? (await import("../bitumen/model.js")).rollOptions(roll)
+          : {};
+        mount(frame.contentWindow, l, steps, product, options);
       } catch (error) {
         console.warn(error);
         container.textContent = l.fallback;
         $(".staticsteps").open = true;
       }
     };
-    frame.srcdoc = scene;
+    frame.srcdoc = roll
+      ? scene
+          .replaceAll(
+            "POLYURETHANE",
+            ["APP", "SBS"].includes(roll) ? roll : "TY-SHIELD",
+          )
+          .replace('aria-label="Speed"', 'aria-label="' + l.speed + '"')
+      : scene;
     container.replaceChildren(frame);
   }
   $("#launch").onclick = launch;

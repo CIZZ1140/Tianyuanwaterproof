@@ -1,0 +1,1698 @@
+{
+  "sbs-bitumen-waterproofing-membrane-manufacturer": {
+    "name": "SBS Waterproofing Membrane",
+    "short": "SBS Membranes",
+    "heading": "SBS Waterproofing Membrane Manufacturer",
+    "category": "Modified bitumen membranes",
+    "intro": "Tianyuan manufactures TY-SHIELD™ SBS modified bitumen membranes for roofs, basements and foundations. Compare 3 mm, 4 mm and 5 mm rolls by reinforcement and surface finish, then request a matching data sheet and factory price.",
+    "tags": [
+      "3 / 4 / 5 mm",
+      "1 m × 10 m",
+      "Torch-applied"
+    ],
+    "icons": [
+      "Ruler",
+      "Flame"
+    ],
+    "qa": [
+      {
+        "question": "What is SBS modified bitumen waterproofing membrane?",
+        "answer": "SBS is a reinforced waterproofing sheet made with bitumen modified by styrene-butadiene-styrene. The reinforcement, surface finish and grade determine which roll to specify for a roof or foundation."
+      },
+      {
+        "question": "How much area does one SBS roll cover?",
+        "answer": "A standard 1 m × 10 m SBS roll contains 10 m² of material. Net coverage depends on overlaps, cuts and the number of layers. For a quantity estimate, send the project area and layout."
+      },
+      {
+        "question": "What is the minimum order for SBS waterproofing membrane?",
+        "answer": "Our standard minimum is one 20FT container per specification. For mixed loads, send the roll count for each specification and the destination port. We will confirm the loading plan and production schedule."
+      },
+      {
+        "question": "When should I choose SBS instead of APP membrane?",
+        "answer": "Compare the low-temperature flexibility and heat resistance required by your project. Ask for both data sheets and check that the test methods and roll constructions are comparable."
+      },
+      {
+        "question": "What is the difference between PY, G, and PYG reinforcement?",
+        "answer": "PY is polyester felt, often reviewed for movement. G is glass fibre felt, used for dimensional stability. PYG is a composite designation in the former standard. Check the project classification and matching data sheet before ordering."
+      },
+      {
+        "question": "Which surface finish should I choose?",
+        "answer": "Review PE film for protected layers and mineral granules for exposed cap sheets. Sand and foil finishes have different functions. Ask for confirmation against your full roof or foundation design."
+      },
+      {
+        "question": "What is the difference between Type I and Type II SBS membrane?",
+        "answer": "The former GB 18242-2008 reference values for low-temperature flexibility are -20°C for Type I and -25°C for Type II. These are test conditions, not outdoor service temperature guarantees. Check the applicable standard and TDS for your order."
+      },
+      {
+        "question": "Can SBS membrane be cold-applied?",
+        "answer": "Use a cold-bonded system only if the selected roll, adhesive and substrate are approved together. If flames are restricted, ask us to check the system or quote a self-adhesive alternative."
+      },
+      {
+        "question": "Do you offer OEM / private label for SBS membrane?",
+        "answer": "Yes. We support OEM and private-label programs, including custom roll printing, branded wrapper film, pallet marking, and selected specification adjustments. MOQ, mixed loading, sample availability, and preparation time depend on the product and order requirements; contact our export team for confirmation."
+      },
+      {
+        "question": "How do I choose 3 mm, 4 mm or 5 mm?",
+        "answer": "Start with the construction drawing and number of layers. Thickness changes roll weight and loading. Confirm the reinforcement, nominal thickness and test requirements together."
+      },
+      {
+        "question": "How many square metres fit in a 20 ft container?",
+        "answer": "The catalogue ranges from about 2,500–3,500 m² for 5 mm to 4,000–5,000 m² for 3 mm. Confirm pallet layout, gross weight and port restrictions with the factory."
+      },
+      {
+        "question": "Can I request a data sheet and sample for the same roll?",
+        "answer": "Yes. Send the thickness, reinforcement, finish, grade and destination. We will check availability and confirm the sample and document references before dispatch."
+      }
+    ],
+    "posts": [
+      [
+        "3mm-vs-4mm-sbs-waterproofing-membrane",
+        "Thickness",
+        "3 mm or 4 mm for your project?",
+        "Compare layer build-ups and roll weight before selecting a thickness."
+      ],
+      [
+        "py-g-pyg-sbs-membrane-reinforcement-guide",
+        "Reinforcement",
+        "What do PY, G and PYG mean?",
+        "Match the reinforcement to movement and dimensional stability requirements."
+      ],
+      [
+        "how-many-rolls-of-sbs-membrane-fit-in-a-container",
+        "Shipping",
+        "How many rolls fit in a container?",
+        "Check gross weight and pallet layout before comparing landed costs."
+      ]
+    ],
+    "groups": [
+      [
+        "Product & selection",
+        [
+          0,
+          9,
+          4,
+          6,
+          3
+        ]
+      ],
+      [
+        "Application & coverage",
+        [
+          5,
+          1,
+          7
+        ]
+      ],
+      [
+        "Ordering & OEM",
+        [
+          2,
+          10,
+          8,
+          11
+        ]
+      ]
+    ],
+    "images": [
+      "SBS membrane rolls · 1 m × 10 m",
+      "Surface finishes · PE film, foil, sand and mineral",
+      "Sheet surface and edge detail",
+      "Rolls packed upright for export"
+    ],
+    "rows": [
+      [
+        "Soluble Content",
+        "3mm",
+        "g/m²",
+        "≥ 2,100",
+        "Mass of soluble material per unit area. Compare the same nominal thickness."
+      ],
+      [
+        "Soluble Content",
+        "4mm",
+        "g/m²",
+        "≥ 2,900",
+        "Mass of soluble material per unit area. Compare the same nominal thickness."
+      ],
+      [
+        "Soluble Content",
+        "5mm",
+        "g/m²",
+        "≥ 3,500",
+        "Mass of soluble material per unit area. Compare the same nominal thickness."
+      ],
+      [
+        "Tensile Strength — Peak",
+        "PY Type II",
+        "N/50mm",
+        "≥ 800",
+        "Peak tensile force on a 50 mm strip. Reinforcement and grade matter."
+      ],
+      [
+        "Tensile Strength — Peak",
+        "PYG Type II",
+        "N/50mm",
+        "≥ 900",
+        "Peak tensile force on a 50 mm strip. Reinforcement and grade matter."
+      ],
+      [
+        "Elongation at Peak",
+        "PY Type II",
+        "%",
+        "≥ 40",
+        "Relative extension at peak force. This is not the design movement of a joint."
+      ],
+      [
+        "Heat Resistance",
+        "Type I",
+        "°C / 2h",
+        "90°C, ≤ 2mm slip",
+        "Movement observed during the stated heat test. It is not an outdoor temperature rating."
+      ],
+      [
+        "Heat Resistance",
+        "Type II",
+        "°C / 2h",
+        "105°C, ≤ 2mm slip",
+        "Movement observed during the stated heat test. It is not an outdoor temperature rating."
+      ],
+      [
+        "Low Temp Flexibility",
+        "Type II",
+        "°C",
+        "-25°C — No crack",
+        "Check for cracking after bending at the test temperature. This is not a service temperature."
+      ],
+      [
+        "Watertightness",
+        "PY",
+        "MPa / min",
+        "0.3MPa, 30min",
+        "Water pressure and test duration. Ask for the matching result for your roll."
+      ],
+      [
+        "Seam Peeling Strength",
+        "Seam",
+        "N/mm",
+        "≥ 1.5",
+        "Resistance to separation at the bonded seam per unit width."
+      ],
+      [
+        "Mass Gain After Water Immersion",
+        "PE/S",
+        "%",
+        "≤ 1.0",
+        "Change in mass after immersion under the test conditions."
+      ]
+    ],
+    "steps": [
+      [
+        "Check the deck",
+        "The grey slab represents the roof deck. Review substrate condition and drainage against the approved design."
+      ],
+      [
+        "Confirm the primer",
+        "Amber indicates the primer zone. Confirm compatibility and readiness with the specified system."
+      ],
+      [
+        "Set the roll layout",
+        "The first sheet establishes the direction. The dashed guide marks the next sheet’s edge, not a specified distance."
+      ],
+      [
+        "Place the next sheet",
+        "The second roll opens alongside the first. This model shows placement only. Bonding equipment and heat are omitted."
+      ],
+      [
+        "Review the side lap",
+        "Teal highlights the shared strip between sheets. The lap width and bonding method depend on the approved details."
+      ],
+      [
+        "Inspect the assembly",
+        "Review seams and continuity. Select Layers to see how adjacent sheets overlap. Roof edges and penetrations require separate details."
+      ]
+    ],
+    "apps": [
+      [
+        "Flat roofs",
+        "For an exposed cap sheet, review mineral surfacing. For a protected build-up, confirm the layer above the membrane.",
+        "commercial-roof",
+        "/applications/roof-waterproofing/"
+      ],
+      [
+        "Basements & foundations",
+        "Check groundwater pressure, structural movement and protection before backfilling. Ask about a polyester-reinforced roll.",
+        "basement-application",
+        "/applications/underground-waterproofing/"
+      ],
+      [
+        "Tunnels & infrastructure",
+        "Match the sheet and joint details to the approved lining design. Confirm pressure resistance and the test method.",
+        "tunnel",
+        "/applications/tunnel-waterproofing/"
+      ]
+    ],
+    "benefits": [
+      [
+        "Snowflake",
+        "Cold-climate flexibility",
+        "Type II configurations are available with low-temperature flexibility down to -25°C. Confirm the applicable grade and TDS before specification."
+      ],
+      [
+        "Layers",
+        "Reinforcement selection",
+        "PY, G and PYG reinforcement options support different requirements for elongation, dimensional stability and project configuration."
+      ],
+      [
+        "Flame",
+        "Torch-applied system",
+        "Torch application is standard. Confirm any alternative with the technical team."
+      ]
+    ],
+    "fields": [
+      [
+        "mm",
+        "Thickness",
+        [
+          "3 mm",
+          "4 mm",
+          "5 mm"
+        ]
+      ],
+      [
+        "felt",
+        "Reinforcement",
+        [
+          "PY",
+          "G",
+          "PYG"
+        ]
+      ],
+      [
+        "top",
+        "Surface finish",
+        [
+          "PE film",
+          "Sand",
+          "Mineral"
+        ]
+      ],
+      [
+        "class",
+        "Grade",
+        [
+          "Type I",
+          "Type II"
+        ]
+      ]
+    ],
+    "value": "20 ft container · estimated gross area",
+    "cols": [
+      "Roll",
+      "Reinforcement",
+      "Finish",
+      "Typical use"
+    ],
+    "matrix": [
+      [
+        "SBS PY PE",
+        "Polyester Felt (PY)",
+        "PE Film",
+        "Basement, foundation, protected roofing",
+        {
+          "felt": "PY",
+          "top": "PE film"
+        }
+      ],
+      [
+        "SBS PY Mineral",
+        "Polyester Felt (PY)",
+        "Mineral Granules",
+        "Exposed roofing cap sheet",
+        {
+          "felt": "PY",
+          "top": "Mineral"
+        }
+      ],
+      [
+        "SBS G PE",
+        "Fiberglass Felt (G)",
+        "PE Film",
+        "Dimensionally stable multi-layer roof systems. Standard thickness per former GB 18242-2008: 3-4mm; 5mm available on request",
+        {
+          "felt": "G",
+          "top": "PE film"
+        }
+      ],
+      [
+        "SBS PYG PE",
+        "Composite (PYG)",
+        "PE Film / Sand",
+        "Mechanically fastened single-layer roofing (legacy GB 18242-2008 classification); project-specific heavy-load systems. Standard thickness per former standard: 5mm; other thicknesses on request",
+        {
+          "felt": "PYG",
+          "top": "PE film"
+        }
+      ]
+    ],
+    "note": "Changing reinforcement clears an incompatible finish. Ask about custom options.",
+    "scope": "Former standard · GB 18242-2008",
+    "disclaimer": "This table compares several configurations under the former standard. For GB/T 18242-2025, request the technical data sheet (TDS) and test report for the exact roll you plan to order.",
+    "packImg": 3,
+    "packing": "Upright rolls on pallets with film wrap and strapping. Ask about branded wrappers, roll printing and pallet marking.",
+    "packTable": [
+      [
+        "Roll Size",
+        "1m × 10m (standard)"
+      ],
+      [
+        "3mm — 20FT Container",
+        "Approx. 4,000–5,000 m²"
+      ],
+      [
+        "4mm — 20FT Container",
+        "Approx. 3,000–4,000 m²"
+      ],
+      [
+        "5mm — 20FT Container",
+        "Approx. 2,500–3,500 m²"
+      ],
+      [
+        "Minimum order",
+        "One 20 ft container per specification. Confirm mixed loads."
+      ],
+      [
+        "Loading port",
+        "Qingdao, China"
+      ]
+    ],
+    "packNote": "Final loading depends on roll weight, reinforcement type, surface finish, pallet configuration, and destination-country weight limits.",
+    "guide": "How SBS Membrane Rolls Fit Together",
+    "legend": [
+      "Deck",
+      "Primer",
+      "SBS sheet",
+      "Side lap",
+      "Inspection"
+    ],
+    "resources": [
+      [
+        "/docs/sbs-membrane-installation-manual.pdf",
+        "Installation manual · PDF"
+      ],
+      [
+        "/3d/bitumen-roof/",
+        "Explore roof details in 3D"
+      ],
+      [
+        "/blog/bubbles-in-sbs-membrane-torch-application-guide/",
+        "Troubleshoot bubbles"
+      ]
+    ],
+    "project": {
+      "title": "Flat Roof Waterproofing Project, Thailand",
+      "config": "SBS PY Mineral, 4mm, Mineral Granules",
+      "quantity": "10,000 sqm",
+      "year": 2026,
+      "application": "Torch-applied exposed flat roof waterproofing system",
+      "image": "https://img.tyuanwaterproof.com/projects/thailand-flat-roof-sbs-waterproofing.webp"
+    },
+    "id": "SBS",
+    "support": [
+      [
+        "Sample arrangements",
+        "Sample availability, format, and courier arrangements depend on the selected configuration and destination."
+      ],
+      [
+        "Production Schedule",
+        "Confirmed after specification, quantity, packaging, and deposit requirements are reviewed."
+      ],
+      [
+        "Payment Terms",
+        "T/T 30% advance, 70% against B/L copy."
+      ],
+      [
+        "Loading Port",
+        "Qingdao, China"
+      ],
+      [
+        "Documents",
+        "TDS, MSDS, Packing List, Certificate of Origin"
+      ],
+      [
+        "Inspection",
+        "Factory QC + third-party inspection available on request"
+      ],
+      [
+        "OEM Service",
+        "Custom roll printing, branded wrapper, private-label pallet marking"
+      ]
+    ],
+    "gallery": [
+      "https://img.tyuanwaterproof.com/products/sbs-torch-membrane-main.webp",
+      "https://img.tyuanwaterproof.com/products/sbs-waterproof-membrane-surface.webp",
+      "https://img.tyuanwaterproof.com/products/sbs-waterproof-membrane-detail.webp",
+      "https://img.tyuanwaterproof.com/products/sbs-waterproof-membrane-bulk.webp"
+    ],
+    "rels": [
+      {
+        "name": "APP Modified Bitumen Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/app-membrane-branded-roll.webp",
+        "href": "/products/app-modified-bitumen-waterproofing-membrane-manufacturer/",
+        "text": "Compare heat and cold test requirements against the SBS specification."
+      },
+      {
+        "name": "Self-Adhesive Bituminous Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp",
+        "href": "/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/",
+        "text": "Review a flame-free alternative where torch application is restricted."
+      },
+      {
+        "name": "TPO Waterproofing Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/tpo-waterproof-membrane.webp",
+        "href": "/products/tpo-waterproofing-membrane-manufacturer/",
+        "text": "Consider a hot-air welded single-ply roofing system."
+      },
+      {
+        "name": "EPDM Waterproofing Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/epdm-rubber-waterproofing-membrane.webp",
+        "href": "/products/epdm-waterproofing-membrane-wholesale/",
+        "text": "Compare a flexible rubber sheet with a different seam system."
+      }
+    ]
+  },
+  "app-modified-bitumen-waterproofing-membrane-manufacturer": {
+    "name": "APP Modified Bitumen Membrane",
+    "heading": "APP Modified Bitumen Membrane Manufacturer",
+    "category": "Plastomeric waterproofing",
+    "short": "APP Membranes",
+    "intro": "Tianyuan supplies APP modified bitumen rolls for hot-climate roofing and protected waterproofing systems. Compare reinforcement, surface finish and Type I or II heat test requirements before requesting a price.",
+    "tags": [
+      "3 / 4 / 5 mm",
+      "PY / G / PYG",
+      "Torch-applied"
+    ],
+    "icons": [
+      "Layers",
+      "Flame"
+    ],
+    "images": [
+      "APP membrane roll with mineral finish",
+      "Membrane construction · schematic",
+      "Flat roof application",
+      "Torch-applied sheet detail"
+    ],
+    "apps": [
+      [
+        "Exposed flat roofs",
+        "Review a mineral finish for the exposed cap sheet. Match the grade to the specified heat test and roof assembly.",
+        2,
+        "/applications/roof-waterproofing/"
+      ],
+      [
+        "Industrial roofs",
+        "Check the deck, insulation and approved bonding method before selecting the reinforcement.",
+        "commercial-roof",
+        "/applications/industrial-building/"
+      ],
+      [
+        "Protected foundations",
+        "Review PE film or sand finishes against the protection layers and drainage design.",
+        "basement-application",
+        "/applications/underground-waterproofing/"
+      ]
+    ],
+    "benefits": [
+      [
+        "Thermometer",
+        "Heat resistance",
+        "The catalogue lists a two-hour heat test at 105°C for Type I and 130°C for Type II. These are laboratory conditions."
+      ],
+      [
+        "Snowflake",
+        "APP or SBS?",
+        "Compare both heat and low-temperature requirements. Ask for matching data sheets if cold bending is a priority."
+      ],
+      [
+        "Layers",
+        "Cap sheet or base layer?",
+        "A mineral surface and a film finish play different roles. Start with the layer specified on the roof drawing."
+      ]
+    ],
+    "fields": [
+      [
+        "mm",
+        "Thickness",
+        [
+          "3 mm",
+          "4 mm",
+          "5 mm"
+        ]
+      ],
+      [
+        "felt",
+        "Reinforcement",
+        [
+          "PY",
+          "G",
+          "PYG"
+        ]
+      ],
+      [
+        "top",
+        "Surface finish",
+        [
+          "PE film",
+          "Sand",
+          "Mineral"
+        ]
+      ],
+      [
+        "class",
+        "Grade",
+        [
+          "Type I",
+          "Type II"
+        ]
+      ]
+    ],
+    "matrix": [
+      [
+        "PY",
+        "Polyester felt",
+        "PE / sand / mineral",
+        "Roofing and protected foundations",
+        {
+          "felt": "PY"
+        }
+      ],
+      [
+        "G",
+        "Glass fibre felt",
+        "PE / sand",
+        "Protected layers and selected multi-layer roofs",
+        {
+          "felt": "G"
+        }
+      ],
+      [
+        "PYG",
+        "Reinforced polyester",
+        "PE / sand / mineral",
+        "Project-specific commercial systems",
+        {
+          "felt": "PYG"
+        }
+      ]
+    ],
+    "cols": [
+      "Carrier",
+      "Construction",
+      "Finish options",
+      "Typical role"
+    ],
+    "note": "Ask separately about foil finishes. The selector reflects the listed configurations. Changing carrier clears incompatible finishes.",
+    "value": "Catalogue heat test · 2 hours",
+    "scope": "GB 18243 catalogue reference",
+    "disclaimer": "The example is 4 mm PY with a mineral finish, Type II. Type I values are included for comparison. For other constructions, confirm the applicable standard and request the exact TDS.",
+    "packing": "Ask about upright pallet packing, branded roll film, mineral colours and pallet marks.",
+    "packTable": [
+      [
+        "Roll width",
+        "1 m"
+      ],
+      [
+        "Gross area",
+        "7.5 or 10 m² per roll"
+      ],
+      [
+        "Minimum order",
+        "One 20 ft container per specification. Confirm mixed loading."
+      ],
+      [
+        "Loading port",
+        "Qingdao, China"
+      ]
+    ],
+    "packNote": "For a loading plan, confirm the gross weight of the selected roll and pallet layout.",
+    "packImg": 0,
+    "guide": "Inside an APP Roof Membrane",
+    "legend": [
+      "Deck",
+      "Primer",
+      "Carrier",
+      "Bitumen",
+      "Minerals"
+    ],
+    "steps": [
+      [
+        "Review the deck",
+        "The grey slab represents the supporting roof deck. The illustration isolates one sheet and omits project-specific layers."
+      ],
+      [
+        "Check the interface",
+        "Amber marks a primer where specified. The substrate and approved design determine the interface."
+      ],
+      [
+        "Position the sheet",
+        "The roll represents a prefabricated mineral cap sheet. Bonding equipment and heat are omitted."
+      ],
+      [
+        "View the carrier",
+        "The gold band in the cut edge identifies the internal reinforcement. It is part of the manufactured roll."
+      ],
+      [
+        "Inspect the surface",
+        "The granular upper face is part of this cap sheet. PE and sand finishes are separate configurations."
+      ],
+      [
+        "Explore the layers",
+        "Choose Layers to separate the factory-made sheet into bitumen, reinforcement and mineral surfacing. This is a cutaway, not a site mixing sequence."
+      ]
+    ],
+    "groups": [
+      [
+        "Product & selection",
+        [
+          0,
+          1,
+          7,
+          3
+        ]
+      ],
+      [
+        "Surface & application",
+        [
+          2,
+          4,
+          5
+        ]
+      ],
+      [
+        "Ordering & OEM",
+        [
+          6,
+          8,
+          9
+        ]
+      ]
+    ],
+    "posts": [
+      [
+        "sbs-vs-app-modified-bitumen-membranes",
+        "Material selection",
+        "APP or SBS for the roof?",
+        "Compare heat resistance and cold flexibility before choosing a membrane."
+      ],
+      [
+        "self-adhesive-vs-torch-applied-membrane-comparison",
+        "Application",
+        "Self-adhesive or torch-applied?",
+        "Review substrate constraints and the bonding method before ordering."
+      ],
+      [
+        "2026-bitumen-membrane-market-price-index",
+        "Procurement",
+        "Comparing bitumen membrane prices",
+        "Find out what makes two quotations comparable."
+      ]
+    ],
+    "resources": [
+      [
+        "/3d/bitumen-roof/",
+        "Explore the roof model"
+      ],
+      [
+        "/applications/roof-waterproofing/",
+        "Roof waterproofing systems"
+      ]
+    ],
+    "id": "APP",
+    "qa": [
+      {
+        "question": "What is APP modified bitumen waterproofing membrane?",
+        "answer": "APP stands for atactic polypropylene. This modifier is blended into the bitumen around a reinforcing carrier to create a flexible waterproofing sheet."
+      },
+      {
+        "question": "When should I choose APP instead of SBS membrane?",
+        "answer": "Compare the required heat test and low-temperature flexibility in the same project specification. Ask for comparable data sheets for both products."
+      },
+      {
+        "question": "Which surface finish should I choose — PE, Sand, Mineral, or Aluminum Foil?",
+        "answer": "Review PE or sand for protected layers and mineral granules for an exposed cap sheet. Confirm foil availability separately."
+      },
+      {
+        "question": "What is PYG reinforcement and when should I use it?",
+        "answer": "PYG is glass-fibre-reinforced polyester. Confirm its designation and suitability against the project standard and selected roof assembly."
+      },
+      {
+        "question": "Can APP membrane be installed without a torch?",
+        "answer": "Ask about a separately approved cold-bonding system. Do not assume an adhesive can replace the specified method."
+      },
+      {
+        "question": "Can APP torch-applied membrane be installed on a wooden deck?",
+        "answer": "This detail does not cover direct torch application on a timber deck. Ask for the approved roof build-up and installation documents."
+      },
+      {
+        "question": "What information is needed for a factory quotation?",
+        "answer": "Please provide: required thickness, reinforcement type, surface finish, project application, estimated quantity, packaging preference, and destination port. Our export team will review the details and confirm the applicable quotation, documentation, sample option, and production schedule."
+      },
+      {
+        "question": "What is the difference between Type I and Type II APP membrane?",
+        "answer": "The catalogue lists heat resistance at 105°C for Type I and 130°C for Type II. These test temperatures are not operating limits."
+      },
+      {
+        "question": "Can I request a branded wrapper?",
+        "answer": "Yes. Send your artwork, roll size and pallet marking requirements for review."
+      },
+      {
+        "question": "What do you need for a loading estimate?",
+        "answer": "Provide the roll construction, gross area per roll, order quantity and destination. Confirm roll weight before booking freight."
+      }
+    ],
+    "rows": [
+      [
+        "Soluble Content",
+        "4 mm PY · II",
+        "g/m²",
+        "≥ 2,900",
+        "Mass of soluble material per unit area for the indicated construction."
+      ],
+      [
+        "Tensile Strength",
+        "4 mm PY · II",
+        "N/50mm",
+        "≥ 800",
+        "Peak pulling force on a strip of the stated width. Compare equivalent carriers and directions."
+      ],
+      [
+        "Elongation at Break",
+        "PY · I / II",
+        "%",
+        "≥ 30 (I) / ≥ 40 (II)",
+        "Extension relative to original length at the stated test point. This is not a joint movement rating."
+      ],
+      [
+        "Heat Resistance",
+        "Type II",
+        "°C / 2h",
+        "130°C",
+        "How the specimen behaves during the specified heat test. The temperature is not a continuous use rating."
+      ],
+      [
+        "Heat Resistance",
+        "Type I",
+        "°C / 2h",
+        "105°C",
+        "How the specimen behaves during the specified heat test. The temperature is not a continuous use rating."
+      ],
+      [
+        "Low Temp Flexibility",
+        "Type II",
+        "°C",
+        "-15°C",
+        "The laboratory bending temperature used to check for cracking. This is not an installation temperature."
+      ],
+      [
+        "Watertightness",
+        "4 mm PY · mineral",
+        "MPa / min",
+        "0.3MPa, 30min",
+        "Test pressure and duration used to assess water penetration."
+      ],
+      [
+        "Nail Shank Tear Strength",
+        "4 mm PY · mineral",
+        "N",
+        "≥ 300",
+        "Resistance to a tear propagating at the test point."
+      ],
+      [
+        "Thermal Aging — Dimensional Change",
+        "4 mm PY · mineral",
+        "%",
+        "≤ 1.0",
+        "Change in the specimen dimensions after heat ageing."
+      ],
+      [
+        "Mineral Granule Adhesion",
+        "4 mm PY · mineral",
+        "g",
+        "≤ 2.0 (loss)",
+        "Loss of mineral granules during the specified test."
+      ]
+    ],
+    "support": [
+      [
+        "Sample",
+        "Sample availability, format, and courier arrangements depend on the selected configuration and destination."
+      ],
+      [
+        "Production Schedule",
+        "Confirmed after specification, quantity, packaging, and deposit requirements are reviewed."
+      ],
+      [
+        "Payment Terms",
+        "T/T 30% advance, 70% against B/L copy."
+      ],
+      [
+        "Loading Port",
+        "Qingdao, China"
+      ],
+      [
+        "Documents",
+        "TDS, MSDS, Packing List, Certificate of Origin"
+      ],
+      [
+        "Inspection",
+        "Factory QC + third-party inspection available on request"
+      ],
+      [
+        "OEM Service",
+        "Mineral granule color selection, surface finish (PE / Sand / M / ALU), thickness (3–5mm), and Type I/II grade customization with branded roll printing and private-label pallet marking."
+      ]
+    ],
+    "gallery": [
+      "https://img.tyuanwaterproof.com/products/app-membrane-branded-roll.webp",
+      "https://img.tyuanwaterproof.com/products/app-membrane-structure.webp",
+      "https://img.tyuanwaterproof.com/products/app-membrane-installation.webp",
+      "https://img.tyuanwaterproof.com/products/app-membrane-torch-application.webp"
+    ],
+    "rels": [
+      {
+        "name": "SBS Waterproofing Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/sbs-torch-membrane-main.webp",
+        "href": "/products/sbs-bitumen-waterproofing-membrane-manufacturer/",
+        "text": "Compare low-temperature requirements with a similar roll construction."
+      },
+      {
+        "name": "Self-Adhesive Bituminous Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp",
+        "href": "/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/",
+        "text": "Consider a peel-and-stick system where a torch is restricted."
+      },
+      {
+        "name": "TPO Waterproofing Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/tpo-gallery/tpo-white-roll-main.webp",
+        "href": "/products/tpo-waterproofing-membrane-manufacturer/",
+        "text": "Compare a heat-welded single-ply roof system."
+      },
+      {
+        "name": "EPDM Waterproofing Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/epdm-rubber-waterproofing-membrane.webp",
+        "href": "/products/epdm-waterproofing-membrane-wholesale/",
+        "text": "Review a rubber sheet with a different joint system."
+      }
+    ]
+  },
+  "self-adhesive-bitumen-waterproofing-membrane-wholesale": {
+    "name": "Self-Adhesive Bituminous Membrane",
+    "heading": "Self-Adhesive Bitumen Membrane Manufacturer",
+    "category": "Cold-applied waterproofing",
+    "short": "Self-Adhesive Membranes",
+    "intro": "Tianyuan supplies peel-and-stick bitumen rolls for cold-applied waterproofing. Choose the thickness, number of adhesive faces and performance grade. We can match the roll to your substrate and project requirements.",
+    "tags": [
+      "1.2–4.0 mm",
+      "1 m wide",
+      "Peel & stick"
+    ],
+    "icons": [
+      "Layers",
+      "Hand"
+    ],
+    "images": [
+      "Self-adhesive bitumen roll",
+      "Aluminium foil face · application",
+      "Available surface examples"
+    ],
+    "apps": [
+      [
+        "Roof details",
+        "Compare a foil face with the specified protection and exposure requirements. Confirm compatibility around edges and penetrations.",
+        1,
+        "/applications/roof-waterproofing/"
+      ],
+      [
+        "Basement walls",
+        "Ask about polyester reinforcement and the protection needed before backfilling.",
+        "basement-application",
+        "/applications/underground-waterproofing/"
+      ],
+      [
+        "Renovation projects",
+        "Cold application avoids a torch at the bond line. Check the condition of the existing substrate and its primer requirements.",
+        "commercial-roof",
+        "/applications/industrial-building/"
+      ]
+    ],
+    "benefits": [
+      [
+        "Hand",
+        "Peel and bond",
+        "A removable release liner protects the adhesive. The permanent top face and the disposable liner serve different purposes."
+      ],
+      [
+        "Layers",
+        "Match the substrate",
+        "Share the surface material and exposure conditions so we can check primer and finish compatibility."
+      ],
+      [
+        "Copy",
+        "One or two bonding faces",
+        "Select the number of interfaces that must bond. Confirm the facing and liner structure for the intended assembly."
+      ]
+    ],
+    "fields": [
+      [
+        "mm",
+        "Thickness",
+        [
+          "1.2 mm",
+          "1.5 mm",
+          "2 mm",
+          "3 mm",
+          "4 mm"
+        ]
+      ],
+      [
+        "side",
+        "Adhesion",
+        [
+          "Single-sided",
+          "Double-sided"
+        ]
+      ],
+      [
+        "class",
+        "Grade",
+        [
+          "Type I",
+          "Type II"
+        ]
+      ]
+    ],
+    "matrix": [],
+    "cols": [],
+    "note": "For a single adhesive face, specify your preferred PE, PET, foil or sand finish in the inquiry. A double-sided construction needs a separate interface check.",
+    "value": "Bonding faces",
+    "scope": "GB 23441 catalogue reference",
+    "disclaimer": "The catalogue example is PY with PET film, Type II. Rows marked N / PE refer to a different construction. Do not transfer its values to a polyester roll.",
+    "packing": "Request protective wrapping, barcodes, roll labels and pallet marks. Confirm the release liner and top face before printing.",
+    "packTable": [
+      [
+        "Roll width",
+        "1 m"
+      ],
+      [
+        "Length options",
+        "10 / 15 / 20 m by configuration"
+      ],
+      [
+        "Minimum order",
+        "Confirm by construction and customization"
+      ],
+      [
+        "Container plan",
+        "Based on roll weight and pallet layout"
+      ]
+    ],
+    "packNote": "Tell us your preferred length and port for a freight estimate.",
+    "packImg": 0,
+    "support": [
+      [
+        "Sample",
+        "Tell us the configuration, test purpose and delivery country. We will check the sample format and courier options."
+      ],
+      [
+        "Production",
+        "Confirm the final roll size, quantity and artwork before requesting a dispatch date."
+      ],
+      [
+        "Documents",
+        "Ask for the matching TDS, available test reports and packing details for your destination."
+      ]
+    ],
+    "guide": "How the Release Liner Separates",
+    "legend": [
+      "Substrate",
+      "Adhesive",
+      "Liner",
+      "Sheet",
+      "Pressure"
+    ],
+    "steps": [
+      [
+        "Review the surface",
+        "The slab represents the receiving surface. Confirm moisture, primer and compatibility from the selected system documents."
+      ],
+      [
+        "Identify the faces",
+        "The silver upper face remains on the sheet. The blue release film protects the adhesive underneath."
+      ],
+      [
+        "Separate the liner",
+        "The blue film turns back as the sheet advances. The film is removed and does not remain in the final assembly."
+      ],
+      [
+        "Follow the bond line",
+        "The amber adhesive face meets the substrate behind the moving roll. This example has one bonding face."
+      ],
+      [
+        "Review contact",
+        "The pressure roller illustrates surface contact only. Refer to the product guide for the specified process and lap details."
+      ],
+      [
+        "Inspect the assembly",
+        "Layers separates the facing, bituminous body and adhesive for inspection. No disposable film remains underneath."
+      ]
+    ],
+    "groups": [
+      [
+        "Construction & finish",
+        [
+          0,
+          1,
+          2,
+          5
+        ]
+      ],
+      [
+        "Application & storage",
+        [
+          3,
+          4,
+          6,
+          7
+        ]
+      ],
+      [
+        "Ordering & OEM",
+        [
+          8,
+          9
+        ]
+      ]
+    ],
+    "posts": [
+      [
+        "self-adhesive-vs-torch-applied-membrane-comparison",
+        "Application",
+        "Self-adhesive or torch-applied?",
+        "Review substrate constraints and the bonding method before ordering."
+      ],
+      [
+        "2026-bitumen-membrane-market-price-index",
+        "Procurement",
+        "Comparing bitumen membrane prices",
+        "Find out what makes two quotations comparable."
+      ],
+      [
+        "tunnel-waterproofing-membrane-selection",
+        "Project selection",
+        "Selecting a tunnel membrane",
+        "Compare system constraints before specifying a below-grade sheet."
+      ]
+    ],
+    "resources": [
+      [
+        "/applications/underground-waterproofing/",
+        "Underground systems"
+      ],
+      [
+        "/applications/roof-waterproofing/",
+        "Roof systems"
+      ]
+    ],
+    "id": "SelfAdhesive",
+    "qa": [
+      {
+        "question": "What is the difference between Class N and Class PY self-adhesive membranes?",
+        "answer": "Class N has no reinforcing carrier. Class PY uses polyester felt. Both include a 2 mm option, so thickness alone does not identify the construction."
+      },
+      {
+        "question": "Which surface material should I choose — PE, PET, aluminum foil, or sand?",
+        "answer": "PE and PET are film options. Foil and sand serve different surface functions. Confirm compatibility with the adjacent layer and exposure conditions."
+      },
+      {
+        "question": "What is the difference between single-side and double-side self-adhesive membrane?",
+        "answer": "Single-sided rolls have one adhesive face. Double-sided rolls bond at both interfaces. Confirm the liner arrangement with a sample."
+      },
+      {
+        "question": "Is a primer required before installing self-adhesive membrane?",
+        "answer": "The need for a primer depends on the substrate and the approved system. Request a compatible primer recommendation."
+      },
+      {
+        "question": "Can self-adhesive membrane be installed in cold weather?",
+        "answer": "Check the allowed application temperatures in the product guide. Low-temperature flexibility is a separate laboratory property."
+      },
+      {
+        "question": "How does self-adhesive membrane compare to torch-applied SBS membrane?",
+        "answer": "The adhesive is supplied on the roll, avoiding torch bonding. The substrate, primer and detailing requirements may differ from a torch-applied assembly."
+      },
+      {
+        "question": "What is the minimum overlap for self-adhesive membrane seams?",
+        "answer": "Use the side and end laps specified for the selected roll and system. Request the matching detail drawing."
+      },
+      {
+        "question": "What is the shelf life and how should rolls be stored?",
+        "answer": "Keep the protective packaging intact. Check the batch label and product data sheet for shelf life and storage limits."
+      },
+      {
+        "question": "Do you offer OEM / private label for self-adhesive membrane?",
+        "answer": "Yes. We provide full private label and OEM support for wholesale and distribution partners — including custom roll labels, barcodes, brand-name printing, bespoke packaging design, and customized roll dimensions. Minimum order quantities apply and vary by specification. Contact our export team with your requirements for a tailored quotation."
+      },
+      {
+        "question": "Can I get a sample with the specified release film?",
+        "answer": "Send the class, thickness, preferred facing, number of adhesive sides and destination so we can confirm the sample construction."
+      }
+    ],
+    "rows": [
+      [
+        "Soluble Content",
+        "3 mm PY",
+        "g/m²",
+        "≥ 2100",
+        "Mass of soluble material per unit area for the indicated construction."
+      ],
+      [
+        "Tensile Strength",
+        "PY 3.0mm",
+        "N/50mm",
+        "≥ 450 (I) / ≥ 600 (II)",
+        "Peak pulling force on a strip of the stated width. Compare equivalent carriers and directions."
+      ],
+      [
+        "Tensile Strength",
+        "N, PE",
+        "N/50mm",
+        "≥ 150 (I) / ≥ 200 (II)",
+        "Peak pulling force on a strip of the stated width. Compare equivalent carriers and directions."
+      ],
+      [
+        "Elongation at Max Tension",
+        "PY",
+        "%",
+        "≥ 30 (I) / ≥ 40 (II)",
+        "Extension relative to original length at the stated test point. This is not a joint movement rating."
+      ],
+      [
+        "Asphalt Fracture Elongation",
+        "N, PE",
+        "%",
+        "≥ 250 (I) / ≥ 150 (II)",
+        "Extension relative to original length at the stated test point. This is not a joint movement rating."
+      ],
+      [
+        "Heat Resistance",
+        "PY / PET · II",
+        "°C / 2h",
+        "70°C, ≤ 2mm slip",
+        "How the specimen behaves during the specified heat test. The temperature is not a continuous use rating."
+      ],
+      [
+        "Low Temp Flexibility",
+        "Type II",
+        "°C",
+        "-30°C",
+        "The laboratory bending temperature used to check for cracking. This is not an installation temperature."
+      ],
+      [
+        "Watertightness",
+        "N / PY",
+        "MPa / min",
+        "0.3MPa, 120min (PY); 0.2MPa, 120min (N)",
+        "Test pressure and duration used to assess water penetration."
+      ],
+      [
+        "Peel Strength",
+        "Coil to Coil",
+        "N/mm",
+        "≥ 1.0",
+        "Force per unit width needed to separate the stated surfaces."
+      ],
+      [
+        "Peel Strength",
+        "Coil to Aluminum",
+        "N/mm",
+        "≥ 1.5",
+        "Force per unit width needed to separate the stated surfaces."
+      ],
+      [
+        "Nail Bar Tear Strength",
+        "N, PE Type II",
+        "N",
+        "≥ 110",
+        "Resistance to a tear propagating at the test point."
+      ],
+      [
+        "Oil Permeability",
+        "PY / PET · II",
+        "sheets",
+        "≤ 2",
+        "The number of sheets affected during the oil migration test."
+      ],
+      [
+        "Viscosity Retention",
+        "N / PY",
+        "min",
+        "≥ 20 (N) / ≥ 15 (PY)",
+        "Duration of resistance to movement under the retention test conditions."
+      ]
+    ],
+    "gallery": [
+      "https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp",
+      "https://img.tyuanwaterproof.com/products/sa-gallery/sa-application-aluminum-foil.webp",
+      "https://img.tyuanwaterproof.com/products/sa-gallery/sa-surface-types.webp",
+      "https://img.tyuanwaterproof.com/products/sa-gallery/sa-heat-compare.webp"
+    ],
+    "rels": [
+      {
+        "name": "SBS Waterproofing Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/sbs-torch-membrane-main.webp",
+        "href": "/products/sbs-bitumen-waterproofing-membrane-manufacturer/",
+        "text": "Compare a torch-applied sheet for a compatible project."
+      },
+      {
+        "name": "TPO Waterproofing Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/tpo-gallery/tpo-white-roll-main.webp",
+        "href": "/products/tpo-waterproofing-membrane-manufacturer/",
+        "text": "Review a welded thermoplastic alternative for roofing."
+      },
+      {
+        "name": "EPDM Waterproofing Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/epdm-rubber-waterproofing-membrane.webp",
+        "href": "/products/epdm-waterproofing-membrane-wholesale/",
+        "text": "Compare rubber sheets and their joint systems."
+      },
+      {
+        "name": "Self-Adhesive Bitumen Flashing Tape",
+        "image": "https://img.tyuanwaterproof.com/products/bitumen-tape.webp",
+        "href": "/products/self-adhesive-bitumen-tape-wholesale/",
+        "text": "For local flashing details rather than full-area coverage."
+      }
+    ]
+  },
+  "asphalt-roofing-felt-manufacturer": {
+    "name": "Asphalt Roofing Felt",
+    "heading": "Asphalt Roofing Felt Manufacturer",
+    "category": "Asphalt-saturated underlayment",
+    "short": "Roofing Felt",
+    "intro": "Tianyuan supplies asphalt-saturated organic felt for use beneath shingles and in compatible built-up roofing systems. Compare No. 15 and No. 30 grade references, nominal thickness and packing requirements for a like-for-like quote.",
+    "tags": [
+      "0.5 / 0.8 mm",
+      "1 m wide",
+      "No. 15 / No. 30"
+    ],
+    "icons": [
+      "Ruler",
+      "Layers"
+    ],
+    "images": [
+      "Asphalt roofing felt rolls",
+      "Flexibility and roll form",
+      "Position beneath shingles",
+      "Felt material and texture",
+      "Bulk packing and private labels"
+    ],
+    "apps": [
+      [
+        "Shingle underlayment",
+        "The felt sits beneath a compatible roof covering. Confirm the roof deck, slope and applicable underlayment requirements.",
+        5,
+        "/products/3-tab-asphalt-shingles-wholesale/"
+      ],
+      [
+        "Covered roof decks",
+        "Review the support surface and roof covering together. Felt is not the permanent weather-exposed finish.",
+        2,
+        "/applications/roof-waterproofing/"
+      ],
+      [
+        "Built-up roofing",
+        "Certain grades can serve as a ply in a specified asphaltic assembly. Confirm system compatibility before ordering.",
+        "commercial-roof",
+        "/applications/industrial-building/"
+      ]
+    ],
+    "benefits": [
+      [
+        "Layers",
+        "Grade is not weight",
+        "No. 15 and No. 30 are traditional designations. Request the mass per square metre and roll weight for the quoted grade."
+      ],
+      [
+        "Ruler",
+        "Grade is not thickness",
+        "Nominal thickness and performance grade are separate inquiry fields. Ask the factory to verify their pairing."
+      ],
+      [
+        "Calculator",
+        "Compare landed cost",
+        "Check gross roll area, net coverage, freight and pack count before comparing the cost per covered square metre."
+      ]
+    ],
+    "fields": [
+      [
+        "class",
+        "Grade reference",
+        [
+          "Type I",
+          "Type II"
+        ]
+      ],
+      [
+        "mm",
+        "Thickness",
+        [
+          "0.5 mm",
+          "0.8 mm"
+        ]
+      ],
+      [
+        "color",
+        "Colour",
+        [
+          "Grey",
+          "Black"
+        ]
+      ],
+      [
+        "role",
+        "Intended use",
+        [
+          "Under shingles",
+          "Built-up ply"
+        ]
+      ]
+    ],
+    "matrix": [
+      [
+        "Type I",
+        "No. 15",
+        "560 g/m² minimum",
+        "Compare the specified breaking and tear requirements.",
+        {
+          "class": "Type I"
+        }
+      ],
+      [
+        "Type II",
+        "No. 30",
+        "1270 g/m² minimum",
+        "Higher catalogue mass and breaking strength thresholds.",
+        {
+          "class": "Type II"
+        }
+      ]
+    ],
+    "cols": [
+      "Grade",
+      "Common name",
+      "Saturated mass",
+      "Comparison point"
+    ],
+    "note": "ASTM D226 catalogue references only. The factory must confirm grade, thickness and end use together. The historical names are not guaranteed roll weights.",
+    "value": "Catalogue minimum mass · saturated felt",
+    "scope": "ASTM D226 / D4869 catalogue references",
+    "disclaimer": "No. 15 and No. 30 refer to grade levels. Confirm the required edition, grade and actual test report. A reference to a standard is not certification.",
+    "packing": "Share your wrapper design, preferred roll length and pallet marking. Ask for gross weight and roll count to compare delivered costs.",
+    "packTable": [
+      [
+        "Width",
+        "1 m nominal"
+      ],
+      [
+        "Roll length",
+        "Confirm by grade"
+      ],
+      [
+        "Colour",
+        "Grey / black"
+      ],
+      [
+        "Packing",
+        "Confirm rolls per pallet and gross weight"
+      ]
+    ],
+    "packNote": "Compare prices on the same roll length and grade. Net coverage also depends on the specified overlaps.",
+    "packImg": 4,
+    "support": [
+      [
+        "Sample",
+        "Tell us the configuration, test purpose and delivery country. We will check the sample format and courier options."
+      ],
+      [
+        "Production",
+        "Confirm the final roll size, quantity and artwork before requesting a dispatch date."
+      ],
+      [
+        "Documents",
+        "Ask for the matching TDS, available test reports and packing details for your destination."
+      ]
+    ],
+    "guide": "Where Felt Sits Beneath Shingles",
+    "legend": [
+      "Deck",
+      "Felt",
+      "Overlap",
+      "Fixings",
+      "Shingles"
+    ],
+    "steps": [
+      [
+        "Identify the deck",
+        "The timber panel represents a supported roof deck. The example shows the relative position of materials only."
+      ],
+      [
+        "Locate the felt",
+        "A dark underlayment roll opens across the deck. This felt has no peel-off release liner."
+      ],
+      [
+        "Review the overlap",
+        "The next course overlaps the first. The highlighted area is illustrative and does not specify a lap dimension."
+      ],
+      [
+        "See the attachment",
+        "Symbols indicate an attachment concept. Actual fasteners, locations and spacing are set by the approved roof system."
+      ],
+      [
+        "Add the covering",
+        "Shingles cover the underlayment in this example. Felt is not the permanent exposed roof covering."
+      ],
+      [
+        "Inspect the layers",
+        "Choose Layers to check the relationship between deck, felt and shingles. A built-up roofing ply requires a different assembly."
+      ]
+    ],
+    "groups": [
+      [
+        "Grades & dimensions",
+        [
+          0,
+          1,
+          2,
+          3,
+          8
+        ]
+      ],
+      [
+        "Roofing systems",
+        [
+          4,
+          5,
+          6,
+          7,
+          10
+        ]
+      ],
+      [
+        "Handling & climate",
+        [
+          9,
+          11
+        ]
+      ]
+    ],
+    "posts": [],
+    "resources": [
+      [
+        "/products/3-tab-asphalt-shingles-wholesale/",
+        "Compare shingle coverings"
+      ],
+      [
+        "/applications/roof-waterproofing/",
+        "Roof systems"
+      ]
+    ],
+    "id": "Felt",
+    "qa": [
+      {
+        "question": "What is asphalt roofing felt?",
+        "answer": "It is a flexible roofing sheet made from an organic fiber felt carrier saturated with asphalt. It is commonly used as roof underlayment beneath compatible roofing materials and, in selected systems, as a ply in built-up roofing or asphaltic waterproofing assemblies."
+      },
+      {
+        "question": "Is asphalt roofing felt the same as a self-adhesive bitumen membrane?",
+        "answer": "No. Standard asphalt-saturated organic felt does not have a peel-off release liner or factory-applied self-adhesive layer. It is normally mechanically fastened as roof underlayment or incorporated with compatible asphalt in a specified multi-ply system. Projects requiring peel-and-stick waterproofing should use a purpose-designed self-adhered membrane."
+      },
+      {
+        "question": "What is the difference between 15 lb and 30 lb roofing felt?",
+        "answer": "No.15 and No.30 are traditional roofing-felt grade designations. Under ASTM D226, Type I is commonly referred to as No.15 and Type II as No.30. Buyers should not rely on the name alone because actual mass, strength, roll coverage and applicable standard must be confirmed from the current product specification."
+      },
+      {
+        "question": "What is the difference between ASTM D226 and ASTM D4869?",
+        "answer": "ASTM D226 covers asphalt-saturated organic felt used in roofing and waterproofing, including steep-slope underlayment and specified built-up roofing or waterproofing applications. ASTM D4869 is specifically focused on asphalt-saturated organic felt underlayment for steep-slope roofing. The correct standard depends on the intended system and project specification."
+      },
+      {
+        "question": "Can asphalt felt be installed under asphalt shingles?",
+        "answer": "Yes, asphalt-saturated organic felt is widely used as roof-deck underlayment beneath asphalt shingles when the selected grade and installation comply with the roofing system, shingle manufacturer's instructions and applicable local requirements."
+      },
+      {
+        "question": "Can this felt be used in a built-up roofing system?",
+        "answer": "Certain asphalt-saturated organic felt grades can be used as plies in compatible built-up roofing systems with specified roofing asphalt. The felt type, perforation, asphalt type, number of plies and installation method must be confirmed as part of the complete roof-system design."
+      },
+      {
+        "question": "Can asphalt roofing felt be used for underground waterproofing?",
+        "answer": "Asphalt-saturated felt can be incorporated into some designed asphaltic waterproofing assemblies, but it should not automatically be treated as a standalone underground waterproofing membrane. Substrate conditions, asphalt type, layer configuration and project waterproofing requirements must be evaluated before selection."
+      },
+      {
+        "question": "Is roofing felt a permanent exposed waterproofing layer?",
+        "answer": "No. Standard asphalt roofing felt is primarily an underlayment or system ply. It should normally be protected by the specified roof covering or subsequent waterproofing layers rather than left as the permanent exposed surface."
+      },
+      {
+        "question": "What sizes are currently listed in the Tianyuan catalog?",
+        "answer": "The catalogue lists a nominal 1 m width, 0.5 or 0.8 mm thickness and grey or black finishes. Confirm length and packing by grade."
+      },
+      {
+        "question": "How should asphalt roofing felt be stored?",
+        "answer": "Keep rolls dry, protected from direct sunlight and rain, and stored in a ventilated location. Separate different sizes and grades and protect rolls from crushing, leaning and side pressure during storage and transportation."
+      },
+      {
+        "question": "Can asphalt felt be installed over a concrete roof deck?",
+        "answer": "A concrete deck needs a compatible, specified roof assembly. This page illustrates a timber deck only. Ask for a project-specific detail."
+      },
+      {
+        "question": "How does asphalt roofing felt behave in hot climates?",
+        "answer": "Review storage limits, exposure during installation and the final covering against the grade-specific documentation."
+      }
+    ],
+    "rows": [
+      [
+        "Nominal Width",
+        "Catalogue",
+        "m",
+        "1.0",
+        "Nominal distance across the unrolled sheet."
+      ],
+      [
+        "Nominal Thickness",
+        "Catalogue",
+        "mm",
+        "0.5 / 0.8",
+        "Nominal sheet thickness. It does not identify the grade on its own."
+      ],
+      [
+        "Color",
+        "Catalogue",
+        "—",
+        "Grey / Black",
+        "Colour options listed for the organic felt."
+      ],
+      [
+        "Supply Form",
+        "Catalogue",
+        "—",
+        "Roll",
+        "Material is delivered in rolls. Confirm the length and weight separately."
+      ],
+      [
+        "Performance Grade",
+        "Catalogue",
+        "—",
+        "Type I (15#) / Type II (30#)",
+        "Historical names identify performance categories rather than actual weight per roll."
+      ],
+      [
+        "Pliability (23 ± 2 °C, 90° bend)",
+        "D226 / D4869",
+        "mm radius",
+        "12.7 · no crack",
+        "Bending radius and temperature for the catalogue flexibility check."
+      ],
+      [
+        "Tear Strength (23 ± 2 °C)",
+        "D226 / D4869",
+        "N",
+        "Min 2.5",
+        "Resistance to a tear propagating at the test point."
+      ],
+      [
+        "Breaking Strength MD",
+        "I / II",
+        "lbf/in",
+        "Min 30 / 40",
+        "Strength along the direction of manufacture."
+      ],
+      [
+        "Breaking Strength CD",
+        "I / II",
+        "lbf/in",
+        "Min 15 / 20",
+        "Strength across the direction of manufacture."
+      ],
+      [
+        "Loss on Heating (105 °C, 5 h)",
+        "D226",
+        "%",
+        "Max 4.00",
+        "Change in mass after the specified heating exposure."
+      ],
+      [
+        "Net Mass of Saturated Felt",
+        "I / II",
+        "g/m²",
+        "Min 560 / 1270",
+        "Mass per unit area of asphalt-saturated felt."
+      ],
+      [
+        "Saturation",
+        "I / II",
+        "% by wt",
+        "Min 120 / 150",
+        "Asphalt saturation relative to the original felt mass."
+      ]
+    ],
+    "gallery": [
+      "https://img.tyuanwaterproof.com/products/asphalt-felt-main.webp",
+      "https://img.tyuanwaterproof.com/products/asphalt-felt-flexibility.webp",
+      "https://img.tyuanwaterproof.com/products/asphalt-felt-underlayment.webp",
+      "https://img.tyuanwaterproof.com/products/asphalt-felt-material.webp",
+      "https://img.tyuanwaterproof.com/products/asphalt-felt-supply-oem.webp"
+    ],
+    "rels": [
+      {
+        "name": "3-Tab Asphalt Shingles",
+        "image": "https://img.tyuanwaterproof.com/products/asphalt-shingles-3-tab.webp",
+        "href": "/products/3-tab-asphalt-shingles-wholesale/",
+        "text": "Review the finish above a compatible felt underlayment."
+      },
+      {
+        "name": "SBS Waterproofing Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/sbs-torch-membrane-main.webp",
+        "href": "/products/sbs-bitumen-waterproofing-membrane-manufacturer/",
+        "text": "For a reinforced waterproofing sheet in a specified assembly."
+      },
+      {
+        "name": "Self-Adhesive Bituminous Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp",
+        "href": "/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/",
+        "text": "For a factory-coated adhesive face and removable liner."
+      },
+      {
+        "name": "APP Modified Bitumen Membrane",
+        "image": "https://img.tyuanwaterproof.com/products/app-membrane-branded-roll.webp",
+        "href": "/products/app-modified-bitumen-waterproofing-membrane-manufacturer/",
+        "text": "Compare a plastomeric roofing membrane for a different roof system."
+      }
+    ],
+    "pdf": "https://img.tyuanwaterproof.com/docs/asphalt-felt-tds.pdf"
+  }
+}

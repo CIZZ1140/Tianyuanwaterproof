@@ -1,5 +1,7 @@
 ---
 import { getCollection } from "astro:content";
+import RollDetail from "../../components/bitumen/Detail.astro";
+import rolls from "../../components/bitumen/products.json";
 import PolyurethaneDetail from "../../components/polyurethane/Detail.astro";
 import polyurethaneFaq from "../../components/polyurethane/questions.json";
 import Layout from "../../layouts/Layout.astro";
@@ -179,7 +181,8 @@ const configurations = Array.isArray(data.configurations) ? data.configurations 
 const supplyInfo = normalizeCards(data.supply_info ?? []);
 const projectReferences = Array.isArray(data.project_references) ? data.project_references : [];
 const isSingleCoating = entry.slug === "polyurethane-waterproof-coating-factory";
-const faqs = isSingleCoating ? polyurethaneFaq : (data.faqs || []).filter((f: any) => f.question && f.answer);
+const roll = rolls[entry.slug as keyof typeof rolls];
+const faqs = roll ? roll.qa : isSingleCoating ? polyurethaneFaq : (data.faqs || []).filter((f: any) => f.question && f.answer);
 
 const allProducts = await getCollection("products");
 const autoRelated = [
@@ -291,7 +294,7 @@ const breadcrumbLd = {
     })} />
   )}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)} />
-  {isSingleCoating ? <PolyurethaneDetail rows={data.technical_data ?? []}/> : (
+  {roll ? <RollDetail product={roll}/> : isSingleCoating ? <PolyurethaneDetail rows={data.technical_data ?? []}/> : (
   <div class="bg-slate-50 text-slate-950 pb-12">
     
     <!-- 1. Breadcrumb -->

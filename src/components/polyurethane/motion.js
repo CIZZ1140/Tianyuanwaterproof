@@ -18,7 +18,7 @@ const icons = {
   ChevronRight:
     '<svg viewBox="0 0 24 24">\n\t<path d="m9 18 6-6-6-6" />\n</svg>',
 };
-export function mount(window, l, steps, title) {
+export function mount(window, l, steps, title, options = {}) {
   const document = window.document,
     $ = (s) => document.querySelector(s),
     canvas = $("#scene"),
@@ -67,7 +67,13 @@ export function mount(window, l, steps, title) {
       const b = document.createElement("span");
       b.innerHTML =
         '<i style="background:' +
-        ["#aeaead", "#cd8936", "#159893", "#0874bf", "#d4c4a3"][i] +
+        (options.palette ?? [
+          "#aeaead",
+          "#cd8936",
+          "#159893",
+          "#0874bf",
+          "#d4c4a3",
+        ])[i] +
         '"></i>';
       b.append(name);
       $(".legend").append(b);
@@ -94,7 +100,10 @@ export function mount(window, l, steps, title) {
       document
         .querySelectorAll(".legend span")
         .forEach((b, k) =>
-          b.classList.toggle("sel", k === [0, 1, 2, 3, 3, 4][i]),
+          b.classList.toggle(
+            "sel",
+            k === (options.active ?? [0, 1, 2, 3, 3, 4])[i],
+          ),
         );
     }
     seek.value = t * 10;
@@ -189,7 +198,7 @@ export function mount(window, l, steps, title) {
     update();
   };
   canvas.onpointerup = canvas.onpointercancel = () => (drag = null);
-  draw = create(canvas);
+  draw = (options.create ?? create)(canvas);
   refresh();
   new ResizeObserver(update).observe(stage);
   new ResizeObserver(() =>

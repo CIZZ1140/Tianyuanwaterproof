@@ -1,0 +1,616 @@
+#coating-detail[data-roll] #caption {
+  text-align: center;
+  margin: 9px 0 0;
+  font-size: 13px;
+  color: #546778;
+}
+#coating-detail[data-roll] .gallery .stage {
+  background: white;
+  border: 1px solid #dce5ed;
+}
+#coating-detail[data-roll] .gallery .stage img#mainpic {
+  object-fit: contain;
+  mix-blend-mode: normal;
+  padding: 6px;
+  width: 100%;
+  height: 100%;
+}
+#coating-detail[data-roll] .thumbs button img {
+  object-fit: contain;
+  background: white;
+}
+#coating-detail[data-roll] .gallery,
+#coating-detail[data-roll] .config > *,
+#coating-detail[data-roll] .two > *,
+#coating-detail[data-roll] .tech > *,
+#coating-detail[data-roll] .three > *,
+#coating-detail[data-roll] .four > * {
+  min-width: 0;
+}
+#coating-detail[data-roll] .jump .wrap,
+#coating-detail[data-roll] .jump.pinned .wrap {
+  gap: clamp(14px, 1.55vw, 28px);
+  overflow-x: auto;
+}
+#coating-detail[data-roll] .jump a {
+  font-size: 14px;
+}
+#coating-detail[data-roll] .config {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 5%;
+  align-items: stretch;
+}
+#coating-detail[data-roll] .config > div {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 30px;
+}
+#coating-detail[data-roll] .config p {
+  margin: 0 0 13px;
+}
+#coating-detail[data-roll] .choice {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  padding: 17px 0;
+  border-bottom: 1px solid #dee6ed;
+  font-size: 15px;
+}
+#coating-detail[data-roll] .choice > div {
+  display: flex;
+  gap: 8px;
+}
+#coating-detail[data-roll] .choice button {
+  padding: 10px 5px;
+  border-radius: 8px;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #bbcad8;
+  min-width: 0;
+}
+#coating-detail[data-roll] .choice button:hover:not(:disabled),
+#coating-detail[data-roll] .choice button[aria-pressed="true"] {
+  background: #123d60;
+  border-color: #123d60;
+  color: white;
+}
+#coating-detail[data-roll] .choice button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  background: #f5f7f9;
+}
+#coating-detail[data-roll] #resetSpec {
+  margin-top: 18px;
+  font-size: 14px;
+}
+#coating-detail[data-roll] #resetSpec svg,
+#coating-detail[data-roll] .matrix svg,
+#coating-detail[data-roll] .resources svg,
+#coating-detail[data-roll] .reads svg,
+#coating-detail[data-roll] #selection + section .link svg {
+  width: 16px;
+  vertical-align: middle;
+}
+#coating-detail[data-roll] #selection .summary {
+  font-size: 26px;
+  margin: 13px 0;
+}
+#coating-detail[data-roll] #selection .dark {
+  background: linear-gradient(130deg, #0e2945, #1a496f);
+  padding: 32px;
+}
+#coating-detail[data-roll] #selection .dark p {
+  color: #dfebf6;
+}
+#coating-detail[data-roll] #selection #warn {
+  color: #ffcb9f;
+  font-size: 14px;
+}
+#coating-detail[data-roll] .load {
+  margin: 18px 0;
+  padding: 17px 0;
+  border-block: 1px solid #ffffff40;
+}
+#coating-detail[data-roll] .load small,
+#coating-detail[data-roll] .load strong {
+  display: block;
+  color: #fff;
+}
+#coating-detail[data-roll] .load strong {
+  font-size: 21px;
+  margin-top: 4px;
+}
+#coating-detail[data-roll] .matrix {
+  margin-top: 26px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 10px 22px;
+  border-radius: 12px;
+}
+#coating-detail[data-roll] .matrix summary {
+  font-size: 18px;
+  padding: 11px 0;
+}
+#coating-detail[data-roll] .matrix table {
+  margin: 5px 0 14px;
+}
+#coating-detail[data-roll] .matrix .tablebox {
+  overflow: auto;
+}
+#coating-detail[data-roll] .matrix .tablebox table {
+  min-width: 750px;
+}
+#coating-detail[data-roll] .matrix td:first-child {
+  width: 170px;
+}
+#coating-detail[data-roll] #specs .note {
+  margin-bottom: 26px;
+}
+#coating-detail[data-roll] #limits {
+  min-width: 580px;
+}
+#coating-detail[data-roll] #limits th:nth-child(1) {
+  width: 32%;
+}
+#coating-detail[data-roll] #limits td,
+#coating-detail[data-roll] #limits th {
+  padding: 13px;
+}
+#coating-detail[data-roll] #limits .metric {
+  white-space: normal;
+}
+#coating-detail[data-roll] #limits tbody tr.match td,
+#coating-detail[data-roll] #loading .match td,
+#coating-detail[data-roll] .matrix tr.match td {
+  background: #fff0dc;
+  color: #853707;
+}
+#coating-detail[data-roll] #limits tbody tr.match td:first-child,
+#coating-detail[data-roll] #loading .match td:first-child {
+  box-shadow: inset 4px 0 #c05a16;
+}
+#coating-detail[data-roll] #scope {
+  margin: 14px 0;
+}
+#coating-detail[data-roll] #example {
+  font-size: 18px;
+  line-height: 1.54;
+  border-left: 3px solid #f3914e;
+  padding-left: 18px;
+  color: white;
+  margin: 19px 0;
+}
+#coating-detail[data-roll] #oem .packshot {
+  border-radius: 8px;
+  object-fit: cover;
+}
+#coating-detail[data-roll] .casepic {
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  border-radius: 14px;
+}
+#coating-detail[data-roll] #project .two {
+  align-items: center;
+}
+#coating-detail[data-roll] #project h2,
+#coating-detail[data-roll] #project p {
+  margin: 12px 0;
+}
+#coating-detail[data-roll] #case {
+  margin-top: 10px;
+}
+#coating-detail[data-roll] .resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  margin-top: 24px;
+}
+#coating-detail[data-roll] .resources a,
+#coating-detail[data-roll] .reads b {
+  color: #a84a0d;
+  font-weight: 650;
+  font-size: 15px;
+}
+#coating-detail[data-roll] .reads a {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+#coating-detail[data-roll] .reads a:hover {
+  border-color: #bd5b0f;
+  box-shadow: 0 8px 20px #162b4410;
+}
+#coating-detail[data-roll] .reads span {
+  color: #a8470c;
+  letter-spacing: 1px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+#coating-detail[data-roll] .reads h3 {
+  margin: 20px 0 5px;
+}
+#coating-detail[data-roll] .reads p {
+  margin-bottom: 20px;
+}
+#coating-detail[data-roll] .reads b {
+  margin-top: auto;
+}
+#coating-detail[data-roll] .introquote .summary {
+  display: block;
+  color: #ffd09f;
+  font-weight: 600;
+}
+#coating-detail[data-roll] .rel img {
+  object-fit: contain;
+  background: #fff;
+}
+@media (max-width: 1100px) {
+  #coating-detail[data-roll] .config {
+    gap: 20px;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  #coating-detail[data-roll] .choice {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  #coating-detail[data-roll] .jump .wrap {
+    gap: 18px;
+  }
+  #coating-detail[data-roll] .jump a:last-child {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  #coating-detail[data-roll] .config {
+    grid-template-columns: 1fr;
+  }
+  #coating-detail[data-roll] .choice {
+    padding: 10px 0;
+  }
+  #coating-detail[data-roll] .config > div,
+  #coating-detail[data-roll] #selection .dark {
+    padding: 20px;
+  }
+  #coating-detail[data-roll] .choice button {
+    font-size: 13px;
+  }
+  #coating-detail[data-roll] .matrix {
+    padding: 6px 13px;
+  }
+  #coating-detail[data-roll] .matrix summary {
+    font-size: 16px;
+  }
+  #coating-detail[data-roll] .matrix .tablebox td:first-child,
+  #coating-detail[data-roll] .matrix .tablebox th:first-child {
+    position: sticky;
+    left: 0;
+    max-width: 120px;
+    background: white;
+  }
+  #coating-detail[data-roll] .matrix .tablebox th:first-child {
+    background: #112f4b;
+  }
+  #coating-detail[data-roll] .matrix td:first-child {
+    width: 35%;
+  }
+  #coating-detail[data-roll] #limits td:first-child,
+  #coating-detail[data-roll] #limits th:first-child {
+    width: 136px;
+    max-width: 136px;
+  }
+  #coating-detail[data-roll] #project .two {
+    gap: 22px;
+  }
+  #coating-detail[data-roll] .reads a {
+    padding: 20px;
+  }
+  #coating-detail[data-roll] #limits td,
+  #coating-detail[data-roll] #limits th {
+    padding: 11px 9px;
+  }
+  #coating-detail[data-roll] .jump .wrap {
+    gap: 22px;
+  }
+  #coating-detail[data-roll] #loading td {
+    font-size: 13px;
+  }
+  #coating-detail[data-roll] .scene img {
+    aspect-ratio: 1.85;
+  }
+  #coating-detail[data-roll] .resources {
+    display: grid;
+  }
+  #coating-detail[data-roll] .resources a {
+    font-size: 14px;
+  }
+  #coating-detail[data-roll] .gallery .stage img#mainpic {
+    padding: 1px;
+  }
+  #coating-detail[data-roll] .hero {
+    gap: 16px;
+  }
+  #coating-detail[data-roll] #caption {
+    font-size: 12px;
+  }
+}
+
+#coating-detail[data-roll] #limits .compact {
+  display: none;
+}
+#coating-detail[data-roll] #limits .metric {
+  text-align: left;
+}
+#coating-detail[data-roll] #selection .choice button:focus-visible {
+  outline: 3px solid #ed9749;
+  outline-offset: 2px;
+}
+#coating-detail[data-roll] #selection .matrix .link {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  text-align: left;
+}
+#coating-detail[data-roll] #selection .matrix .link svg {
+  flex-shrink: 0;
+}
+@media (max-width: 650px) {
+  #coating-detail[data-roll] #limits {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+  #coating-detail[data-roll] #limits .compact {
+    display: block;
+    font-weight: 500;
+    color: #566c7c;
+    font-size: 12px;
+    margin-top: 3px;
+  }
+  #coating-detail[data-roll] #limits tr > :nth-child(2),
+  #coating-detail[data-roll] #limits tr > :nth-child(3) {
+    display: none;
+  }
+  #coating-detail[data-roll] #limits th:first-child,
+  #coating-detail[data-roll] #limits td:first-child {
+    width: 57%;
+    max-width: none;
+  }
+  #coating-detail[data-roll] #limits .metric,
+  #coating-detail[data-roll] #limits td,
+  #coating-detail[data-roll] #limits th {
+    font-size: 13px;
+  }
+  #coating-detail[data-roll] #limits .metric svg {
+    flex-shrink: 0;
+  }
+  #coating-detail[data-roll] #limits td:last-child {
+    font-weight: 650;
+  }
+  #coating-detail[data-roll] #limits {
+    line-height: 1.35;
+  }
+  #coating-detail[data-roll] #specs .tablebox {
+    max-height: 68vh;
+  }
+  #coating-detail[data-roll] #selection .matrix .tablebox table {
+    min-width: 640px;
+  }
+  #coating-detail[data-roll] #selection .matrix .tablebox td:first-child,
+  #coating-detail[data-roll] #selection .matrix .tablebox th:first-child {
+    width: 111px;
+  }
+  #coating-detail[data-roll] #selection .matrix .tablebox td {
+    font-size: 13px;
+  }
+}
+
+#coating-detail[data-roll] .underGallery {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+#coating-detail[data-roll] .underGallery #caption {
+  margin: 0;
+  text-align: left;
+}
+#coating-detail[data-roll] .underGallery a {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: #174469;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #edf4fa;
+  font-weight: 650;
+  white-space: nowrap;
+}
+#coating-detail[data-roll] .underGallery a:hover {
+  background: #daebf8;
+}
+#coating-detail[data-roll] .underGallery a svg {
+  width: 16px;
+}
+@media (max-width: 560px) {
+  #coating-detail[data-roll] .underGallery a {
+    font-size: 12px;
+  }
+  #coating-detail[data-roll] .underGallery #caption {
+    font-size: 11px;
+  }
+}
+
+#coating-detail[data-roll] .choice > div {
+  flex-wrap: wrap;
+}
+#coating-detail[data-roll] .choice button {
+  min-width: 67px;
+  line-height: 1.35;
+}
+#coating-detail[data-roll] .config > div {
+  padding: 26px;
+}
+#coating-detail[data-roll] .gallery .stage img#mainpic {
+  background: white;
+}
+#coating-detail[data-roll] .underGallery a {
+  font-variant-numeric: tabular-nums;
+}
+#coating-detail[data-roll] .scene img {
+  object-position: center;
+}
+#coating-detail[data-roll] .pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+}
+#coating-detail[data-roll] .pdf svg {
+  width: 18px;
+}
+#coating-detail[data-roll] #loading td {
+  overflow-wrap: anywhere;
+}
+#coating-detail[data-roll] .rel p {
+  margin-top: 12px;
+}
+#coating-detail[data-roll] .jump .wrap {
+  gap: 24px;
+}
+#coating-detail[data-roll] #limits td {
+  overflow-wrap: anywhere;
+}
+#coating-detail[data-roll] #limits td:last-child {
+  width: 30%;
+}
+#coating-detail[data-roll] .tablebox .metric {
+  white-space: normal;
+}
+#coating-detail[data-roll] .choice b {
+  padding-right: 8px;
+}
+#coating-detail[data-roll] .thumbs {
+  display: grid;
+}
+#coating-detail[data-roll] .three.scene img {
+  background: #f3f7fa;
+}
+@media (max-width: 600px) {
+  #coating-detail[data-roll] .choice button {
+    min-width: 62px;
+  }
+  #coating-detail[data-roll] .choice > div {
+    gap: 6px;
+  }
+  #coating-detail[data-roll]
+    .choice[data-key="mm"]
+    button:nth-last-child(n + 4) {
+    flex-basis: 28%;
+  }
+  #coating-detail[data-roll] .config > div {
+    padding: 17px;
+  }
+  #coating-detail[data-roll] #selection .dark {
+    padding: 22px;
+  }
+  #coating-detail[data-roll] .tags {
+    row-gap: 6px;
+  }
+  #coating-detail[data-roll] .thumbs {
+    gap: 7px;
+  }
+  #coating-detail[data-roll] #limits td:last-child {
+    width: 43%;
+  }
+  #coating-detail[data-roll] .underGallery a {
+    flex-shrink: 0;
+  }
+  #coating-detail[data-roll] .gallery .stage img#mainpic {
+    padding: 0;
+  }
+  #coating-detail[data-roll] .hero h1 {
+    overflow-wrap: anywhere;
+  }
+}
+
+#coating-detail[data-roll] .gallery .thumbs {
+  gap: 12px;
+}
+#coating-detail[data-roll] .thumbs button {
+  width: 100%;
+  min-width: 0;
+}
+#coating-detail[data-roll] #estimate p {
+  margin: 5px 0 14px;
+}
+#coating-detail[data-roll] .calc {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+#coating-detail[data-roll] .calc label {
+  display: grid;
+  align-content: end;
+  gap: 7px;
+  min-width: 0;
+  color: #163551;
+  font-weight: 600;
+  font-size: 14px;
+}
+#coating-detail[data-roll] .calc input {
+  width: 100%;
+  background: #f5f8fa;
+  border: 1px solid #bacdda;
+  border-radius: 7px;
+  font-size: 16px;
+  min-width: 0;
+  padding: 12px;
+  font-weight: 400;
+}
+#coating-detail[data-roll] .calcResult {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 10px;
+  padding: 15px;
+  background: #eff5f9;
+  font-weight: 650;
+  border-radius: 8px;
+}
+#coating-detail[data-roll] .calcResult svg {
+  width: 16px;
+  vertical-align: middle;
+}
+@media (max-width: 700px) {
+  #coating-detail[data-roll] .calc {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #coating-detail[data-roll] .gallery .thumbs {
+    gap: 8px;
+  }
+}
+
+#coating-detail .legacy {
+  display: block;
+  scroll-margin-top: calc(var(--offset, 76px) + 100px);
+}
+#coating-detail[data-roll] :is(h1, h2, h3, td, th, button, .summary) {
+  overflow-wrap: anywhere;
+}
+
+#coating-detail[data-roll] #limits td:last-child > span {
+  unicode-bidi: isolate;
+}

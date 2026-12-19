@@ -1,0 +1,337 @@
+---
+import { ChevronRight, ZoomIn, Layers, ArrowRight, MessageCircle, PackageOpen, FileText, Factory, Tags, Package, ArrowUpRight, CircleHelp, ClipboardCheck, ArrowDown, Play, Mail, ClipboardList, ArrowUp, Box, Ruler, Flame, RotateCcw, MapPin, Thermometer, Snowflake, Hand, Copy, Calculator } from "lucide-astro";
+import FormAjax from '../FormAjax.astro';
+import Turnstile from '../Turnstile.astro';
+import {site} from '../../data/site';
+const {product:d}=Astro.props
+const {images,rows,groups,qa,steps,posts}=d
+const felt=d.id==='Felt'
+const icons={Ruler,Layers,Flame,Thermometer,Snowflake,Hand,Copy,Calculator}
+const [TagA,TagB]=d.icons.map(k=>icons[k])
+const pic=f=>typeof f==='number'?[...d.gallery,...d.rels.map(x=>x.image)][f]:'/assets/images/optimized/'+f+'.webp'
+const links=[['applications','Applications'],['selection','Select a roll'],['specs','Specifications'],['oem','Packing & OEM'],['guide','Installation'],['project','Project'],['faq','FAQ'],['related','Related'],['articles','Guides']].filter(([id])=>(id!=='articles'||posts.length)&&(id!=='project'||d.project))
+const chatUrl='https://wa.me/'+site.whatsapp.replace(/\D/g,'')
+const mailUrl='mailto:'+site.email
+---
+<div id="coating-detail" data-roll={d.id}>
+<div class="wrap">
+<div class="crumb"><a href="/">Home</a><ChevronRight aria-hidden="true" /><a href="/products/">Products</a><ChevronRight aria-hidden="true" /><a href="/categories/bitumen-membranes/">Bitumen Membranes</a><ChevronRight aria-hidden="true" />{d.name}</div>
+<div class="hero">
+<div class="gallery">
+<div class="stage">
+<img id="mainpic" class="pack" src={pic(0)} alt={images[0]}><small id="count">01 / 0{images.length}</small>
+<button id="zoom" aria-label="Enlarge image"><ZoomIn aria-hidden="true" /></button></div>
+<div class="thumbs" style={{gridTemplateColumns:"repeat("+images.length+",1fr)"}}>{images.map((v,i)=>
+<button title={v} aria-pressed={!i}>
+<img alt={v} src={pic(i)} /></button>)}</div>
+<div class="underGallery">
+<p id="caption">{images[0]}</p><a href="#guide"><Box aria-hidden="true" /> 3D layout</a></div></div>
+<div>
+<div class="eyebrow">{d.category}</div>
+<h1>{d.heading}</h1>
+<p class="intro">{d.intro}</p>
+<div class="tags"><a href="#selection"><Layers aria-hidden="true" /> <b id="sizeTag">{d.tags[0]}</b></a><span><TagA aria-hidden="true" /> {d.tags[1]}</span><span><TagB aria-hidden="true" /> {d.tags[2]}</span></div>
+<div id="mainActions" class="actions">
+<button class="btn" data-ask="Quote">Get a Factory Quote <ArrowRight aria-hidden="true" /></button><a class="btn wa" data-chat href={chatUrl} target="_blank" rel="noopener"><MessageCircle aria-hidden="true" /> Chat on WhatsApp</a></div>
+<div class="assist">
+<button class="textbtn" data-ask="Sample"><PackageOpen aria-hidden="true" /> Request a Sample</button>
+<button class="textbtn" data-ask="Technical data"><FileText aria-hidden="true" /> Request Technical Data</button></div>
+<p class="hint">Share your application, roll quantity and destination port. Unsure of the specification? Send the drawing requirements.</p></div></div>
+<div class="trust"><b><Factory aria-hidden="true" /> Factory Direct</b><b><Tags aria-hidden="true" /> OEM & Private Label</b><b><Package aria-hidden="true" /> Export Packing</b><b><ClipboardCheck aria-hidden="true" /> QC & Inspection</b></div></div>
+<nav class="jump">
+<div class="wrap">{links.map(([id,t])=><a href={"#"+id}>{t}</a>)}<a href="#inquiry" data-ask="Quote">Get a Quote <ArrowRight aria-hidden="true" /></a></div></nav>
+<section id="applications">
+<div class="wrap">
+<div class="eyebrow">Applications</div>
+<h2>{d.short} · <span>Applications</span></h2>
+<div class="three scene">{d.apps.map(([t,p,f,url])=>
+<article>
+<img loading="lazy" alt={t} src={pic(f)} />
+<h3>{t}</h3>
+<p>{p}</p><a href={url}>Explore solution <ArrowUpRight aria-hidden="true" /></a></article>)}</div>
+<div class="three benefits">{d.benefits.map(([icon,t,p])=>{const Icon=icons[icon];return <article><Icon aria-hidden="true"/>
+<h3>{t}</h3>
+<p>{p}</p></article>})}</div></div></section>
+<section class="tint" id="selection"><span class="legacy" id="sbs-options"></span>
+<div class="wrap">
+<div class="eyebrow">Roll selector</div>
+<h2>Select Your Roll</h2>
+<div class="config">
+<div>
+<p>Start with any known detail. Select it again to clear it. Leave anything undecided for the factory to review.</p>
+{d.fields.map(([key,title,options])=>
+<div class="choice" data-key={key}><b>{title}</b>
+<div>{options.map(o=>
+<button data-value={o} aria-pressed="false">{o}</button>)}</div></div>)}
+<button id="resetSpec" class="link"><RotateCcw aria-hidden="true" /> Reset selection</button></div>
+<aside class="dark">
+<div class="eyebrow">Your specification</div>
+<h3 class="summary" aria-live="polite"></h3>
+<p id="use"></p>
+<p id="warn"></p>
+<div class="load"><small>{d.value}</small><strong class="tonnage"></strong></div>
+<button class="btn" data-ask="Quote">Request a Quote <ArrowRight aria-hidden="true" /></button><a class="custom" data-chat href={chatUrl} target="_blank" rel="noopener"><MessageCircle aria-hidden="true" /> Ask on WhatsApp</a></aside></div>
+{d.matrix.length>0 && <details open class="matrix"><summary>Compare roll options</summary>
+<div class="tablebox">
+<table><thead><tr>{d.cols.map(x=><th>{x}</th>)}</tr></thead><tbody>{d.matrix.map(([k,val,more,note,choice])=><tr><td>
+<button class="link" data-pick={JSON.stringify(choice)}>{k} <ArrowUpRight aria-hidden="true" /></button></td><td>{val}</td><td>{more}</td><td>{note}</td></tr>)}</tbody></table></div></details>}
+<p class="hint more">{d.note}</p></div></section>
+<section id="specs"><span class="legacy" id="technical-specifications"></span>
+<div class="wrap">
+<div class="eyebrow">Technical reference</div>
+<h2>Technical Specifications</h2>
+<p class="note"><b>{d.scope}.</b> {d.disclaimer}</p>
+<div class="tech">
+<div>
+<div class="tablebox" tabindex="0">
+<table id="limits"><thead><tr><th>Property</th><th>Scope</th><th>Unit</th><th>Reference</th></tr></thead><tbody>{rows.map(([name,scope,u,val],index)=><tr data-designation={felt && index===4 ? "true":undefined}><td>
+<button class="metric">{name} <CircleHelp aria-hidden="true" /></button><small class="compact">{scope}</small></td><td>{scope}</td><td>{u}</td><td><span data-grades={felt && val.startsWith("Min ") && val.includes("/") ? val.slice(4) : undefined}>{val}</span><small class="compact">{u}</small></td></tr>)}</tbody></table></div>
+<p class="hint more">Select a property for its definition. Highlighting identifies matching reference rows only. It does not certify your roll or replace a batch test.</p></div>
+<aside class="picker">
+<div class="eyebrow">Document request</div>
+<h3 class="summary"></h3>
+<p id="scope"></p><a href="#selection" class="link">Edit specification <ArrowUp aria-hidden="true" /></a>
+<button class="btn" data-ask="Technical data"><FileText aria-hidden="true" /> Request TDS</button>
+<button class="textbtn" data-ask="Test report"><ClipboardCheck aria-hidden="true" /> Request a Test Report</button>{d.pdf && <a class="link pdf" href={d.pdf} rel="noopener" target="_blank"><FileText aria-hidden="true" /> Open felt TDS · PDF</a>}</aside></div></div></section>
+<section id="oem" class="tint"><span class="legacy" id="packaging"></span><span class="legacy" id="sbs-ordering"></span>
+<div class="wrap">
+<div class="eyebrow">Factory supply</div>
+<h2>Packing, Loading & Private Labels</h2>
+<div class="two">
+<div>
+<div class="order">
+<img class="packshot" src={pic(d.packImg)} alt={d.name}>
+<h3>Export packing</h3>
+<p>{d.packing}</p></div>
+<table id="loading"><tbody>{d.packTable.map(([k,v])=><tr><td>{k}</td><td>{v}</td></tr>)}<tr class="match"><td>Your selection</td><td class="summary"></td></tr><tr><td>Freight check</td><td id="freight"></td></tr></tbody></table>
+<p class="hint more">{d.packNote}</p></div>
+<div class="dark">
+<div class="eyebrow">Example inquiry</div>
+<h3>What should I include in my request?</h3>
+<p>Share the layer, roll construction, quantity, packaging and destination port. Add a project standard when available.</p>
+<p style="white-space: pre-line" id="example"></p><small>Illustrative quantity only. Confirm the minimum order and final loading plan.</small>
+<button class="btn" id="fill">Use this example <ArrowDown aria-hidden="true" /></button>
+<button class="custom" data-ask="OEM">Discuss a private label order <ArrowRight aria-hidden="true" /></button></div></div>
+{d.id!=="SBS" && <details id="estimate" class="matrix"><summary>{felt?"Compare roofing felt cost per m²":"Estimate roll quantity"}</summary>
+<p>Use your own project and supplier figures. Enter the effective coverage of one roll after laps and cutting losses. No allowances are assumed.</p>
+<div class="calc">
+<label>Area to cover (m²)<input type="number" min="0" step="any" id="covered" placeholder="Project area"></label>
+<label>Net coverage per roll (m²)<input type="number" min="0" step="any" id="yieldArea" placeholder="From your layout"></label>
+<label>{felt?"Delivered price per roll (USD)":"Gross weight per roll (kg)"}<input type="number" min="0" step="any" id="unitAmount" placeholder="Optional"></label></div>
+<div class="calcResult"><output aria-live="polite" id="result">Enter area and net coverage for a single layer.</output>
+<button class="link" id="applyCount" hidden>Use quantity in quote <ArrowRight aria-hidden="true" /></button></div>
+<p class="hint">{felt?"For comparison only. Include the same freight and taxes in each price.":"Roll weight excludes any additional pallets or restraints. Confirm the loading plan with the exporter."} This estimate does not set the minimum order.</p></details>}<details class="matrix"><summary>Supply information & documents</summary>
+<table><tbody>{d.support.map(([t,p])=><tr><td>{t}</td><td>{p}</td></tr>)}</tbody></table></details></div></section>
+<section id="guide"><span class="legacy" id="installation-guide"></span><span class="legacy" id="technical-downloads"></span>
+<div class="wrap">
+<div class="eyebrow">Application guide</div>
+<h2>{d.guide}</h2>
+<div class="motion">
+<div class="poster">
+<img src={d.project?.image || pic(2)} alt={d.name}>
+<button class="btn" id="launch"><Play aria-hidden="true" /> View 3D application</button></div></div>
+<details class="staticsteps"><summary>Six stages in text</summary>
+<div class="three">{steps.map(([t,p],i)=>
+<article class="step">
+<div class="row">0{i+1} <Layers aria-hidden="true" /></div>
+<h3>{t}</h3>
+<p>{p}</p></article>)}</div></details>
+<div class="resources">{d.resources.map(([url,t])=><a href={url}>{t} <ArrowUpRight aria-hidden="true" /></a>)}</div></div></section>
+
+{d.project && <section class="tint" id="project">
+<div class="wrap two">
+<img class="casepic" loading="lazy" src={d.project.image} alt="Thailand flat roof waterproofing project">
+<div>
+<div class="eyebrow">Project reference · {d.project.year}</div>
+<h2>Flat Roof Waterproofing in Thailand</h2>
+<p>{d.project.application}</p>
+<div class="tags"><span><MapPin aria-hidden="true" /> Thailand</span><span><Ruler aria-hidden="true" /> 10,000 m²</span><span><Layers aria-hidden="true" /> 4 mm · PY · Mineral</span></div>
+<p>Compare this mineral-surfaced cap sheet with the exposure requirements on your drawings. The grade is not specified in this reference.</p>
+<button id="case" class="btn">Compare this roll <ArrowRight aria-hidden="true" /></button></div></div></section>}
+<section id="faq">
+<div class="wrap">
+<div class="eyebrow">Product support</div>
+<h2>Frequently Asked Questions</h2>{groups.map(([t,ids])=>
+<div class="faqgroup">
+<h3>{t}</h3>
+<div>{ids.map(i=>
+<details><summary>{qa[i].question}</summary>
+<p>{qa[i].answer}</p></details>)}</div></div>)}<div class="row support"><b>Still have questions?</b>
+<button class="textbtn" data-ask="Project advice">Contact Our Team <ArrowRight aria-hidden="true" /></button></div></div></section>
+<section id="related" class="tint">
+<div class="wrap">
+<div class="eyebrow">Explore alternatives</div>
+<h2>Related Roofing & Waterproofing Products</h2>
+<div class="four rel">{d.rels.map(x=><a href={x.href}>
+<img loading="lazy" src={x.image} alt="" />
+<h3>{x.name}</h3>
+<p>{x.text}</p><b>View product <ArrowUpRight aria-hidden="true" /></b></a>)}</div></div></section>
+{posts.length>0 && <section id="articles">
+<div class="wrap">
+<div class="eyebrow">Technical articles</div>
+<h2>Bitumen Buying Guides</h2>
+<div class="three reads">{posts.map(([path,k,t,p],i)=><a href={"/blog/"+path+"/"}><span>0{i+1} / {k}</span>
+<h3>{t}</h3>
+<p>{p}</p><b>Read guide <ArrowUpRight aria-hidden="true" /></b></a>)}</div></div></section>}
+<section id="inquiry">
+<div class="wrap two">
+<div class="introquote">
+<div class="eyebrow">Contact Tianyuan</div>
+<h2 id="asktitle">Request a Factory Quote</h2>
+<p>{d.name}</p>
+<span class="summary"></span><a class="custom" href="#selection">Edit specification <ArrowUp aria-hidden="true" /></a>
+<p id="prompt">
+</p>
+<a class="custom" data-email href={mailUrl}>
+<Mail aria-hidden="true" /> sales@tyuanwaterproof.com</a>
+<a class="custom" data-chat href={chatUrl} target="_blank" rel="noopener">
+<MessageCircle aria-hidden="true" /> +86 152 6364 0998</a>
+</div>
+<form id="request" action="https://formspree.io/f/mzdqdpwd" method="post" data-ajax>
+<label>Inquiry type<select id="kind" name="Inquiry Intent">
+<option value="Quote">Factory quote</option>
+<option value="Sample">Sample</option>
+<option value="Technical data">Technical data sheet</option>
+<option value="Test report">Test report</option>
+<option value="OEM">Private label / OEM</option>
+<option value="Project advice">Project advice</option>
+</select>
+</label>
+<label>Product grade<select id="grade" name="Grade">
+<option value="Help me choose">Help me choose</option>
+<option value="Type I">Type I</option>
+<option value="Type II">Type II</option>
+</select>
+</label>
+<label>Full name *<input name="Name" autocomplete="name" required pattern={".*\\S.*"}>
+</label>
+<label>Email *<input name="Email" type="email" autocomplete="email" required>
+</label>
+<label>Country or region *<input name="Country" autocomplete="country-name" required pattern={".*\\S.*"}>
+</label>
+<label>Company<input name="Company" autocomplete="organization">
+</label>
+<label>WhatsApp / Phone<input name="Phone" type="tel" autocomplete="tel">
+</label>
+<label class="extra">
+<span>
+</span>
+<input>
+</label>
+<label class="extra">
+<span>
+</span>
+<input>
+</label>
+<label class="extra">
+<span>
+</span>
+<input>
+</label>
+<label class="wide">Message *<textarea id="msg" minlength="1" name="Message" required>
+</textarea>
+</label>
+<p id="check" class="wide" role="status">
+</p>
+<input type="hidden" name="_gotcha" />
+<input type="hidden" name="Product Interest" value="Bitumen Membranes" />
+<input type="hidden" name="Specific Product" value={d.name} /><input type="hidden" name="Roll specification" id="rollSpec" />
+<div class="wide">
+<Turnstile />
+</div>
+<button class="btn wide" type="submit">Submit Inquiry <ArrowRight aria-hidden="true" />
+</button>
+</form>
+</div>
+</section>
+<div class="rail">
+<a data-email aria-label="Email us" href={mailUrl}>
+<Mail aria-hidden="true" />
+</a>
+<a data-chat aria-label="WhatsApp" href={chatUrl} target="_blank" rel="noopener">
+<MessageCircle aria-hidden="true" />
+</a>
+<button data-ask="Quote" aria-label="Get a quote">
+<ClipboardList aria-hidden="true" />
+</button>
+<button id="up" aria-label="Back to top">
+<ArrowUp aria-hidden="true" />
+</button>
+</div>
+<div id="dock" hidden>
+<button class="btn" data-ask="Quote">Get a Quote</button>
+<a data-chat class="btn wa" href={chatUrl} target="_blank" rel="noopener">
+<MessageCircle aria-hidden="true" /> WhatsApp</a>
+</div>
+<dialog id="modal" aria-labelledby="dialog-title">
+<h3 id="dialog-title">
+</h3>
+<img hidden alt="">
+<p>
+</p>
+<div id="choices">
+</div>
+<button id="close" class="btn">Close</button>
+</dialog>
+<div id="detail-labels" hidden>
+{rows.map((row,i)=><span data-key={"d"+i}>{row[4]}</span>)}
+<span data-key="keep">Your message was kept. Please check the details.</span>
+<span data-key="replace">Replace your message with this example?</span>
+<span data-key="apply">Use this example</span>
+<span data-key="qty">Estimated quantity</span>
+<span data-key="port">Destination port</span>
+<span data-key="use">Application</span>
+<span data-key="test">Testing requirements</span>
+<span data-key="standard">Required standard</span>
+<span data-key="pack">Packaging</span>
+<span data-key="area">Area (m²)</span>
+<span data-key="greet">Hello Tianyuan, please send information about</span>
+<span data-key="rotate">Drag to rotate. Select a step for details.</span>
+<span data-key="notice">Concept illustration only. Follow the approved design, technical data sheet and safety instructions.</span>
+<span data-key="reset">Reset view</span>
+<span data-key="full">Full screen</span>
+<span data-key="layers">Layers</span>
+<span data-key="prev">Previous step</span>
+<span data-key="next">Next step</span>
+<span data-key="replay">Replay</span>
+<span data-key="seek">Timeline</span>
+<span data-key="play">Play</span>
+<span data-key="pause">Pause</span>
+{d.legend.map((v,i)=><span data-key={["concrete","primer","detail","coat","finish"][i]}>{v}</span>)}
+<span data-key="speed">Playback speed</span>
+<span data-key="help">Help me choose a roll</span>
+<span data-key="compatible">Check the reinforcement first.</span>
+<span data-key="special">Confirm this combination before ordering.</span>
+<span data-key="verify">Confirm the full specification with the factory.</span>
+<span data-key="highlight">Highlighted rows match individual selections only.</span>
+<span data-key="quote">Please quote</span>
+<span data-key="delivery">Please confirm availability, packing, lead time and the matching data sheet.</span>
+<span data-key="rolls">Rolls</span>
+<span data-key="quantity">Replace the quantity?</span>
+<span data-key="positive">Enter positive values.</span>
+<span data-key="size">Coverage exceeds the standard roll area.</span>
+<span data-key="cost">USD / m²</span>
+<span data-key="checkLoad">Confirm roll weight, length and pallet count.</span>
+<span data-key="single">One face bonds to the substrate. Specify the top finish.</span>
+<span data-key="double">Specify the materials on both sides.</span>
+<span data-key="backing">Confirm the backing, primer and facing.</span>
+<span data-key="sides">Single or double</span>
+<span data-key="py">Polyester felt</span>
+<span data-key="g">Glass fibre felt</span>
+<span data-key="pyg">Composite reinforcement</span>
+<span data-key="mineral">Check exposure conditions for the cap sheet.</span>
+<span data-key="phase">Check the specified bonding method.</span>
+<span data-key="flex">Flexibility test only. Not a service temperature.</span>
+<span data-key="select">Select a thickness</span>
+<span data-key="felt">Check the grade and thickness together.</span>
+<span data-key="ply">The animation shows shingle underlayment only.</span>
+<span data-key="grade">Select a grade</span>
+<span data-key="heat">Heat resistance</span>
+<span data-key="choose">Select the details you know. We can check the rest.</span>
+
+<span data-key="fallback">3D unavailable. See the steps below.</span>
+</div>
+</div>
+<FormAjax />
+<style is:global>@import "../polyurethane/detail.css"; @import "./detail.css";</style>
+<script>import "../polyurethane/detail.js"</script>
