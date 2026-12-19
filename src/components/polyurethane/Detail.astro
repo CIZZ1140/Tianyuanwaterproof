@@ -1,0 +1,597 @@
+---
+import { ChevronRight, ZoomIn, PaintBucket, Layers, Droplets, ArrowRight, MessageCircle, PackageOpen, FileText, Factory, Tags, Package, FlaskConical, ArrowUpRight, SlidersHorizontal, CircleHelp, ClipboardCheck, ArrowDown, Play, ScanLine, PaintRoller, CornerDownRight, Paintbrush, ShieldCheck, Mail, ClipboardList, ArrowUp } from "lucide-astro";
+import questions from './questions.json';
+import FormAjax from '../FormAjax.astro';
+import Turnstile from '../Turnstile.astro';
+import {site} from '../../data/site';
+interface Props { rows: {label:string;unit?:string;requirement?:string;value?:string}[] }
+const {rows}=Astro.props
+const chatUrl='https://wa.me/'+site.whatsapp.replace(/\D/g,'')
+const mailUrl='mailto:'+site.email
+---
+<div id="coating-detail">
+<div class="wrap">
+<div class="crumb">
+<a href="/">Home</a>
+<ChevronRight aria-hidden="true" />
+<a href="/products/">Products</a>
+<ChevronRight aria-hidden="true" />
+<a href="/categories/waterproof-coatings/">Waterproof Coatings</a>
+<ChevronRight aria-hidden="true" />Single-Component Polyurethane</div>
+<div class="hero">
+<div class="gallery">
+<div class="stage">
+<img id="mainpic" fetchpriority="high" class="pack" src="https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp" alt="Tianyuan polyurethane waterproof coating pail">
+<small id="count" aria-live="polite">01 / 04</small>
+<button id="zoom" aria-label="Enlarge image">
+<ZoomIn aria-hidden="true" />
+</button>
+</div>
+<div class="thumbs">
+<button aria-pressed="true" title="Product packaging">
+<img loading="lazy" src="https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp" alt="Product packaging">
+</button>
+<button aria-pressed="false" title="Mixing illustration">
+<img loading="lazy" src="/images/coating-singlepu-gallery-stirring-v1.webp" alt="Mixing illustration">
+</button>
+<button aria-pressed="false" title="Detail work illustration">
+<img loading="lazy" src="/images/coating-singlepu-gallery-detail-v1.webp" alt="Detail work illustration">
+</button>
+<button aria-pressed="false" title="Balcony application illustration">
+<img loading="lazy" src="/images/coating-singlepu-gallery-balcony-v1.webp" alt="Balcony application illustration">
+</button>
+</div>
+</div>
+<div>
+<div class="eyebrow">Waterproof coatings</div>
+<h1>Single-Component Polyurethane Waterproof Coating Manufacturer</h1>
+<p class="intro">Tianyuan manufactures single-component polyurethane waterproof coatings in China for basements, wet areas, balconies and protected roofs. Available in Type I and Type II grades, our moisture-curing coatings can be supplied with OEM branding and custom packaging. Samples are available for evaluation.</p>
+<div class="tags">
+<span>
+<PaintBucket aria-hidden="true" /> One component</span>
+<a href="#specs">
+<Layers aria-hidden="true" /> <b class="gradeText">Type I & II</b>
+</a>
+<span>
+<Droplets aria-hidden="true" /> Moisture-curing</span>
+</div>
+<div id="mainActions" class="actions">
+<button class="btn" data-ask="Quote">Get a Factory Quote <ArrowRight aria-hidden="true" />
+</button>
+<a class="btn wa" id="chat" data-chat href={chatUrl} target="_blank" rel="noopener">
+<MessageCircle aria-hidden="true" /> Chat on WhatsApp</a>
+</div>
+<div class="assist">
+<button class="textbtn" data-ask="Sample">
+<PackageOpen aria-hidden="true" /> Request a Sample</button>
+<button class="textbtn" data-ask="Technical data">
+<FileText aria-hidden="true" /> Request Technical Data</button>
+</div>
+<p class="hint">Share your application, estimated quantity and destination country for a tailored quotation.</p>
+</div>
+</div>
+<div class="trust">
+<b>
+<Factory aria-hidden="true" /> Factory Direct</b>
+<b>
+<Tags aria-hidden="true" /> OEM & Private Label</b>
+<b>
+<Package aria-hidden="true" /> Custom Packaging</b>
+<b>
+<FlaskConical aria-hidden="true" /> Samples Available</b>
+</div>
+</div>
+<nav class="jump">
+<div class="wrap">
+<a href="#applications">Applications</a>
+<a href="#specs">Specifications</a>
+<a href="#oem">Packaging & OEM</a>
+<a href="#guide">Installation</a>
+<a href="#faq">FAQ</a>
+<a href="#related">Related products</a>
+<a href="#inquiry" data-ask="Quote">Get a Quote <ArrowRight aria-hidden="true" />
+</a>
+</div>
+</nav>
+<section id="applications">
+<div class="wrap">
+<div class="eyebrow">Applications</div>
+<h2>Polyurethane Waterproof Coating Applications</h2>
+<div class="four scene">
+<article>
+<img loading="lazy" src="/assets/images/optimized/basement-application.webp" alt="Basement Waterproofing application illustration">
+<h3>Basement Waterproofing</h3>
+<p>The liquid coating follows concrete corners and pipe penetrations. Confirm the water pressure, joint design and protection before backfilling.</p>
+<a target="_blank" rel="noopener" href="/applications/underground-waterproofing/">Explore solution <ArrowUpRight aria-hidden="true" />
+</a>
+</article>
+<article>
+<img loading="lazy" src="/assets/images/optimized/bathroom-application.webp" alt="Bathrooms & Kitchens application illustration">
+<h3>Bathrooms & Kitchens</h3>
+<p>Use beneath a compatible screed or tile system. Check the drain connection and reinforce wall-to-floor junctions as specified.</p>
+<a target="_blank" rel="noopener" href="/applications/bathroom-waterproofing/">Explore solution <ArrowUpRight aria-hidden="true" />
+</a>
+</article>
+<article>
+<img loading="lazy" src="/images/coating-singlepu-gallery-balcony-v1.webp" alt="Balcony Waterproofing application illustration">
+<h3>Balcony Waterproofing</h3>
+<p>A continuous film follows door thresholds and upstands. Confirm drainage, movement joints and the final floor finish.</p>
+<a target="_blank" rel="noopener" href="/applications/joint-detail-sealing/">Explore joint sealing <ArrowUpRight aria-hidden="true" />
+</a>
+</article>
+<article>
+<img loading="lazy" src="/assets/images/optimized/commercial-roof.webp" alt="Protected Roofs application illustration">
+<h3>Protected Roofs</h3>
+<p>Use beneath a protective finish. Confirm how the waterproofing connects to outlets and parapets before specifying the assembly.</p>
+<a target="_blank" rel="noopener" href="/applications/roof-waterproofing/">Explore solution <ArrowUpRight aria-hidden="true" />
+</a>
+</article>
+</div>
+<p class="hint more">Application illustrations show typical settings. Confirm the complete layer build-up for your project.</p>
+<p class="note">
+<b>Roof applications require a protective finish.</b> For direct exposure to sunlight, <button class="link" data-ask="Technical data">ask about a separate exposed-use system</button>.</p>
+<div id="benefits" class="three benefits">
+<article>
+<PaintBucket aria-hidden="true" />
+<h3>One component</h3>
+<p>No separate A/B proportioning on site. For jobs that specify a mixed system, compare our <a class="link" href="/products/two-component-polyurethane-waterproof-coating/">two-component polyurethane coating</a>.</p>
+</article>
+<article>
+<Layers aria-hidden="true" />
+<h3>Continuous film</h3>
+<p>Moisture in the air cures the liquid coating into a continuous layer around complex shapes. Check reinforcement requirements at joints.</p>
+</article>
+<article>
+<SlidersHorizontal aria-hidden="true" />
+<h3>Two grades</h3>
+<p>Compare elongation, tensile strength and tear resistance against the project specification before choosing a grade.</p>
+</article>
+</div>
+</div>
+</section>
+<section id="specs" class="tint">
+<div class="wrap">
+<div class="eyebrow">Grade comparison</div>
+<h2>Technical Specifications</h2>
+<div class="tech">
+<div>
+<div class="tablebox" tabindex="0" aria-label="Grade comparison">
+<table id="limits">
+<thead>
+<tr>
+<th>Property</th>
+<th>Unit</th>
+<th>Type I</th>
+<th>Type II</th>
+</tr>
+</thead>
+<tbody>{rows.map(row=>
+<tr>
+<td>
+<button class="metric">{row.label} <CircleHelp aria-hidden="true" />
+</button>
+</td>
+<td>{row.unit}</td>
+<td>{row.requirement}</td>
+<td>{row.value}</td>
+</tr>)}</tbody>
+</table>
+</div>
+<p class="hint more">Catalogue reference values only. These are not batch test results. Confirm the grade and test method before specifying. Select a property for its definition.</p>
+</div>
+<aside class="picker">
+<div class="eyebrow">Grade selector</div>
+<h3>Type I or Type II?</h3>
+<div class="switch">
+<button>Type I</button>
+<button>Type II</button>
+</div>
+<h3 id="gradeFocus">
+</h3>
+<p id="reason">
+</p>
+<button class="link" id="clearGrade">Help me choose</button>
+<button class="btn" data-ask="Technical data">
+<FileText aria-hidden="true" /> Request TDS</button>
+<button class="textbtn" data-ask="Test report">
+<ClipboardCheck aria-hidden="true" /> Request a Test Report</button>
+</aside>
+</div>
+</div>
+</section>
+<section id="oem">
+<div class="wrap">
+<div class="eyebrow">Factory supply</div>
+<h2>Packaging, OEM & Bulk Ordering</h2>
+<div class="two">
+<div>
+<div class="order">
+<img class="packshot" src="https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp" alt="Tianyuan branded pail">
+<h3>Packaging for your brand</h3>
+<p>Choose a standard pack or share your preferred pail size, label artwork and destination market. We will confirm available options before quoting.</p>
+</div>
+<table>
+<tr>
+<td>Grade</td>
+<td class="gradeText">
+</td>
+</tr>
+<tr>
+<td>Manufacturer</td>
+<td>Tianyuan, China</td>
+</tr>
+<tr>
+<td>Private label</td>
+<td>OEM branding and custom packaging</td>
+</tr>
+<tr>
+<td>Color & formulation</td>
+<td>Subject to technical review</td>
+</tr>
+<tr>
+<td>MOQ & lead time</td>
+<td>Confirmed with your quotation</td>
+</tr>
+<tr>
+<td>Samples</td>
+<td>Available on request</td>
+</tr>
+<tr>
+<td>Documents</td>
+<td>Confirmed by grade and market</td>
+</tr>
+</table>
+</div>
+<div class="dark">
+<div class="eyebrow">Example inquiry</div>
+<h3>What should I include in my request?</h3>
+<p>Tell us the application, quantity, packaging and delivery destination. Include a project standard if one applies.</p>
+<p id="example" style="font-size:19px;line-height:1.55;border-left:3px solid #f3914e;padding-left:18px;color:white;margin:24px 0">We are looking for single-component polyurethane waterproof coating for basement waterproofing. Our estimated requirement is 5000 kg. Please provide a quotation for private-label packaging and delivery to Manila, Philippines.</p>
+<small>Example only. The quantity shown is not a minimum order.</small>
+<button class="btn" id="fill">Use this example <ArrowDown aria-hidden="true" />
+</button>
+<button class="custom" data-ask="OEM">Discuss a private label order <ArrowRight aria-hidden="true" />
+</button>
+</div>
+</div>
+</div>
+</section>
+<section id="guide" class="tint">
+<div class="wrap">
+<div class="eyebrow">Application guide</div>
+<h2>How to Apply Polyurethane Waterproof Coating</h2>
+<div class="motion">
+<div class="poster">
+<img loading="lazy" src="/images/polyurethane-application.jpg" alt="Polyurethane film on a protected concrete assembly">
+<button class="btn" id="launch">
+<Play aria-hidden="true" /> View 3D application</button>
+</div>
+</div>
+<details class="staticsteps">
+<summary>Six application steps in text</summary>
+<div class="three">
+<article class="step">
+<div class="row">01<ScanLine aria-hidden="true" />
+</div>
+<h3>Check the substrate</h3>
+<p>Check surface soundness, cleanliness and moisture against the selected system requirements.</p>
+</article>
+<article class="step">
+<div class="row">02<PaintRoller aria-hidden="true" />
+</div>
+<h3>Confirm the primer</h3>
+<p>Use the specified primer where required. Confirm compatibility and the waiting period before coating.</p>
+</article>
+<article class="step">
+<div class="row">03<CornerDownRight aria-hidden="true" />
+</div>
+<h3>Treat critical details</h3>
+<p>Review drains, corners, penetrations and movement joints. Follow the approved reinforcement design.</p>
+</article>
+<article class="step">
+<div class="row">04<Paintbrush aria-hidden="true" />
+</div>
+<h3>Apply the coating</h3>
+<p>Follow the grade-specific coat sequence and film thickness. Confirm the application method with the supplier.</p>
+</article>
+<article class="step">
+<div class="row">05<ClipboardCheck aria-hidden="true" />
+</div>
+<h3>Cure and inspect</h3>
+<p>Protect the coating while it cures. Check film continuity and thickness before covering it.</p>
+</article>
+<article class="step">
+<div class="row">06<ShieldCheck aria-hidden="true" />
+</div>
+<h3>Install the finish</h3>
+<p>Install the compatible protective layer once the system is ready. Protect the film from subsequent site work.</p>
+</article>
+</div>
+</details>
+<p class="note">For consumption, primer, working conditions and recoat intervals, <button class="link" data-ask="Technical data">request the application and safety guidance for your grade</button>.</p>
+</div>
+</section>
+<section id="faq">
+<div class="wrap">
+<div class="eyebrow">Product support</div>
+<h2>Frequently Asked Questions</h2>
+<div id="faqNav">
+<a href="#performance">Product & Performance</a>
+<a href="#installation">Application & Installation</a>
+<a href="#orders">Ordering & OEM</a>
+</div>
+<div class="faqgroup" id="performance">
+<h3>Product & Performance</h3>
+<div>
+<details>
+<summary>{questions[0].question}</summary>
+<p>{questions[0].answer}</p>
+</details>
+<details>
+<summary>{questions[1].question}</summary>
+<p>{questions[1].answer}</p>
+</details>
+<details>
+<summary>{questions[2].question}</summary>
+<p>{questions[2].answer}</p>
+</details>
+<details>
+<summary>{questions[3].question}</summary>
+<p>{questions[3].answer}</p>
+</details>
+</div>
+</div>
+<div class="faqgroup" id="installation">
+<h3>Application & Installation</h3>
+<div>
+<details>
+<summary>{questions[4].question}</summary>
+<p>{questions[4].answer}</p>
+</details>
+<details>
+<summary>{questions[5].question}</summary>
+<p>{questions[5].answer}</p>
+</details>
+<details>
+<summary>{questions[6].question}</summary>
+<p>{questions[6].answer}</p>
+</details>
+<details>
+<summary>{questions[7].question}</summary>
+<p>{questions[7].answer}</p>
+</details>
+</div>
+</div>
+<div class="faqgroup" id="orders">
+<h3>Ordering & OEM</h3>
+<div>
+<details>
+<summary>{questions[8].question}</summary>
+<p>{questions[8].answer}</p>
+</details>
+<details>
+<summary>{questions[9].question}</summary>
+<p>{questions[9].answer}</p>
+</details>
+<details>
+<summary>{questions[10].question}</summary>
+<p>{questions[10].answer}</p>
+</details>
+<details>
+<summary>{questions[11].question}</summary>
+<p>{questions[11].answer}</p>
+</details>
+<details>
+<summary>{questions[12].question}</summary>
+<p>{questions[12].answer}</p>
+</details>
+<details>
+<summary>{questions[13].question}</summary>
+<p>{questions[13].answer}</p>
+</details>
+<details>
+<summary>{questions[14].question}</summary>
+<p>{questions[14].answer}</p>
+</details>
+<details>
+<summary>{questions[15].question}</summary>
+<p>{questions[15].answer}</p>
+</details>
+</div>
+</div>
+<div class="row support">
+<b>Still have questions?</b>
+<button class="textbtn" data-ask="Project advice">Contact Our Team <ArrowRight aria-hidden="true" />
+</button>
+</div>
+</div>
+</section>
+<section id="related" class="tint">
+<div class="wrap">
+<div class="eyebrow">Explore alternatives</div>
+<h2>Related Waterproofing Products</h2>
+<div class="four rel">
+<a href="/products/two-component-polyurethane-waterproof-coating/">
+<img loading="lazy" src="/images/two-component-pu-packaging-v1.webp" alt="">
+<h3>Two-Component Polyurethane Waterproof Coating</h3>
+<small>Two-Component A/B · Reaction-Curing</small>
+<p>Compare when on-site mixing of two components is specified.</p>
+<b>View product <ArrowUpRight aria-hidden="true" />
+</b>
+</a>
+<a href="/products/polymer-cement-js-waterproof-coating-factory/">
+<img loading="lazy" src="/assets/images/optimized/js-polymer-cement-coating-v2.webp" alt="">
+<h3>JS Polymer Cement Waterproof Coating</h3>
+<small>Two-Component JS Coating · Type I / II / III</small>
+<p>Explore a cement-based option for covered wet areas.</p>
+<b>View product <ArrowUpRight aria-hidden="true" />
+</b>
+</a>
+<a href="/products/spray-polyurea-waterproofing-coating/">
+<img loading="lazy" src="/assets/images/optimized/spray-polyurea-coating-v3.webp" alt="">
+<h3>Spray Polyurea Waterproof Coating</h3>
+<small>Pure & Hybrid Grades · Two-Component A+B</small>
+<p>Review spray-applied systems for specialist projects.</p>
+<b>View product <ArrowUpRight aria-hidden="true" />
+</b>
+</a>
+<a href="/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/">
+<img loading="lazy" src="https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp" alt="">
+<h3>Self-Adhesive Bituminous Membrane</h3>
+<small>Cold Applied · Peel & Stick</small>
+<p>Compare a sheet system for below-grade concrete.</p>
+<b>View product <ArrowUpRight aria-hidden="true" />
+</b>
+</a>
+</div>
+</div>
+</section>
+<section id="inquiry">
+<div class="wrap two">
+<div class="introquote">
+<div class="eyebrow">Contact Tianyuan</div>
+<h2 id="asktitle">Request a Factory Quote</h2>
+<p>Single-Component Polyurethane Waterproof Coating</p>
+<span class="gradeText">
+</span>
+<p id="prompt">
+</p>
+<a class="custom" data-email href={mailUrl}>
+<Mail aria-hidden="true" /> sales@tyuanwaterproof.com</a>
+<a class="custom" data-chat href={chatUrl} target="_blank" rel="noopener">
+<MessageCircle aria-hidden="true" /> +86 152 6364 0998</a>
+</div>
+<form id="request" action="https://formspree.io/f/mzdqdpwd" method="post" data-ajax>
+<label>Inquiry type<select id="kind" name="Inquiry Intent">
+<option value="Quote">Factory quote</option>
+<option value="Sample">Sample</option>
+<option value="Technical data">Technical data sheet</option>
+<option value="Test report">Test report</option>
+<option value="OEM">Private label / OEM</option>
+<option value="Project advice">Project advice</option>
+</select>
+</label>
+<label>Product grade<select id="grade" name="Grade">
+<option value="Help me choose">Help me choose</option>
+<option value="Type I">Type I</option>
+<option value="Type II">Type II</option>
+</select>
+</label>
+<label>Full name *<input name="Name" autocomplete="name" required pattern={".*\\S.*"}>
+</label>
+<label>Email *<input name="Email" type="email" autocomplete="email" required>
+</label>
+<label>Country or region *<input name="Country" autocomplete="country-name" required pattern={".*\\S.*"}>
+</label>
+<label>Company<input name="Company" autocomplete="organization">
+</label>
+<label>WhatsApp / Phone<input name="Phone" type="tel" autocomplete="tel">
+</label>
+<label class="extra">
+<span>
+</span>
+<input>
+</label>
+<label class="extra">
+<span>
+</span>
+<input>
+</label>
+<label class="extra">
+<span>
+</span>
+<input>
+</label>
+<label class="wide">Message *<textarea id="msg" minlength="1" name="Message" required>
+</textarea>
+</label>
+<p id="check" class="wide" role="status">
+</p>
+<input type="hidden" name="_gotcha" />
+<input type="hidden" name="Product Interest" value="Waterproof Coatings" />
+<input type="hidden" name="Specific Product" value="Single-Component Polyurethane Waterproof Coating" />
+<div class="wide">
+<Turnstile />
+</div>
+<button class="btn wide" type="submit">Submit Inquiry <ArrowRight aria-hidden="true" />
+</button>
+</form>
+</div>
+</section>
+<div class="rail">
+<a data-email aria-label="Email us" href={mailUrl}>
+<Mail aria-hidden="true" />
+</a>
+<a data-chat aria-label="WhatsApp" href={chatUrl} target="_blank" rel="noopener">
+<MessageCircle aria-hidden="true" />
+</a>
+<button data-ask="Quote" aria-label="Get a quote">
+<ClipboardList aria-hidden="true" />
+</button>
+<button id="up" aria-label="Back to top">
+<ArrowUp aria-hidden="true" />
+</button>
+</div>
+<div id="dock" hidden>
+<button class="btn" data-ask="Quote">Get a Quote</button>
+<a data-chat class="btn wa" href={chatUrl} target="_blank" rel="noopener">
+<MessageCircle aria-hidden="true" /> WhatsApp</a>
+</div>
+<dialog id="modal" aria-labelledby="dialog-title">
+<h3 id="dialog-title">
+</h3>
+<img hidden alt="">
+<p>
+</p>
+<div id="choices">
+</div>
+<button id="close" class="btn">Close</button>
+</dialog>
+<div id="detail-labels" hidden>
+<span data-key="d0">Resistance to pulling before failure.</span>
+<span data-key="d1">Stretch at break relative to initial length.</span>
+<span data-key="d2">Resistance to tear propagation.</span>
+<span data-key="d3">Check for cracking when bent at the stated temperature.</span>
+<span data-key="d4">Resistance to water penetration under the indicated test conditions.</span>
+<span data-key="d5">Nonvolatile fraction after drying.</span>
+<span data-key="d6">Surface tack disappears. Confirm the recoat interval separately.</span>
+<span data-key="d7">Drying time under test conditions. Confirm readiness for service.</span>
+<span data-key="compare">Compare grades</span>
+<span data-key="choose">Select a grade to highlight its values.</span>
+<span data-key="elong">Higher elongation</span>
+<span data-key="movement">Review movement and joint details.</span>
+<span data-key="strong">Higher tensile and tear strength</span>
+<span data-key="check">Check the required elongation too.</span>
+<span data-key="keep">Your message was kept. Please check the details.</span>
+<span data-key="replace">Replace your message with this example?</span>
+<span data-key="apply">Use this example</span>
+<span data-key="qty">Estimated quantity</span>
+<span data-key="port">Destination port</span>
+<span data-key="use">Application</span>
+<span data-key="test">Testing requirements</span>
+<span data-key="standard">Required standard</span>
+<span data-key="pack">Packaging</span>
+<span data-key="area">Area (m²)</span>
+<span data-key="greet">Hello Tianyuan, please send information about</span>
+<span data-key="rotate">Drag to rotate. Select a step for details.</span>
+<span data-key="notice">Concept illustration only. Follow the approved design, technical data sheet and safety instructions.</span>
+<span data-key="reset">Reset view</span>
+<span data-key="full">Full screen</span>
+<span data-key="layers">Layers</span>
+<span data-key="prev">Previous step</span>
+<span data-key="next">Next step</span>
+<span data-key="replay">Replay</span>
+<span data-key="seek">Timeline</span>
+<span data-key="play">Play</span>
+<span data-key="pause">Pause</span>
+<span data-key="concrete">Concrete</span>
+<span data-key="primer">Primer</span>
+<span data-key="detail">Reinforcement</span>
+<span data-key="coat">Polyurethane coating</span>
+<span data-key="finish">Protection</span>
+<span data-key="fallback">3D unavailable. See the steps below.</span>
+</div>
+</div>
+<FormAjax />
+<style is:global>@import "./detail.css";</style>
+<script>import "./detail.js"</script>

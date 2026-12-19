@@ -1,5 +1,7 @@
 ---
 import { getCollection } from "astro:content";
+import PolyurethaneDetail from "../../components/polyurethane/Detail.astro";
+import polyurethaneFaq from "../../components/polyurethane/questions.json";
 import Layout from "../../layouts/Layout.astro";
 import CTA from "../../components/CTA.astro";
 import CoatingProductDetails from "../../components/CoatingProductDetails.astro";
@@ -176,7 +178,8 @@ const downloads = (data.downloads || []).filter((d: any) => d.title);
 const configurations = Array.isArray(data.configurations) ? data.configurations : [];
 const supplyInfo = normalizeCards(data.supply_info ?? []);
 const projectReferences = Array.isArray(data.project_references) ? data.project_references : [];
-const faqs = (data.faqs || []).filter((f: any) => f.question && f.answer);
+const isSingleCoating = entry.slug === "polyurethane-waterproof-coating-factory";
+const faqs = isSingleCoating ? polyurethaneFaq : (data.faqs || []).filter((f: any) => f.question && f.answer);
 
 const allProducts = await getCollection("products");
 const autoRelated = [
@@ -288,6 +291,7 @@ const breadcrumbLd = {
     })} />
   )}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)} />
+  {isSingleCoating ? <PolyurethaneDetail rows={data.technical_data ?? []}/> : (
   <div class="bg-slate-50 text-slate-950 pb-12">
     
     <!-- 1. Breadcrumb -->
@@ -904,6 +908,7 @@ const breadcrumbLd = {
       }
     </style>
   </div>
+  )}
 </Layout>
 
 <style>

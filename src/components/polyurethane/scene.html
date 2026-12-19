@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: #eef3f7;
+        color: #112e49;
+        font:
+          15px/1.55 "Segoe UI",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button,
+      select {
+        border: 0;
+        background: transparent;
+        border-radius: 7px;
+      }
+      button:hover,
+      select:hover {
+        background: #e6eff6;
+      }
+      button:focus-visible {
+        outline: 3px solid #e77836;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 11px;
+        font-weight: 600;
+      }
+      svg {
+        width: 19px;
+        height: 19px;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+      header {
+        background: #0e2a47;
+        color: white;
+      }
+      header div,
+      main {
+        width: min(1210px, 94%);
+        margin: auto;
+      }
+      header div {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 20px;
+      }
+      header img {
+        width: 42px;
+        background: #fff;
+        border-radius: 50%;
+      }
+      header span {
+        margin-left: auto;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #c2d2df;
+      }
+      main {
+        padding: 36px 0;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(24px, 2.6vw, 37px);
+        letter-spacing: -0.03em;
+        line-height: 1.25;
+      }
+      h2 {
+        font-size: 26px;
+        margin: 9px 0;
+        line-height: 1.3;
+      }
+      small {
+        color: #a2480d;
+        letter-spacing: 1.8px;
+        font-size: 11px;
+        font-weight: bold;
+      }
+      .top,
+      .tools,
+      .bar,
+      .legend,
+      .under {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .top {
+        justify-content: space-between;
+        margin-bottom: 23px;
+      }
+      .top button {
+        background: white;
+        border: 1px solid #d2dfe8;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .box {
+        background: white;
+        border: 1px solid #d4e0e9;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px #12375c09;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 322px;
+      }
+      .stage {
+        position: relative;
+        height: clamp(410px, 36vw, 505px);
+        background: radial-gradient(
+          ellipse at 48% 36%,
+          #fff,
+          #edf4f9 79%,
+          #e5edf4
+        );
+        overflow: hidden;
+      }
+      #scene {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: pan-y;
+        cursor: grab;
+      }
+      #scene:active {
+        cursor: grabbing;
+      }
+      .tools {
+        position: absolute;
+        right: 14px;
+        top: 14px;
+        gap: 5px;
+      }
+      .tools button {
+        background: #ffffffeb;
+        border: 1px solid #d9e3ec;
+        font-size: 13px;
+        padding: 8px;
+      }
+      .tools button[aria-pressed="true"] {
+        background: #143c60;
+        color: white;
+      }
+      .hint {
+        position: absolute;
+        color: #466480;
+        bottom: 9px;
+        font-size: 12px;
+        width: 100%;
+        text-align: center;
+        pointer-events: none;
+      }
+      .mark {
+        position: absolute;
+        top: 24px;
+        left: 22px;
+        font-size: 11px;
+        letter-spacing: 1.4px;
+        font-weight: bold;
+        color: #526f87;
+      }
+      .legend {
+        justify-content: center;
+        gap: 18px;
+        padding: 12px;
+        font-size: 13px;
+        flex-wrap: wrap;
+        background: #f6f9fc;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #576c7d;
+      }
+      .legend i {
+        height: 11px;
+        width: 11px;
+        border-radius: 3px;
+      }
+      .legend .sel {
+        color: #0e2a47;
+        font-weight: bold;
+      }
+      aside {
+        padding: 24px 23px;
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid #dde6ed;
+      }
+      aside p {
+        color: #476074;
+        line-height: 1.68;
+        font-size: 15px;
+        min-height: 103px;
+      }
+      .steps {
+        display: grid;
+        gap: 4px;
+        margin-top: auto;
+        padding-top: 12px;
+      }
+      .steps button {
+        text-align: left;
+        justify-content: start;
+        line-height: 1.3;
+        font-size: 14px;
+        padding: 9px 10px;
+        gap: 12px;
+      }
+      .steps button b {
+        color: #708399;
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .steps button.active {
+        background: #e9f3fe;
+        color: #0b5188;
+        box-shadow: inset 3px 0 #166ca4;
+      }
+      .steps .active b {
+        color: #0b5188;
+      }
+      .steps button svg {
+        margin-left: auto;
+        width: 16px;
+      }
+      .bar {
+        border-top: 1px solid #dbe4ec;
+        padding: 17px 20px;
+      }
+      .bar button {
+        padding: 10px;
+      }
+      #play {
+        background: #bd5009;
+        color: white;
+        min-width: 107px;
+      }
+      #play:hover {
+        background: #9e4305;
+      }
+      .bar input {
+        flex: 1;
+        width: 100px;
+        min-width: 32px;
+        accent-color: #1067a1;
+      }
+      .bar output {
+        font-variant-numeric: tabular-nums;
+        color: #435e76;
+        font-size: 13px;
+      }
+      .bar select {
+        font-size: 14px;
+        padding: 6px;
+        border: 1px solid #dbe5ee;
+      }
+      .under {
+        align-items: flex-start;
+        font-size: 13px;
+        color: #546a7e;
+        margin: 19px 3px;
+      }
+      .under svg {
+        color: #b05117;
+      }
+      .embedded header,
+      .embedded .title {
+        display: none;
+      }
+      .embedded main {
+        width: 100%;
+        padding: 0;
+      }
+      .embedded body {
+        background: transparent;
+      }
+      .embedded .top {
+        justify-content: end;
+        margin-bottom: 8px;
+      }
+      .embedded .stage {
+        height: 420px;
+      }
+      #offline {
+        display: none;
+        position: absolute;
+        inset: 0;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 30px;
+      }
+      #offline img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .stage:fullscreen {
+        height: 100%;
+        width: 100%;
+      }
+      @media (max-width: 920px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          border-left: 0;
+          padding: 18px;
+        }
+        aside p {
+          min-height: 0;
+        }
+        .steps {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .stage,
+        .embedded .stage {
+          height: clamp(275px, 60vw, 400px);
+        }
+        .bar {
+          padding: 12px;
+          gap: 4px;
+        }
+        .bar button {
+          padding: 7px;
+        }
+        h2 {
+          font-size: 22px;
+        }
+        .mark {
+          display: none;
+        }
+        .legend {
+          gap: 12px;
+        }
+        .steps button svg {
+          display: none;
+        }
+        .steps button {
+          gap: 6px;
+        }
+        .embedded .under {
+          margin: 10px 0;
+        }
+      }
+      @media (max-width: 600px) {
+        header div {
+          height: 53px;
+          font-size: 16px;
+        }
+        header img {
+          width: 32px;
+        }
+        header span {
+          display: none;
+        }
+        main {
+          padding: 17px 0;
+        }
+        .top {
+          margin-bottom: 14px;
+        }
+        h1 {
+          font-size: 21px;
+        }
+        .top button {
+          font-size: 12px;
+          padding: 6px 8px;
+        }
+        small {
+          font-size: 10px;
+        }
+        .tools {
+          top: 8px;
+          right: 8px;
+        }
+        .tools button {
+          font-size: 12px;
+          padding: 5px 7px;
+        }
+        .tools svg {
+          width: 16px;
+        }
+        .hint {
+          font-size: 11px;
+          bottom: 4px;
+        }
+        .legend {
+          padding: 9px 6px;
+          font-size: 11px;
+          gap: 5px 10px;
+        }
+        .legend i {
+          width: 9px;
+          height: 9px;
+        }
+        aside {
+          padding: 12px 14px;
+        }
+        aside p {
+          font-size: 14px;
+          min-height: 68px;
+        }
+        h2 {
+          font-size: 20px;
+          margin: 3px 0 6px;
+        }
+        .steps {
+          grid-template-columns: 1fr 1fr;
+          gap: 3px;
+        }
+        .steps button {
+          font-size: 12px;
+          padding: 8px 6px;
+        }
+        .bar {
+          flex-wrap: wrap;
+          justify-content: space-between;
+        }
+        .bar input {
+          order: -1;
+          flex-basis: 100%;
+        }
+        #play {
+          min-width: 84px;
+          font-size: 13px;
+        }
+        .under {
+          font-size: 12px;
+          margin: 11px 2px;
+        }
+        .bar output {
+          font-size: 11px;
+        }
+        .bar select {
+          font-size: 12px;
+          padding: 4px;
+        }
+        .box {
+          border-radius: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <img alt="" src="/images/logo-88.webp" />Tianyuan Waterproof<span
+          >APPLICATION GUIDE</span
+        >
+      </div>
+    </header>
+    <main>
+      <div class="top">
+        <div class="title">
+          <small>01 &nbsp; / &nbsp; POLYURETHANE</small>
+          <h1 id="title"></h1>
+        </div>
+      </div>
+      <div class="box">
+        <div class="layout">
+          <div>
+            <div class="stage">
+              <canvas id="scene"></canvas>
+              <div id="offline"></div>
+              <div class="mark">3D &nbsp; / &nbsp; POLYURETHANE</div>
+              <div class="tools">
+                <button id="split"></button><button id="reset"></button
+                ><button id="full"></button>
+              </div>
+              <div class="hint"></div>
+            </div>
+            <div class="legend"></div>
+          </div>
+          <aside>
+            <small id="index"></small>
+            <h2></h2>
+            <p id="desc"></p>
+            <div class="steps"></div>
+          </aside>
+        </div>
+        <div class="bar">
+          <button id="play"></button><button id="prev"></button
+          ><button id="next"></button
+          ><input
+            id="seek"
+            type="range"
+            min="0"
+            max="360"
+            step="1"
+          /><output></output
+          ><select aria-label="Speed">
+            <option value=".5">0.5×</option>
+            <option selected value="1">1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option></select
+          ><button id="replay"></button>
+        </div>
+      </div>
+      <div class="under">ⓘ<span></span></div>
+    </main>
+  </body>
+</html>
