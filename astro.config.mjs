@@ -8,6 +8,7 @@ import fullPageLocalization from './src/i18n/localize-html.mjs';
 
 // Record substantive changes for pages whose content has no date field.
 const lastModified = new Map([
+  ['/categories/bitumen-membranes/', '2026-12-20'],
   ['/products/sbs-bitumen-waterproofing-membrane-manufacturer/', '2026-12-19'],
   ['/products/app-modified-bitumen-waterproofing-membrane-manufacturer/', '2026-12-19'],
   ['/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/', '2026-12-19'],

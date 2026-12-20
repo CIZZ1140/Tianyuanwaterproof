@@ -1,0 +1,141 @@
+---
+import { ArrowRight, ArrowUpRight, ChevronRight, Columns2, Box, Layers, MapPin, Snowflake, Thermometer, Hand, Ruler, ClipboardList } from 'lucide-astro';
+import rolls from './products.json';
+
+interface Props { slugs: string[] }
+const {slugs} = Astro.props;
+const contactHref = '/contact/?' + new URLSearchParams({
+  category: 'Bitumen Membranes',
+  intent: 'Project advice',
+  source: '/categories/bitumen-membranes/'
+}) + '#contact-form';
+const products = slugs.map(slug => {
+  const item = rolls[slug as keyof typeof rolls];
+  if (!item) throw new Error('Missing bitumen category data for ' + slug);
+  const [Icon, focus, method, check] = ({
+    SBS: [Snowflake, 'Cold-climate flexibility', item.tags[2], 0],
+    APP: [Thermometer, 'Heat resistance', item.tags[2], 0],
+    SelfAdhesive: [Hand, 'One or two bonding faces', item.tags[2], 1],
+    Felt: [Layers, 'Shingle underlayment', 'Under shingles', 0],
+  } as const)[item.id as 'SBS' | 'APP' | 'SelfAdhesive' | 'Felt'];
+  const label = item.id === 'SelfAdhesive' ? 'Self-Adhesive' : item.id;
+  return {...item, label, url:'/products/' + slug + '/', Icon, focus, method, check:item.benefits[check][2]};
+});
+const sbs = rolls['sbs-bitumen-waterproofing-membrane-manufacturer'];
+const app = rolls['app-modified-bitumen-waterproofing-membrane-manufacturer'];
+const reading = [app.posts[0], app.posts[1], sbs.posts[2]];
+const properties = [
+  ['Installation', 'method'], ['Thickness','thickness'], ['Applications','apps'],
+  ['What to check','check'], ['3D layout','guide'], ['Factory quote','inquiry']
+];
+---
+<div class="roll-hub">
+  <div class="shell">
+    <nav class="crumbs"><a href="/">Home</a><ChevronRight/><a href="/products/">Products</a><ChevronRight/>Bitumen Membranes</nav>
+    <section class="hero">
+      <div>
+        <p class="kicker">Factory Direct</p>
+        <h1>Bitumen Waterproofing Membranes</h1>
+        <p class="intro">Compare SBS, APP and self-adhesive rolls for waterproofing. For a layer beneath shingles, start with asphalt roofing felt.</p>
+        <div class="actions">
+          <a class="cta" href="#compare"><Columns2/>Compare roll options</a>
+          <a class="textlink" href={contactHref}>Contact Our Team <ArrowUpRight/></a>
+        </div>
+      </div>
+      <a class="case" href="/products/sbs-bitumen-waterproofing-membrane-manufacturer/#project">
+        <img src={sbs.project.image} alt="Thailand flat roof waterproofing project" width="800" height="450" fetchpriority="high" />
+        <span><MapPin/> Thailand <i></i> 10,000 m² <i></i> 4 mm · PY · Mineral <ArrowUpRight/></span>
+      </a>
+    </section>
+    <section class="catalog">
+      <h2>Available Products</h2>
+      <div class="grid4">
+        {products.map(({name, url, gallery, focus, tags, Icon})=>
+          <a class="product" href={url}>
+            <div class="photo"><img src={gallery[0]} alt="" width="320" height="200" decoding="async" /></div>
+            <h3>{name}</h3>
+            <p><Icon/>{focus}</p>
+            <p><Ruler/>{tags[0]}</p>
+            <b>View product <ArrowRight/></b>
+          </a>
+        )}
+      </div>
+    </section>
+  </div>
+  <section class="band" id="compare">
+    <div class="shell">
+      <div class="bar"><h2>Compare roll options</h2>
+        <div class="pair" hidden>
+          {['First product','Second product'].map((label,i)=>
+            <select aria-label={label}>{products.map((p,index)=><option value={p.id} selected={index===i}>{p.label}</option>)}</select>
+          )}
+        </div>
+      </div>
+      <div class="matrix" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Product</th>{products.map(p=><th scope="col" data-roll={p.id}><a href={p.url}><span>{p.name}</span><ArrowUpRight/></a></th>)}</tr></thead>
+          <tbody>
+            {properties.map(([title,key])=>
+              <tr>
+                <th scope="row">{title}</th>
+                {products.map(p=>
+                  <td data-roll={p.id}>
+                    {key==='method' && p.method}
+                    {key==='thickness' && <a class="textlink" href={p.url+'#selection'}>{p.tags[0]} <ArrowUpRight/></a>}
+                    {key==='apps' && <ul>{p.apps.map(([t])=><li>{t}</li>)}</ul>}
+                    {key==='check' && p.check}
+                    {key==='guide' && <a class="textlink" href={p.url+'#guide'}><Box/>View 3D application</a>}
+                    {key==='inquiry' && <a class="cta" href={p.url+'#inquiry'}>Get a Quote <ArrowRight/></a>}
+                  </td>
+                )}
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Confirm the full specification with the factory.</p>
+    </div>
+  </section>
+  <section class="shell guides">
+    <h2>Bitumen Buying Guides</h2>
+    <div class="reads">{reading.map(([path,topic,title,desc])=>
+      <a href={'/blog/'+path+'/'}><span>{topic}<ArrowUpRight/></span><h3>{title}</h3><p>{desc}</p></a>
+    )}</div>
+    <aside>
+      <ClipboardList/>
+      <div><h2>Help me choose a roll</h2><p>Share your application, roll quantity and destination port. Unsure of the specification? Send the drawing requirements.</p></div>
+      <a class="cta" href={contactHref}>Contact Our Team <ArrowRight/></a>
+    </aside>
+  </section>
+</div>
+
+<script>
+  const hub = document.querySelector('.roll-hub');
+  if (hub) {
+    const floatingQuote = document.querySelector<HTMLAnchorElement>('[data-floating-quote]');
+    const contact = hub.querySelector<HTMLAnchorElement>('.actions .textlink');
+    if (floatingQuote && contact) floatingQuote.href = contact.href;
+    const pair = hub.querySelector<HTMLElement>('.pair')!;
+    const inputs = [...pair.querySelectorAll('select')];
+    const rows = [...hub.querySelectorAll<HTMLTableRowElement>('tr')];
+    // Keep all four columns available to readers without scripting.
+    function compare() {
+      const ids = inputs.map(s=>s.value);
+      inputs.forEach((s,i) => {
+        for(const option of s.options) option.disabled = option.value === ids[1-i];
+      });
+      for(const row of rows) {
+        for(const cell of row.cells) {
+          if (cell.dataset.roll) cell.hidden = !ids.includes(cell.dataset.roll);
+        }
+        ids.forEach(id=>row.append(row.querySelector('[data-roll="'+id+'"]')!));
+      }
+    }
+    pair.hidden = false;
+    pair.addEventListener('change',compare);
+    compare();
+  }
+</script>
+<style is:global>
+@import './category.css';
+</style>

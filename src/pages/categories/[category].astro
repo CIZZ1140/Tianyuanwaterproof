@@ -2,18 +2,20 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import Turnstile from '../../components/Turnstile.astro';
+import BitumenCategory from '../../components/bitumen/Category.astro';
+import rolls from '../../components/bitumen/products.json';
 
 export async function getStaticPaths() {
   const categories = [
     {
       id: "bitumen-membranes",
       name: "Bitumen Membranes",
-      desc: "Premium modified bitumen and self-adhesive waterproofing membranes for commercial, residential, and civil engineering structures.",
-      image: "https://img.tyuanwaterproof.com/products/sbs-torch-applied-membrane.webp",
+      desc: "Compare SBS, APP and self-adhesive waterproofing membranes and asphalt roofing felt by application, thickness and installation method. Request a factory quote.",
+      image: rolls["sbs-bitumen-waterproofing-membrane-manufacturer"].project.image,
       capabilities: [
         "SBS/APP Modified Bitumen (3mm/4mm/5mm)",
         "Self-Adhesive Waterproof Roll",
-        "Saturated Organic Asphalt Roofing Felt (15lb/30lb)",
+        "Asphalt Roofing Felt",
         "High Temperature Resistance & Low Temp Flexibility",
         "Direct Factory Container Pricing & Custom OEM Packaging"
       ]
@@ -116,6 +118,12 @@ const products = await getCollection('products', ({ data }) => {
   return data.category === cat.id;
 });
 
+const bitumen = cat.id === 'bitumen-membranes';
+if (bitumen) {
+  const slugs = Object.keys(rolls);
+  products.sort((a,b) => slugs.indexOf(a.slug) - slugs.indexOf(b.slug));
+}
+
 if (cat.id === 'waterproof-coatings') {
   const coatingOrder = [
     'polymer-cement-js-waterproof-coating-factory',
@@ -140,10 +148,10 @@ if (cat.id === 'waterproof-coatings') {
 const firstProductImage = products.find((p: any) => String(p.data.main_image || '').startsWith('http'))?.data.main_image;
 const heroImage = cat.image?.startsWith('http') ? cat.image : firstProductImage;
 
-const categoryTitle = cat.id === 'waterproof-coatings'
+const categoryTitle = bitumen ? 'Bitumen Waterproofing Membranes & Roofing Felt | Tianyuan' : cat.id === 'waterproof-coatings'
   ? 'Waterproof Coatings: PU, JS & Polyurea | Tianyuan'
   : `${cat.name} Wholesale & OEM | Tianyuan Waterproof`;
-const categoryDescription = cat.id === 'waterproof-coatings'
+const categoryDescription = bitumen ? cat.desc : cat.id === 'waterproof-coatings'
   ? 'Compare PU, polymer cement, polyurea and rubber asphalt waterproof coatings. Select by substrate and exposure; request product TDS and factory pricing.'
   : `Factory-direct ${cat.name.toLowerCase()} for global B2B buyers — custom widths, thicknesses and OEM branding, with TDS documentation and export packing support.`;
 
@@ -186,9 +194,11 @@ const categorySchema = {
   title={categoryTitle} 
   description={categoryDescription}
   preloadImage={heroImage}
+  ogImage={bitumen ? heroImage : undefined}
   ogType="website"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(categorySchema)} />
+  {bitumen ? <BitumenCategory slugs={products.map(p=>p.slug)} /> : (
   <div class="bg-slate-50 min-h-screen">
     <!-- Category Hero Header -->
     <section class="relative py-28 bg-[#0B1E3B] text-white overflow-hidden border-b border-white/10">
@@ -331,4 +341,5 @@ const categorySchema = {
       )}
     </section>
   </div>
+  )}
 </Layout>
