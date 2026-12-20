@@ -479,6 +479,12 @@
           border-radius: 10px;
         }
       }
+      /* Localize reading order without reversing playback or camera controls. */
+      .bar, .stage .tools, .mark, #index { direction: ltr; }
+      [dir="rtl"] aside { border-left: 0; border-inline-start: 1px solid #dde6ed; }
+      [dir="rtl"] .steps button { text-align: start; }
+      [dir="rtl"] .steps button svg { margin: 0; margin-inline-start: auto; transform: scaleX(-1); }
+      [dir="rtl"] .steps button.active { box-shadow: inset -3px 0 #166ca4; }
     </style>
   </head>
   <body>

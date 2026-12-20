@@ -44,7 +44,10 @@ export function mount(window, l, steps, title, options = {}) {
     b.innerHTML = icon(name) + (visible ? label : "");
   }
   function refresh() {
-    document.documentElement.lang = window.parent.document.documentElement.lang;
+    const parent = window.parent.document.documentElement;
+    document.documentElement.lang = parent.lang;
+    document.documentElement.dir = parent.dir || "ltr";
+    if (l.speed) $("select").setAttribute("aria-label", l.speed);
     document.title = $("#title").textContent = title;
     $(".hint").textContent = l.rotate;
     $(".under span").textContent = l.notice;

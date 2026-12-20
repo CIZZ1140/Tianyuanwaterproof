@@ -3,6 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import Turnstile from '../../components/Turnstile.astro';
 import BitumenCategory from '../../components/bitumen/Category.astro';
+import Coatings from '../../components/coatings/Category.astro';
+import catalog from '../../components/coatings/catalog.json';
 import rolls from '../../components/bitumen/products.json';
 
 export async function getStaticPaths() {
@@ -124,23 +126,16 @@ if (bitumen) {
   products.sort((a,b) => slugs.indexOf(a.slug) - slugs.indexOf(b.slug));
 }
 
-if (cat.id === 'waterproof-coatings') {
-  const coatingOrder = [
-    'polymer-cement-js-waterproof-coating-factory',
-    'polyurethane-waterproof-coating-factory',
-    'spray-polyurea-waterproofing-coating',
-    'metal-roof-steel-structure-waterproof-coating',
-    'non-curing-rubber-asphalt-waterproof-coating',
-    'polymer-modified-asphalt-waterproof-coating',
-    'spraying-quick-setting-rubber-asphalt-waterproof-coating',
-    'epoxy-floor-coating-manufacturer'
-  ];
-  const rank = (slug: string) => {
-    const index = coatingOrder.indexOf(slug);
-    return index < 0 ? coatingOrder.length : index;
-  };
-  products.sort((a, b) => rank(a.slug) - rank(b.slug));
+const coatings = cat.id === 'waterproof-coatings';
+if (coatings) {
+  const order = catalog.map(item => item.slug);
+  if (products.length !== order.length || products.some(p=>!order.includes(p.slug))) {
+    throw new Error('Update the coating selection data for the current product list');
+  }
+  products.sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.slug));
 }
+const names = products.map((p,i)=>coatings && i===0 ? 'Single-Component Polyurethane Waterproof Coating'
+  : coatings && i===2 ? 'Polymer Cement Waterproof Coating' : p.data.displayName || p.data.title);
 
 // Some categories have no hero photo yet and fall back to /placeholder.webp. Preloading a
 // grey placeholder as the LCP image is worse than not preloading at all, and a grey hero is
@@ -149,10 +144,10 @@ const firstProductImage = products.find((p: any) => String(p.data.main_image || 
 const heroImage = cat.image?.startsWith('http') ? cat.image : firstProductImage;
 
 const categoryTitle = bitumen ? 'Bitumen Waterproofing Membranes & Roofing Felt | Tianyuan' : cat.id === 'waterproof-coatings'
-  ? 'Waterproof Coatings: PU, JS & Polyurea | Tianyuan'
+  ? `Waterproof Coatings by Application | Compare ${products.length} Products`
   : `${cat.name} Wholesale & OEM | Tianyuan Waterproof`;
 const categoryDescription = bitumen ? cat.desc : cat.id === 'waterproof-coatings'
-  ? 'Compare PU, polymer cement, polyurea and rubber asphalt waterproof coatings. Select by substrate and exposure; request product TDS and factory pricing.'
+  ? 'Compare polyurethane, polymer cement, polyurea and other coatings by surface and exposure. Review technical details or request a factory quote.'
   : `Factory-direct ${cat.name.toLowerCase()} for global B2B buyers — custom widths, thicknesses and OEM branding, with TDS documentation and export packing support.`;
 
 const categoryUrl = `https://www.tyuanwaterproof.com/categories/${cat.id}/`;
@@ -182,7 +177,7 @@ const categorySchema = {
       itemListElement: products.map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: p.data.displayName || p.data.title,
+        name: names[i],
         url: `https://www.tyuanwaterproof.com/products/${p.slug}/`
       }))
     }
@@ -193,12 +188,12 @@ const categorySchema = {
 <Layout 
   title={categoryTitle} 
   description={categoryDescription}
-  preloadImage={heroImage}
+  preloadImage={coatings ? undefined : heroImage}
   ogImage={bitumen ? heroImage : undefined}
   ogType="website"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(categorySchema)} />
-  {bitumen ? <BitumenCategory slugs={products.map(p=>p.slug)} /> : (
+  {coatings ? <Coatings {products} {names}/> : bitumen ? <BitumenCategory slugs={products.map(p=>p.slug)} /> : (
   <div class="bg-slate-50 min-h-screen">
     <!-- Category Hero Header -->
     <section class="relative py-28 bg-[#0B1E3B] text-white overflow-hidden border-b border-white/10">
@@ -225,7 +220,7 @@ const categorySchema = {
         </nav>
         <h1 class="text-4xl md:text-5xl font-black mb-4 tracking-tight text-white leading-tight">{cat.name}</h1>
         <p class="text-lg md:text-xl text-slate-200 max-w-3xl leading-relaxed opacity-0 animate-fade-in" style="animation-fill-mode: forwards;">{cat.desc}</p>
-        {cat.id === 'waterproof-coatings' && <a href="#coating-selection-title" class="mt-6 inline-flex rounded-xl border border-white/40 px-5 py-3 font-bold text-white hover:bg-white/10">Compare coating systems</a>}
+
       </div>
     </section>
 

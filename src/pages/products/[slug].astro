@@ -723,6 +723,7 @@ const breadcrumbLd = {
         {relatedProducts.length > 0 && (
           <section class="min-w-0 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 class="text-xl font-black text-slate-950 mb-5 tracking-tight">Related product</h2>
+            {coatingLayout && <a class="mb-4 inline-flex font-bold text-blue-800" href={'/categories/waterproof-coatings/#compare-'+entry.slug}>Compare coating systems</a>}
             <div class={downloads.length > 0
               ? "grid grid-cols-1 min-[480px]:grid-cols-2 gap-4 max-w-xl"
               : "grid grid-cols-1 min-[480px]:grid-cols-2 xl:grid-cols-4 gap-4 max-w-[1168px]"}>

@@ -1,0 +1,488 @@
+---
+import {
+  House,
+  Building2,
+  Bath,
+  Warehouse,
+  Factory,
+  Layers,
+  ArrowRight,
+  ArrowUp,
+  ChevronRight,
+  Columns2,
+  FileText,
+  ChevronDown,
+  MessageCircle,
+  Mail,
+  ClipboardList,
+  X,
+  Check,
+  ShieldCheck,
+} from "lucide-astro";
+import type { CollectionEntry } from "astro:content";
+import Guide from "./Guide.astro";
+import Turnstile from "../Turnstile.astro";
+import FormAjax from "../FormAjax.astro";
+import catalog from "./catalog.json";
+interface Props {
+  products: CollectionEntry<"products">[];
+  names: string[];
+}
+const { products, names } = Astro.props;
+const items = products.map(({ slug, data }, i) => {
+  const config = catalog[i],
+    url = "/products/" + slug + "/";
+  return {
+    ...config,
+    url,
+    name: names[i],
+    details: data.coating_details,
+    labels: config.tags.map((t) => data.hero_tags[t]),
+    app: url + (i ? "#coating-applications" : "#applications"),
+    specs: url + (i ? "#technical-specifications" : "#specs"),
+  };
+});
+const materials = [
+  "All Products",
+  "Polyurethane",
+  "Polymer Cement",
+  "Bitumen-Based",
+  "Polyurea",
+  "Acrylic",
+  "Epoxy",
+];
+const scenes = [House, Building2, Bath, Warehouse, Factory, Layers];
+const sceneNames = [
+  "Roofs & terraces",
+  "Basements & foundations",
+  "Bathrooms & wet areas",
+  "Metal roofs",
+  "Industrial protection",
+  "Flooring",
+];
+const links = ["products", "compare", "documents", "faq"];
+const titles = ["Products", "Compare", "Technical Documents", "FAQ"];
+const faqs = [
+  {
+    title: "Product & selection",
+    pairs: [
+      [1, 0],
+      [2, 0],
+      [6, 0],
+      [5, 2],
+    ],
+  },
+  {
+    title: "Application & coverage",
+    pairs: [
+      [0, 3],
+      [1, 3],
+      [3, 1],
+      [8, 1],
+    ],
+  },
+  {
+    title: "Packaging & OEM",
+    pairs: [
+      [1, 4],
+      [3, 5],
+      [5, 0],
+      [4, 3],
+    ],
+  },
+];
+const mail = "mailto:sales@tyuanwaterproof.com";
+const chat = "https://wa.me/8615263640998";
+---
+
+<div class="coatings" id="coatings">
+  <section class="hero">
+    <div class="shell">
+      <div>
+        <nav class="crumb">
+          <a href="/">Home</a><ChevronRight /><a href="/products/">Products</a><ChevronRight />Waterproof Coatings
+        </nav>
+        <h1>Waterproof Coatings</h1>
+        <p>Choose an application or compare coatings by material, exposure and installation method.</p>
+        <div class="actions">
+          <a class="primary" href="#inquiry">Get a Quote<ArrowRight /></a><a href="#compare"
+            ><Columns2 />Compare coating systems</a>
+        </div>
+      </div>
+      <div>
+        <h2>Find your application</h2>
+        <div class="scenes">
+          {
+            scenes.map((Icon, i) => (
+              <button data-scene={"rbwmif"[i]} aria-pressed="false">
+                <>
+                  <Icon />
+                  <span>{sceneNames[i]}</span>
+                </>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="pin">
+    <nav class="shell">
+      <div class="wideNav">{links.map((k, i) => <a href={"#" + k}>{titles[i]}</a>)}</div>
+      <details class="jump">
+        <summary><span class="current">Products</span><span class="more">More</span><ChevronDown /></summary>
+        <div>
+          {
+            links.map((k, i) => (
+              <a class="compact" href={"#" + k}>
+                {titles[i]}
+              </a>
+            ))
+          }
+          <a href="#guide">Application guide</a><a href="#factory">Factory Direct</a><a href="#inquiry"
+            >Get a Quote</a>
+        </div>
+      </details>
+      <a class="jumpQuote" href="#inquiry">Get a Quote<ArrowRight /></a>
+    </nav>
+  </div>
+  <section id="products" class="shell band">
+    <div class="line">
+      <h2>Waterproof Coatings <output id="count">{items.length}</output></h2>
+      <button id="reset" hidden>Reset selection<X /></button>
+    </div>
+    <div id="conditions" class="conditions" hidden>
+      <a href="#coatings" id="sceneText"></a>
+      <label hidden
+        >Exposure<select id="exposure"
+          ><option value="">Help me choose</option><option value="protected">Protective finish</option><option
+            value="open">Direct exposure</option
+          ></select
+        ></label
+      >
+      <label hidden
+        >Coating-and-Sheet Systems<select id="sheet"
+          ><option value="">Help me choose</option><option value="yes">With sheet membrane</option></select
+        ></label
+      >
+      <a href="#inquiry">Project advice<ArrowRight /></a>
+    </div>
+    <div class="filters">
+      {
+        materials.map((m, i) => (
+          <button aria-pressed={i === 0 ? "true" : "false"} data-mat={i}>
+            <>
+              <span>{m}</span>
+              <small>{i ? items.filter((p) => p.material === i).length : items.length}</small>
+            </>
+          </button>
+        ))
+      }
+    </div>
+    <div class="panel" id="empty" hidden>
+      <h3>Subject to technical review</h3><p>
+        Not sure which specification you need? Start with your application.
+      </p><a class="primary" href="#inquiry">Contact Technical Support<ArrowRight /></a>
+    </div>
+    <div class="cards">
+      {
+        items.map((p, i) => (
+          <article class="product" data-key={p.key} data-use={p.uses} data-material={p.material}>
+            <a class="photo" href={p.url} aria-label={p.name}>
+              <img
+                src={"/images/coatings/" + p.key + "-640.webp"}
+                srcset={
+                  "/images/coatings/" + p.key + "-320.webp 320w, /images/coatings/" + p.key + "-640.webp 640w"
+                }
+                sizes="(max-width: 760px) 44vw, 290px"
+                loading={i < 3 ? "eager" : "lazy"}
+                alt={p.name}
+                width="640"
+                height="640"
+              />
+            </a>
+            <div class="copy">
+              <h3>
+                <a href={p.url}>{p.name}</a>
+              </h3>
+              <div class="tags">
+                {p.labels.map((s: string) => (
+                  <span>{s}</span>
+                ))}
+              </div>
+              <p class="use">{p.details.overview}</p>
+              <div class="reason" hidden>
+                <>
+                  <p>{p.details.notice}</p>
+                  <a href={p.app}>
+                    Applications
+                    <ArrowRight />
+                  </a>
+                </>
+              </div>
+              <div class="foot">
+                <>
+                  <label>
+                    <input type="checkbox" />
+                    Compare
+                  </label>
+                  <a href={p.url}>
+                    View product
+                    <ArrowRight />
+                  </a>
+                </>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <details class="tool" id="compare">
+      <summary><Columns2 />Compare coating systems<ChevronDown /></summary>
+      <div class="pair">
+        {
+          [0, 1].map((i) => (
+            <div>
+              <>
+                <label>
+                  {i ? "Second product" : "First product"}
+                  <select>
+                    {items.map((p) => (
+                      <option value={p.key}>{p.name}</option>
+                    ))}
+                  </select>
+                </label>
+                <div class="result" />
+                <button class="pairQuote">
+                  Get a Quote
+                  <ArrowRight />
+                </button>
+              </>
+            </div>
+          ))
+        }
+      </div>
+      <div class="actions">
+        <button id="askPair" class="primary">Project advice<ArrowRight /></button><button id="clearPair"
+          >Reset selection</button>
+      </div>
+    </details>
+  </section>
+  <div class="support">
+    <div class="shell band duo">
+      <section id="documents" class="panel">
+        <div class="coating-kicker"><FileText />Product support</div>
+        <h2>Technical Documents</h2>
+        <label
+          >Product<select id="doc"><option value="">Help me choose</option>{items.map((p) => <option value={p.key}>{p.name}</option>)}</select></label
+        >
+        <div id="docPrompt" hidden>
+          <p>Choose a product to view its technical information.</p>
+          <a href="#inquiry">Contact Technical Support<ArrowRight /></a>
+        </div>
+        <p class="review" id="docMismatch" role="status" hidden>Review your selection. This product is outside the current filters.</p>
+        {
+          items.map((p, i) => (
+            <div class="doc" hidden>
+              <p>{p.details.notice}</p>
+              <div class="tags">
+                {p.labels.map((t: string) => (
+                  <span>{t}</span>
+                ))}
+              </div>
+              <a href={p.specs}>
+                View technical specifications
+                <ArrowRight />
+              </a>
+              <a href={p.app}>
+                Applications
+                <ArrowRight />
+              </a>
+              <button class="primary" data-request={p.key}>
+                Request Technical Data
+                <ArrowRight />
+              </button>
+            </div>
+          ))
+        }
+      </section>
+      <Guide />
+    </div>
+  </div>
+  <section class="shell band" id="factory">
+    <div class="factory">
+      <img
+        loading="lazy"
+        src="/images/coatings/factory.webp"
+        alt="Tianyuan Waterproof manufacturing factory in Weifang, Shandong, China"
+        width="560"
+        height="420"
+      /><div>
+        <div class="coating-kicker"><ShieldCheck />Factory Direct</div><h2>Private Label & OEM</h2>
+        <a href="/about/">About Us<ArrowRight /></a>
+      </div>
+      <div class="quality">
+        {
+          ["Raw Material Inspection", "Quality Control", "Export Packaging"].map((t) => (
+            <span>
+              <Check />
+              {t}
+            </span>
+          ))
+        }
+      </div>
+      <button class="primary" id="oem">Contact Our Team<ArrowRight /></button>
+    </div>
+  </section>
+  <section id="faq" class="shell">
+    <h2>Frequently Asked Questions</h2>
+    {
+      faqs.map((group) => (
+        <div class="groupFaq">
+          <>
+            <h3>{group.title}</h3>
+            <div>
+              {group.pairs.map(([i, j]) => {
+                const q = products[i].data.faqs[j];
+                return (
+                  <details>
+                    <summary>
+                      <span>
+                        <small>{names[i]}</small>
+                        {q.question}
+                      </span>
+                      <ChevronDown />
+                    </summary>
+                    <p>{q.answer}</p>
+                    <a href={items[i].url}>
+                      View product
+                      <ArrowRight />
+                    </a>
+                  </details>
+                );
+              })}
+            </div>
+          </>
+        </div>
+      ))
+    }
+  </section>
+  <section id="inquiry">
+    <div class="shell band duo">
+      <div>
+        <div class="coating-kicker">Contact Our Team</div><h2>Request a Factory Quote</h2>
+        <p>Not sure which specification you need? Start with your application.</p>
+        <div class="actions">
+          <button class="wa" data-chat><MessageCircle />WhatsApp</button><a href={mail}><Mail />Email</a>
+        </div>
+        <div id="receipt" hidden>
+          <h3>Quick Inquiry</h3><p></p><a href="#products">View Products<ArrowRight /></a>
+        </div>
+      </div>
+      <form class="panel" action="https://formspree.io/f/mzdqdpwd" method="post" data-ajax>
+        <div class="inputs">
+          <label
+            >Inquiry type<select name="Inquiry Intent" id="intent"
+              >{
+                [
+                  "Factory quote",
+                  "Project advice",
+                  "Private label / OEM",
+                  "Distributor / Wholesaler",
+                  "Technical data sheet",
+                  "Sample",
+                  "Other",
+                ].map((t) => <option>{t}</option>)
+              }</select
+            ></label
+          >
+          <label
+            >Product<select name="Specific Product" id="interest"
+              ><option>Help me choose</option>{names.map((n) => <option>{n}</option>)}</select
+            ></label
+          >
+          <label>Full name *<input name="Name" autocomplete="name" required pattern={".*\\S.*"} /></label>
+          <label>Email *<input name="Email" type="email" autocomplete="email" required /></label>
+          <label
+            >Country or region *<input
+              name="Country"
+              autocomplete="country-name"
+              required
+              pattern={".*\\S.*"}
+            /></label
+          >
+        </div>
+        <details>
+          <summary>Optional<ChevronDown /></summary><div class="inputs">
+            {
+              [
+                "Product grade",
+                "Company",
+                "WhatsApp / Phone",
+                "Estimated quantity",
+                "Destination port",
+                "Required standard",
+                "Packaging",
+              ].map((t, i) => (
+                <label>
+                  {t}
+                  <input
+                    name={["Grade", "Company", "Phone", "Quantity", "Destination", "Standard", "Packaging"][i]}
+                  />
+                </label>
+              ))
+            }
+          </div>
+        </details>
+        <p class="review" id="mismatch" role="status" hidden>Review your selection. This product is outside the current filters.</p>
+        <p class="review" id="review" role="status" hidden>Check the product, grade and message before sending.</p>
+        <label>Message *<textarea name="Message" required rows="3"></textarea></label>
+        <div class="actions">
+          <button type="button" id="example">Use this example</button><button type="button" id="context" hidden
+            >Application</button>
+        </div>
+        <input type="hidden" name="_gotcha" /><input
+          type="hidden"
+          name="Product Interest"
+          value="Waterproof Coatings"
+        />
+        <Turnstile /><button class="primary" type="submit">Submit Inquiry<ArrowRight /></button>
+      </form>
+    </div>
+  </section>
+  <div class="tray" hidden>
+    <button class="primary" id="viewPair">Compare <bdi></bdi></button><button
+      id="discard"
+      aria-label="Reset selection"><X /></button>
+  </div>
+  <div class="dock">
+    <button class="wa" data-chat>WhatsApp</button><a class="primary" href="#inquiry"
+      ><ClipboardList /><span>Get a Quote</span></a>
+  </div>
+  <a class="top" href="#coatings" aria-label="Back to top"><ArrowUp /></a>
+  <dialog id="confirm">
+    <h3>Compare</h3><p></p><div class="actions"><button></button><button></button><button>Close</button></div>
+  </dialog>
+  <dialog id="whatsapp">
+    <h3>WhatsApp</h3><textarea rows="6" aria-label="WhatsApp"></textarea><div class="actions">
+      <a class="wa" href={chat} target="_blank" rel="noreferrer">Chat on WhatsApp<ArrowRight /></a><button
+        >Close</button>
+    </div>
+  </dialog>
+  <div hidden id="words">
+    <span>Area (m²)</span><span>Compare</span><span
+      >Replace a product</span
+    >
+    <span>Hello Tianyuan, please send information about</span><span
+      >Our team will review your requirements and reply as soon as possible.</span
+    >
+    <span>Destination port</span><span>Application</span><span>Inquiry received - thank you!</span>
+  </div>
+</div>
+<FormAjax />
+<style is:global>
+  @import "./category.css";
+</style>
+<script>
+  import "./category.js";
+</script>

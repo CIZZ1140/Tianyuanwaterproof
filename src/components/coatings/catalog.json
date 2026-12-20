@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "polyurethane-waterproof-coating-factory",
+    "key": "single",
+    "material": 1,
+    "uses": "rbw",
+    "tags": [1, 2]
+  },
+  {
+    "slug": "two-component-polyurethane-waterproof-coating",
+    "key": "dual",
+    "material": 1,
+    "uses": "rbw",
+    "tags": [0, 1]
+  },
+  {
+    "slug": "polymer-cement-js-waterproof-coating-factory",
+    "key": "cement",
+    "material": 2,
+    "uses": "bw",
+    "tags": [1, 2]
+  },
+  {
+    "slug": "non-curing-rubber-asphalt-waterproof-coating",
+    "key": "paste",
+    "material": 3,
+    "uses": "rb",
+    "tags": [1, 2]
+  },
+  {
+    "slug": "polymer-modified-asphalt-waterproof-coating",
+    "key": "modified",
+    "material": 3,
+    "uses": "rb",
+    "tags": [1, 2]
+  },
+  {
+    "slug": "spraying-quick-setting-rubber-asphalt-waterproof-coating",
+    "key": "spray",
+    "material": 3,
+    "uses": "b",
+    "tags": [0, 1]
+  },
+  {
+    "slug": "spray-polyurea-waterproofing-coating",
+    "key": "polyurea",
+    "material": 4,
+    "uses": "bi",
+    "tags": [0, 2]
+  },
+  {
+    "slug": "metal-roof-steel-structure-waterproof-coating",
+    "key": "metal",
+    "material": 5,
+    "uses": "m",
+    "tags": [0, 1]
+  },
+  {
+    "slug": "epoxy-floor-coating-manufacturer",
+    "key": "floor",
+    "material": 6,
+    "uses": "f",
+    "tags": [1, 3]
+  }
+]

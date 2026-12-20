@@ -1,0 +1,86 @@
+---
+import {
+  Play,
+  ScanLine,
+  PaintRoller,
+  CornerDownRight,
+  Paintbrush,
+  ClipboardCheck,
+  ShieldCheck,
+} from "lucide-astro";
+---
+
+<section id="guide" class="panel">
+  <div class="coating-kicker">Single-Component Polyurethane</div>
+  <h2>Application guide</h2>
+  <div class="motion">
+    <button type="button" id="launch">
+      <img src="/images/polyurethane-application.jpg" alt="" loading="lazy" width="800" height="420" />
+      <span class="primary"><Play />View 3D application</span></button>
+  </div>
+  <details class="staticsteps">
+    <summary>Six application steps in text</summary>
+    <div class="three">
+      <article class="step">
+        <div class="row">01<ScanLine aria-hidden="true" /></div>
+        <h3>Check the substrate</h3>
+        <p>Check surface soundness, cleanliness and moisture against the selected system requirements.</p>
+      </article>
+      <article class="step">
+        <div class="row">02<PaintRoller aria-hidden="true" /></div>
+        <h3>Confirm the primer</h3>
+        <p>
+          Use the specified primer where required. Confirm compatibility and the waiting period before coating.
+        </p>
+      </article>
+      <article class="step">
+        <div class="row">03<CornerDownRight aria-hidden="true" /></div>
+        <h3>Treat critical details</h3>
+        <p>
+          Review drains, corners, penetrations and movement joints. Follow the approved reinforcement design.
+        </p>
+      </article>
+      <article class="step">
+        <div class="row">04<Paintbrush aria-hidden="true" /></div>
+        <h3>Apply the coating</h3>
+        <p>
+          Follow the grade-specific coat sequence and film thickness. Confirm the application method with the supplier.
+        </p>
+      </article>
+      <article class="step">
+        <div class="row">05<ClipboardCheck aria-hidden="true" /></div>
+        <h3>Cure and inspect</h3>
+        <p>Protect the coating while it cures. Check film continuity and thickness before covering it.</p>
+      </article>
+      <article class="step">
+        <div class="row">06<ShieldCheck aria-hidden="true" /></div>
+        <h3>Install the finish</h3>
+        <p>
+          Install the compatible protective layer once the system is ready. Protect the film from subsequent site work.
+        </p>
+      </article>
+    </div>
+  </details>
+  <div hidden id="motion-labels">
+    <span data-key="speed">Playback speed</span>
+    <span data-key="rotate">Drag to rotate. Select a step for details.</span>
+    <span data-key="notice"
+      >Concept illustration only. Follow the approved design, technical data sheet and safety instructions.</span
+    >
+    <span data-key="reset">Reset view</span>
+    <span data-key="full">Full screen</span>
+    <span data-key="layers">Layers</span>
+    <span data-key="prev">Previous step</span>
+    <span data-key="next">Next step</span>
+    <span data-key="replay">Replay</span>
+    <span data-key="seek">Timeline</span>
+    <span data-key="play">Play</span>
+    <span data-key="pause">Pause</span>
+    <span data-key="concrete">Concrete</span>
+    <span data-key="primer">Primer</span>
+    <span data-key="detail">Reinforcement</span>
+    <span data-key="coat">Polyurethane coating</span>
+    <span data-key="finish">Protection</span>
+    <span data-key="fallback">3D unavailable. See the steps below.</span>
+  </div>
+</section>
