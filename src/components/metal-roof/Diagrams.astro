@@ -1,0 +1,105 @@
+---
+import { ArrowRight, Play, RotateCcw, Pause, MessageCircle } from 'lucide-astro';
+import { site } from '../../data/site';
+import {nodes,steps} from './content';
+import t from './copy.json';
+interface Props {installation?:boolean}
+const {installation=false}=Astro.props;
+const layers = [['Coating',t.finish],['Reinforcement',t.detail],['Primer',t.prime],[t.sheet,t.refurbInfo]];
+const panels = Array.from({length:14},(_,i)=>i);
+---
+{!installation ? <>
+<section id="nodes">
+  <div class="mr-kicker">Roof details</div><h2 id="metal-roof-laps-and-flashings">{t.leaks}</h2><p>{t.hint}</p>
+  <div class="mr-node-grid">
+    <div>
+      <div class="mr-map" dir="ltr">
+        <svg viewBox="0 0 600 380" aria-hidden="true">
+          <defs>
+            <linearGradient id="steel" x2=".2" y2="1"><stop stop-color="#eaf1f6"/><stop offset="1" stop-color="#88a9bf"/></linearGradient>
+            <pattern id="gridlines" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#dbe8ee" fill="none"/></pattern>
+          </defs>
+          <rect width="600" height="380" fill="url(#gridlines)"/>
+          <path fill="#d9e4eb" d="M17 341H463L593 172H144Z"/>
+          <path fill="#b7c8d4" stroke="#6c8ba3" d="M42 235H445V331H42Z"/>
+          {panels.map(i=><path stroke="#9aafbd" d={`M${50+i*28} 247v84`}/>)}
+          <path fill="#426781" d="M79 276H170V331H79Z M195 266H295V301H195Z M318 266H415V301H318Z"/>
+          {panels.slice(0,6).map(i=><path d={`M83 ${281+8*i}h83`} stroke="#8aa3b6" stroke-width="4"/>)}
+          <path stroke="#e1eef6" d="M195 283h100m23 0h97M228 266v35m34 0v-35m90 0v35m32 0v-35"/>
+          <path fill="#7692a8" d="M445 240L563 80V178L445 331Z"/>
+          <path fill="url(#steel)" stroke="#587990" d="M27 244L144 84H556L436 244Z"/>
+          {panels.map(i=><g transform={`translate(${32+i*30} 0)`}>
+            <path d="M0 244L117 84h6L6 244" fill="#617f96"/>
+            <path d="M1 242L117 83" stroke="#f6fbff" stroke-width="3"/>
+            {[0,1,2].map(k=><circle cx={11+k*52} cy={234-k*71} r="2.6" fill="#345366"/>)}
+          </g>)}
+          <path d="M85 163H502" stroke="#426783" stroke-width="4"/><path d="M85 161H502" stroke="white"/>
+          <path fill="#42637f" d="M134 92l10-17h416l-10 17Z"/>
+          <path d="M27 239H447L456 246H27Z" fill="#f9fbff"/>
+          <path fill="#234866" d="M27 246H451V258H27Z M432 250H444V339H432Z"/>
+          <path fill="#64849d" d="M346 151L375 114H445L416 151Z"/>
+          <path fill="#264960" d="M365 130V68H414V130Q388 150 365 130"/>
+          <ellipse cx="389.5" cy="68" rx="24.5" ry="10" stroke="#eff6f9" stroke-width="4" fill="#567991"/>
+          <path fill="#cbdce5" stroke="#53748b" d="M448 226V155L562 5V80Z"/>
+          <path stroke="#234969" stroke-width="8" d="M449 216L558 74"/>
+        </svg>
+        {nodes.map(({name,x,y},i)=><button aria-label={name} aria-pressed={i===0} data-spot={i} style={`left:${x}%;top:${y}%`}>{i+1}</button>)}
+      </div>
+      <div class="mr-index">{nodes.map(({name},i)=><button data-spot={i} aria-pressed={i===0}><b dir="ltr">0{i+1}</b>{name}</button>)}</div>
+    </div>
+    <div class="mr-cuts" aria-live="polite">
+      {nodes.map(({name,note,mark,seam},i)=><article class="mr-cut">
+        <div class="mr-kicker" dir="ltr">0{i+1} / 06</div><h3>{name}</h3>
+        <svg viewBox="0 0 300 180" aria-hidden="true">
+          {![1,2,4].includes(i) && <path fill="#92aabd" d="M20 112H283V126H20Z"/>}
+          <path fill="#547892" stroke="#204462" stroke-width="2" d={mark}/>
+          <path d={seam} fill="none" stroke="#cf590e" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" pathLength="1" class="mr-trace"/>
+        </svg>
+        <p>{note}</p>
+        <button class="mr-more mr-replay"><RotateCcw/>{t.motion}</button>
+      </article>)}
+      <div class="mr-actions"><a class="mr-btn" data-intent="detail" href="#inquiry">Project advice<ArrowRight/></a>
+        <a class="mr-btn mr-wa" href={'https://wa.me/'+site.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(t.heading)} data-chat target="_blank" rel="noopener"><MessageCircle/>WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+<section id="system">
+  <div class="mr-kicker">Explore the layers</div><h2>{t.system}</h2>
+  <p>Application illustrations show typical settings. Confirm the complete layer build-up for your project.</p>
+  <div class="mr-two">
+    <svg class="mr-stack" viewBox="0 0 470 335" aria-hidden="true">
+      {layers.map((_,i)=><g data-layer-art={i} transform={`translate(48 ${8+i*67})`} class:list={{'mr-lit':i===0}}>
+        <g transform="matrix(1 .12 -.72 .54 95 0)">
+          {i!==1 && <rect width="245" height="118" y="8" fill="#37536a"/>}
+          {i!==1 && <rect width="245" height="118" fill={['#138482','#e48d46','#80b9cc','#9db1c3'][i]}/> }
+          {i!==1 && panels.map(j=><path stroke="#fff" stroke-opacity=".58" stroke-width="3" d={`M${7+j*17.5} 0v118`}/>)}
+          {i===1 && <rect x="94" width="56" height="118" fill="#d47321"/>}
+        </g>
+        <path d="M335 35H391" stroke="#365574"/><circle cx="393" cy="35" r="15" fill="#163b56"/>
+        <text x="393" y="40" text-anchor="middle" fill="white" font-size="14">{i+1}</text>
+      </g>)}
+    </svg>
+    <div>{layers.map(([name,note],i)=><button class="mr-layer" aria-pressed={i===0}><b>{i+1}</b><span><strong>{name}</strong>{note}</span></button>)}</div>
+  </div>
+</section>
+</> :
+<section id="installation">
+  <div class="mr-kicker">Application guide</div><h2>{t.stageTitle}</h2>
+  <div class="mr-two">
+    <div>
+      <svg class="mr-film" viewBox="0 0 460 270" aria-hidden="true" data-stage="0">
+        <path d="M30 195L121 77H431L340 195Z" fill="#a7c1d2"/>
+        {panels.map(i=><path stroke="#7293a7" stroke-width="6" d={`M${36+i*23} 195l91-118`}/>)}
+        <path d="M30 195H340V209H30Z" fill="#365671"/>
+        <path d="M76 136H386" stroke="#34536a" stroke-width="4"/>
+        <g class="mr-scene"><circle cx="134" cy="134" r="44" fill="#ffffff80" stroke="#154561" stroke-width="7"/><path d="M164 164l40 40" stroke="#154561" stroke-width="14"/></g>
+        <g class="mr-scene"><path d="M98 108h56v28H98Z" fill="#f1aa5b"/><path d="M96 106h60m-30 0V73" stroke="#123654" stroke-width="12"/></g>
+        <path class="mr-scene" d="M76 136H386" pathLength="1" stroke="#d45c14" stroke-width="14"/>
+        <path class="mr-scene" d="M121 77H431L340 195H30Z" fill="#198584" opacity=".8"/>
+        <g class="mr-scene"><path d="M121 76l-89 118" stroke="#fff" stroke-linecap="round" stroke-width="22"/><path d="M118 68l12-15 20 12-37 50 31 15" fill="none" stroke="#24415c" stroke-width="6"/></g>
+      </svg>
+      <div class="mr-actions"><button class="mr-btn" data-run><span><Play/>Play</span><span hidden><Pause/>Pause</span></button><button class="mr-more" data-reset><RotateCcw/>Replay</button></div>
+    </div>
+    <div>{steps.map(([name,note],i)=><button class="mr-stage mr-layer" aria-pressed={i===0}><b>0{i+1}</b><span><strong>{name}</strong>{note}</span></button>)}</div>
+  </div>
+</section>}

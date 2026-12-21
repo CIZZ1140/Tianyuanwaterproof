@@ -4,6 +4,9 @@ import { site } from "../../data/site";
 import { getCollection } from "astro:content";
 import RollDetail from "../../components/bitumen/Detail.astro";
 import rolls from "../../components/bitumen/products.json";
+import MetalDetail from "../../components/metal-roof/Detail.astro";
+import metal from "../../components/metal-roof/copy.json";
+import { faq as metalFaq } from "../../components/metal-roof/content";
 import PolyurethaneDetail from "../../components/polyurethane/Detail.astro";
 import polyurethaneFaq from "../../components/polyurethane/questions.json";
 import Layout from "../../layouts/Layout.astro";
@@ -126,7 +129,8 @@ const title = normalizeString(data.displayName || data.title, "Product Detail");
 const productWhatsappHref = `https://wa.me/8615263640998?text=${encodeURIComponent(`Hi, I'm interested in ${title}. Could you help me choose a suitable product and share pricing and packaging options?`)}`;
 // SEO title: use frontmatter title when explicitly different from displayName (custom crafted), otherwise fallback to "displayName | Brand"
 const hasCustomSeoTitle = data.displayName && data.title && data.title.trim() !== data.displayName.trim();
-const seoTitle = hasCustomSeoTitle ? data.title.trim() : `${title} | Tianyuan Waterproof`;
+const isMetalRoof = entry.slug === "metal-roof-steel-structure-waterproof-coating";
+const seoTitle = isMetalRoof ? metal.seo : hasCustomSeoTitle ? data.title.trim() : `${title} | Tianyuan Waterproof`;
 const productCategory = normalizeString(data.product_category || data.category, "Waterproofing");
 const inquiryCategoryMap: Record<string, string> = {
   "bitumen-membranes": "Bitumen Membranes",
@@ -184,7 +188,7 @@ const supplyInfo = normalizeCards(data.supply_info ?? []);
 const projectReferences = Array.isArray(data.project_references) ? data.project_references : [];
 const isSingleCoating = entry.slug === "polyurethane-waterproof-coating-factory";
 const roll = rolls[entry.slug as keyof typeof rolls];
-const faqs = roll ? roll.qa : isSingleCoating ? polyurethaneFaq : (data.faqs || []).filter((f: any) => f.question && f.answer);
+const faqs = isMetalRoof ? metalFaq : roll ? roll.qa : isSingleCoating ? polyurethaneFaq : (data.faqs || []).filter((f: any) => f.question && f.answer);
 
 const allProducts = await getCollection("products");
 const autoRelated = [
@@ -267,9 +271,9 @@ const productJsonLd = {
   "@type": "Product",
   "@id": canonicalUrl + "#product",
   url: canonicalUrl,
-  name: roll?.heading || (isSingleCoating ? data.title : title),
+  name: isMetalRoof ? metal.heading : roll?.heading || (isSingleCoating ? data.title : title),
   image: [...new Set([mainImage, ...photos].filter(Boolean).map(url => new URL(url, site.url).href))],
-  description: data.meta_description || heroDesc,
+  description: isMetalRoof ? metal.desc : data.meta_description || heroDesc,
   brand: { "@type": "Brand", name: site.brand },
   manufacturer: { "@type": "Organization", name: site.title, url: site.url },
   material: productMaterials[entry.slug],
@@ -290,7 +294,7 @@ const breadcrumbLd = {
 };
 ---
 
-<Layout title={seoTitle} description={data.meta_description || heroDesc} ogImage={mainImage} ogType="product">
+<Layout title={seoTitle} description={isMetalRoof ? metal.desc : data.meta_description || heroDesc} ogImage={mainImage} ogType="product">
   <script type="application/ld+json" is:inline set:html={JSON.stringify(productJsonLd)} />
   {faqs.length > 0 && (
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -304,7 +308,7 @@ const breadcrumbLd = {
     })} />
   )}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)} />
-  {roll ? <RollDetail product={roll}/> : isSingleCoating ? <PolyurethaneDetail rows={data.technical_data ?? []}/> : (
+  {isMetalRoof ? <MetalDetail gallery={gallery} specs={specTable} tests={data.technical_data ?? []} /> : roll ? <RollDetail product={roll}/> : isSingleCoating ? <PolyurethaneDetail rows={data.technical_data ?? []}/> : (
   <div class="bg-slate-50 text-slate-950 pb-12">
     
     <!-- 1. Breadcrumb -->

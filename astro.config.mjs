@@ -16,7 +16,7 @@ const lastModified = new Map([
   ['/blog/', '2026-12-10'],
   ['/3d/bitumen-roof/', '2026-12-09'],
   ['/categories/waterproof-coatings/', '2026-11-02'],
-  ['/products/metal-roof-steel-structure-waterproof-coating/', '2026-12-10'],
+  ['/products/metal-roof-steel-structure-waterproof-coating/', '2026-12-21'],
   ['/products/polyurethane-waterproof-coating-factory/', '2026-12-19']
 ]);
 

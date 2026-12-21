@@ -1,0 +1,121 @@
+---
+import { Factory, Warehouse, Waves, Wrench, Tags, Package, ClipboardCheck, CircleCheck, FileText, ArrowRight, ArrowUpRight, ZoomIn, X, MessageCircle, ChevronRight, ScanLine } from 'lucide-astro';
+import { productImage, productImageSet } from '../../utils/productImages';
+import { site } from '../../data/site';
+import Turnstile from '../Turnstile.astro';
+import FormAjax from '../FormAjax.astro';
+import Diagrams from './Diagrams.astro';
+import t from './copy.json';
+import { faq, nodes } from './content';
+import './detail.css';
+interface Props {
+  gallery: {image:string;title:string;alt:string}[];
+  specs: {label:string;value:string}[];
+  tests: {label:string;unit?:string;standard?:string;requirement?:string;value?:string}[];
+}
+const { gallery, specs, tests } = Astro.props;
+const chat = 'https://wa.me/'+site.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(t.heading);
+const nav = [['applications','Applications'],['nodes','Roof details'],['system','Layers'],['specs','Specifications'],['installation','Installation'],['packing','Packing & OEM'],['faq','FAQ']];
+const uses = [
+  {Icon: Factory, name:t.factory,note:t.factoryInfo},
+  {Icon: Warehouse, name:t.warehouse,note:t.warehouseInfo},
+  {Icon: Waves, name:t.corrugated,note:t.corrugatedInfo},
+  {Icon: Wrench, name:t.refurb,note:t.refurbInfo}
+];
+const reasons = [{Icon:Factory,label:'Factory Direct'}, {Icon:Tags,label:'OEM & Private Label'}, {Icon:Package,label:'Export Packing'}, {Icon:ClipboardCheck,label:'QC & Inspection'}];
+const guideLinks = [['/applications/industrial-building/','Industrial & Metal Roofs'],['/applications/roof-waterproofing/','Roof Waterproofing'],['/products/butyl-waterproof-sealing-tape-supplier/','Butyl Sealing Tape'],['/products/spray-polyurea-waterproofing-coating/','Polyurea Coating']];
+const intents = {quote:'Factory quote',sample:'Request a Sample',guide:t.guide,tds:'Technical data sheet',test:'Test report',oem:'Private label / OEM',detail:'Project advice'};
+---
+<div id="metal-detail">
+  <div class="mr-wrap">
+    <nav class="mr-crumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><ChevronRight/><a href="/products/">Products</a><ChevronRight/>
+      <a href="/categories/waterproof-coatings/">Waterproof Coatings</a><ChevronRight/><span>Metal Roof Waterproof Coating</span>
+    </nav>
+    <div class="mr-hero">
+      <div class="mr-title"><div class="mr-kicker">{t.maker}</div><h1>{t.heading}</h1></div>
+      <figure class="mr-gallery">
+        <button class="mr-picture" aria-label={t.zoom}>
+          <img id="main-product-image" src={productImage(gallery[0].image)?.src || gallery[0].image} srcset={productImageSet(gallery[0].image)}
+            sizes="(min-width:980px) 44vw, 92vw" alt={gallery[0].alt} fetchpriority="high" width="800" height="650" />
+          <span dir="ltr">01 / 04</span><ZoomIn/>
+        </button>
+        <div class="mr-thumbs">
+          {gallery.map((g,i)=><button data-full={g.image} aria-pressed={i===0} title={g.alt}>
+            <img src={productImage(g.image,480)?.src || g.image} alt={g.alt} width="130" height="80" />
+          </button>)}
+        </div>
+        <figcaption><span aria-live="polite">{gallery[0].title}</span><a href="#nodes"><ScanLine/>Roof details</a></figcaption>
+      </figure>
+      <div class="mr-copy">
+        <p>{t.intro}</p>
+        <div class="mr-tags"><a href="#specs">Acrylic</a><a href="#nodes">Metal roofs</a><a href="#installation">Brush, roller or spray</a></div>
+        <div class="mr-actions" id="mr-actions">
+          <a class="mr-btn" href="#inquiry" data-intent="quote">Get a Factory Quote<ArrowRight/></a>
+          <a class="mr-btn mr-wa" data-chat href={chat} target="_blank" rel="noopener"><MessageCircle/>Chat on WhatsApp</a>
+        </div>
+        <div class="mr-links"><a href="#inquiry" data-intent="sample"><Package/>Request a Sample</a><a href="#inquiry" data-intent="tds"><FileText/>Request Technical Data</a></div>
+      </div>
+    </div>
+    <div class="mr-proof">{reasons.map(({Icon,label})=><a href={label==='QC & Inspection'?'#specs':'#packing'}><Icon/>{label}</a>)}</div>
+    <nav class="mr-nav">{nav.map(([id,name])=><a href={'#'+id}>{name}</a>)}</nav>
+    <section id="applications">
+      <div class="mr-kicker">Applications</div><h2 id="coating-applications">Where can you use it?</h2>
+      <div class="mr-four">{uses.map(({Icon,name,note})=><article><Icon/><h3>{name}</h3><p>{note}</p></article>)}</div>
+      <div class="mr-note"><CircleCheck/>{t.clean}</div>
+    </section>
+    <Diagrams/>
+    <section id="specs">
+      <div class="mr-kicker">Technical Data</div><h2 id="quick-specifications">Product at a glance</h2>
+      <dl class="mr-facts">{specs.map(s=><div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+      <p>{t.verify}</p>
+      <table id="technical-specifications"><thead><tr>{[t.testName,'Test Method','Requirement',t.result].map(s=><th scope="col">{s}</th>)}</tr></thead>
+        <tbody>{tests.map(r=><tr><th scope="row">{r.label} {r.unit==='MPa' && <bdi>MPa</bdi>}</th><td>{r.standard}</td><td>{r.requirement}</td><td>{r.value}</td></tr>)}</tbody>
+      </table>
+      <div class="mr-links" id="technical-downloads"><a href="#inquiry" data-intent="guide"><FileText/>{t.guide}</a><a href="#inquiry" data-intent="test"><ClipboardCheck/>Request a Test Report</a><a href="#inquiry" data-intent="tds"><FileText/>Request Technical Data</a></div>
+    </section>
+    <Diagrams installation/>
+    <section id="selection">
+      <div class="mr-kicker">Compare coating systems</div><h2>{t.choose}</h2>
+      <div class="mr-selection">{[[t.refurb,t.aRust,'#installation'],[t.sheet,t.prime,'#system'],[t.lap,t.lapTip,'#nodes'],[t.gutter,t.gutterTip,'#nodes']].map(([name,note,url])=><a href={url}><b>{name}</b><p>{note}</p><ArrowUpRight/></a>)}</div>
+      <a class="mr-more" href="/categories/waterproof-coatings/">Compare Waterproof Coating Products<ArrowRight/></a>
+    </section>
+    <section id="packing">
+      <div class="mr-kicker">Packing & OEM</div><h2>Packaging, OEM & Bulk Ordering</h2>
+      <div class="mr-two">
+        <article><Package/><h3>{t.bulk}</h3><p>{t.purchase}</p><a class="mr-more" data-intent="quote" href="#inquiry">Get a Factory Quote<ArrowRight/></a></article>
+        <article><Tags/><h3>Private Label & OEM</h3><p>{t.oem}</p><a class="mr-more" data-intent="oem" href="#inquiry">Discuss a private label order<ArrowRight/></a></article>
+      </div>
+    </section>
+    <section id="faq">
+      <div class="mr-kicker">FAQ</div><h2>Frequently asked questions</h2>
+      {faq.map(({question,answer,target},i)=><details open={i===0}><summary>{question}</summary><p>{answer}</p><a class="mr-more" data-focus-fastener={question===t.qFast?'':undefined} href={'#'+target}>{nav.find(([id])=>id===target)?.[1] || 'Compare coating systems'}<ArrowRight/></a></details>)}
+      <h3>Related products</h3><div class="mr-links">{guideLinks.map(([path,name])=><a href={path}>{name}<ArrowUpRight/></a>)}</div>
+    </section>
+  </div>
+  <section id="inquiry">
+    <div class="mr-wrap mr-two">
+      <div><div class="mr-kicker">Contact Tianyuan</div><h2>Request a Factory Quote</h2><h3>{t.heading}</h3>
+        <p>{t.formHint}</p>
+        <div class="mr-links"><a href={'mailto:'+site.email}>{site.email}</a><a href={chat} data-chat target="_blank" rel="noopener"><MessageCircle/>WhatsApp</a></div>
+      </div>
+      <form action="https://formspree.io/f/mzdqdpwd" method="post" data-ajax data-success-note="Our team will review your request and contact you by email.">
+        <input type="hidden" name="_gotcha"/><input type="hidden" name="Product Interest" value="Waterproof Coatings"/>
+        <input type="hidden" name="Product" value="Waterproof Coatings"/><input type="hidden" name="Specific Product" value={t.heading}/><input type="hidden" name="Source Page" value={Astro.url.pathname}/>
+        <label>Inquiry type<select name="Inquiry Intent" id="mr-kind">{Object.entries(intents).map(([key,name])=><option value={name} data-kind={key}>{name}</option>)}</select></label>
+        <label>Roof details<select id="mr-node" name="Roof detail"><option value="">Optional</option>{nodes.map(n=><option value={n.name}>{n.name}</option>)}</select></label>
+        <label>Full name *<input required name="Name" autocomplete="name" pattern={".*\\S.*"} /></label>
+        <label>Email *<input required name="Email" type="email" autocomplete="email"/></label>
+        <label>Company<input name="Company" autocomplete="organization"/></label>
+        <label>WhatsApp / Phone<input name="Phone" autocomplete="tel" type="tel"/></label>
+        <label class="mr-wide">Message *<textarea required rows="4" id="mr-message" name="Message" placeholder={t.ask}></textarea></label>
+        <div class="mr-wide"><Turnstile/></div>
+        <button type="submit" class="mr-btn mr-wide">Submit Inquiry<ArrowRight/></button>
+      </form>
+    </div>
+  </section>
+  <div class="mr-dock" hidden><a href="#inquiry" data-intent="quote" class="mr-btn">Get a Quote</a><a class="mr-btn mr-wa" data-chat href={chat} target="_blank" rel="noopener">WhatsApp</a></div>
+  <dialog aria-label={t.zoom}><button aria-label="Close"><X/></button><img alt="" hidden/><p></p></dialog>
+</div>
+<FormAjax/>
+<script>import './detail';</script>
