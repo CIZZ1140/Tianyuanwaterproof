@@ -23,7 +23,7 @@ for (const [key, value] of Object.entries(dashboardHeaders)) Astro.response.head
       <form id="dashboard-session" data-action="login" method="post" action="/api/visitor-session/">
         <label>账户<input name="username" autocomplete="username" autocapitalize="none" required /></label>
         <label>密码<input name="password" type="password" autocomplete="current-password" required /></label>
-        <label class="remember"><input type="checkbox" name="remember" value="yes" />在此设备上记住我 7 天</label>
+        <label class="remember"><input type="checkbox" name="remember" value="yes" />在此设备上记住我 30 天</label>
         <p role="alert" hidden></p>
         <noscript>请启用 JavaScript 后登录。</noscript>
         <button disabled>登录看板 <ArrowRight size={18}/></button>

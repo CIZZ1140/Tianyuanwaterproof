@@ -75,7 +75,7 @@ export async function changeSession(request: Request) {
 
     const token = randomBytes(32).toString('base64url');
     const remember = form.remember === 'yes';
-    const seconds = remember ? 604800 : 43200;
+    const seconds = remember ? 30 * 24 * 60 * 60 : 43200;
     await sql.transaction([
       sql`DELETE FROM dashboard_attempts WHERE source_hash = ${source} OR expires_at <= now()`,
       sql`DELETE FROM dashboard_sessions WHERE expires_at <= now() OR token_hash = ${id}`,
