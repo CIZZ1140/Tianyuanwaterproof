@@ -1,3 +1,5 @@
+import { setupAnalysis, type WaReport } from './whatsapp-analysis';
+import { describeTarget } from '../lib/whatsapp.mjs';
 import { campaignChannels, campaignTag } from '../lib/visitor-campaign';
 
 type Visit = {
@@ -403,14 +405,15 @@ async function details() {
       item.append(path);
       if (event.kind === 'whatsapp' || event.kind === 'email') {
         const ref = document.createElement('p');
-        ref.textContent = '询价编号 TY-' + event.id;
+        const internal = event.kind==='whatsapp' && event.target.startsWith('wa:');
+        ref.textContent = internal ? '预设含义 · '+describeTarget(event.target)+' · 语言 '+(event.path.match(/^\/(es|fr|ar|pt-br|vi|th)\//)?.[1]||'en') : '询价编号 TY-' + event.id;
         item.append(ref);
         if (event.confirmed_at) {
           item.append('已确认收件');
         } else {
           const button = document.createElement('button');
           button.type = 'button';
-          button.textContent = '确认已收到此编号的询盘';
+          button.textContent = internal ? '人工核实后确认收件' : '确认已收到此编号的询盘';
           button.addEventListener('click', async () => {
             button.disabled = true;
             try {
@@ -477,6 +480,16 @@ async function refresh(force = false) {
   }
 }
 
+const updateAnalysis=setupAnalysis(async()=>{
+  if(params.get('reference')) throw Error('reference');
+  const query=new URLSearchParams(params);
+  query.set('analysis','wa');
+  return read<WaReport>(query);
+},id=>{
+  openVisit(id,'all',document.createElement('tr'));
+  detailTitle.scrollIntoView({block:'center'});
+},pageName);
+updateAnalysis(params.get('start')!,params.get('end')!);
 filter.addEventListener('submit', event => {
   event.preventDefault();
   const next = readFilters();
@@ -490,6 +503,7 @@ filter.addEventListener('submit', event => {
   }
   activeRange = rangeInput.value;
   params = next;
+  updateAnalysis(next.get('start')!,next.get('end')!);
   before = undefined;
   selected = '';
   detailId++;

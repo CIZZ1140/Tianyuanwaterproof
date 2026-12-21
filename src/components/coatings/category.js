@@ -5,7 +5,7 @@ if (root) init(root);
 function init(root) {
   const $ = (s) => root.querySelector(s),
     all = (s) => Array.from(root.querySelectorAll(s));
-  const [area, compare, replace, greeting, success, port, application, received] = all("#words span").map(
+  const [area, compare, replace, , success, port, application, received] = all("#words span").map(
     (e) => e.textContent,
   );
   const cards = all(".product"),
@@ -305,22 +305,15 @@ function init(root) {
     send = $("#whatsapp a");
   function openChat(e) {
     e.preventDefault();
-    draft.value = [
-      greeting + " " + selectText(product),
-      selectText(intent),
-      form.elements.Grade.value,
-      form.elements.Quantity.value,
-      form.elements.Destination.value,
-      msg.value,
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const context = new CustomEvent("wa:draft", { detail: { button: e.currentTarget, draft, send } });
+    document.dispatchEvent(context);
     draft.oninput();
     wa.showModal();
   }
   all("[data-chat]").forEach((btn) => (btn.onclick = openChat));
   $("#whatsapp button").onclick = () => wa.close();
-  draft.oninput = () => {
+  draft.oninput = (event) => {
+    if (event && send.dataset.waTarget) send.dataset.waTarget = send.dataset.waTarget.replace(/:[^:]*$/, ":edited");
     send.href = "https://wa.me/8615263640998?text=" + encodeURIComponent(draft.value);
   };
   send.onclick = () => wa.close();

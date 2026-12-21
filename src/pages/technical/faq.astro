@@ -6,14 +6,17 @@ const faqs = [
     category: "Products & Customization",
     questions: [
       {
+        chat: "test",
         q: "What international standards do your waterproofing membranes meet?",
         a: "Applicable standards and test methods vary by product, construction system, and destination market. We can provide product-specific TDS and MSDS documentation on request; confirm the required standard, test method, and certification scope with our technical team before specification."
       },
       {
+        chat: "oem",
         q: "Do you support OEM and private label packaging?",
         a: "Yes. As a direct factory, we offer full OEM services. We can customize the roll length, thickness, and width, and print your company logo or private label on the product surface and packaging film according to your brand identity."
       },
       {
+        chat: "sample",
         q: "Can I request a sample for quality testing?",
         a: "Sample availability, format, preparation time, and courier arrangements depend on the product specification, quantity, and destination. Contact our team with your testing requirements so we can confirm the available sample option."
       }
@@ -23,10 +26,12 @@ const faqs = [
     category: "Ordering & Logistics",
     questions: [
       {
+        chat: "moq",
         q: "What is your Minimum Order Quantity (MOQ)?",
         a: "MOQ depends on the product, specification, packaging requirements, and destination. Share your target quantity and product details with our export team so we can confirm the applicable order quantity."
       },
       {
+        chat: "lead",
         q: "What is the typical lead time for an export order?",
         a: "Lead time depends on the product, order quantity, production schedule, packaging requirements, and destination. We will confirm an estimated schedule after reviewing your specifications."
       },
@@ -40,6 +45,7 @@ const faqs = [
     category: "Technical & Installation",
     questions: [
       {
+        chat: "guide",
         q: "Do you provide technical support for site installation?",
         a: "Yes, we provide detailed installation guides, video tutorials, and remote technical consultations. For large-scale infrastructure projects, we can provide professional engineering advice on material selection and joint sealing details."
       },
@@ -148,6 +154,7 @@ const jsonLd = {
                     <p class="text-slate-600 leading-relaxed text-base md:text-lg">
                       {faq.a}
                     </p>
+                    {'chat' in faq && <span data-wa-question={faq.chat}/>}
                   </div>
                 ))}
               </div>

@@ -1,4 +1,5 @@
 ---
+import {label as chatLabel} from '../lib/whatsapp.mjs';
 import '../styles/global.css';
 import { ClipboardList, Mail } from 'lucide-astro';
 import Header from '../components/Header.astro';
@@ -53,7 +54,7 @@ const quoteLabel = ui?.quote || 'Request a Quote';
 const emailLabel = ui?.email || 'Email';
 const contactPath = ui ? `/${locale}/contact/` : `${import.meta.env.BASE_URL}contact/`;
 const emailSubject = /\/products\//.test(canonicalPath) ? `RFQ - ${title.split('|')[0].trim()}` : 'Waterproofing Project Inquiry';
-const whatsappText = locale === 'th' ? 'สวัสดี สนใจวัสดุกันซึมของ Tianyuan Waterproof ขอข้อมูลผลิตภัณฑ์และใบเสนอราคา' : locale === 'vi' ? 'Xin chào, tôi quan tâm đến vật liệu chống thấm Tianyuan Waterproof. Vui lòng gửi thông tin và báo giá.' : "Hi, I'm interested in your waterproofing materials. Could you please send me a catalog and price list?";
+const whatsappText = chatLabel('general',locale);
 const whatsappLink = 'https://wa.me/' + site.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(whatsappText);
 ---
 
@@ -355,6 +356,7 @@ const whatsappLink = 'https://wa.me/' + site.whatsapp.replace(/\D/g, '') + '?tex
 
 			getInquiryAttribution();
 		</script>
+		<script src="../scripts/whatsapp.ts"></script>
 		<script src="../scripts/visitor-tracking.ts"></script>
 	</body>
 </html>

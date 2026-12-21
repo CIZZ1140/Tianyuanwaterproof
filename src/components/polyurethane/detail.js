@@ -16,8 +16,7 @@ if (root) {
   const l = Object.fromEntries(
     all("#detail-labels span").map((el) => [el.dataset.key, el.textContent]),
   );
-  const mail = $("[data-email]").href,
-    chat = $("[data-chat]").href;
+  const mail = $("[data-email]").href;
   const gradeName = () => grade.selectedOptions[0].textContent;
 
   function show(title, body = "", img = "") {
@@ -173,7 +172,7 @@ if (root) {
     const body = encodeURIComponent(
       l.greet + " " + subject + "\n" + location.origin + location.pathname,
     );
-    all("[data-chat]").forEach((b) => (b.href = chat + "?text=" + body));
+    document.dispatchEvent(new Event("wa:sync"));
     all("[data-email]").forEach(
       (b) =>
         (b.href =

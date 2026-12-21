@@ -416,7 +416,7 @@ const technicalSchema = {
                             </a>
                           ))}
                           {product.documents.length === 0 && (
-                            <a href={`/contact/?${new URLSearchParams({ product: product.title, intent: "Request technical documents", source: "/technical/" }).toString()}`}
+                            <a href={`/contact/?${new URLSearchParams({ product: product.title, item: product.slug, intent: "Request technical documents", source: "/technical/" }).toString()}`}
                               class="inline-flex items-center justify-center rounded-lg border border-[#0E2A47]/30 bg-white px-4 py-2 text-xs font-bold text-[#0E2A47] underline underline-offset-4 hover:bg-slate-100">
                               Request document
                             </a>
@@ -556,6 +556,7 @@ const technicalSchema = {
                 </summary>
 
                 <p class="mt-4 text-sm leading-7 text-[#102033]/70">{faq.answer}</p>
+                {faq.question.startsWith("Do you provide installation") && <span data-wa-question="guide"/>}
               </details>
             ))
           }

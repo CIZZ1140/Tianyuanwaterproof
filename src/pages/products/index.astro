@@ -122,6 +122,7 @@ const itemListJson = JSON.stringify({
             <nav class="space-y-2">
               {categories.map((cat, idx) => (
                 <button 
+                  aria-pressed={idx === 0 ? "true" : "false"}
                   data-category-filter={cat.label}
                   data-category-label={cat.label}
                   class={`w-full flex justify-between items-center px-4 py-3 rounded-2xl text-sm font-bold transition-all ${idx === 0 ? 'bg-[#EAF3FF] text-[#1F4E8C]' : 'text-[#102033] hover:bg-[#F5F7FA] hover:text-[#F58A1F]'}`}
@@ -181,6 +182,7 @@ const itemListJson = JSON.stringify({
       btn.addEventListener('click', () => {
         const targetLabel = btn.getAttribute('data-category-filter');
         
+        buttons.forEach(b => b.setAttribute("aria-pressed", String(btn === b)));
         // Update active style
         buttons.forEach(b => b.classList.remove('bg-[#EAF3FF]', 'text-[#1F4E8C]'));
         btn.classList.add('bg-[#EAF3FF]', 'text-[#1F4E8C]');

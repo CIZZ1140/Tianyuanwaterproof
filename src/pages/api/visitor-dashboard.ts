@@ -24,6 +24,10 @@ export const GET: APIRoute = async ({ request, url }) => {
   const country = url.searchParams.get('country') || '';
   const device = url.searchParams.get('device') || '';
   const reference = (url.searchParams.get('reference') || '').trim().replace(/^TY-/i, '');
+  const analysis = url.searchParams.get('analysis') === 'wa' && !reference;
+  const days = Math.round((Date.parse(end)-Date.parse(start))/86400000)+1;
+  const periodStart = analysis && validDate(start) && validDate(end) && days>0
+    ? new Date(Date.parse(start)-days*86400000).toISOString().slice(0,10) : start;
   const before = url.searchParams.get('before') || '';
   const beforeSession = url.searchParams.get('beforeSession') || '';
   if ((session && !idPattern.test(session)) || !validDate(start) || !validDate(end) || start > end ||
@@ -46,7 +50,7 @@ export const GET: APIRoute = async ({ request, url }) => {
     const [result] = await sql`
       WITH period AS (
         SELECT session_id FROM visitor_events
-        WHERE received_at >= ${start}::date::timestamp AT TIME ZONE 'Asia/Shanghai'
+        WHERE received_at >= ${periodStart}::date::timestamp AT TIME ZONE 'Asia/Shanghai'
           AND received_at < (${end}::date + 1)::timestamp AT TIME ZONE 'Asia/Shanghai'
         GROUP BY session_id
       ), active AS (
@@ -102,6 +106,17 @@ export const GET: APIRoute = async ({ request, url }) => {
           WHEN 'email' THEN email
           ELSE true
         END
+      ), contacts AS (
+        SELECT v.session_id, v.received_at, v.path, v.target, v.kind, f.country,
+          coalesce(nullif(f.utm_source,''),nullif(f.source,''),f.channel) AS origin,
+          v.received_at >= ${start}::date::timestamp AT TIME ZONE 'Asia/Shanghai' AS current_period
+        FROM visitor_events v JOIN filtered f USING(session_id)
+        WHERE ${analysis} AND v.kind IN ('whatsapp','form','email')
+          AND v.received_at >= ${periodStart}::date::timestamp AT TIME ZONE 'Asia/Shanghai'
+          AND v.received_at < (${end}::date+1)::timestamp AT TIME ZONE 'Asia/Shanghai'
+      ), breakdown AS (
+        SELECT current_period, kind, origin, country, path, target, count(*)::int AS hits
+        FROM contacts GROUP BY current_period, kind, origin, country, path, target
       ), listing AS (
       SELECT * FROM filtered WHERE (nullif(${before}, '') IS NULL OR
           (last_at, session_id) < (nullif(${before}, '')::timestamptz, nullif(${beforeSession}, '')::uuid))
@@ -123,6 +138,11 @@ export const GET: APIRoute = async ({ request, url }) => {
         ORDER BY sessions DESC, clicks DESC, path LIMIT 15
       )
       SELECT
+        coalesce((SELECT jsonb_agg(breakdown) FROM breakdown),'[]') AS breakdown,
+        coalesce((SELECT jsonb_agg(c) FROM (
+          SELECT session_id, received_at, path, target, country, origin FROM contacts
+          WHERE kind='whatsapp' AND current_period ORDER BY received_at DESC LIMIT 501
+        ) c),'[]') AS candidates,
         coalesce((SELECT jsonb_agg(listing ORDER BY last_at DESC, session_id DESC) FROM listing), '[]') AS rows,
         (SELECT jsonb_build_object('sessions', count(*), 'contacted', count(*) FILTER (WHERE contacted),
           'confirmed', count(*) FILTER (WHERE confirmed)) FROM scoped) AS overview,
@@ -135,6 +155,7 @@ export const GET: APIRoute = async ({ request, url }) => {
           JOIN period USING (session_id)), '[]') AS countries,
         coalesce((SELECT jsonb_agg(products ORDER BY sessions DESC, clicks DESC, path) FROM products), '[]') AS products
     `;
+    if (analysis) return json({ breakdown: result.breakdown, candidates: result.candidates });
     return json({ ...result, rows: result.rows.slice(0, 50), more: result.rows.length > 50 });
   } catch (error) {
     console.error('Visitor dashboard read failed', String(error instanceof Error && 'code' in error ? error.code : error instanceof Error ? error.name : 'Unknown'));

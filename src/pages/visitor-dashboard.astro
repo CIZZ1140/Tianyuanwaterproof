@@ -70,7 +70,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
         <label>设备<select name="device"><option value="">全部设备</option><option value="mobile">手机</option><option value="desktop">电脑</option><option value="tablet">平板</option><option value="unknown">未知</option></select></label>
         <label>浏览过的页面<input name="page" type="search" list="visitor-pages" autocomplete="off" placeholder="全部页面 · 搜索标题或路径" /></label>
         <datalist id="visitor-pages"></datalist>
-        <label>询价编号<input name="reference" type="search" maxlength="39" placeholder="TY-…" /></label>
+        <label>历史编号 / 邮件<input name="reference" type="search" maxlength="39" placeholder="TY-…" /></label>
         <label>联系状态<select name="status">
           <option value="">全部</option><option value="engaged">有互动</option><option value="contacted">已发起联系</option><option value="whatsapp">已点 WhatsApp</option><option value="email">已点邮件</option>
           <option value="pending">待确认收件</option><option value="confirmed">已确认收件</option><option value="none">未记录联系动作</option>
@@ -88,6 +88,28 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
           <span class="metric-icon"><CheckCircle2 size={20} stroke-width={1.7} aria-hidden="true" /></span><span class="metric-label">已确认询盘的会话</span><strong id="confirmed-total">—</strong><ArrowUpRight class="metric-arrow" size={16} aria-hidden="true" />
         </button>
       </div>
+      <details id="wa-analysis" class="panel">
+        <summary>WhatsApp 点击分析与消息匹配</summary>
+        <p>沿用上方筛选，与前一个等长周期比较。点击不代表发出消息，表单成功单独统计。来源按会话入口记录，地区为网络估算。</p>
+        <div class="wa-tools">
+          <label>查看维度<select id="wa-group">
+            <option value="product">产品或类目</option><option value="origin">来源渠道</option>
+            <option value="country">国家及地区</option><option value="path">页面</option>
+            <option value="target">入口与预设文案</option>
+          </select></label>
+          <button id="wa-export" type="button">下载台账对比数据</button>
+          <button id="wa-update" type="button">更新分析</button>
+        </div>
+        <p id="wa-period" role="status"></p>
+        <div class="table-wrap"><table><thead><tr><th>分组</th><th>上期点击</th><th>本期点击</th><th>变化</th></tr></thead><tbody id="wa-rows"></tbody></table></div>
+        <h2>查找可能对应的点击</h2>
+        <div class="wa-tools">
+          <label>消息时间（北京时间）<input type="datetime-local" id="wa-time" /></label>
+          <label>国家代码（可选）<input id="wa-country" placeholder="如 SI" maxlength="2"/></label>
+          <label>产品或主题（可选）<input id="wa-topic" placeholder="如 HDPE 或样品" /></label>
+        </div>
+        <p id="wa-hint"></p><div id="wa-list"></div>
+      </details>
       <div class="grid">
         <section class="panel sessions-panel" id="sessions">
           <div class="panel-title"><h2>访客会话</h2><button id="latest" type="button" hidden>返回最新</button></div>
@@ -388,4 +410,14 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
   :root:not([data-theme="dark"]) .history-totals dd { color: #155973 }
   :root:not([data-theme="dark"]) .volume meter::-webkit-meter-bar { background: #e3eaf3 }
   @media (max-width: 650px) { #theme-toggle { display: inline-flex } .topbar .site-link[href="/"] { display: none } }
+  #wa-analysis { margin:16px 0; color:var(--text) }
+  #wa-analysis summary { font-weight:750; cursor:pointer; color:var(--accent) }
+  #wa-analysis p { font-size:13px; color:var(--muted); margin:12px 0; line-height:1.65 }
+  #wa-analysis h2 { margin:18px 0 10px; font-size:16px }
+  .wa-tools { display:flex; flex-wrap:wrap; gap:12px; align-items:end }
+  .wa-tools label { display:grid; gap:6px; font-size:13px; max-width:100% }
+  #wa-list button { display:block; text-align:left; width:100%; margin-top:6px; overflow-wrap:anywhere; line-height:1.65 }
+  #wa-analysis .table-wrap { max-height:290px; overflow:auto }
+  #wa-analysis table { width:100%; min-width:420px }
+  #wa-analysis td:first-child { white-space:normal; overflow-wrap:anywhere; max-width:480px }
 </style>

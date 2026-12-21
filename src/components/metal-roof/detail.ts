@@ -92,24 +92,7 @@ function setup(page: HTMLElement) {
     // The customer's own text always wins. The dropdown still carries the selected detail.
     if (!field.value || field.value === previous) field.value = request;
     previous = request;
-    document
-      .querySelectorAll<HTMLAnchorElement>(
-        '#metal-detail [data-chat],nav:has([data-floating-quote]) a[href*="wa.me"]',
-      )
-      .forEach((link) => {
-        const url = new URL(link.href);
-        const text = link.closest(".mr-cuts")
-          ? compose(
-              one('[data-kind="detail"]').textContent!.trim(),
-              one(".mr-cut:not([hidden]) h3").textContent!.trim(),
-            )
-          : request;
-        url.searchParams.set(
-          "text",
-          text + "\n" + location.origin + location.pathname,
-        );
-        link.href = url.href;
-      });
+    document.dispatchEvent(new Event("wa:sync"));
   }
   function selectNode(index: number) {
     pins.forEach((el) => press(el, Number(el.dataset.spot) === index));

@@ -339,9 +339,10 @@ const applicationSchema = {
         {app.recommended.length ? <ul class="grid auto-rows-fr gap-3 sm:grid-cols-2">
           {app.recommended.map((item) => (
             <li>
-              <a href={`${base}${item.href.slice(1)}`} class="flex h-full min-h-16 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-4 text-sm font-bold text-[#0E2A47] hover:border-[#F58A1F] hover:bg-orange-50">
+              <a href={`${base}${item.href.slice(1)}`} class="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-4 text-sm font-bold text-[#0E2A47] hover:border-[#F58A1F] hover:bg-orange-50">
                 {item.title}<ArrowUpRight class="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
               </a>
+              {item.href.startsWith("/products/") && <span data-wa-recommend={item.href} />}
             </li>
           ))}
         </ul> : <div class="rounded-xl border border-slate-200 p-5">

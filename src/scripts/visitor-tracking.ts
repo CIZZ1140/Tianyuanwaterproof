@@ -69,14 +69,18 @@ if (import.meta.env.PUBLIC_VISITOR_DASHBOARD === 'true' && navigator.doNotTrack 
       return;
     }
 
+    if (kind === 'whatsapp') {
+      track(kind, control.dataset.waTarget || '');
+      return;
+    }
     const id = crypto.randomUUID();
     const reference = 'TY-' + id;
     const originalHref = control.getAttribute('href')!;
-    const key = kind === 'email' ? 'subject' : 'text';
+    const key = 'subject';
     const originalText = link.searchParams.get(key);
     link.searchParams.set(key, originalText ? originalText + ' [' + reference + ']' : '[' + reference + ']');
     // Mail clients may interpret plus signs literally in a mailto subject.
-    if (kind === 'email') link.search = link.search.replace(/\+/g, '%20');
+    link.search = link.search.replace(/\+/g, '%20');
     control.href = link.href;
     track(kind, '', id);
     setTimeout(() => {

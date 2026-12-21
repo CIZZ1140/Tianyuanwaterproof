@@ -1,3 +1,4 @@
+import { compose, pageTopic } from '../lib/whatsapp.mjs';
 import tpoArticleOverrides from './tpo-types-overrides.json' with { type: 'json' };
 import { parse, serialize } from 'parse5';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -135,9 +136,33 @@ function configureLanguagePicker(document, path, locale) {
 }
 export async function localizePages(directory) {
   const dictionaries = Object.fromEntries(await Promise.all(translationLocales.map(async locale => [locale,JSON.parse(await readFile(new URL(`./full-${locale}.json`,import.meta.url),'utf8'))])));
+  // Provide working links even before hydration. Resolve product names from the
+  // actual localized headings, never from untrusted contact query parameters.
+  const catalog = new Map();
+  const nodeText = node => node.nodeName === '#text' ? node.value : (node.childNodes || []).map(nodeText).join('');
+  function prepareChat(document,path,locale) {
+    let heading = '';
+    walk(document,n=>{ if(n.tagName==='h1') heading=nodeText(n).trim(); });
+    const {intent,topic}=pageTopic(path,heading,locale);
+    const names = catalog.get(locale) || {};
+    if(intent==='product' && path.startsWith('/products/')) names[path.split('/')[2]]=topic;
+    catalog.set(locale,names);
+    walk(document,n=>{
+      if(n.tagName==='body' && (path==='/contact/' || path.startsWith('/applications/')))
+        set(n,'data-wa-catalog',JSON.stringify(names));
+      if(n.tagName!=='a' || !attr(n,'href')?.startsWith('https://wa.me/')) return;
+      const url=new URL(attr(n,'href'));
+      url.searchParams.set('text',compose(locale,intent,topic));
+      set(n,'href',url.href);
+    });
+  }
   let count=0;
-  for (const path of localizedPaths) {
+  const productFirst = p => p.startsWith('/products/') ? 0 : 1;
+  for (const path of [...localizedPaths].sort((a,b)=>productFirst(a)-productFirst(b))) {
     const source = await readFile(outputFile(directory,path),'utf8');
+    const english=parse(source);
+    prepareChat(english,path,'en');
+    await writeFile(outputFile(directory,path),serialize(english),'utf8');
     for (const locale of translationLocales) {
       const document = parse(source);
       const dictionary=dictionaries[locale];
@@ -146,23 +171,14 @@ export async function localizePages(directory) {
         if (!translation) throw new Error(`Missing ${locale} translation: ${value}`);
         return translation;
       });
-      let productName = '';
-      if (path.startsWith('/products/') && path !== '/products/') {
-        const nodeText = node => node.nodeName === '#text' ? node.value : (node.childNodes || []).map(nodeText).join('');
-        walk(document, node => { if (node.tagName === 'h1') productName = nodeText(node).trim(); });
-      }
+      prepareChat(document,path,locale);
       walk(document,node => {
         if (node.tagName==='html') set(node,'lang',locale);
         if (node.tagName==='a' && !hasClass(node.parentNode,'language-switcher')) {
           const original=attr(node,'href');
           if (original) set(node,'href',localizedHref(original,locale));
           if (original?.startsWith('/') && !original.startsWith('//') && !original.startsWith('/flags/') && localizedHref(original,locale)===original && !original.startsWith(`/${locale}/`)) set(node,'hreflang','en');
-          if (original?.startsWith('https://wa.me/') && original.includes('text=')) {
-            const whatsapp=new URL(original);
-            whatsapp.searchParams.set('text',locale==='fr'?'Bonjour, je souhaite obtenir des informations sur les matériaux d’étanchéité Tianyuan Waterproof et un devis.':locale==='ar'?'مرحباً، أرغب في معلومات عن مواد العزل المائي من Tianyuan Waterproof وطلب عرض سعر.':locale==='pt-br'?'Olá, tenho interesse nos materiais impermeabilizantes da Tianyuan Waterproof. Solicito informações sobre o produto e um orçamento.':locale==='es'?'Hola, me interesan los materiales impermeabilizantes de Tianyuan Waterproof. Solicito información del producto y una cotización.':locale==='th'?'สวัสดี สนใจวัสดุกันซึมของ Tianyuan Waterproof ขอข้อมูลผลิตภัณฑ์และใบเสนอราคา':'Xin chào, tôi quan tâm đến vật liệu chống thấm Tianyuan Waterproof. Vui lòng gửi thông tin và báo giá.');
-            if (productName) whatsapp.searchParams.set('text', whatsapp.searchParams.get('text') + '\n' + productName + '\n' + origin + `/${locale}${path}`);
-            set(node,'href',whatsapp.href);
-          }
+
         }
         if (node.tagName==='link' && attr(node,'rel')==='canonical') set(node,'href',origin+`/${locale}${path}`);
         if (node.tagName==='link' && ['prev','next'].includes(attr(node,'rel'))) set(node,'href',localizedHref(attr(node,'href'),locale));

@@ -126,7 +126,7 @@ const coatingLayout = data.category === "waterproof-coatings" && data.detail_lay
 const isSbs = roofMembrane === "sbs";
 
 const title = normalizeString(data.displayName || data.title, "Product Detail");
-const productWhatsappHref = `https://wa.me/8615263640998?text=${encodeURIComponent(`Hi, I'm interested in ${title}. Could you help me choose a suitable product and share pricing and packaging options?`)}`;
+const productWhatsappHref = `https://wa.me/8615263640998?text=${encodeURIComponent(`Hi, I'm interested in ${title}. Could you share the specifications and pricing?`)}`;
 // SEO title: use frontmatter title when explicitly different from displayName (custom crafted), otherwise fallback to "displayName | Brand"
 const hasCustomSeoTitle = data.displayName && data.title && data.title.trim() !== data.displayName.trim();
 const isMetalRoof = entry.slug === "metal-roof-steel-structure-waterproof-coating";
