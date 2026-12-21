@@ -214,7 +214,23 @@ export function mount(window, l, steps, title, options = {}) {
       "*",
     ),
   ).observe(document.body);
+  function pause() {
+    if (playing) {
+      playing = false;
+      playLabel();
+    }
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      target = explode;
+    }
+  }
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && playing) go(t);
+    if (document.hidden) pause();
   });
+  // Observe the stage itself, not the captions or the controls below it.
+  new window.IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) pause();
+  }).observe(stage);
+  return { pause, play: () => go(0, true) };
 }

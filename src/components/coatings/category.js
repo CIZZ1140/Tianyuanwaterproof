@@ -1,3 +1,4 @@
+import { setupGuide } from "../polyurethane/guide.js";
 const root = document.querySelector("#coatings");
 if (root) init(root);
 
@@ -384,42 +385,6 @@ function init(root) {
   });
   if (location.hash === "#compare") jump(location.hash);
   refreshPair();
-  $("#launch").onclick = async () => {
-    const container = $(".motion"),
-      frame = document.createElement("iframe");
-    const labels = Object.fromEntries(all("#motion-labels span").map((el) => [el.dataset.key, el.textContent]));
-    const steps = all(".staticsteps article").map((el) =>
-      ["h3", "p"].map((k) => el.querySelector(k).textContent),
-    );
-    frame.title = $("#guide h2").textContent;
-    frame.allowFullscreen = true;
-    addEventListener("message", (e) => {
-      if (e.source === frame.contentWindow && Number.isFinite(e.data?.puHeight))
-        frame.style.height = Math.min(1800, Math.max(400, e.data.puHeight + 6)) + "px";
-    });
-    $("#launch").disabled = true;
-    try {
-      const [{ default: scene }, { mount }] = await Promise.all([
-        import("../polyurethane/scene.html?raw"),
-        import("../polyurethane/motion.js"),
-      ]);
-      await new Promise((resolve, reject) => {
-        frame.onload = () => {
-          try {
-            mount(frame.contentWindow, labels, steps, name("single"), {});
-            jump("#guide");
-            resolve();
-          } catch (e) {
-            reject(e);
-          }
-        };
-        frame.onerror = reject;
-        frame.srcdoc = scene;
-        container.replaceChildren(frame);
-      });
-    } catch {
-      container.textContent = labels.fallback;
-      $(".staticsteps").open = true;
-    }
-  };
+  const labels = Object.fromEntries(all("#motion-labels span").map(el => [el.dataset.key, el.textContent]));
+  setupGuide(root, labels, name("single"), null, () => jump("#guide"));
 }

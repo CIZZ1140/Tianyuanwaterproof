@@ -1,5 +1,5 @@
 import { initRoll } from "../bitumen/selection.js";
-import scene from "./scene.html?raw";
+import { setupGuide } from "./guide.js";
 const root = document.querySelector("#coating-detail");
 if (root) {
   const $ = (s) => root.querySelector(s),
@@ -306,51 +306,5 @@ if (root) {
   refresh();
   const container = $(".motion");
   new ResizeObserver(refresh).observe(container);
-  async function launch() {
-    if (container.querySelector("iframe")) return;
-    const frame = document.createElement("iframe");
-    frame.title = $("#guide h2").textContent;
-    frame.allowFullscreen = true;
-    addEventListener("message", (e) => {
-      if (e.source === frame.contentWindow && Number.isFinite(e.data?.puHeight))
-        frame.style.height =
-          Math.min(1800, Math.max(400, e.data.puHeight + 6)) + "px";
-    });
-    frame.onload = async () => {
-      try {
-        const { mount } = await import("./motion.js");
-        const steps = all(".staticsteps article").map((el) =>
-          ["h3", "p"].map((k) => el.querySelector(k).textContent),
-        );
-        const options = roll
-          ? (await import("../bitumen/model.js")).rollOptions(roll)
-          : {};
-        mount(frame.contentWindow, l, steps, product, options);
-      } catch (error) {
-        console.warn(error);
-        container.textContent = l.fallback;
-        $(".staticsteps").open = true;
-      }
-    };
-    frame.srcdoc = roll
-      ? scene
-          .replaceAll(
-            "POLYURETHANE",
-            ["APP", "SBS"].includes(roll) ? roll : "TY-SHIELD",
-          )
-          .replace('aria-label="Speed"', 'aria-label="' + l.speed + '"')
-      : scene;
-    container.replaceChildren(frame);
-  }
-  $("#launch").onclick = launch;
-  const lazy = new IntersectionObserver(
-    (es) => {
-      if (es.some((e) => e.isIntersecting)) {
-        lazy.disconnect();
-        launch();
-      }
-    },
-    { rootMargin: "400px" },
-  );
-  lazy.observe(container);
+  setupGuide(root, l, product, roll);
 }

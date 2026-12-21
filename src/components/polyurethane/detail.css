@@ -981,20 +981,24 @@
   height: 715px;
 }
 #coating-detail .poster {
-  background: #edf3f8;
-  position: relative;
+  background: #f1f6fa;
+  border-radius: 14px;
+  padding-bottom: 18px;
   text-align: center;
 }
 #coating-detail .poster img {
-  max-height: 450px;
-  max-width: 100%;
+  width: 100%;
+  max-height: 410px;
+  object-fit: contain;
+  display: block;
 }
 #coating-detail .poster button {
-  position: absolute;
-  left: 50%;
-  bottom: 10%;
-  transform: translateX(-50%);
-  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  white-space: normal;
+  margin-inline: auto;
+}
+#coating-detail .poster button:disabled {
+  cursor: progress;
 }
 #coating-detail .staticsteps {
   margin-top: 15px;

@@ -1,4 +1,6 @@
 ---
+import { productMaterials } from "../../data/product-materials";
+import { site } from "../../data/site";
 import { getCollection } from "astro:content";
 import RollDetail from "../../components/bitumen/Detail.astro";
 import rolls from "../../components/bitumen/products.json";
@@ -248,34 +250,42 @@ const isSimpleTechnicalTable = technicalData.every(row => !row.unit && !row.stan
 const coatingFact = specTable.find(row => row.label === "Available Grades") ?? specTable[0];
 const technicalProps = { data, title, technicalData, technicalDataHybrid, isBitumenTapeIndexTable, isButylTapeIndexTable, isEpoxyFloorIndexTable, isJsGradeTable, isLaminatedShingleIndexTable, isNonCuringIndexTable, isPolymerAsphaltGradeTable, isPolyureaGradeTable, isPuCatalogTable, isSimpleTechnicalTable, isSprayAsphaltIndexTable, isThreeTabShingleIndexTable, isTpeTapeIndexTable };
 
-// B2B Schema — inquiry-based; no price/offers/rating fabricated
+// Inquiry catalog: do not derive SKUs, prices or ratings from URL slugs.
+const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
+const properties = roll
+  ? roll.fields.flatMap(([key, label, choices]) =>
+      typeof label === 'string' && Array.isArray(choices)
+        ? choices.map(value => ({ label, value })) : [])
+  : isSingleCoating
+    ? ['Type I', 'Type II'].map(value => ({ label: 'Grade', value }))
+    : specTable.filter(({ label }) =>
+        !(entry.slug === "pre-applied-hdpe-membrane-supplier" && label === "Installation Temperature") &&
+        !(entry.slug === "tpo-walkway-pad-manufacturer" && label === "Material Basis"));
+const photos = roll ? roll.gallery : gallery.map(item => item.image);
 const productJsonLd = {
   "@context": "https://schema.org/",
   "@type": "Product",
-  "name": title,
-  "image": gallery.length > 0 ? gallery.map(item => item.image) : [mainImage],
-  "description": (data.meta_description || heroDesc).slice(0, 160),
-  "brand": { "@type": "Brand", "name": "Tianyuan Waterproof" },
-  "manufacturer": { "@type": "Organization", "name": "Weifang Tianyuan Waterproof Material Co., Ltd." },
-  "material": data.product_category || data.category || "Modified Bitumen",
-  "category": productCategory,
-  "sku": `TY-${entry.slug.toUpperCase()}`,
-  "additionalProperty": specTable.map(row => ({
-    "@type": "PropertyValue",
-    "name": row.label,
-    "value": row.value
+  "@id": canonicalUrl + "#product",
+  url: canonicalUrl,
+  name: roll?.heading || (isSingleCoating ? data.title : title),
+  image: [...new Set([mainImage, ...photos].filter(Boolean).map(url => new URL(url, site.url).href))],
+  description: data.meta_description || heroDesc,
+  brand: { "@type": "Brand", name: site.brand },
+  manufacturer: { "@type": "Organization", name: site.title, url: site.url },
+  material: productMaterials[entry.slug],
+  category: inquiryCategory,
+  additionalProperty: properties.filter(row => row.label && row.value).map(row => ({
+    "@type": "PropertyValue", name: row.label, value: row.value
   }))
 };
-
-const canonicalUrl = `https://www.tyuanwaterproof.com${Astro.url.pathname}`;
 const breadcrumbLd = {
   "@context": "https://schema.org/",
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tyuanwaterproof.com/" },
     { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.tyuanwaterproof.com/products/" },
-    { "@type": "ListItem", "position": 3, "name": productCategory, "item": `https://www.tyuanwaterproof.com/categories/${entry.data.category}/` },
-    { "@type": "ListItem", "position": 4, "name": title, "item": canonicalUrl }
+    { "@type": "ListItem", "position": 3, "name": inquiryCategory, "item": `https://www.tyuanwaterproof.com/categories/${entry.data.category}/` },
+    { "@type": "ListItem", "position": 4, "name": productJsonLd.name, "item": canonicalUrl }
   ]
 };
 ---
@@ -409,7 +419,7 @@ const breadcrumbLd = {
               )}
             </div>
             
-            <p class="mt-4 text-[11px] font-medium text-slate-600 italic">{coatingLayout ? "Start with your application and approximate quantity. Ask us about product selection, pricing and packaging." : "For project-specific pricing, send your technical requirements and destination port."}</p>
+            <p class="mt-4 text-[11px] font-medium text-slate-600 italic">Pricing depends on specification and quantity. Tell us your application and destination, even if you are still choosing a grade.</p>
 
             <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[10px] font-black uppercase tracking-widest text-slate-600 border-t border-slate-100 pt-6 mt-auto">
               <span class="flex items-center gap-2"><Factory class="h-3.5 w-3.5" /> Direct Supply</span>

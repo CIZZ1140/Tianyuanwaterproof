@@ -472,22 +472,20 @@ body:has(.coatings) > nav[hidden] {
   margin-top: 18px;
 }
 .coatings #launch {
-  position: relative;
-  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 16px;
   width: 100%;
-  overflow: hidden;
   border-radius: 12px;
-  background: #123;
+  background: #f1f6fa;
 }
 .coatings #launch img {
   width: 100%;
-  height: 240px;
-  object-fit: cover;
-  opacity: 0.8;
+  height: clamp(150px, 20vw, 240px);
+  object-fit: contain;
 }
-.coatings #launch span {
-  position: absolute;
-}
+.coatings #launch:disabled { cursor: progress; }
 .coatings .motion iframe {
   width: 100%;
   height: 600px;

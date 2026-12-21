@@ -46,11 +46,11 @@ const mailUrl='mailto:'+site.email
 <div class="hero">
 <div class="gallery">
 <div class="stage">
-<img id="mainpic" class="pack" src={pic(0)} alt={images[0]}><small id="count">01 / 0{images.length}</small>
+<img id="mainpic" fetchpriority="high" class="pack" src={pic(0)} alt={images[0]}><small id="count">01 / 0{images.length}</small>
 <button id="zoom" aria-label="Enlarge image"><ZoomIn aria-hidden="true" /></button></div>
 <div class="thumbs" style={{gridTemplateColumns:"repeat("+images.length+",1fr)"}}>{images.map((v,i)=>
 <button title={v} aria-pressed={!i}>
-<img alt={v} src={pic(i)} /></button>)}</div>
+<img loading="lazy" fetchpriority="low" alt={v} src={pic(i)} /></button>)}</div>
 <div class="underGallery">
 <p id="caption">{images[0]}</p><a href="#guide"><Box aria-hidden="true" /> 3D layout</a></div></div>
 <div>
@@ -127,7 +127,7 @@ const mailUrl='mailto:'+site.email
 <div class="two">
 <div>
 <div class="order">
-<img class="packshot" src={pic(d.packImg)} alt={d.name}>
+<img loading="lazy" class="packshot" src={pic(d.packImg)} alt={d.name}>
 <h3>Export packing</h3>
 <p>{d.packing}</p></div>
 <table id="loading"><tbody>{d.packTable.map(([k,v])=><tr><td>{k}</td><td>{v}</td></tr>)}<tr class="match"><td>Your selection</td><td class="summary"></td></tr><tr><td>Freight check</td><td id="freight"></td></tr></tbody></table>
@@ -155,7 +155,7 @@ const mailUrl='mailto:'+site.email
 <h2>{d.guide}</h2>
 <div class="motion">
 <div class="poster">
-<img src={project?.image || pic(2)} alt={d.name}>
+<img loading="lazy" src={`/images/guide-${d.id}.webp`} alt={d.name}>
 <button class="btn" id="launch"><Play aria-hidden="true" /> View 3D application</button></div></div>
 <details class="staticsteps"><summary>Six stages in text</summary>
 <div class="three">{steps.map(([t,p],i)=>
@@ -356,7 +356,8 @@ const mailUrl='mailto:'+site.email
 <span data-key="heat">Heat resistance</span>
 <span data-key="choose">Select the details you know. We can check the rest.</span>
 
-<span data-key="fallback">3D unavailable. See the steps below.</span>
+<span data-key="loading">Loading 3D guide…</span>
+    <span data-key="fallback">3D unavailable. See the steps below.</span>
 </div>
 </div>
 <FormAjax />

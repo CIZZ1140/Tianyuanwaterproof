@@ -33,12 +33,15 @@ export function needsTranslation(value) {
   return /[A-Za-z]{2}/.test(value) && !stable.test(value) && !/^https?:|^[\w.+-]+@|^\+?[\d\s()-]+$/.test(value) && !/^(?:mm|cm|kg|g|m²|m2|MPa|N\/mm|kPa|°C|ft|lb|pcs|kg\/m²)$/i.test(value);
 }
 const visibleAttributes = new Set(['alt', 'data-alt', 'aria-label', 'title', 'placeholder', 'data-tooltip', 'data-category-label']);
-const schemaTextKeys = new Set(['name', 'description', 'text', 'headline', 'alternativeHeadline']);
+const schemaTextKeys = new Set(['name', 'description', 'text', 'headline', 'alternativeHeadline', 'material', 'category']);
 
 function schemaStrings(value, visit, key = '') {
   if (typeof value === 'string') return schemaTextKeys.has(key) ? visit(value) : value;
   if (Array.isArray(value)) return value.map(item => schemaStrings(item, visit, key));
-  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k,v]) => [k,schemaStrings(v,visit,k)]));
+  if (value && typeof value === 'object') {
+    if (value['@type'] === 'PropertyValue') return { ...value, name: visit(value.name), value: visit(value.value) };
+    return Object.fromEntries(Object.entries(value).map(([k,v]) => [k,schemaStrings(v,visit,k)]));
+  }
   return value;
 }
 // Change only presentation strings. Script code, form field names/values, product
