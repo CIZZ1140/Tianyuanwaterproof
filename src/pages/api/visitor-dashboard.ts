@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
-import { authorize, database, headers, idPattern, sameOrigin } from '../../lib/visitor-dashboard';
+import { authorize } from '../../lib/dashboard-session';
+import { database, headers, idPattern, sameOrigin } from '../../lib/visitor-dashboard';
 
 export const prerender = false;
 const json = (data: unknown, status = 200) => Response.json(data, { status, headers });
@@ -10,7 +11,7 @@ function validDate(value: string) {
 }
 
 export const GET: APIRoute = async ({ request, url }) => {
-  const denied = authorize(request);
+  const denied = await authorize(request);
   if (denied) return denied;
   const sql = database();
   if (!sql) return json({ error: '尚未配置数据库' }, 503);
@@ -142,7 +143,7 @@ export const GET: APIRoute = async ({ request, url }) => {
 };
 
 export const POST: APIRoute = async ({ request }) => {
-  const denied = authorize(request);
+  const denied = await authorize(request);
   if (denied) return denied;
   if (!sameOrigin(request)) return json({ error: '请求来源无效' }, 403);
   const sql = database();

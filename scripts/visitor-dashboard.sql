@@ -18,3 +18,13 @@ ALTER TABLE visitor_events ADD COLUMN IF NOT EXISTS device text NOT NULL DEFAULT
 ALTER TABLE visitor_events ADD COLUMN IF NOT EXISTS utm_source text NOT NULL DEFAULT '';
 ALTER TABLE visitor_events ADD COLUMN IF NOT EXISTS utm_medium text NOT NULL DEFAULT '';
 ALTER TABLE visitor_events ADD COLUMN IF NOT EXISTS utm_campaign text NOT NULL DEFAULT '';
+
+CREATE TABLE IF NOT EXISTS dashboard_sessions (
+  token_hash text PRIMARY KEY,
+  expires_at timestamptz NOT NULL
+);
+CREATE TABLE IF NOT EXISTS dashboard_attempts (
+  source_hash text PRIMARY KEY,
+  attempts integer NOT NULL,
+  expires_at timestamptz NOT NULL
+);

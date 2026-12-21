@@ -152,6 +152,7 @@ let before: Visit | undefined;
 
 async function read<T>(query: URLSearchParams): Promise<T> {
   const response = await fetch(endpoint + '?' + query);
+  if (response.status === 401) location.replace('/visitor-dashboard/login/');
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     throw new Error(error.error || '暂时无法读取数据');
@@ -416,6 +417,7 @@ async function details() {
               const response = await fetch(endpoint, {
                 method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: event.id })
               });
+              if (response.status === 401) location.replace('/visitor-dashboard/login/');
               if (!response.ok) throw new Error();
               button.blur();
               void refresh(true);

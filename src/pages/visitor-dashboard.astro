@@ -1,13 +1,14 @@
 ---
-import { authorize, headers } from '../lib/visitor-dashboard';
+import { authorize, dashboardHeaders } from '../lib/dashboard-session';
 import { getCollection } from 'astro:content';
 import { Activity, ArrowUpRight, CheckCircle2, Globe2, Layers3, MousePointer2, Radio, Search, Waypoints } from 'lucide-astro';
 import { visitorHistory } from '../data/visitor-ga4-history';
 import { campaignChannels } from '../lib/visitor-campaign';
 export const prerender = false;
-const denied = authorize(Astro.request);
+for (const [key, value] of Object.entries(dashboardHeaders)) Astro.response.headers.set(key, value);
+const denied = await authorize(Astro.request);
+if (denied?.status === 401) return new Response(null, { status: 303, headers: { ...dashboardHeaders, Location: '/visitor-dashboard/login/' } });
 if (denied) return denied;
-for (const [key, value] of Object.entries(headers)) Astro.response.headers.set(key, value);
 const productNames = Object.fromEntries((await getCollection('products')).map(product =>
   [product.slug, product.data.title.split(' | ')[0]]
 ));
@@ -37,6 +38,9 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
         </nav>
         <button type="button" id="theme-toggle" class="site-link" aria-pressed="false">深色模式</button>
         <a class="site-link" href="/" target="_blank" rel="noopener">打开独立站 <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <form method="post" action="/api/visitor-session/">
+          <button class="site-link logout" name="action" value="logout">退出登录</button>
+        </form>
       </div>
     </header>
     <main>
@@ -307,6 +311,9 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
     .metric-arrow { display: none }
     .history-totals { grid-template-columns: repeat(2,minmax(0,1fr)) }
   }
+  .topbar .logout { display:inline-flex; cursor:pointer }
+  @media (max-width: 1000px) { .topbar-inner { gap:10px; justify-content:space-between } nav { display:none } }
+  @media (max-width: 440px) { .brand small, .brand-mark { display:none } .topbar .site-link { padding:7px } }
   @media (max-width: 365px) { .site-link { display: none } }
   #theme-toggle { background: transparent; color: #dce8f5; }
   #theme-toggle:hover { background: #20334d; }
