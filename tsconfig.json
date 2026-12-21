@@ -9,5 +9,5 @@
       "@/*": ["src/*"]
     }
   },
-  "exclude": ["clean_slug.astro"]
+  "exclude": ["clean_slug.astro", "outputs"]
 }

@@ -3,13 +3,40 @@ import { ChevronRight, ZoomIn, Layers, ArrowRight, MessageCircle, PackageOpen, F
 import FormAjax from '../FormAjax.astro';
 import Turnstile from '../Turnstile.astro';
 import {site} from '../../data/site';
+import type products from './products.json';
+
+type Catalog = typeof products;
+type Roll = Catalog[keyof Catalog];
+interface Props { product: Roll }
 const {product:d}=Astro.props
-const {images,rows,groups,qa,steps,posts}=d
+const {images,rows,qa,steps,posts}=d
+const project = 'project' in d ? d.project : undefined
+const pdf = 'pdf' in d ? d.pdf : undefined
+// JSON infers mixed rows as arrays. Validate the column types before rendering.
+const applications = d.apps.map(([title, description, image, url]) => {
+  if (typeof title !== 'string' || typeof description !== 'string' || typeof url !== 'string')
+    throw new Error(`Invalid application for ${d.id}`);
+  return { title, description, image, url };
+});
+const fields = d.fields.map(([key, title, options]) => {
+  if (typeof key !== 'string' || typeof title !== 'string' || !Array.isArray(options))
+    throw new Error(`Invalid roll options for ${d.id}`);
+  return { key, title, options };
+});
+const groups = d.groups.map(([title, ids]) => {
+  if (typeof title !== 'string' || !Array.isArray(ids) || ids.some(i => !qa[i]))
+    throw new Error(`Invalid FAQ group for ${d.id}`);
+  return { title, ids };
+});
 const felt=d.id==='Felt'
 const icons={Ruler,Layers,Flame,Thermometer,Snowflake,Hand,Copy,Calculator}
-const [TagA,TagB]=d.icons.map(k=>icons[k])
-const pic=f=>typeof f==='number'?[...d.gallery,...d.rels.map(x=>x.image)][f]:'/assets/images/optimized/'+f+'.webp'
-const links=[['applications','Applications'],['selection','Select a roll'],['specs','Specifications'],['oem','Packing & OEM'],['guide','Installation'],['project','Project'],['faq','FAQ'],['related','Related'],['articles','Guides']].filter(([id])=>(id!=='articles'||posts.length)&&(id!=='project'||d.project))
+function rollIcon(name: string) {
+  if (!Object.hasOwn(icons, name)) throw new Error(`Unknown roll icon: ${name}`);
+  return icons[name as keyof typeof icons];
+}
+const [TagA,TagB]=d.icons.map(rollIcon)
+const pic=(f: string | number)=>typeof f==='number'?[...d.gallery,...d.rels.map(x=>x.image)][f]:'/assets/images/optimized/'+f+'.webp'
+const links=[['applications','Applications'],['selection','Select a roll'],['specs','Specifications'],['oem','Packing & OEM'],['guide','Installation'],['project','Project'],['faq','FAQ'],['related','Related'],['articles','Guides']].filter(([id])=>(id!=='articles'||posts.length)&&(id!=='project'||project))
 const chatUrl='https://wa.me/'+site.whatsapp.replace(/\D/g,'')
 const mailUrl='mailto:'+site.email
 ---
@@ -44,12 +71,12 @@ const mailUrl='mailto:'+site.email
 <div class="wrap">
 <div class="eyebrow">Applications</div>
 <h2>{d.short} · <span>Applications</span></h2>
-<div class="three scene">{d.apps.map(([t,p,f,url])=>
+<div class="three scene">{applications.map(({title:t,description:p,image:f,url})=>
 <article>
 <img loading="lazy" alt={t} src={pic(f)} />
 <h3>{t}</h3>
 <p>{p}</p><a href={url}>Explore solution <ArrowUpRight aria-hidden="true" /></a></article>)}</div>
-<div class="three benefits">{d.benefits.map(([icon,t,p])=>{const Icon=icons[icon];return <article><Icon aria-hidden="true"/>
+<div class="three benefits">{d.benefits.map(([icon,t,p])=>{const Icon=rollIcon(icon);return <article><Icon aria-hidden="true"/>
 <h3>{t}</h3>
 <p>{p}</p></article>})}</div></div></section>
 <section class="tint" id="selection"><span class="legacy" id="sbs-options"></span>
@@ -59,7 +86,7 @@ const mailUrl='mailto:'+site.email
 <div class="config">
 <div>
 <p>Start with any known detail. Select it again to clear it. Leave anything undecided for the factory to review.</p>
-{d.fields.map(([key,title,options])=>
+{fields.map(({key,title,options})=>
 <div class="choice" data-key={key}><b>{title}</b>
 <div>{options.map(o=>
 <button data-value={o} aria-pressed="false">{o}</button>)}</div></div>)}
@@ -92,7 +119,7 @@ const mailUrl='mailto:'+site.email
 <h3 class="summary"></h3>
 <p id="scope"></p><a href="#selection" class="link">Edit specification <ArrowUp aria-hidden="true" /></a>
 <button class="btn" data-ask="Technical data"><FileText aria-hidden="true" /> Request TDS</button>
-<button class="textbtn" data-ask="Test report"><ClipboardCheck aria-hidden="true" /> Request a Test Report</button>{d.pdf && <a class="link pdf" href={d.pdf} rel="noopener" target="_blank"><FileText aria-hidden="true" /> Open felt TDS · PDF</a>}</aside></div></div></section>
+<button class="textbtn" data-ask="Test report"><ClipboardCheck aria-hidden="true" /> Request a Test Report</button>{pdf && <a class="link pdf" href={pdf} rel="noopener" target="_blank"><FileText aria-hidden="true" /> Open felt TDS · PDF</a>}</aside></div></div></section>
 <section id="oem" class="tint"><span class="legacy" id="packaging"></span><span class="legacy" id="sbs-ordering"></span>
 <div class="wrap">
 <div class="eyebrow">Factory supply</div>
@@ -128,7 +155,7 @@ const mailUrl='mailto:'+site.email
 <h2>{d.guide}</h2>
 <div class="motion">
 <div class="poster">
-<img src={d.project?.image || pic(2)} alt={d.name}>
+<img src={project?.image || pic(2)} alt={d.name}>
 <button class="btn" id="launch"><Play aria-hidden="true" /> View 3D application</button></div></div>
 <details class="staticsteps"><summary>Six stages in text</summary>
 <div class="three">{steps.map(([t,p],i)=>
@@ -138,20 +165,20 @@ const mailUrl='mailto:'+site.email
 <p>{p}</p></article>)}</div></details>
 <div class="resources">{d.resources.map(([url,t])=><a href={url}>{t} <ArrowUpRight aria-hidden="true" /></a>)}</div></div></section>
 
-{d.project && <section class="tint" id="project">
+{project && <section class="tint" id="project">
 <div class="wrap two">
-<img class="casepic" loading="lazy" src={d.project.image} alt="Thailand flat roof waterproofing project">
+<img class="casepic" loading="lazy" src={project.image} alt="Thailand flat roof waterproofing project">
 <div>
-<div class="eyebrow">Project reference · {d.project.year}</div>
+<div class="eyebrow">Project reference · {project.year}</div>
 <h2>Flat Roof Waterproofing in Thailand</h2>
-<p>{d.project.application}</p>
+<p>{project.application}</p>
 <div class="tags"><span><MapPin aria-hidden="true" /> Thailand</span><span><Ruler aria-hidden="true" /> 10,000 m²</span><span><Layers aria-hidden="true" /> 4 mm · PY · Mineral</span></div>
 <p>Compare this mineral-surfaced cap sheet with the exposure requirements on your drawings. The grade is not specified in this reference.</p>
 <button id="case" class="btn">Compare this roll <ArrowRight aria-hidden="true" /></button></div></div></section>}
 <section id="faq">
 <div class="wrap">
 <div class="eyebrow">Product support</div>
-<h2>Frequently Asked Questions</h2>{groups.map(([t,ids])=>
+<h2>Frequently Asked Questions</h2>{groups.map(({title:t,ids})=>
 <div class="faqgroup">
 <h3>{t}</h3>
 <div>{ids.map(i=>
