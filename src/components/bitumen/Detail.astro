@@ -3,12 +3,30 @@ import { ChevronRight, ZoomIn, Layers, ArrowRight, MessageCircle, PackageOpen, F
 import FormAjax from '../FormAjax.astro';
 import Turnstile from '../Turnstile.astro';
 import {site} from '../../data/site';
-const {product:d}=Astro.props
+import type products from './products.json';
+
+type Product = (typeof products)[keyof typeof products];
+interface Props { product: Product }
+
+// JSON inference loses tuple positions and the icon names used as lookup keys.
+type IconName = keyof typeof icons;
+type RollDetail = Omit<Product, 'icons' | 'benefits' | 'groups' | 'fields' | 'apps' | 'matrix'> & {
+  icons: [IconName, IconName];
+  benefits: [icon: IconName, title: string, description: string][];
+  groups: [title: string, questionIds: number[]][];
+  fields: [key: string, title: string, options: string[]][];
+  apps: [title: string, description: string, image: string | number, url: string][];
+  matrix: [label: string, value: string, detail: string, note: string, choice: Record<string, string>][];
+  project?: { image: string; year: string | number; application: string };
+  pdf?: string;
+};
+
+const d = Astro.props.product as RollDetail;
 const {images,rows,groups,qa,steps,posts}=d
 const felt=d.id==='Felt'
 const icons={Ruler,Layers,Flame,Thermometer,Snowflake,Hand,Copy,Calculator}
 const [TagA,TagB]=d.icons.map(k=>icons[k])
-const pic=f=>typeof f==='number'?[...d.gallery,...d.rels.map(x=>x.image)][f]:'/assets/images/optimized/'+f+'.webp'
+const pic=(f: string | number)=>typeof f==='number'?[...d.gallery,...d.rels.map(x=>x.image)][f]:'/assets/images/optimized/'+f+'.webp'
 const links=[['applications','Applications'],['selection','Select a roll'],['specs','Specifications'],['oem','Packing & OEM'],['guide','Installation'],['project','Project'],['faq','FAQ'],['related','Related'],['articles','Guides']].filter(([id])=>(id!=='articles'||posts.length)&&(id!=='project'||d.project))
 const chatUrl='https://wa.me/'+site.whatsapp.replace(/\D/g,'')
 const mailUrl='mailto:'+site.email
