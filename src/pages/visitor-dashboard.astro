@@ -38,8 +38,9 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
         </nav>
         <button type="button" id="theme-toggle" class="site-link" aria-pressed="false">深色模式</button>
         <a class="site-link" href="/" target="_blank" rel="noopener">打开独立站 <ArrowUpRight size={15} aria-hidden="true" /></a>
-        <form method="post" action="/api/visitor-session/">
-          <button class="site-link logout" name="action" value="logout">退出登录</button>
+        <form id="dashboard-session" data-action="logout" method="post" action="/api/visitor-session/">
+          <button class="site-link logout" disabled>退出登录</button>
+          <span role="alert" hidden></span>
         </form>
       </div>
     </header>
@@ -162,6 +163,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
         </table></div>
       </details>
     </main>
+    <script src="../scripts/dashboard-session.ts"></script>
     <script src="../scripts/visitor-dashboard.ts"></script>
   </body>
 </html>

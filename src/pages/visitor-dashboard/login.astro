@@ -3,7 +3,7 @@ import { Layers3, ArrowRight, LockKeyhole } from 'lucide-astro';
 import { dashboardHeaders } from '../../lib/dashboard-session';
 export const prerender = false;
 for (const [key, value] of Object.entries(dashboardHeaders)) Astro.response.headers.set(key, value);
-const error = Astro.url.searchParams.get('error');
+
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -20,15 +20,17 @@ const error = Astro.url.searchParams.get('error');
         <h1>访客与询盘</h1>
         <p>登录网站运营看板</p>
       </header>
-      <form method="post" action="/api/visitor-session/">
+      <form id="dashboard-session" data-action="login" method="post" action="/api/visitor-session/">
         <label>账户<input name="username" autocomplete="username" autocapitalize="none" required /></label>
         <label>密码<input name="password" type="password" autocomplete="current-password" required /></label>
         <label class="remember"><input type="checkbox" name="remember" value="yes" />在此设备上记住我 7 天</label>
-        {error && <p role="alert">{error === 'limit' ? '尝试次数过多，请在 15 分钟后重试。' : '账户或密码有误，请重新输入。'}</p>}
-        <button>登录看板 <ArrowRight size={18}/></button>
+        <p role="alert" hidden></p>
+        <noscript>请启用 JavaScript 后登录。</noscript>
+        <button disabled>登录看板 <ArrowRight size={18}/></button>
         <small><LockKeyhole size={14}/>共用设备上请勿勾选，使用后请退出登录。</small>
       </form>
     </main>
+    <script src="../../scripts/dashboard-session.ts"></script>
   </body>
 </html>
 <style>
