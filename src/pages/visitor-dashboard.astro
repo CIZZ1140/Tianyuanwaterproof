@@ -167,6 +167,14 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
         </table></div>
         <p id="products-empty">正在读取产品页数据</p>
       </section>
+      <section class="panel lower" id="missing-pages">
+        <h2>404 页面访问</h2>
+        <p id="missing-summary">正在读取 404 数据</p>
+        <div class="table-wrap" hidden><table>
+          <thead><tr><th>访问路径</th><th>浏览次数</th><th>浏览会话</th><th>最近访问（北京时间）</th></tr></thead>
+          <tbody id="missing-rows"></tbody>
+        </table></div>
+      </section>
       <details class="panel lower" id="history" data-start={visitorHistory.start} data-end={visitorHistory.end}>
         <summary>GA4 历史汇总 <span>{visitorHistory.start} 至 {visitorHistory.end}</span></summary>
         <p>上线前 30 天的固定报表，包含整个区间的统计。</p>
@@ -293,6 +301,9 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
   .badge.confirmed { background: #123b38; color: #a1f8d4 }
   .badge.pending { background: #413224; color: #ffd396 }
   .lower { margin-top: 16px }
+  #missing-summary { margin: 0 0 12px; font-size: .9rem }
+  #missing-pages .table-wrap { max-height: 360px }
+  #missing-pages .visit-button { overflow-wrap: anywhere; white-space: normal; max-width: 48ch }
   .lower h2 { margin-bottom: 13px }
   p { color: var(--muted); line-height: 1.55 }
   #empty, #products-empty, #detail-status { font-size: .85rem }

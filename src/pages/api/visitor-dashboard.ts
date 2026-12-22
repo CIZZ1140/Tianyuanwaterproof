@@ -125,16 +125,31 @@ export const GET: APIRoute = async ({ request, url }) => {
         SELECT path, max(nullif(title, '')) AS title
         FROM visitor_events JOIN period USING (session_id) WHERE kind = 'page'
         GROUP BY path
+      ), activity AS (
+        SELECT v.session_id, v.path, v.kind, v.title, v.received_at,
+          v.kind = 'page' AND starts_with(v.title, '404 | Page Not Found') AS missing_page
+        FROM visitor_events v JOIN filtered USING (session_id)
+        WHERE v.received_at >= ${start}::date::timestamp AT TIME ZONE 'Asia/Shanghai'
+          AND v.received_at < (${end}::date + 1)::timestamp AT TIME ZONE 'Asia/Shanghai'
+          AND v.kind IN ('page','whatsapp','email')
+      ), missing AS (
+        SELECT path, count(*)::int AS views, count(DISTINCT session_id)::int AS sessions,
+          max(received_at) AS last_seen
+        FROM activity WHERE missing_page GROUP BY path
       ), products AS (
         SELECT path, max(nullif(title, '')) AS title,
           count(DISTINCT session_id) FILTER (WHERE kind = 'page')::int AS sessions,
           count(*) FILTER (WHERE kind IN ('whatsapp', 'email'))::int AS clicks
-        FROM visitor_events JOIN filtered USING (session_id)
-        WHERE path ~ '^/([a-z-]+/)?products/[^/]+/?$'
-          AND received_at >= ${start}::date::timestamp AT TIME ZONE 'Asia/Shanghai'
-          AND received_at < (${end}::date + 1)::timestamp AT TIME ZONE 'Asia/Shanghai'
+        FROM activity a
+        WHERE path ~ '^/([a-z-]+/)?products/[^/]+/?$' AND NOT missing_page
+          -- Contact events have no title. Check the page seen before the click.
+          AND (kind = 'page' OR NOT coalesce((
+            SELECT starts_with(e.title, '404 | Page Not Found') FROM visitor_events e
+            WHERE e.session_id = a.session_id AND e.path = a.path
+              AND e.kind = 'page' AND e.received_at <= a.received_at
+            ORDER BY e.received_at DESC, e.id DESC LIMIT 1
+          ), false))
         GROUP BY path
-        HAVING bool_or(kind IN ('page','whatsapp','email'))
         ORDER BY sessions DESC, clicks DESC, path LIMIT 15
       )
       SELECT
@@ -153,6 +168,9 @@ export const GET: APIRoute = async ({ request, url }) => {
           JOIN period USING (session_id)), '[]') AS campaign_sources,
         coalesce((SELECT jsonb_agg(DISTINCT country) FILTER (WHERE country <> '') FROM visitor_events
           JOIN period USING (session_id)), '[]') AS countries,
+        (SELECT jsonb_build_object('views', count(*), 'sessions', count(DISTINCT session_id))
+          FROM activity WHERE missing_page) AS missing_total,
+        coalesce((SELECT jsonb_agg(missing ORDER BY views DESC, last_seen DESC, path) FROM missing), '[]') AS missing,
         coalesce((SELECT jsonb_agg(products ORDER BY sessions DESC, clicks DESC, path) FROM products), '[]') AS products
     `;
     if (analysis) return json({ breakdown: result.breakdown, candidates: result.candidates });

@@ -18,6 +18,8 @@ type DashboardData = {
   rows: Visit[]; more: boolean; pages: PageOption[]; sources: string[]; countries: string[]; campaign_sources: string[];
   overview: { sessions: number; contacted: number; confirmed: number };
   products: (PageOption & { sessions: number; clicks: number })[];
+  missing_total: { sessions: number; views: number };
+  missing: { path: string; sessions: number; views: number; last_seen: string }[];
 };
 
 const endpoint = '/api/visitor-dashboard/';
@@ -236,21 +238,38 @@ function renderOverview(data: DashboardData) {
     pageValues.set(label, path);
     return new Option(label, label);
   }));
+  function pathButton(path: string, label: string) {
+    const select = document.createElement('button');
+    select.type = 'button';
+    select.className = 'visit-button';
+    select.textContent = label;
+    select.title = path;
+    select.addEventListener('click', () => {
+      pageInput.value = [...pageValues].find(([, value]) => value === path)?.[0] || path;
+      filter.requestSubmit();
+      table.scrollIntoView({ block: 'nearest' });
+    });
+    return select;
+  }
+  const missingTable = document.querySelector<HTMLTableSectionElement>('#missing-rows')!;
+  missingTable.replaceChildren();
+  missingTable.closest<HTMLElement>('.table-wrap')!.hidden = !data.missing.length;
+  document.querySelector('#missing-summary')!.textContent = data.missing.length
+    ? `${data.missing_total.views} 次浏览 · ${data.missing_total.sessions} 个独立会话 · ${data.missing.length} 条路径。点击路径可查看访问过该地址的会话。`
+    : '这个范围内没有记录到 404 页面访问。';
+  for (const item of data.missing) {
+    const row = missingTable.insertRow();
+    cell(row, '').append(pathButton(item.path, item.path));
+    cell(row, String(item.views));
+    cell(row, String(item.sessions));
+    const date = new Date(item.last_seen);
+    cell(row, calendar.format(date) + ' ' + clock.format(date));
+  }
   productTable.replaceChildren();
   const maxSessions = Math.max(1, ...data.products.map(product => product.sessions));
   for (const product of data.products) {
     const row = productTable.insertRow();
-    const select = document.createElement('button');
-    select.type = 'button';
-    select.className = 'visit-button';
-    select.textContent = pageName(product.path, product.title);
-    select.title = product.path;
-    select.addEventListener('click', () => {
-      pageInput.value = [...pageValues].find(([, path]) => path === product.path)?.[0] || product.path;
-      filter.requestSubmit();
-      table.scrollIntoView({ block: 'nearest' });
-    });
-    cell(row, '').append(select);
+    cell(row, '').append(pathButton(product.path, pageName(product.path, product.title)));
     const volume = document.createElement('span');
     volume.className = 'volume';
     const meter = document.createElement('meter');
