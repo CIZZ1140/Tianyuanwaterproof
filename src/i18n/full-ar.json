@@ -6741,5 +6741,8 @@
   "Pails and export packing": "العبوات والتغليف للتصدير",
   "Coating property": "خاصية الطلاء",
   "Request the roof detailing guide": "طلب دليل تفاصيل السقف",
-  "You can share photos on WhatsApp. Include the approximate area or destination if known.": "يمكنك إرسال الصور عبر واتساب. أضف المساحة التقريبية أو الوجهة إن توفرت."
+  "You can share photos on WhatsApp. Include the approximate area or destination if known.": "يمكنك إرسال الصور عبر واتساب. أضف المساحة التقريبية أو الوجهة إن توفرت.",
+  "Our first-party visit dashboard records pages, contact-link clicks, device and browser family, estimated active time and maximum scroll depth. We use IP addresses and a random browser identifier to recognize repeat visits and distinguish automated and internal traffic. These identifiers expire after 90 days in visit analytics. Administrators can maintain separate internal network rules. This dashboard respects Do Not Track and Global Privacy Control. You can disable its collection on this browser below.": "تسجل لوحة الزيارات الصفحات والنقرات على روابط التواصل ونوع الجهاز والمتصفح ووقت النشاط التقديري وأقصى عمق للتمرير. نستخدم عنوان IP ومعرّفًا عشوائيًا للمتصفح لمدة 90 يومًا للتعرف على الزيارات المتكررة والداخلية والآلية. تُدار قواعد الشبكة الداخلية بشكل منفصل. نحترم إشارات Do Not Track وGlobal Privacy Control. يمكنك تعطيل التحليل في هذا المتصفح.",
+  "Disable first-party visit analytics": "تعطيل تحليل الزيارات",
+  "Enable first-party visit analytics": "تفعيل تحليل الزيارات"
 }

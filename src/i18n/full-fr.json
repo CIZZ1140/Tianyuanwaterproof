@@ -6737,5 +6737,8 @@
   "Pails and export packing": "Seaux et emballages d’exportation",
   "Coating property": "Propriété du revêtement",
   "Request the roof detailing guide": "Demander le guide des points singuliers",
-  "You can share photos on WhatsApp. Include the approximate area or destination if known.": "Vous pouvez envoyer des photos sur WhatsApp. Précisez la surface approximative ou la destination si vous la connaissez."
+  "You can share photos on WhatsApp. Include the approximate area or destination if known.": "Vous pouvez envoyer des photos sur WhatsApp. Précisez la surface approximative ou la destination si vous la connaissez.",
+  "Our first-party visit dashboard records pages, contact-link clicks, device and browser family, estimated active time and maximum scroll depth. We use IP addresses and a random browser identifier to recognize repeat visits and distinguish automated and internal traffic. These identifiers expire after 90 days in visit analytics. Administrators can maintain separate internal network rules. This dashboard respects Do Not Track and Global Privacy Control. You can disable its collection on this browser below.": "Le tableau de bord enregistre les pages, les clics de contact, le type d’appareil et de navigateur, la durée active estimée et le défilement maximal. L’adresse IP et un identifiant aléatoire du navigateur servent pendant 90 jours à repérer les visites répétées, internes ou automatisées. Les règles du réseau interne sont gérées séparément. Nous respectons Do Not Track et Global Privacy Control. Vous pouvez désactiver cette analyse dans ce navigateur.",
+  "Disable first-party visit analytics": "Désactiver l’analyse des visites",
+  "Enable first-party visit analytics": "Activer l’analyse des visites"
 }

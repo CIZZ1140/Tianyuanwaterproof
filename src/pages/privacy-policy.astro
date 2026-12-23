@@ -35,6 +35,17 @@ const lastUpdated = "July 2, 2026";
         </ul>
 
         <h2 class="text-2xl font-bold text-[#0B1E3B] mt-10 mb-4">3. Log Files</h2>
+        <p>Our first-party visit dashboard records pages, contact-link clicks, device and browser family, estimated active time and maximum scroll depth. We use IP addresses and a random browser identifier to recognize repeat visits and distinguish automated and internal traffic. These identifiers expire after 90 days in visit analytics. Administrators can maintain separate internal network rules. This dashboard respects Do Not Track and Global Privacy Control. You can disable its collection on this browser below.</p>
+        <button id="visit-choice" type="button" class="underline">Disable first-party visit analytics</button>
+        <span hidden id="visit-enable">Enable first-party visit analytics</span>
+        <script>
+          const choice=document.getElementById('visit-choice');
+          if(choice) {
+            const off=localStorage.getItem('ty-analytics-off')==='1';
+            if(off) choice.textContent=document.getElementById('visit-enable')!.textContent;
+            choice.onclick=()=>{localStorage.setItem('ty-analytics-off',off?'0':'1');localStorage.removeItem('ty-browser-v2');localStorage.removeItem('tianyuan-visitor');location.reload()};
+          }
+        </script>
         <p>{site.shortName} follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this and a part of hosting services' analytics. The information collected by log files include internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks.</p>
 
         <h2 class="text-2xl font-bold text-[#0B1E3B] mt-10 mb-4">4. Cookies and Web Beacons</h2>

@@ -9,6 +9,7 @@ for (const [key, value] of Object.entries(dashboardHeaders)) Astro.response.head
 const denied = await authorize(Astro.request);
 if (denied?.status === 401) return new Response(null, { status: 303, headers: { ...dashboardHeaders, Location: '/visitor-dashboard/login/' } });
 if (denied) return denied;
+if (!Astro.url.searchParams.has('classic')) return new Response(null,{status:303,headers:{...dashboardHeaders,Location:'/visitor-dashboard/insights/'}});
 const productNames = Object.fromEntries((await getCollection('products')).map(product =>
   [product.slug, product.data.title.split(' | ')[0]]
 ));
@@ -34,7 +35,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
           <span><strong>天元防水</strong><small>tyuanwaterproof.com</small></span>
         </a>
         <nav aria-label="看板导航">
-          <a href="#sessions">访客会话</a><a href="#performance">产品表现</a><a href="#history">历史汇总</a>
+          <a href="/visitor-dashboard/insights/">访客分析 V2</a><a href="#sessions">访客会话</a><a href="#performance">产品表现</a><a href="#history">历史汇总</a>
         </nav>
         <button type="button" id="theme-toggle" class="site-link" aria-pressed="false">深色模式</button>
         <a class="site-link" href="/" target="_blank" rel="noopener">打开独立站 <ArrowUpRight size={15} aria-hidden="true" /></a>

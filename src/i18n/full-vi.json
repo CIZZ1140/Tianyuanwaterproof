@@ -6731,5 +6731,8 @@
   "Pails and export packing": "Thùng và bao bì xuất khẩu",
   "Coating property": "Đặc tính lớp phủ",
   "Request the roof detailing guide": "Yêu cầu hướng dẫn xử lý chi tiết mái",
-  "You can share photos on WhatsApp. Include the approximate area or destination if known.": "Bạn có thể gửi ảnh qua WhatsApp. Nếu biết, hãy ghi diện tích ước tính hoặc nơi giao hàng."
+  "You can share photos on WhatsApp. Include the approximate area or destination if known.": "Bạn có thể gửi ảnh qua WhatsApp. Nếu biết, hãy ghi diện tích ước tính hoặc nơi giao hàng.",
+  "Our first-party visit dashboard records pages, contact-link clicks, device and browser family, estimated active time and maximum scroll depth. We use IP addresses and a random browser identifier to recognize repeat visits and distinguish automated and internal traffic. These identifiers expire after 90 days in visit analytics. Administrators can maintain separate internal network rules. This dashboard respects Do Not Track and Global Privacy Control. You can disable its collection on this browser below.": "Bảng phân tích ghi lại trang, lượt nhấp liên hệ, loại thiết bị và trình duyệt, thời gian hoạt động ước tính và độ sâu cuộn tối đa. Chúng tôi sử dụng địa chỉ IP và mã trình duyệt ngẫu nhiên trong 90 ngày để nhận biết lượt truy cập trở lại, nội bộ và tự động. Quy tắc mạng nội bộ được quản lý riêng. Chúng tôi tôn trọng Do Not Track và Global Privacy Control. Bạn có thể tắt phân tích trong trình duyệt này.",
+  "Disable first-party visit analytics": "Tắt phân tích lượt truy cập",
+  "Enable first-party visit analytics": "Bật phân tích lượt truy cập"
 }

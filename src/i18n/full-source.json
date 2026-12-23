@@ -5595,5 +5595,8 @@
   "≥98% Solids",
   "《弹性体/塑性体改性沥青防水卷材》 — current standard, effective 2026-05-01",
   "《弹性体改性沥青防水卷材》 — former standard, superseded",
-  "🌍 Select Your Region for a Tailored Proposal"
+  "🌍 Select Your Region for a Tailored Proposal",
+  "Our first-party visit dashboard records pages, contact-link clicks, device and browser family, estimated active time and maximum scroll depth. We use IP addresses and a random browser identifier to recognize repeat visits and distinguish automated and internal traffic. These identifiers expire after 90 days in visit analytics. Administrators can maintain separate internal network rules. This dashboard respects Do Not Track and Global Privacy Control. You can disable its collection on this browser below.",
+  "Disable first-party visit analytics",
+  "Enable first-party visit analytics"
 ]

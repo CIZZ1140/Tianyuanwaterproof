@@ -1,0 +1,21 @@
+---
+import {authorize,dashboardHeaders} from '../../lib/dashboard-session'
+import script from '../../scripts/visitor-insights.js?raw'
+import '../../styles/visitor-insights.css'
+export const prerender=false
+for(const [key,value] of Object.entries(dashboardHeaders)) Astro.response.headers.set(key,value)
+const denied=await authorize(Astro.request)
+if(denied?.status===401)return new Response(null,{status:303,headers:{...dashboardHeaders,Location:'/visitor-dashboard/login/'}})
+if(denied)return denied
+---
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>天元防水 | 访客分析 V2.0</title>
+</head><body><main><header><i></i><b>天元防水</b> / 访客分析 <small><span id="live">正在读取真实访问记录…</span></small><button onclick="reload()">刷新</button><a style="color:white" href="/visitor-dashboard/?classic=1">原版 · 产品 / 404 / 历史</a><button onclick="logout()">退出</button><button onclick="settings()">内部访问设置</button></header>
+<section><div class="fields" id="topbar"></div><div class="row" id="range" hidden style="margin-top:12px">起止日期<input type="date" id="start">至<input type="date" id="end"></div><div class="fields more" id="extra" hidden></div><div class="row" id="tags"></div></section>
+<div id="metrics" class="metrics"></div><div id="sessions"></div><section><details id="ana"><summary>WhatsApp 点击分析与消息匹配　<span class="muted" id="waNum"></span></summary><div id="wa"></div></details></section>
+<section><details id="trend"><summary>历史趋势与联系转化　<span class="muted">近 7 天 · 按会话统计</span></summary><div id="hist"></div></details></section>
+<small>近 90 天数据 · 访问判定及采购意向仅供参考。原版提供完整历史和产品分析。</small></main><dialog id="dlg"><div id="pop" class="flex"></div><div id="content"></div></dialog><div id="toast" popover="manual" style="inset:auto auto 20px 50%;margin:0;border:0"></div>
+
+<script is:inline set:html={script}></script></body></html>
