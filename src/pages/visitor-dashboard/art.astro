@@ -1,0 +1,27 @@
+---
+import {authorize,dashboardHeaders} from '../../lib/dashboard-session'
+export const prerender=false
+for(const [key,value] of Object.entries(dashboardHeaders)) Astro.response.headers.set(key,value)
+const denied=await authorize(Astro.request)
+if(denied?.status===401)return new Response(null,{status:303,headers:{...dashboardHeaders,Location:'/visitor-dashboard/login/'}})
+if(denied)return denied
+---
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>访客面板素材</title></head>
+<body><main><h1>天元访客分析 · 素材导入</h1>
+<p>仅接受已核准的头像、立绘和背景文件。导入时会校验文件指纹。</p>
+<input type="file" multiple accept="image/png,image/gif" id="images"><button id="upload">导入已核准的素材</button>
+<pre id="result" role="status"></pre>
+<a href="/visitor-dashboard/insights/">返回访客分析</a></main>
+<script is:inline>
+document.querySelector('#upload').onclick=async function(){
+const result=document.querySelector('#result')
+this.disabled=true
+result.textContent=''
+try{
+for(const file of document.querySelector('#images').files){
+const res=await fetch('/api/visitor-art/',{method:'POST',body:file})
+result.textContent+=file.name+' '+(res.ok?'导入成功':'失败 '+res.status)+'\n'
+}
+}catch{result.textContent+='网络错误，请重试'}finally{this.disabled=false}
+}
+</script></body></html>

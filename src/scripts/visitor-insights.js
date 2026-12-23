@@ -110,8 +110,7 @@ let rows = [],
   pg = 0,
   shown = [],
   filtered = [],
-  sort = 0,
-  dim = 0;
+  sort = 0;
 let localID = "";
 try {
   const x = JSON.parse(localStorage.getItem("ty-browser-v2") || "null");
@@ -332,9 +331,18 @@ const prev = (r) => r.prior,
             ? "查看技术参数"
             : "无联系动作",
   flags = (r) => [
-    r.views.some((e) => categories[product(e)] === 1),
+    r.views.some(
+      (e) =>
+        !e.title?.startsWith("404 | Page Not Found") &&
+        categories[product(e)] === 1,
+    ),
     r.a > 60,
-    r.views.some((e) => categories[product(e)] === 1 && e.depth > 75),
+    r.views.some(
+      (e) =>
+        !e.title?.startsWith("404 | Page Not Found") &&
+        categories[product(e)] === 1 &&
+        e.depth > 75,
+    ),
     r.spec,
     new Set(r.p.filter((i) => categories[i] === 1)).size > 1,
     prev(r) >= 2,
@@ -520,14 +528,23 @@ function apply() {
   let a = read();
   if (
     a.v[0] === 5 &&
-    (!a.from || !a.to || a.from > a.to || a.from < day(89) || a.to > day(0))
+    (!a.from ||
+      !a.to ||
+      a.from > a.to ||
+      a.from < "2000-01-01" ||
+      a.to > day(0))
   )
-    return tell("请选择近 90 天内的有效日期，更早数据可在原版查看");
+    return tell("请选择有效的起止日期");
   F = a;
   tab = pg = 0;
   hideIn = hideBot = false;
   sync();
   render();
+  if (
+    loadedFrom &&
+    (previousRange()[0] < loadedFrom || reportRange()[1] > loadedTo)
+  )
+    reload();
 }
 function match(r, a, skipDate = false) {
   let v = a.v,
@@ -763,7 +780,7 @@ function render() {
 ${body ? table("来访时间|国家 / 地区|设备|访客判定|入口页 / 来源|浏览 / 点击|有效停留|滚动深度|采购意向|联系状态|", body, "wide") : '<div class="box">没有符合条件的会话。 ' + btn("清除筛选", "resetAll()", "link") + "</div>"}
 <div class="compact">${cur.map((r) => '<div class="history"><div class="flex">' + btn(r.t, "detail(" + r.id + ")", "link") + r.c + mark(r) + rank(r) + '</div><p style="margin:9px 0" onclick="detail(' + r.id + ')">' + products[r.p[0]] + " · " + state(r) + " ›</p><small>" + r.date + " · " + r.dev + " · " + dur(r.a) + " · 滚动 " + (r.b == null ? "未采集" : r.b + "%") + "</small>" + btn(r.ip || "未采集", "ipView('" + r.ip + "')", "link") + "</div>").join("")}</div>
 <footer>悬停 IP 高亮同址记录，点击查看历史。<span class="right"></span>${pg ? btn("上一页", "pg--;render()") : ""} ${pg + 1} / ${pagesCount} ${pg + 1 < pagesCount ? btn("下一页", "pg++;render()") : ""}</footer></section>`;
-  analysisView();
+  showReports();
 }
 function light(ip) {
   document
@@ -1002,143 +1019,6 @@ async function logout() {
   else tell("退出失败，请重试");
 }
 
-function waRows() {
-  return shown.flatMap((r) =>
-    r.contactEvents
-      .filter((e) => e.kind === "whatsapp")
-      .map((e) => ({
-        ...r,
-        contactEvent: e,
-        t: clock(e.ms),
-        date: localDate(e.ms).slice(0, 10),
-        ref: "TY-" + e.id,
-        contact: "WhatsApp",
-        contactEvents: [e],
-      })),
-  );
-}
-function analysisView() {
-  let rs = waRows(),
-    map = {};
-  for (let r of rs) {
-    let k = [
-      products[r.p[0]],
-      r.src,
-      r.c,
-      products[product(r.contactEvent)],
-      esc(r.contactEvent.target || "无预设"),
-    ][dim];
-    (map[k] ??= []).push(r);
-  }
-  $("waNum").textContent =
-    rs.length +
-    " 次点击 · " +
-    rs.filter((r) => r.contactEvent.confirmed_at).length +
-    " 次确认";
-  $("wa").innerHTML =
-    '<div class="flex">' +
-    sel(
-      "dim",
-      [
-        "入口产品 / 页面",
-        "来源渠道",
-        "国家及地区",
-        "发起页面",
-        "入口与预设文案",
-      ],
-      [
-        "入口产品 / 页面",
-        "来源渠道",
-        "国家及地区",
-        "发起页面",
-        "入口与预设文案",
-      ][dim],
-      "dim=this.selectedIndex;analysisView()",
-    ) +
-    btn("下载台账对比数据", "csv(waRows())", "link") +
-    '</div><div class="split area"><div>' +
-    table(
-      "分组|点击|已核实|待确认",
-      Object.entries(map)
-        .map(
-          ([k, a]) =>
-            "<tr><td>" +
-            k +
-            "</td><td>" +
-            a.length +
-            "</td><td>" +
-            a.filter((r) => r.contactEvent.confirmed_at).length +
-            "</td><td>" +
-            a.filter((r) => !r.contactEvent.confirmed_at).length +
-            "</td></tr>",
-        )
-        .join(""),
-    ) +
-    '</div><div><b>查找可能对应的点击</b><div class="row area"><input id="when" type="datetime-local" value="' +
-    localDate(Date.now()).slice(0, 16) +
-    '">' +
-    btn("查找", "findWA()") +
-    '</div><small>北京时间 · 消息前 15 分钟至后 1 分钟，仅供人工核实。</small><div id="possible">' +
-    historyList(rs.slice(0, 3)) +
-    "</div></div></div>";
-  let base = shown.filter((r) => !bot(r) && !internal(r));
-  $("hist").innerHTML =
-    '<div class="split"><div>' +
-    table(
-      "日期|会话|疑似真人|联系|已核实",
-      Array.from({ length: 7 }, (_, d) => {
-        let a = rows.filter(
-          (r) =>
-            r.d === d &&
-            match(r, F, true) &&
-            test(r, tab) &&
-            !((hideIn && internal(r)) || (hideBot && bot(r))),
-        );
-        return (
-          "<tr><td>" +
-          day(d) +
-          "</td><td>" +
-          a.length +
-          "</td><td>" +
-          a.filter((r) => !kind(r)).length +
-          "</td><td>" +
-          a.filter((r) => r.contact).length +
-          "</td><td>" +
-          a.filter(done).length +
-          "</td></tr>"
-        );
-      }).join(""),
-    ) +
-    "<small>固定近 7 天，沿用其他筛选条件。</small></div><div><b>当前列表 · 排除内部与爬虫</b>" +
-    [
-      ["外部会话", base.length],
-      ["浏览产品", base.filter((r) => flags(r)[0]).length],
-      ["深度浏览产品", base.filter((r) => flags(r)[2]).length],
-      ["发起联系", base.filter((r) => r.contact).length],
-      ["核实收件", base.filter(done).length],
-    ]
-      .map(
-        ([x, n]) =>
-          '<div class="area">' +
-          x +
-          "　" +
-          n +
-          bar((n * 100) / (base.length || 1)) +
-          "</div>",
-      )
-      .join("") +
-    "</div></div>";
-}
-
-function findWA() {
-  const ms = Date.parse($("when").value + ":00+08:00");
-  $("possible").innerHTML = historyList(
-    waRows().filter((r) => {
-      const diff = ms - r.contactEvent.ms;
-      return diff >= -60000 && diff <= 900000;
-    }),
-  );
-}
 function csv(a) {
   let str = [
       [
@@ -1192,14 +1072,15 @@ function csv(a) {
   el.click();
   setTimeout(() => URL.revokeObjectURL(el.href), 3000);
 }
+let loadedFrom = "",
+  loadedTo = "";
 let cache = [],
   latestDay = "",
   busy = false;
 const skipUpdate = () =>
   document.hidden ||
   $("dlg").open ||
-  $("ana").open ||
-  $("trend").open ||
+  moduleNo !== 0 ||
   dirty ||
   document.activeElement?.matches("input,select,textarea");
 async function reload(incremental = false) {
@@ -1207,10 +1088,22 @@ async function reload(incremental = false) {
   busy = true;
   if (!incremental) $("live").textContent = "正在更新…";
   try {
-    const quick = incremental && latestDay === day(0);
+    const [prior] = previousRange(),
+      end = reportRange()[1],
+      deep = prior < day(89);
+    const quick = incremental && !deep && latestDay === day(0);
     const params = new URLSearchParams({
-      from: quick ? day(0) : day(89),
-      to: day(0),
+      from: quick
+        ? day(0)
+        : deep
+          ? [
+              prior,
+              new Date(Date.parse(end) - 6 * 86400000)
+                .toISOString()
+                .slice(0, 10),
+            ].sort()[0]
+          : day(89),
+      to: deep ? end : day(0),
     });
     const ev = [];
     let rules, more;
@@ -1235,6 +1128,10 @@ async function reload(incremental = false) {
       ev.length = 30000;
       more = true;
     }
+    if (!quick) {
+      loadedFrom = params.get("from");
+      loadedTo = params.get("to");
+    }
     cache = ev;
     latestDay = day(0);
     materialize(ev, rules);
@@ -1245,7 +1142,7 @@ async function reload(incremental = false) {
       (more ? "仅显示最新 3 万条事件" : "已更新");
   } catch (err) {
     console.error(err);
-    $("live").textContent = "读取失败，请刷新或使用原版";
+    $("live").textContent = "读取失败，请刷新";
   } finally {
     busy = false;
   }
@@ -1253,9 +1150,15 @@ async function reload(incremental = false) {
 $("start").value = day(6);
 $("end").value = day(0);
 for (const el of [$("start"), $("end")]) {
-  el.min = day(89);
+  el.min = "2000-01-01";
   el.max = day(0);
 }
+initTheme();
+paintTools();
+effects();
+new MutationObserver(
+  () => ($("footLive").textContent = $("live").textContent),
+).observe($("live"), { childList: true });
 apply();
 reload();
 window.addEventListener("pageshow", (e) => {

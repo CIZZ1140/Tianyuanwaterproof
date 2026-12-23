@@ -21,3 +21,9 @@ CREATE TABLE IF NOT EXISTS visitor_rules (
  changed_at timestamptz NOT NULL DEFAULT now(),
  PRIMARY KEY(kind,key)
 );
+
+CREATE TABLE IF NOT EXISTS dashboard_art (
+ digest text PRIMARY KEY,
+ content text NOT NULL
+);
+REVOKE ALL ON dashboard_art FROM PUBLIC;
