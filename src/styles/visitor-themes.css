@@ -1205,8 +1205,9 @@ body.freeze #garden * {
   max-width: 110px;
 }
 #tools small {
-  max-width: 145px;
-  white-space: normal;
+  max-width: 200px;
+  text-wrap: balance;
+  word-break: keep-all;
 }
 #live.alt {
   display: block;
