@@ -1,4 +1,5 @@
 ---
+import PuBacklink from "../../components/pu-guide/Backlink.astro";
 import { productMaterials } from "../../data/product-materials";
 import { site } from "../../data/site";
 import { getCollection } from "astro:content";
@@ -461,6 +462,7 @@ const breadcrumbLd = {
 
         </div>}
       </CoatingProductDetails>}
+      {entry.slug === "two-component-polyurethane-waterproof-coating" && <PuBacklink />}
       {!coatingLayout && <>
       
       {specTable.length > 0 && (

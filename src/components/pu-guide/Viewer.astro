@@ -1,0 +1,78 @@
+---
+import { RotateCcw, Maximize2, Minimize2, Minus, Plus, Box, Play, Pause, RotateCw } from 'lucide-astro';
+import './viewer.css';
+const {work=false}=Astro.props;
+const points=[
+ ['Wall junction','Pipe penetration','Construction joint'],
+ ['Floor drain','Pipe penetration','Wall junction'],
+ ['Door threshold','Floor drain','Edge flashing'],
+ ['Parapet','Roof outlet','Pipe penetration'],
+ ['Mixing station','Work zone','Inspection']
+];
+const steps=['Supply','Preparation','Primer and details','Measure and mix','Apply','Recoat and gauge','Curing','Protective finish'];
+const notes=['Open the single pail or identify the matched A/B kit.','Check substrate moisture and remove loose material.','Check the concrete, primer requirements and corner treatment.','Stir 1K as directed. For 2K, measure both parts as specified and mix uniformly.','Brush the junction and roll continuous passes across the prepared surface.','Check the recoat interval. Measure wet film thickness during application.','Air moisture participates in 1K curing. The 2K reaction starts when the components mix.','Inspect continuity and thickness before installing the specified protection.'];
+const tips=["Check that the supporting surface is sound and clean.", "For adhesion, verify primer compatibility and drying conditions.", "Check reinforcement around corners and penetrations against the detail drawing.", "Check the waterproof barrier for gaps and verify dry film thickness.", "Confirm cure before covering the membrane to prevent damage."];
+const layers=['Concrete','Primer','Reinforcement','Polyurethane coating','Protection'];
+---
+<div class="studio" id={work?"pu-animation":"pu-models"} data-kind={work?'process':'system'} data-status="poster">
+  <div class="studio-bar">
+    <b dir="ltr"><Box size={18}/> 3D / PU</b>
+    {work ? <div class="v-modes" dir="ltr">{['Compare','1K','2K'].map((text,i)=><button data-mode={i} type="button">{text}</button>)}</div> :
+     <div class="v-scenes">{['Basement','Bathroom','Balcony','Roof','Large project'].map((s,i)=><button data-tab={i} type="button" aria-pressed={i===0?'true':'false'}>{s}</button>)}</div>}
+  </div>
+  <div class="v-field" dir="ltr">
+    <img class="v-poster" src={'/images/pu3d/'+(work?'work':'0')+'.webp'} alt={work?'Compare 1K and 2K polyurethane waterproof coatings':'Waterproofing details shown for illustration'} loading="lazy"/>
+    <button type="button" class="v-load"><Play size={18} fill="currentColor"/><span>Explore in 3D</span><span hidden>Loading 3D guide…</span></button>
+    <div class="v-canvas"></div>
+    {work ? <div class="v-tags"><b>1K</b><b>2K</b></div> : <div class="v-pins">{[1,2,3].map(n=><button type="button">{n}</button>)}</div>}
+    <div class="v-utilities">
+      <button type="button" data-zoom="1.2" aria-label="Zoom in"><Plus size={17}/></button>
+      <button type="button" data-zoom=".833333" aria-label="Zoom out"><Minus size={17}/></button>
+      <button type="button" data-reset aria-label="Reset view"><RotateCcw size={17}/></button>
+      <button type="button" data-full aria-label="Full screen"><Maximize2 size={17}/><Minimize2 size={17}/><span hidden>Exit full screen</span></button>
+    </div>
+  </div>
+  <div class="v-panel">
+    {work ? <>
+      <div class="v-playbar" dir="ltr">
+        <button type="button" data-play aria-label="Play"><Play size={16} fill="currentColor"/><Pause size={16} fill="currentColor"/><span hidden>Pause</span></button>
+        <button type="button" data-restart aria-label="Replay"><RotateCw size={16}/></button>
+        <input type="range" min="0" max="70" step=".05" value="0" aria-label="Timeline"/>
+        <output>0 / 70</output>
+      </div>
+      <div class="v-steps">{steps.map((label,i)=><button type="button" data-step={i}><b>0{i+1}</b>{label}</button>)}</div>
+      <div class="v-notes">{notes.map((note,i)=><span hidden={i!==0}>{note}</span>)}</div>
+    </> : <>
+      <div class="v-tour">
+        <button type="button" data-tour><Play size={14}/>Guided tour</button>
+        <button type="button" data-pause hidden><Pause size={14}/>Pause</button>
+        <input type="range" min="0" max="33" step=".05" value="0" aria-label="Timeline" dir="ltr"/>
+        <output dir="ltr">0 / 33</output>
+      </div>
+      <div class="v-focus">{points.map((set,i)=><div hidden={i!==0}>{set.map((point,j)=><button type="button" data-focus={j}><b>0{j+1}</b>{point}</button>)}</div>)}</div>
+    </>}
+    <div class="v-actions">
+      {['Complete assembly','Exploded view','Waterproof layer'].map((label,i)=><button type="button" data-view={i}>{label}</button>)}
+      {!work && <>
+       <button type="button" data-cut>Section view</button>
+       <button type="button" data-flow><span>Drainage</span><span hidden>Transport route</span><span hidden>Exterior water pressure</span></button>
+       <button type="button" data-soil>Backfill</button>
+       <button type="button" data-pond hidden>Ponding risk</button>
+       <button type="button" data-back hidden>Return to overview</button>
+      </>}
+      <button type="button" data-touch aria-pressed="false">Touch rotation</button>
+      <button type="button" data-fold aria-expanded="false">Layers</button>
+    </div>
+    {!work && <small data-outside>Outside facing soil · Inside behind concrete</small>}
+    <div class="v-stack">
+      <div class="v-layers">{layers.map((label,i)=><div><input type="checkbox" checked data-layer={i} aria-label={label}/><button type="button" data-tip={i} aria-pressed={i===3?'true':'false'}><i></i>{label}</button></div>)}</div>
+      <div class="v-info" data-article-products={work?"animation_layers":"model_layers"}>{tips.map((text,i)=><span hidden={i!==3}>{text}</span>)}
+      <a href="/products/polyurethane-waterproof-coating-factory/">1K ↗</a>
+      <a href="/products/two-component-polyurethane-waterproof-coating/">2K ↗</a></div>
+    </div>
+    <small>Layer thicknesses are exaggerated for clarity.</small>
+    <small>Rotate by dragging. Pinch or scroll to zoom.</small>
+  </div>
+  <div role="status" class="v-error" hidden>3D unavailable. See the steps below.</div>
+</div>
+<small>{work?'The animation is illustrative. It does not specify a mixing ratio, layer thickness or actual curing time.':'Concept illustration only. Follow the approved design, technical data sheet and safety instructions.'}</small>

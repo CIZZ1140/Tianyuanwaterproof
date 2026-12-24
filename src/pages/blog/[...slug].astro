@@ -2,6 +2,9 @@
 import { getCollection, render, getEntry } from 'astro:content';
 import { ArrowLeft, ArrowRight, CalendarDays, Clock3, UserRound } from 'lucide-astro';
 
+import Side from "../../components/pu-guide/Side.astro";
+import Hero from "../../components/pu-guide/Hero.astro";
+import Guide from '../../components/pu-guide/Guide.astro';
 import Layout from '../../layouts/Layout.astro';
 import CTA from '../../components/CTA.astro';
 import { productImage, productImageSet } from '../../utils/productImages';
@@ -14,6 +17,7 @@ export async function getStaticPaths() {
 
 const slug = Astro.params.slug;
 
+const isPU = slug === 'one-component-vs-two-component-polyurethane-waterproofing';
 const allArticles = await getCollection('blog', ({ data }) => !data.draft);
 const visibleArticles = [...allArticles].sort(
   (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
@@ -134,7 +138,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
 
   {
     validArticle && Content ? (
-      <div class="bg-[#F5F7FA] text-[#102033]">
+      <div class="bg-[#F5F7FA] text-[#102033]" data-pu-page={isPU || undefined}>
         <section class="bg-[#0E2A47] px-4 py-8 sm:px-6 lg:px-8">
           <div class="mx-auto max-w-[1680px]">
             <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm font-medium text-slate-300">
@@ -147,9 +151,11 @@ const faqJsonLd = validArticle?.data.faqs?.length
           </div>
         </section>
 
+        {isPU && <Hero title={validArticle.data.title} />}
         <section class="px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div class="mx-auto max-w-[1680px]">
             <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_320px]">
+              {isPU && <Side />}
               <article class="mx-auto w-full min-w-0 max-w-5xl">
                 <div class="min-w-0 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-9 lg:p-12">
                   <div class="flex flex-wrap items-center gap-3">
@@ -169,6 +175,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
                     </span>
                   </div>
 
+                  {!isPU && <>
                   <h1 class="mt-6 text-3xl font-black leading-tight text-[#102033] sm:text-5xl">
                     {validArticle.data.title}
                   </h1>
@@ -176,7 +183,8 @@ const faqJsonLd = validArticle?.data.faqs?.length
                   <p class="mt-6 text-lg leading-8 text-slate-600">
                     {validArticle.data.description}
                   </p>
-                  {relatedProducts.length > 0 && (
+                  </>}
+                  {!isPU && relatedProducts.length > 0 && (
                     <ul data-article-products="intro" aria-label="Related Products" class="mt-5 flex flex-wrap gap-3">
                       {relatedProducts.map(product => (
                         <li>
@@ -189,7 +197,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
                   )}
 
                   {
-                    validArticle.data.coverImage && (
+                    !isPU && validArticle.data.coverImage && (
                       <figure class="mt-8 overflow-hidden rounded-2xl border border-slate-200">
                         <img
                           src={productImage(validArticle.data.coverImage)?.src || validArticle.data.coverImage}
@@ -211,7 +219,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
                     data-article-content
                     class="mt-10 min-w-0 overflow-x-auto text-base leading-8 text-slate-700 [&_a]:font-bold [&_a]:text-brand [&_a]:underline [&_a]:decoration-brand/40 [&_a]:underline-offset-4 hover:[&_a]:text-navy [&_blockquote]:my-8 [&_blockquote]:border-l-4 [&_blockquote]:border-[#F58A1F] [&_blockquote]:bg-orange-50 [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:text-slate-700 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1.5 [&_code]:py-1 [&_code]:text-sm [&_h2]:mt-12 [&_h2]:scroll-mt-28 [&_h2]:text-3xl [&_h2]:font-black [&_h2]:leading-tight [&_h2]:text-[#102033] [&_h3]:mt-9 [&_h3]:scroll-mt-28 [&_h3]:text-2xl [&_h3]:font-black [&_h3]:text-[#102033] [&_img]:my-8 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-2xl [&_img]:border [&_img]:border-slate-200 [&_img]:shadow-sm [&_img]:object-contain [&_li]:my-2 [&_ol]:my-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-5 [&_strong]:font-black [&_table]:my-8 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-slate-200 [&_td]:p-3 [&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-50 [&_th]:p-3 [&_th]:text-left [&_ul]:my-6 [&_ul]:list-disc [&_ul]:pl-6"
                   >
-                    <Content />
+                    {isPU ? <Guide faqs={validArticle.data.faqs ?? []}/> : <Content />}
                   </div>
 
                   {relatedProducts.length > 0 && (
@@ -271,7 +279,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
                 </nav>
               </article>
 
-              <aside class="xl:pt-2">
+              <aside class="xl:pt-2" data-pu-more={isPU || undefined}>
                 <div class="sticky top-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                   <p class="text-sm font-bold uppercase tracking-[0.16em] text-brand">Related Insights</p>
                   <div class="mt-5 space-y-5">

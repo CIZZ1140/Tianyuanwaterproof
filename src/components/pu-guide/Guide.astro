@@ -1,0 +1,147 @@
+---
+import {site} from '../../data/site';
+const {faqs} = Astro.props as {faqs:{question:string,answer:string}[]};
+import './guide.css';
+import Viewer from './Viewer.astro';
+import Process from './Process.astro';
+import Cut from './Cut.astro';
+const products=[
+ {code:'1K',title:'One component',detail:'No A/B mixing required',url:'/products/polyurethane-waterproof-coating-factory/',img:'/assets/images/optimized/polyurethane-coating-bucket.webp'},
+ {code:'2K',title:'Two components',detail:'Controlled A/B mixing',url:'/products/two-component-polyurethane-waterproof-coating/',img:'/images/two-component-pu-packaging-v1.webp'}
+];
+const prompts=["Get a Basement Waterproofing Proposal", "Request a Bathroom Waterproofing Solution", "Get a Balcony Coating Recommendation", "Request a Roof Waterproofing Proposal", "Get a Bulk Project Quote"];
+---
+<div class="pu">
+<details class="pu-mobile"><summary>In this guide</summary><nav><a href="#pu6">01　Compare the two systems</a><a href="#pu7">02　Curing</a><a href="#pu8">03　Site workflow</a><a href="#pu9">04　Project details</a><a href="#pu10">05　Performance grades</a><a href="#pu11">06　Cost per m²</a><a href="#pu12">07　Select a coating</a><a href="#pu13">08　Buying checklist</a><a href="#pu14">09　Questions</a></nav></details>
+<div class="pu-quick" data-article-products="quick"><strong>Quick answer</strong>
+<div class="pair"><div><b>1K</b><h3>One component</h3>
+<p>For scattered work areas or limited mixing equipment, check how much of an open pail the crew can use in a shift.</p><a href={products[0].url}><span>View product</span> ↗</a></div><div><b>2K</b><h3>Two components</h3>
+<p>If specified, verify that the crew can measure, mix, carry and apply a complete batch within its working time.</p><a href={products[1].url}><span>View product</span> ↗</a></div></div>
+<p>Component count describes handling. Check grade and test results for performance.</p></div>
+<p>Imagine pricing a block of apartments. The drawings show tiled bathrooms on several floors and a concrete roof with a protective screed. A supplier quotes one pail for the wet rooms and another offers a paired kit for the whole job. Before comparing prices, ask each supplier to mark the exact build-up covered by the offer. Include the primer, reinforcement at drains, waterproofing layer and protective finish. A price for coating alone leaves the estimator to fill in the most expensive gaps.</p>
+<h2 id="pu6"><b>01</b>Compare the two systems</h2><div class="matrix"><table>
+<tr><th>Check</th><th>1K</th><th>2K</th></tr>
+<tr><th>Supply</th><td>One pail</td><td>Matched A/B set</td></tr>
+<tr><th>Curing</th><td>Air moisture</td><td>Reaction after mixing</td></tr>
+<tr><th>Preparation</th><td>Stir as directed</td><td>Measure and mix</td></tr>
+<tr><th>Time limit</th><td>After opening</td><td>Pot life after mixing</td></tr>
+<tr><th>Waste risk</th><td>Unused open pail</td><td>Oversized batch</td></tr>
+<tr><th>Roof finish</th><td>Protection required</td><td>Protection required</td></tr></table></div>
+<p>The table compares the two Tianyuan products linked below. Other formulations may have different exposure limits and curing instructions. A photograph of a pail cannot confirm the grade inside it. Match the product code on the quotation to the code on the label and the current technical data sheet (TDS). For paired kits, record the weight of each part and the total usable weight of the set.</p>
+<div class="links" data-article-products="matrix"><a href="/products/polyurethane-waterproof-coating-factory/"><b>1K</b><span>One component</span> ↗</a><a href="/products/two-component-polyurethane-waterproof-coating/"><b>2K</b><span>Two components</span> ↗</a><a href="/categories/waterproof-coatings/">Coating range ↗</a></div>
+<h2 id="pu7"><b>02</b>Curing</h2>
+<Viewer work />
+<div class="pu-offers" id="pu-products" data-article-products="animation">
+ {products.map(({code,title,detail,url,img})=><div data-offer={code}>
+   <a href={url} class="pu-offer-main">
+    <img src={img} alt={title} loading="lazy" width="180" height="140"/>
+    <span><b>{code}</b><strong>{title}</strong><span>PU waterproof coating</span></span>
+   </a>
+   <span>{detail}</span>
+   <div><a href={url}><span>View product</span> ↗</a>
+    <a class="pu-buy" href="#inquiry" data-request="quote" data-code={code}>Get Factory Quote</a></div>
+ </div>)}
+</div>
+<details class="flat-process"><summary>Static diagrams</summary><Process /></details>
+<h3>How does humidity affect PU curing?</h3>
+<p>For the single-component coating, atmospheric moisture participates in curing after application. On a job sheet, record air temperature, relative humidity and the condition of the concrete separately. A humidity reading describes the air above a slab. It cannot tell the applicator whether the slab meets the substrate moisture limit in the product instructions. Check the specified test method as well as the permitted result.</p>
+<p>For the two-component system, the crew starts a batch by combining the specified parts. Pot life is the working window for that mixed batch under stated conditions. The interval before another coat can be applied is a separate instruction, as is the wait before protective work can begin. Ask the supplier to identify all three times and the conditions used to establish them. The moving diagrams illustrate the mechanisms only. Their speed has no relationship to site drying times.</p>
+<div class="pu-tip"><b>Air humidity and concrete moisture are separate checks.</b></div>
+<div class="pu-clock"><span>Time after mixing</span><span>Interval between coats</span><span>Full cure</span></div>
+<p>Check dates separately for mixing, recoating and full cure. Ask for the temperature and humidity behind each figure.</p>
+<h2 id="pu8"><b>03</b>Site workflow</h2>
+<p>Walk the area with the site supervisor before opening any material. Mark incomplete repairs, standing water, service penetrations and movement joints on a plan. Agree which trade will complete each detail. Confirm the selected primer and reinforcement, and keep a sample of the accepted detail for subsequent crews. Use the current application instructions and safety data sheet (SDS) for the exact product, including the required handling controls.</p><div class="pair"><img loading="lazy" src="/images/coating-singlepu-gallery-stirring-v1.webp" alt="Waterproofing details shown for illustration"/><img loading="lazy" src="/images/two-component-pu-application-pipe-detail-v1.webp" alt="Waterproofing details shown for illustration"/></div><small>Waterproofing details shown for illustration</small>
+<div class="steps"><b>1K</b><span>Stir as directed</span><i>→</i><span>After opening</span></div>
+<p>For a single pail, check the stirring requirement and the handling instructions after opening. Allocate an area the crew can complete without leaving a partly used container unattended. If work stops, consult the supplier about the remaining material. Do not assume the unopened shelf life applies once the seal has been broken.</p>
+<div class="steps"><b>2K</b><span>Measure and mix</span><i>→</i><span>Pot life after mixing</span></div>
+<p>For a paired kit, confirm the measurement basis, mixing procedure and usable time at the expected temperature. Record when mixing starts and which section receives the batch. If the work area is small, ask for a suitable kit size. Splitting a kit requires explicit instructions and a reliable way to measure each part. Pail height alone does not establish a mixing ratio.</p>
+<p>For either system, check the completed details and film thickness using the agreed inspection method. Record any repairs and the release time for the next trade. A bathroom may look finished while the coating still needs protection from workers fitting drains or moving tiles.</p>
+<h3>What if the A/B ratio is wrong?</h3>
+<p>Record the batch and the area involved. Hold the affected work for supplier review. A dry surface alone cannot confirm that the specified performance was achieved.</p><h3>A shift plan for two different crews</h3>
+<p>Take a crew moving between small bathrooms. The tiler has released only some rooms, and the plumber still needs access to others. List the rooms available now, measure their floors and wall returns, and identify the details that still need preparation. For the single-component offer, check whether the smallest available pail suits that work. For the paired offer, ask how many complete kits can be placed in the uninterrupted time available. A large order for the whole building can still call for small packs on each floor.</p>
+<p>Now consider a second crew working on a continuous basement slab. The supervisor can assign one person to batch control and another to record coverage. A paired system becomes practical if a trial confirms that mixing, transport and placement fit the stated working window. Check the furthest point of the slab as well as the area beside the mixing station. A short walk in the trial can disguise a long delivery route during production.</p>
+<h2 id="pu9"><b>04</b>Project details</h2>
+<div class="cases"><Viewer />
+<div class="pu-proposal" data-article-products="model">
+ {prompts.map((title,i)=><a href="#inquiry" data-request="project" data-scene-quote={i} hidden={i!==0}>{title}</a>)}
+ <a data-pu-wa="model" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+</div>
+<div class="tabs" hidden><button type="button" aria-pressed="true">Basement</button><button type="button" aria-pressed="false">Bathroom</button><button type="button" aria-pressed="false">Balcony</button><button type="button" aria-pressed="false">Roof</button><button type="button" aria-pressed="false">Large project</button></div>
+<section><img loading="lazy" src="/images/coating-singlepu-application-v1.webp" alt="Waterproofing details shown for illustration"/><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={0} /></details><strong class="pu-point">Wall joint, water pressure and protection before backfilling</strong>
+<p>Show the construction joint, wall penetrations and which side of the concrete will receive the coating. Provide the design water conditions and protection before backfilling. Confirm that the proposed assembly is specified for that location before comparing handling methods.</p><a href="/applications/underground-waterproofing/">Basement ↗</a></section>
+<section hidden><img loading="lazy" src="/images/two-component-pu-application-pipe-detail-v1.webp" alt="Waterproofing details shown for illustration"/><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={1} /></details><strong class="pu-point">Drain collar, pipe penetrations and tile compatibility</strong>
+<p>Count the rooms ready on each shift. Include wall returns and the area around drains. A single pail can simplify work across scattered rooms if the opening instructions allow that schedule. Check the proposed screed or tile assembly with the supplier.</p><a href="/applications/bathroom-waterproofing/">Bathroom ↗</a></section>
+<section hidden><img loading="lazy" src="/images/coating-singlepu-gallery-balcony-v1.webp" alt="Waterproofing details shown for illustration"/><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={2} /></details><strong class="pu-point">Threshold clearance, drainage slope and movement joints</strong>
+<p>Send a section through the doorway, drain and perimeter. Mark the movement joint and the finished floor level. Check that the proposed protective finish fits below the threshold and that drainage remains clear after all layers are installed.</p></section>
+<section hidden><img loading="lazy" src="/assets/images/optimized/commercial-roof.webp" alt="Protected Roofs application illustration"/><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={3} /></details><strong class="pu-point">Parapet upstand, outlet and protection from sun and traffic</strong>
+<p>Identify the layer that receives sunlight and maintenance traffic. These two roof options sit beneath protection. If the waterproofing itself must remain exposed, pause the selection and request a documented exposed roof assembly, including any compatible finish.</p><a href="/applications/roof-waterproofing/">Roof ↗</a></section>
+<section hidden><img loading="lazy" src="/images/coating-singlepu-gallery-stirring-v1.webp" alt="Waterproofing details shown for illustration"/><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={4} /></details><strong class="pu-point">Work zones, batch records and transport time from the mixing point</strong>
+<p>Divide the work by crew and shift. Trial a representative section including pipes and corners, then compare actual output with the pack size. If several crews share a mixing station, include the time to carry material to each zone in the batch plan.</p>
+<h3>A simple acceptance record</h3>
+<p>Keep a marked-up drawing with one entry for each completed zone. Include product and batch identification, the measured area, material issued, unopened returns and the time of each coat. Attach the inspection result for the required thickness and any photographs of details that will disappear under protection. The material balance helps flag unusual usage. It cannot establish the thickness at a drain, a corner or a high spot on the concrete. Inspect those locations separately using the agreed procedure.</p><a href="/applications/industrial-building/">Large project ↗</a></section>
+<small>Waterproofing details shown for illustration</small></div>
+<h2 id="pu10"><b>05</b>Performance grades</h2>
+<div class="grade"><b>1K</b><strong dir="ltr">I / II</strong><span>Tianyuan single-component grades</span></div>
+<div class="pu-tip"><b>Does Type II mean 2K?</b><p>No. Tianyuan offers Type I and Type II within its 1K range. These grades describe performance.</p></div>
+<p>Read the grade and component count as separate entries on a purchase order. In the Tianyuan single-component range, the second grade has higher listed minimum tensile and tear strengths, while the first grade has a higher minimum elongation. A higher threshold for one property does not tell you how the system performs at a movement joint. Ask the designer which properties govern acceptance.</p><div class="matrix"><table>
+<tr><th>Tianyuan single-component grades</th><th>I</th><th>II</th></tr>
+<tr><th>Tensile strength</th><td>≥1.9 MPa</td><td>≥2.45 MPa</td></tr>
+<tr><th>Elongation at break</th><td>≥550%</td><td>≥450%</td></tr>
+<tr><th>Tear strength</th><td>≥12 N/mm</td><td>≥14 N/mm</td></tr></table></div>
+<p>These are published minimum values from the Tianyuan single-component product page. They are not measured results from a delivered batch. For a substitution, request the current sheet for the proposed two-component grade and a report using comparable specimen preparation, conditioning and test methods. Leave an unreported value open for clarification rather than treating it as zero.</p><a data-slot="grades" href="/products/polyurethane-waterproof-coating-factory/">Tianyuan single-component grades ↗</a>
+<div class="links"><a data-request="tds" href="#inquiry">Request the technical data sheet</a></div>
+<h2 id="pu11"><b>06</b>Cost per m²</h2>
+<h3>How do you compare quotations?</h3>
+<p>Ask both bidders to price the same finished area at the specified dry film thickness. Multiply the delivered price per kilogram by the planned kilograms per square metre, including agreed waste. Then add labour, primer, reinforcement and protection on the same area basis. For a paired kit, divide the set price by the combined net weight before comparing it with a single pail.</p><strong>Illustrative comparison in USD</strong><div class="matrix"><table>
+<tr><th>Check</th><th>A</th><th>B</th></tr>
+<tr><th>Delivered price per kg</th><td>2.00</td><td>2.30</td></tr>
+<tr><th>Material per m²</th><td>2.00 kg</td><td>1.60 kg</td></tr>
+<tr><th>Labour and extras per m²</th><td>1.20</td><td>1.30</td></tr>
+<tr><th>Total per m²</th><td>5.20</td><td>4.98</td></tr></table></div>
+<p>The example uses invented bids and consumption figures to show the arithmetic. Neither column represents a Tianyuan product or a current selling price. Here the lower price per kilogram produces the higher finished cost. Replace every assumption with a written offer and the specified coverage before budgeting. Check whether freight, taxes and minimum order quantities are included.</p>
+<h3>A pack rounding example</h3>
+<p>Suppose the approved takeoff calls for 245 kg including allowances, and a hypothetical supplier sells complete 20 kg sets. Dividing the requirement by the set weight gives 12.25 sets. Ordering 13 sets delivers 260 kg, leaving 15 kg above the planned quantity. Treat that difference as a purchasing allowance. It does not change the specified coating thickness. Do the same calculation for each separate delivery if the site cannot transfer stock between phases.</p><div class="links"><a href="#inquiry" data-request="quote">Request a project quote</a></div>
+<h2 id="pu12"><b>07</b>Select a coating</h2>
+<p>Use the questions to prepare a shortlist for technical review. The area travels with your enquiry so the supplier can estimate quantities. It does not decide the chemistry. If your drawings name a particular system, obtain approval before accepting an alternative. Review the draft below before sharing it.</p>
+<form id="pu-choice" autocomplete="off">
+<fieldset><legend>Application</legend><label><input required type="radio" name="q59" value="0"/><span>Basement</span></label><label><input required type="radio" name="q59" value="1"/><span>Bathroom</span></label><label><input required type="radio" name="q59" value="2"/><span>Balcony</span></label><label><input required type="radio" name="q59" value="3"/><span>Roof</span></label><label><input required type="radio" name="q59" value="4"/><span>Large project</span></label></fieldset>
+<fieldset><legend>Area</legend><label><input required type="radio" name="q42" value="0"/><span>&lt;100 m²</span></label><label><input required type="radio" name="q42" value="1"/><span>100–1,000 m²</span></label><label><input required type="radio" name="q42" value="2"/><span>&gt;1,000 m²</span></label></fieldset>
+<fieldset><legend>Can the crew measure and mix A/B?</legend><label><input required type="radio" name="q43" value="0"/><span>Yes</span></label><label><input required type="radio" name="q43" value="1"/><span>No</span></label><label><input required type="radio" name="q43" value="2"/><span>Unknown</span></label></fieldset>
+<fieldset><legend>Finish</legend><label><input required type="radio" name="q47" value="0"/><span>Protected</span></label><label><input required type="radio" name="q47" value="1"/><span>Exposed</span></label><label><input required type="radio" name="q47" value="2"/><span>Unknown</span></label></fieldset>
+<fieldset><legend>Specified system</legend><label><input required type="radio" name="q50" value="0"/><span>1K</span></label><label><input required type="radio" name="q50" value="1"/><span>2K</span></label><label><input required type="radio" name="q50" value="2"/><span>Either</span></label></fieldset>
+<button type="submit">View recommendation →</button></form><span hidden id="pu-pricing">Please confirm suitability, consumption, packaging and price for this project.</span>
+<section id="pu-result" hidden aria-live="polite">
+<h3>Preliminary selection</h3><div class="pu-verdict"><strong>Compare both product data sheets against your specification.</strong><strong>Review the exposure, specification or mixing constraints with a technician before ordering.</strong><strong>Consider 1K and verify conditions for moisture curing.</strong><strong>Consider 2K and confirm batch size and pot life.</strong>
+</div>
+<div class="pu-picks" data-article-products="selection">
+<a href="/products/polyurethane-waterproof-coating-factory/"><img alt="One component" src="/assets/images/optimized/polyurethane-coating-bucket.webp"/><b>1K</b><span>View product</span></a>
+<a href="/products/two-component-polyurethane-waterproof-coating/"><img alt="Two components" src="/images/two-component-pu-packaging-v1.webp"/><b>2K</b><span>View product</span></a></div>
+<h4>Confirm before ordering</h4><p class="pu-review"></p>
+<p class="pu-ask">Please recommend a PU waterproofing system and send the TDS and quotation.</p><pre></pre>
+<a href="#inquiry" data-request="tds">Request the technical data sheet</a>
+<a target="_blank" rel="noopener noreferrer" data-wa-entry="pu-guide" data-number={site.whatsapp.replace(/[^0-9]/g,'')}>WhatsApp ↗</a>
+<a data-request="brief" href="#inquiry">Add to inquiry ↓</a></section>
+<h2 id="pu13"><b>08</b>Buying checklist</h2>
+<p>Send a section drawing with the substrate, drainage and final surface marked. For each line of the quotation, request a product code, the dated technical sheet and the safety sheet for the materials being shipped. Confirm the shelf life remaining on arrival, particularly when goods will spend several weeks in transit. Tick off the items as the supplier confirms them.</p>
+<h3>Can 1K replace a specified 2K coating?</h3>
+<p>If the tender names a paired product and the contractor prefers a single pail, send the designer a side-by-side schedule. Put each tender requirement in the first column, the proposed value and test method in the next, and the document page reference alongside it. Flag any change to primer, detail treatment, recoat timing or protection. Keep the originally specified option in the quotation until the designer confirms the alternative in writing. That gives purchasing a clear record of what was accepted and prevents an unapproved change from reaching site.</p><div class="checks"><label><input type="checkbox"/>Specified system</label><label><input type="checkbox"/>TDS</label><label><input type="checkbox"/>SDS</label><label><input type="checkbox"/>Mix ratio and pot life</label><label><input type="checkbox"/>Dry film thickness</label><label><input type="checkbox"/>Consumption</label><label><input type="checkbox"/>Pack size</label><label><input type="checkbox"/>Storage and shelf life</label><label><input type="checkbox"/>Quantity and destination port</label></div>
+<div class="pu-tech"><h3>What to send Tianyuan for a technical review</h3>
+<p>Send the destination country, site photos, substrate moisture reading and test method, roof or floor section, required dry thickness and acceptance criteria. Include the mixing equipment, expected temperatures, packing limits and destination port. Ask for the matching product code, current TDS and safety sheet for each part.</p><a data-request="tech" href="#inquiry">Contact the technical team</a></div>
+<div class="pu-proof"><img loading="lazy" src="/images/coatings/factory.webp" alt="Factory"/>
+<div><h3>Before placing a factory order</h3><p>Ask Tianyuan for the product code, current technical data sheet, test report and packing details for your destination.</p>
+<a href="/about/">About Tianyuan</a> · <a href="#inquiry" data-request="tds" data-slot="factory">Request the technical data sheet</a></div></div>
+<h2 id="pu14"><b>09</b>Questions</h2>
+{faqs.map(({question,answer})=><details><summary>{question}</summary>
+<p>{answer}</p></details>)}
+<div class="links"><a href="/products/polymer-cement-js-waterproof-coating-factory/">JS ↗</a><a href="#pu12">Select a coating ↑</a><a data-request="tech" href="#inquiry">Contact the technical team</a></div>
+<div class="pu-mobile-bar" data-slot="mobile" hidden>
+ <a data-pu-wa="mobile" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+ <a href="#inquiry" data-request="quote">Get Quote</a>
+ <a href="#pu-products">View Products</a>
+</div>
+<div hidden id="pu-fields">
+ <label class="pu-delivery"><span>Destination and quantity (optional)</span><input name="Destination and quantity" type="text" maxlength="160"/></label>
+ <div class="pu-edit" hidden><span>Edit the project details below before sending.</span><button type="button">Remove suggested text</button></div>
+</div>
+</div>
+<script src="./guide.js"></script>

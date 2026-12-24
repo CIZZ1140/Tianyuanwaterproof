@@ -9,6 +9,7 @@
   Used by: /contact/ full form and the site-wide CTA quick form.
 -->
 <script>
+  import './pu-guide/journey.js';
   import { getInquiryAttribution } from '@/utils/inquiryAttribution';
 
   (function () {
@@ -63,6 +64,13 @@
         landing_page: String(fd.get('Landing Page') || ''),
         referrer_host: String(fd.get('Referrer Host') || '')
       };
+      if (fd.get('PU Guide')) {
+        if (!params.category && fd.get('Product') === 'Waterproof Coatings') params.category = 'Waterproof Coatings';
+        params.pu_guide = String(fd.get('PU Guide'));
+        params.pu_placement = String(fd.get('Guide placement') || '');
+        params.pu_system = String(fd.get('Guide system') || '');
+        params.pu_application = String(fd.get('Guide application') || '');
+      }
       Object.assign(params, extra);
       trackingWindow.__track?.(name, params);
     }

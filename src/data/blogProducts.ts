@@ -6,6 +6,7 @@ const tpo = 'tpo-waterproofing-membrane-manufacturer';
 const walkway = 'tpo-walkway-pad-manufacturer';
 
 export const blogProducts: Partial<Record<string, readonly string[]>> = {
+  'one-component-vs-two-component-polyurethane-waterproofing': ['polyurethane-waterproof-coating-factory','two-component-polyurethane-waterproof-coating'],
   '3mm-vs-4mm-sbs-waterproofing-membrane': [sbs],
   '2026-bitumen-membrane-market-price-index': [sbs, app, selfAdhesive],
   '2026-global-sbs-membrane-market-analysis': [sbs],

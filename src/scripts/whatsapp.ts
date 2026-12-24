@@ -229,7 +229,7 @@ const links = Array.from(
   document.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]'),
 ).filter((a) => !a.closest("#whatsapp"));
 function sync() {
-  for (const a of links) if (a.hostname === "wa.me") setLink(a);
+  for (const a of links) if (a.hostname === "wa.me" && !a.dataset.puWa && a.dataset.waEntry !== "pu-guide") setLink(a);
   if (helpTitle) {
     const name = document.querySelector("#list-title")?.textContent?.trim();
     helpTitle.textContent = (name ? name + " · " : "") + t("help");
