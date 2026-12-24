@@ -38,6 +38,16 @@
       "permanent": true
     },
     {
+      "source": "/contact-us/",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sbs-bitumen-reinforcement-guide/",
+      "destination": "/blog/py-g-pyg-sbs-membrane-reinforcement-guide/",
+      "statusCode": 301
+    },
+    {
       "source": "/docs/sbs-waterproofing-membrane-tds.pdf",
       "destination": "/contact/?product=SBS+Waterproofing+Membrane&intent=Request+TDS&source=%2Fdocs%2Fsbs-waterproofing-membrane-tds.pdf",
       "permanent": false
