@@ -3,8 +3,16 @@ import { createHash } from "node:crypto";
 import { authorize } from "../../lib/dashboard-session";
 import { database, headers, sameOrigin } from "../../lib/visitor-dashboard";
 export const prerender = false;
-// Only the three approved, immutable files can be imported. No general file hosting.
+// Only the four approved, immutable files can be imported. No general file hosting.
 const assets = new Map([
+  [
+    "mini",
+    {
+      digest:
+        "931b04f578516a98993564d043201ea1342f83aa294adc96eaf3f2cf0354ad02",
+      type: "image/png",
+    },
+  ],
   [
     "lily",
     {

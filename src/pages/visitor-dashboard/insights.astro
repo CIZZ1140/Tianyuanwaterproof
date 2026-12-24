@@ -21,7 +21,11 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex,nofollow"/>
 <title>天元访客分析</title>
-</head><body><div id="dream"><img alt="莉莉" id="portrait" data-src="/api/visitor-art/?name=lily"></div><div aria-hidden="true" id="garden"></div><div id="buddy"><button id="say" onclick="switchTo(0);go(2)">重点关注</button><img draggable="false" src="/api/visitor-art/?name=avatar" alt="可拖动的头像挂件"></div><main><header><div class="brand"><img src="/api/visitor-art/?name=avatar" alt=""><b>天元访客分析</b></div><div id="tabs"></div><div id="tools"></div></header><div id="lytitle"><b>✧</b><h1 id="lyname">访客概览</h1><small>花眠幻梦</small><button id="lconfig" onclick="customize()">✿　主题设置</button></div>
+</head><body><div id="dream"><img alt="莉莉" id="portrait" data-src="/api/visitor-art/?name=lily"></div><div aria-hidden="true" id="garden"></div><div id="buddy" hidden>
+<button id="say" aria-live="polite" title="查看重点关注" onclick="switchTo(0);go(2)">我在这里呀！</button>
+<button id="pet" aria-label="和莉莉打招呼"><img alt="" draggable="false" data-src="/api/visitor-art/?name=mini" id="mini"/></button>
+<span aria-hidden="true" id="charms"><i>✦</i><i>✦</i><i>♥</i></span>
+</div><main><header><div class="brand"><img src="/api/visitor-art/?name=avatar" alt=""><b>天元访客分析</b></div><div id="tabs"></div><div id="tools"></div></header><div id="lytitle"><b>✧</b><h1 id="lyname">访客概览</h1><small>花眠幻梦</small><button id="lconfig" onclick="customize()">✿　主题设置</button></div>
 <section><div class="fields" id="topbar"></div><div class="row" id="range" hidden style="margin-top:12px">起止日期<input type="date" id="start">至<input type="date" id="end"></div><div class="fields more" id="extra" hidden></div><div class="row" id="tags"></div></section>
 <div id="sub"></div>
 <div id="metrics" class="metrics"></div><div id="sessions"></div>

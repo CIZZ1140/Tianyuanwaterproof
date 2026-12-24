@@ -157,8 +157,6 @@ function related(index) {
 }
 function showReports() {
   $("lyname").textContent = navNames[moduleNo];
-  $("say").textContent =
-    "有 " + filtered.filter((r) => score(r) >= 70).length + " 位访客值得关注 ✧";
   $("tabs").innerHTML = navNames
     .map((x, i) =>
       btn(ic(i) + x, "switchTo(" + i + ")", i === moduleNo ? "current" : ""),

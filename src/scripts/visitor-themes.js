@@ -31,8 +31,10 @@ icons.push(
 );
 function setTheme(i) {
   try {
-    localStorage.setItem("ty-theme-4", String(i));
+    localStorage.setItem("ty-theme-5", String(i));
   } catch {}
+  if (i === 3 && !$("mini").hasAttribute("src"))
+    $("mini").src = $("mini").dataset.src;
   if (i === 3 && !$("portrait").hasAttribute("src"))
     $("portrait").src = $("portrait").dataset.src;
 
@@ -69,14 +71,11 @@ function paintTools() {
     '<span>设置</span></button><button title="退出" onclick="logout()">' +
     ic(8) +
     "<span>退出</span></button>";
-  let value = 0;
+  let value = 3;
   try {
-    value = Number(
-      localStorage.getItem("ty-theme-4") ??
-        (localStorage.getItem("tianyuan-dashboard-theme") === "dark" ? 1 : 0),
-    );
+    value = Number(localStorage.getItem("ty-theme-5") ?? 3);
   } catch {}
-  setTheme([0, 1, 2, 3].includes(value) ? value : 0);
+  setTheme([0, 1, 2, 3].includes(value) ? value : 3);
 }
 icons.push(
   "M12 8C3-2 3 11 8 12C-2 21 12 22 12 16C21 26 22 12 16 12C26 3 12 2 12 8ZM14 12a2 2 0 1 0-4 0 2 2 0 0 0 4 0",
@@ -112,7 +111,7 @@ function effects() {
   b.style.setProperty("--blur", prefs.blur + "px");
   b.style.setProperty("--size", prefs.size + "px");
   $("dream").style.filter = "brightness(" + prefs.light + "%)";
-  $("buddy").hidden = !prefs.mascot;
+  $("buddy").hidden = !prefs.mascot || !$("mini").naturalWidth;
   $("say").hidden = !prefs.bubble;
   $("garden").innerHTML =
     Array.from(
@@ -176,7 +175,7 @@ function customize() {
       [
         ["stars", "星光"],
         ["motion", "装饰动画"],
-        ["mascot", "头像挂件"],
+        ["mascot", "莉莉挂件"],
         ["bubble", "消息气泡"],
       ]
         .map(
@@ -214,27 +213,49 @@ function restoreLily() {
   customize();
 }
 function initTheme() {
-  let drag;
-  $("buddy").onpointerdown = (e) => {
-    if (e.target.tagName === "BUTTON") return;
-    const el = $("buddy"),
-      r = el.getBoundingClientRect();
-    drag = [e.clientX - r.left, e.clientY - r.top];
-    el.setPointerCapture(e.pointerId);
+  const buddy = $("buddy"),
+    pet = $("pet");
+  $("mini").onload = () => (buddy.hidden = !prefs.mascot);
+  let drag,
+    moved = false,
+    count = 0,
+    timer;
+  pet.onpointerdown = (e) => {
+    if (e.button !== 0) return;
+    moved = false;
+    const r = buddy.getBoundingClientRect();
+    drag = { x: e.clientX, y: e.clientY, left: r.left, top: r.top };
+    pet.setPointerCapture(e.pointerId);
   };
-  $("buddy").onpointermove = (e) => {
+  pet.onpointermove = (e) => {
     if (!drag) return;
-    const el = $("buddy");
-    el.style.right = "auto";
-    el.style.bottom = "auto";
-    el.style.left =
-      Math.max(0, Math.min(innerWidth - el.offsetWidth, e.clientX - drag[0])) +
+    const dx = e.clientX - drag.x,
+      dy = e.clientY - drag.y;
+    if (!moved && Math.hypot(dx, dy) < 6) return;
+    moved = true;
+    buddy.style.right = buddy.style.bottom = "auto";
+    buddy.style.left =
+      Math.max(0, Math.min(innerWidth - buddy.offsetWidth, drag.left + dx)) +
       "px";
-    el.style.top =
-      Math.max(
-        0,
-        Math.min(innerHeight - el.offsetHeight, e.clientY - drag[1]),
-      ) + "px";
+    buddy.style.top =
+      Math.max(0, Math.min(innerHeight - buddy.offsetHeight, drag.top + dy)) +
+      "px";
   };
-  $("buddy").onlostpointercapture = () => (drag = null);
+  pet.onlostpointercapture = () => (drag = null);
+  window.addEventListener("resize", () => buddy.removeAttribute("style"));
+  pet.onclick = (e) => {
+    if (e.detail && moved) return;
+    const n = filtered.filter((r) => score(r) >= 70).length;
+    $("say").textContent = [
+      "在看我吗？",
+      "送你一朵百合 ♡",
+      n ? "重点关注 " + n + " 位" : "辛苦啦，休息一下吧",
+      "我在这里呀！",
+    ][count++ % 4];
+    clearTimeout(timer);
+    buddy.classList.remove("greet");
+    void buddy.offsetWidth;
+    buddy.classList.add("greet");
+    timer = setTimeout(() => buddy.classList.remove("greet"), 1400);
+  };
 }
