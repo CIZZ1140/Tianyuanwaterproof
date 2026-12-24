@@ -603,14 +603,12 @@ header {
 #dream,
 #garden,
 #lytitle,
-#buddy,
 #lconfig {
   display: none;
 }
 .lily {
-  --a: 0.84;
-  --blur: 12px;
-  --hero: 16vw;
+  --a: 0.74;
+  --blur: 1px;
   --accent: #8338ab;
   background: #ecdcf2;
   color: #482c55;
@@ -636,23 +634,24 @@ header {
 }
 #portrait {
   position: absolute;
-  top: 8.5vh;
-  left: calc(100% - var(--hero) * 0.53);
+  /* Keep the eyes in the gap below the filter controls. */
+  top: calc(234px - min(10.44vw, 21.6vh, 205px));
+  left: 75.5%;
   transform: translateX(-50%);
-  width: min(66vw, 117vh);
-  filter: drop-shadow(0 8px 18px #63367b54);
-  mask-image: linear-gradient(black 50%, transparent 72%);
+  width: min(58vw, 120vh, 1140px);
+  opacity: 0.42;
+  mask-image: linear-gradient(black 13%, transparent 35%);
 }
 #garden {
   z-index: 1;
 }
 .lily main {
   position: relative;
-  padding: 0 calc(var(--hero) + 12px) 20px 20px;
+  padding: 0 20px 20px;
   max-width: none;
 }
 .lily header {
-  margin: 0 calc(-1 * var(--hero) - 12px) 0 -20px;
+  margin: 0 -20px;
   background: linear-gradient(100deg, #fff6ffec, #f5e9fff2 50%, #ffeef6ec);
   box-shadow: 0 2px 14px #6f337321;
   border-bottom: 1px solid #fff9e2;
@@ -737,13 +736,17 @@ header {
   font-size: 25px;
   color: #b16c94;
 }
+.lily main > section:first-of-type {
+  --surface: calc(var(--a) * .84);
+  backdrop-filter: blur(calc(var(--blur) * .45));
+}
 .lily :is(section, article, .metric, dialog, #pop) {
   border-radius: 15px;
   background: linear-gradient(
     118deg,
-    rgb(255 251 255 / var(--a)),
-    rgb(249 241 255 / var(--a)) 60%,
-    rgb(255 244 250 / var(--a))
+    rgb(255 251 255 / var(--surface, var(--a))),
+    rgb(249 241 255 / var(--surface, var(--a))) 60%,
+    rgb(255 244 250 / var(--surface, var(--a)))
   );
   backdrop-filter: blur(var(--blur));
   border: 1px solid #fffdfc;
@@ -920,31 +923,6 @@ header {
 .lily #sessions h2 {
   font-size: 20px;
 }
-.lily #buddy {
-  position: fixed;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  bottom: 7vh;
-  right: 0;
-  width: var(--hero);
-  z-index: 5;
-  touch-action: none;
-  cursor: grab;
-}
-#buddy img {
-  height: min(calc(var(--size) * 2.2), 26vh, 16vw);
-  filter: drop-shadow(0 3px 4px #472d6740);
-}
-#buddy #say {
-  margin-bottom: 5px;
-  background: #fff9ffea;
-  color: #732995;
-  border: 2px solid white;
-  border-radius: 22px;
-  box-shadow: 0 2px 13px #80499e40;
-  padding: 10px 14px;
-}
 .lily #lconfig {
   display: flex;
   margin-left: auto;
@@ -1002,9 +980,6 @@ body.freeze #garden * {
   }
 }
 @media (max-width: 1370px) {
-  .lily {
-    --hero: 16vw;
-  }
   .lily #tools > button span {
     display: none;
   }
@@ -1033,9 +1008,6 @@ body.freeze #garden * {
     height: auto;
     gap: 0;
   }
-  .lily {
-    --hero: 0px;
-  }
   .lily main {
     padding: 0 12px;
   }
@@ -1054,9 +1026,6 @@ body.freeze #garden * {
   }
   .lily #lconfig {
     margin-left: 0;
-  }
-  .lily #buddy {
-    display: none;
   }
   .lily #metrics {
     grid-template-columns: repeat(3, 1fr);
@@ -1237,9 +1206,6 @@ body.freeze #garden * {
 #art-import input {
   width: 100%;
 }
-#buddy img {
-  cursor: grab;
-}
 #reportCount {
   font-weight: 400;
 }
@@ -1291,147 +1257,6 @@ body.freeze #garden * {
 }
 
 @media (min-width: 1151px) {
-  .lily #portrait {
-    top: max(83px, 10vh);
-    left: 92%;
-    width: min(47vw, 80vh);
-    mask-image: linear-gradient(black 24%, transparent 39%);
-  }
-}
-#buddy[hidden] {
-  display: none;
-}
-#buddy #pet,
-#buddy #pet:hover {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 0;
-  touch-action: none;
-  line-height: 0;
-}
-#buddy #say {
-  position: relative;
-  margin-bottom: 13px;
-  font-weight: 700;
-  border: 1px solid #b47adb;
-  background: #fffdfd;
-  font-size: clamp(13px, 1vw, 18px);
-  padding: 9px 18px;
-}
-#buddy #say:after {
-  content: "";
-  position: absolute;
-  left: 23%;
-  bottom: -6px;
-  background: #fffdfd;
-  border: solid #b47adb;
-  border-width: 0 1px 1px 0;
-  transform: rotate(45deg);
-  width: 10px;
-  height: 10px;
-}
-#charms {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-#charms i {
-  position: absolute;
-  top: 22%;
-  left: 12%;
-  font: normal 26px Georgia;
-  color: #ffce41;
-  text-shadow: 0 1px 2px #d66616;
-}
-#charms i:nth-child(2) {
-  top: 32%;
-  left: 9%;
-  font-size: 17px;
-}
-#charms i:last-child {
-  left: auto;
-  right: 11%;
-  color: #ff7ca7;
-  text-shadow: 0 1px 2px #dc3568;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .lily:not(.freeze, .pause) #charms i {
-    animation: glint 2s ease-in-out infinite alternate;
-  }
-  .lily:not(.freeze, .pause) #charms i:nth-child(2) {
-    animation-delay: -1s;
-  }
-  .lily:not(.freeze, .pause) #buddy.greet #charms i {
-    animation: cheer 0.68s ease-out twice;
-  }
-  .lily:not(.freeze, .pause) .greet #say {
-    animation: hello 0.45s ease-out;
-  }
-}
-@keyframes glint {
-  from {
-    opacity: 0.4;
-    transform: scale(0.7);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-}
-@keyframes cheer {
-  0% {
-    transform: scale(0.5);
-  }
-  50% {
-    transform: translateY(-9px) scale(1.55);
-  }
-  100% {
-    transform: translateY(-28px);
-    opacity: 0;
-  }
-}
-@keyframes hello {
-  0% {
-    opacity: 0.2;
-    transform: translateY(8px);
-  }
-  60% {
-    transform: translateY(-4px);
-  }
-}
-@media (max-width: 1150px) {
-  .lily #buddy {
-    display: flex;
-    width: 114px;
-    bottom: 8px;
-    right: 4px;
-  }
-  #buddy img {
-    height: min(var(--size), 86px);
-  }
-  #buddy #say {
-    font-size: 11px;
-    padding: 5px 6px;
-    margin-bottom: 8px;
-  }
-  #charms i {
-    font-size: 15px;
-  }
-  .lily main {
-    padding-bottom: 140px;
-  }
-}
-
-@media (min-width: 1151px) {
-  .lily #portrait {
-    left: 91.3%;
-    width: min(43vw, 76vh);
-    mask-image:
-      linear-gradient(black 24%, transparent 40%),
-      linear-gradient(to right, transparent 30%, black 37%);
-    mask-composite: intersect;
-  }
   .lily #topbar {
     grid-template-columns: 1fr 1fr 1.12fr 1.37fr 1.1fr auto auto auto;
   }

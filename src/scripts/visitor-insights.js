@@ -1153,7 +1153,6 @@ for (const el of [$("start"), $("end")]) {
   el.min = "2000-01-01";
   el.max = day(0);
 }
-initTheme();
 paintTools();
 effects();
 new MutationObserver(
