@@ -766,9 +766,10 @@ function render() {
       );
     })
     .join("");
-  let pagesCount = Math.max(1, Math.ceil(shown.length / 8));
+  const pageSize = 20;
+  const pagesCount = Math.max(1, Math.ceil(shown.length / pageSize));
   pg = Math.min(pg, pagesCount - 1);
-  let cur = shown.slice(pg * 8, pg * 8 + 8);
+  const cur = shown.slice(pg * pageSize, (pg + 1) * pageSize);
   let body = cur
     .map(
       (r) =>
