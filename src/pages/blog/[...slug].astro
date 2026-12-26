@@ -11,6 +11,7 @@ import Layout from '../../layouts/Layout.astro';
 import CTA from '../../components/CTA.astro';
 import { productImage, productImageSet } from '../../utils/productImages';
 import { blogProducts } from '../../data/blogProducts';
+import { organizationReference } from '../../lib/organization';
 
 export async function getStaticPaths() {
   const articles = await getCollection('blog', ({ data }) => !data.draft);
@@ -113,7 +114,7 @@ const articleJsonLd = validArticle
       datePublished: validArticle.data.publishDate.toISOString(),
       dateModified: (validArticle.data.updatedDate ?? validArticle.data.publishDate).toISOString(),
       author: { '@type': 'Organization', name: validArticle.data.author },
-      publisher: { '@type': 'Organization', name: 'Tianyuan Waterproof', url: siteUrl },
+      publisher: organizationReference,
       image: validArticle.data.coverImage
         ? [new URL(validArticle.data.coverImage, siteUrl).toString()]
         : undefined

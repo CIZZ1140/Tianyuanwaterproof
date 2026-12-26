@@ -1,8 +1,134 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-const base = import.meta.env.BASE_URL;
+import { languagePath, languages } from '../i18n/routes.mjs';
+import translations from '../i18n/ui.json';
+import { ArrowRight, BookOpen, ChevronDown, Layers, Mail } from 'lucide-astro';
+
+const copy: Record<string, [string, string, string, string]> = {
+  en: ['Page not found', 'Browse products', 'Technical documents', 'Contact sales'],
+  ar: ['الصفحة غير موجودة', 'تصفّح المنتجات', 'المستندات الفنية', 'تواصل مع المبيعات'],
+  es: ['Página no encontrada', 'Ver productos', 'Documentación técnica', 'Contactar con ventas'],
+  fr: ['Page introuvable', 'Voir les produits', 'Documents techniques', 'Contacter le service commercial'],
+  'pt-br': ['Página não encontrada', 'Ver produtos', 'Documentação técnica', 'Falar com a equipe comercial'],
+  th: ['ไม่พบหน้านี้', 'ดูผลิตภัณฑ์', 'เอกสารทางเทคนิค', 'ติดต่อฝ่ายขาย'],
+  vi: ['Không tìm thấy trang', 'Xem sản phẩm', 'Tài liệu kỹ thuật', 'Liên hệ bán hàng'],
+};
+const introduction: Record<string, string> = {
+  en: 'This page may have moved or the product may no longer be listed. Choose a language to find products, check a specification or contact us.',
+  ar: 'ربما نُقلت الصفحة أو أُزيل المنتج من الكتالوج. اختر لغتك للبحث عن منتج أو مراجعة مواصفاته أو التواصل معنا.',
+  es: 'Es posible que la página haya cambiado de ubicación o que el producto ya no figure en el catálogo. Elige tu idioma para buscar productos, consultar fichas técnicas o contactarnos.',
+  fr: 'La page a peut-être changé d’adresse ou le produit ne figure plus au catalogue. Choisissez votre langue pour trouver un produit, consulter une fiche technique ou nous contacter.',
+  'pt-br': 'A página pode ter mudado de endereço ou o produto pode ter saído do catálogo. Escolha seu idioma para buscar produtos, consultar fichas técnicas ou falar conosco.',
+  th: 'หน้านี้อาจถูกย้ายหรือนำสินค้าออกจากแคตตาล็อกแล้ว เลือกภาษาเพื่อค้นหาสินค้า ดูข้อมูลทางเทคนิค หรือติดต่อเรา',
+  vi: 'Trang này có thể đã chuyển địa chỉ hoặc sản phẩm không còn trong danh mục. Chọn ngôn ngữ để tìm sản phẩm, xem tài liệu kỹ thuật hoặc liên hệ với chúng tôi.',
+};
+const ui: Record<string, {home: string; quote: string; email: string; contact: string}> = {
+  en: { home: 'Back home', quote: 'Request a Quote', email: 'Email', contact: 'Contact' },
+  ...translations,
+};
+const destinations = [
+  { path: '/products/', Icon: Layers },
+  { path: '/technical/', Icon: BookOpen },
+  { path: '/contact/', Icon: Mail },
+];
 ---
-<Layout title="404 | Page Not Found" robots="noindex, follow">
-  <section class="py-24"><div class="container-wrap text-center"><h1 class="text-5xl font-black">404</h1><p class="mt-4 text-slate-600">Page not found.</p><a class="btn-primary mt-8" href={base}>Back Home</a></div></section>
+<Layout
+  title="404 | Page Not Found | Tianyuan Waterproof"
+  description="Find a current waterproofing product, get technical documents or send your project requirements to the sales team."
+  robots="noindex, follow"
+  ogType="website"
+  readerActions
+>
+  <section class="mx-auto max-w-4xl px-4 py-10 sm:px-8 sm:py-16" data-missing-page>
+    <div data-recovery-intro>
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 class="text-5xl font-black tracking-tight text-navy">404</h1>
+        <a class="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-navy underline underline-offset-4" href="/">
+          <span>{ui.en.home}</span> <ArrowRight size={16} aria-hidden="true" class="rtl:rotate-180" />
+        </a>
+      </div>
+      <p class="mb-6 max-w-2xl leading-7 text-slate-700">{introduction.en}</p>
+    </div>
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      {languages.map(({ code, label }) => (
+        <details
+          class="group border-t border-slate-200 first:border-t-0 open:bg-slate-50"
+          lang={code}
+          dir={code === 'ar' ? 'rtl' : 'ltr'}
+          open={code === 'en'}
+          data-recovery={code}
+          data-title={copy[code][0]}
+          data-intro={introduction[code]}
+          data-home={ui[code].home}
+          data-root={languagePath('/', code)}
+          data-quote={ui[code].quote}
+          data-email={ui[code].email}
+          data-contact={ui[code].contact}
+        >
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-bold text-navy focus-visible:outline focus-visible:-outline-offset-4 focus-visible:outline-brand sm:px-6">
+            <span class="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>{label}</span>
+              <span class="text-sm font-medium text-slate-600">{copy[code][0]}</span>
+            </span>
+            <ChevronDown size={18} aria-hidden="true" class="shrink-0 group-open:rotate-180" />
+          </summary>
+          <nav aria-label={label} class="grid gap-2 px-4 pb-5 sm:grid-cols-3 sm:px-6">
+            {destinations.map(({ path, Icon }, i) => (
+              <a href={languagePath(path, code)} class="flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 font-semibold leading-6 text-navy first:border-navy first:bg-navy first:text-white hover:underline focus-visible:outline-brand">
+                <Icon size={19} class="shrink-0" aria-hidden="true" /> {copy[code][i + 1]}
+              </a>
+            ))}
+          </nav>
+        </details>
+      ))}
+    </div>
+  </section>
+  <script is:inline>
+    // Static 404 responses keep the original browser path. Never echo that path.
+    (() => {
+      const code = location.pathname.split('/')[1];
+      const panels = Array.from(document.querySelectorAll('[data-recovery]'));
+      const initial = panels.find(item => item.dataset.recovery === code) || panels[0];
+      if (initial !== panels[0]) {
+        for (const item of panels) item.open = item === initial;
+        initial.parentElement.prepend(initial);
+      }
+
+      function showLanguage(panel) {
+        const intro = document.querySelector('[data-recovery-intro]');
+        const words = panel.dataset;
+        intro.lang = panel.lang;
+        intro.dir = panel.dir;
+        intro.querySelector('p').textContent = words.intro;
+        intro.querySelector('a').href = words.root;
+        intro.querySelector('a span').textContent = words.home;
+        document.title = '404 | ' + words.title + ' | Tianyuan Waterproof';
+        document.querySelector('[data-missing-page]').dataset.recoveryLanguage = panel.lang;
+        document.dispatchEvent(new Event('wa:sync'));
+
+        const actions = document.querySelector('nav[data-reader-actions]');
+        if (!actions) return;
+        actions.lang = panel.lang;
+        actions.dir = panel.dir;
+        actions.setAttribute('aria-label', words.contact);
+        const email = actions.querySelector('a[href^="mailto:"]');
+        email.setAttribute('aria-label', words.email);
+        email.title = words.email;
+        const chat = actions.querySelector('a[href^="https://wa.me/"]');
+        chat.setAttribute('aria-label', 'WhatsApp');
+        const quote = actions.querySelector('[data-floating-quote]');
+        quote.href = words.root + 'contact/';
+        quote.setAttribute('aria-label', words.quote);
+        quote.querySelector('span').textContent = words.quote;
+      }
+      showLanguage(initial);
+      document.addEventListener('DOMContentLoaded', () => {
+        showLanguage(initial);
+        for (const item of panels) item.addEventListener('toggle', () => {
+          if (item.open) showLanguage(item);
+        });
+      }, { once: true });
+    })();
+  </script>
 </Layout>
 

@@ -42,6 +42,73 @@ function inspectInquiry(doc, path, locale, here) {
     if (slug) assert(params.get('product')?.trim(), 'Missing inquiry product on ' + here);
   }
 }
+const companyId = 'https://www.tyuanwaterproof.com/#organization';
+let companyProfile;
+function verifyPageIdentity(doc, path, here) {
+  const icon = nodes(doc, n => n.tagName === 'link' && get(n, 'rel') === 'icon');
+  assert.equal(icon.length, 1, 'Site icon count on ' + here);
+  assert.equal(get(icon[0], 'href'), '/favicon-96x96.png', 'Site icon on ' + here);
+  assert.equal(get(icon[0], 'sizes'), '96x96');
+  const touch = nodes(doc, n => n.tagName === 'link' && get(n, 'rel') === 'apple-touch-icon');
+  assert.equal(touch.length, 1);
+  assert.equal(get(touch[0], 'href'), '/apple-touch-icon.png', 'Touch icon on ' + here);
+
+  const data = nodes(doc, n => n.tagName === 'script' && get(n, 'type') === 'application/ld+json')
+    .flatMap(n => { const value = JSON.parse(content(n)); return value['@graph'] ?? value; });
+  if (path === '/' || path === '/contact/') {
+    const profiles = data.filter(x => x['@type'] === 'Organization');
+    assert.equal(profiles.length, 1, 'Missing company profile on ' + here);
+    const { ['@context']: context, ...profile } = profiles[0];
+    assert.equal(profile['@id'], companyId);
+    assert.equal(profile.logo, 'https://www.tyuanwaterproof.com/logo.png');
+    assert(profile.name && profile.alternateName && profile.telephone && profile.email);
+    companyProfile ??= profile;
+    assert.deepEqual(profile, companyProfile, 'Different company details on ' + here);
+  }
+  for (const entry of data) {
+    const relation = { AboutPage: 'about', Product: 'manufacturer', ContactPage: 'mainEntity',
+      Article: 'publisher', WebSite: 'publisher', Blog: 'publisher' }[entry['@type']];
+    const reference = relation ? entry[relation] : entry.publisher;
+    if (relation || reference) {
+      assert.equal(reference?.['@id'], companyId, 'Company reference on ' + here);
+      if (reference.logo) assert.equal(reference.logo, 'https://www.tyuanwaterproof.com/logo.png');
+    }
+  }
+}
+
+async function verifySiteAssets(output) {
+  for (const [name, expected] of [['logo.png', null], ['favicon-96x96.png', 96], ['apple-touch-icon.png', 180]]) {
+    const png = await readFile(output + '/' + name);
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', name);
+    const width = png.readUInt32BE(16);
+    assert.equal(width, png.readUInt32BE(20), 'Expected a square asset ' + name);
+    if (expected) assert.equal(width, expected);
+    else assert(width >= 112, 'Company logo is too small');
+  }
+  const ico = await readFile(output + '/favicon.ico');
+  assert.equal(ico.readUInt16LE(2), 1);
+  assert.equal(ico.readUInt16LE(4), 4);
+  for (const [i, size] of [16, 32, 48, 64].entries()) {
+    const entry = 6 + 16 * i, start = ico.readUInt32LE(entry + 12), bytes = ico.readUInt32LE(entry + 8);
+    assert(start + bytes <= ico.length);
+    assert.equal(ico.readUInt8(entry), size);
+    assert.equal(ico.readUInt32BE(start + 16), size);
+    assert.equal(ico.readUInt32BE(start + 20), size);
+  }
+  const missing = parse(await readFile(output + '/404.html', 'utf8'));
+  assert.equal(nodes(missing, n => n.tagName === 'meta' && get(n, 'name') === 'robots' &&
+    get(n, 'content')?.startsWith('noindex')).length, 1);
+  for (const { code } of languages) {
+    const groups = nodes(missing, n => get(n, 'data-recovery') === code);
+    assert.equal(groups.length, 1, 'Missing recovery links for ' + code);
+    const links = nodes(groups[0], n => n.tagName === 'a').map(n => get(n, 'href'));
+    const paths = ['/products/', '/technical/', '/contact/'];
+    assert.deepEqual(links, paths.map(p => languagePath(p, code)));
+    assert(paths.every(p => localizedPaths.includes(p)));
+  }
+  console.log('PASS: company schema, icons and error-page destinations.');
+}
+
 function verifyFaq(doc, here) {
   const scripts = nodes(doc, n => n.tagName === 'script' && get(n, 'type') === 'application/ld+json');
   const faqs = scripts.flatMap(script => {
@@ -156,6 +223,7 @@ function verifyTechnical(doc, path, locale, here) {
 function verifyNavigation(doc, path, locale) {
   const origin = 'https://www.tyuanwaterproof.com';
   const here = languagePath(path, locale);
+  verifyPageIdentity(doc, path, here);
   verifyFaq(doc, here);
   verifyProductCards(doc, path, here);
   inspectInquiry(doc, path, locale, here);
@@ -296,6 +364,7 @@ for (const { here, url, summary } of categoryDescriptions) {
   assert.equal(summary, catalogDescriptions.get(url), 'Category summary disagrees with the catalog on ' + here + ' ' + url);
 }
 console.log('PASS:', catalogDescriptions.size, 'catalog cards and', categoryDescriptions.length, 'shared category descriptions.');
+await verifySiteAssets(output);
 await verifyTextDirectory();
 for (const { here, locale, slug, category } of inquiryLinks) {
   const { choices, catalog } = inquiryCatalogs.get(locale);

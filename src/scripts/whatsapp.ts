@@ -31,6 +31,7 @@ const source =
   params.get("item") ||
   "";
 const category = select("#productInterest");
+const missingPage = document.querySelector<HTMLElement>("[data-missing-page]");
 const filters = all("[data-category-filter]");
 const selectedKeys = new Set<string>();
 let useSource = !!params.get("intent") && Object.hasOwn(catalog, source);
@@ -47,6 +48,16 @@ function entry(link: HTMLElement) {
 }
 
 function context(link: HTMLElement) {
+  // A 404 keeps the requested URL. Neither that slug nor its heading is a product.
+  if (missingPage) {
+    return {
+      message: label("general", missingPage.dataset.recoveryLanguage || lang),
+      topic: "",
+      slug: "",
+      intent: "general",
+      variant: "default",
+    };
+  }
   let { intent, topic } = base;
   let slug = path.match(/^\/(?:products|categories)\/([a-z0-9-]+)/)?.[1] || "";
   let details: string[] = [];

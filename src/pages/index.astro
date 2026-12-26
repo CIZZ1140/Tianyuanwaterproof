@@ -7,6 +7,7 @@ import SectionHeader from '../components/SectionHeader.astro';
 import CTA from '../components/CTA.astro';
 import { getCollection } from 'astro:content';
 import { featuredProducts } from '../lib/product-order';
+import { organization } from '../lib/organization';
 import { applications, productCategories, site, stats } from '../data/site';
 
 function normalizeAsset(value: any) {
@@ -17,30 +18,14 @@ function normalizeAsset(value: any) {
 
 const featured = featuredProducts(await getCollection('products'), 6);
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Weifang Tianyuan Waterproof Material Co., Ltd.",
-  "alternateName": "Tianyuan Waterproof",
-  "url": "https://www.tyuanwaterproof.com",
-  "logo": "https://www.tyuanwaterproof.com/favicon.svg",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+86-15263640998",
-    "contactType": "sales",
-    "areaServed": "Worldwide",
-    "availableLanguage": ["en", "Chinese"]
-  },
-  "sameAs": [
-    "https://wa.me/8615263640998"
-  ]
-};
+const organizationJsonLd = { '@context': 'https://schema.org', ...organization };
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Tianyuan Waterproof",
-  "url": "https://www.tyuanwaterproof.com"
+  "name": site.brand,
+  "publisher": { "@id": organization['@id'] },
+  "url": site.url + "/"
 };
 ---
 <Layout 

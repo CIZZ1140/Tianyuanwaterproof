@@ -99,6 +99,8 @@ function localizedHref(value, locale) {
   return value;
 }
 function localizeSchema(value, locale) {
+  // Keep shared entity IDs identical in every language, including reference-only nodes.
+  if (value?.['@id'] === origin + '/#organization') return value;
   if (typeof value === 'string') return localizedHref(value,locale);
   if (Array.isArray(value)) return value.map(item => localizeSchema(item,locale));
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key,item]) => [key,key==='inLanguage' ? locale : localizeSchema(item,locale)]));

@@ -4,6 +4,7 @@ import { productMaterials } from "../../data/product-materials";
 import { site } from "../../data/site";
 import { getCollection } from "astro:content";
 import { byProductPriority } from "../../lib/product-order";
+import { organizationReference } from "../../lib/organization";
 import RollDetail from "../../components/bitumen/Detail.astro";
 import rolls from "../../components/bitumen/products.json";
 import MetalDetail from "../../components/metal-roof/Detail.astro";
@@ -276,7 +277,7 @@ const productJsonLd = {
   image: [...new Set([mainImage, ...photos].filter(Boolean).map(url => new URL(url, site.url).href))],
   description: isMetalRoof ? metal.desc : data.meta_description || heroDesc,
   brand: { "@type": "Brand", name: site.brand },
-  manufacturer: { "@type": "Organization", name: site.title, url: site.url },
+  manufacturer: organizationReference,
   material: productMaterials[entry.slug],
   category: inquiryCategory,
   additionalProperty: properties.filter(row => row.label && row.value).map(row => ({
