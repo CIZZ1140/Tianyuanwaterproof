@@ -19,8 +19,8 @@
     content-visibility: auto;
     contain-intrinsic-size: 1px 24px;
   }
-  /* Measure the short catalog rows before filtering or scrolling into view. */
-  [data-catalog] p, p[data-product-summary] {
+  /* Keep text measurable before filtering, printing or jumping to a section. */
+  [data-catalog] p, p[data-product-summary], [data-tech-center] p, [data-site-checklist] p {
     content-visibility: visible;
     contain-intrinsic-size: none;
   }
@@ -35,6 +35,7 @@
   animation: fadeIn 0.3s ease-out;
 }
 
+body > nav[data-file-overlap]:not(:focus-within) { visibility: hidden; }
 @media (max-width: 767px) {
   /* Long product names must wrap without widening a one-column mobile grid. */
   main { overflow-wrap: anywhere; }

@@ -1,49 +1,13 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import { site } from "../../data/site";
+import { FileDown, ArrowDown } from "lucide-astro";
+import { productCategories, site } from "../../data/site";
 
 const products = await getCollection("products", ({ data }) => !data.draft);
 
-const categoryMap: Record<string, string> = {
-  "bitumen-membranes": "Bitumen Membranes",
-  "polymer-membranes": "Polymer Membranes",
-  "asphalt-shingles": "Asphalt Shingles",
-  "waterproof-tapes": "Waterproof Tapes",
-  "waterproof-coatings": "Waterproof Coatings",
-  "roofing-accessories": "Roofing Accessories",
-};
-
-const categoryOrder = [
-  "bitumen-membranes",
-  "polymer-membranes",
-  "asphalt-shingles",
-  "waterproof-tapes",
-  "waterproof-coatings",
-  "roofing-accessories",
-];
-
-const toTitleCase = (value: string) =>
-  String(value || "")
-    .split("-")
-    .filter(Boolean)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-
-const getData = (product: any) => product.data || {};
-
-const getProductTitle = (product: any) => {
-  const data = getData(product);
-  return data.displayName || data.title || data.name || toTitleCase(product.slug);
-};
-
-const getCategory = (product: any) => {
-  const data = getData(product);
-  return data.category || "uncategorized";
-};
-
-const getDocumentUrl = (product: any, keys: string[]) => {
-  const data = getData(product);
+function getDocumentUrl(product: (typeof products)[number], keys: string[]) {
+  const data = product.data;
 
   for (const key of keys) {
     const value = data[key];
@@ -54,125 +18,24 @@ const getDocumentUrl = (product: any, keys: string[]) => {
   }
 
   return "";
-};
+}
 
-const getDocuments = (product: any) => {
-  const data = getData(product);
+function getDocuments(product: (typeof products)[number]) {
+  const data = product.data;
   const docs = Array.isArray(data.downloads) ? data.downloads : [];
   const candidates = [
-    ...docs.map((doc: any) => ({ title: doc.title || "Product document", href: doc.href })),
+    ...docs.map((doc: { title?: string; href?: string }) => ({ title: doc.title || "Product document", href: doc.href })),
     { title: "Technical Data Sheet", href: getDocumentUrl(product, ["tds_url", "tds"]) },
     { title: "Safety Data Sheet", href: getDocumentUrl(product, ["msds_url", "msds"]) },
   ];
   const seen = new Set<string>();
   return candidates.filter((doc) => {
     if (typeof doc.href !== "string" || !/^(\/docs\/|https:\/\/)/.test(doc.href) || seen.has(doc.href)) return false;
+    if (!/\.pdf$/i.test(new URL(doc.href, 'https://www.tyuanwaterproof.com').pathname)) return false;
     seen.add(doc.href);
     return true;
   });
-};
-
-const knownCategoryGroups = categoryOrder.map((categorySlug) => {
-  const items = products
-    .filter((product) => getCategory(product) === categorySlug)
-    .map((product) => ({
-      slug: product.slug,
-      title: getProductTitle(product),
-      documents: getDocuments(product),
-    }))
-    .sort((a, b) => a.title.localeCompare(b.title));
-
-  return {
-    categorySlug,
-    categoryName: categoryMap[categorySlug],
-    items,
-  };
-});
-
-const extraCategorySlugs = [
-  ...new Set(
-    products
-      .map((product) => getCategory(product))
-      .filter((category) => category && !categoryMap[category])
-  ),
-];
-
-const extraCategoryGroups = extraCategorySlugs.map((categorySlug) => {
-  const items = products
-    .filter((product) => getCategory(product) === categorySlug)
-    .map((product) => ({
-      slug: product.slug,
-      title: getProductTitle(product),
-      documents: getDocuments(product),
-    }))
-    .sort((a, b) => a.title.localeCompare(b.title));
-
-  return {
-    categorySlug,
-    categoryName: toTitleCase(categorySlug),
-    items,
-  };
-});
-
-const productGroups = [...knownCategoryGroups, ...extraCategoryGroups].filter(
-  (group) => group.items.length > 0
-);
-
-const totalDocumentProducts = productGroups.reduce(
-  (total, group) => total + group.items.length,
-  0
-);
-
-const toolboxCards = [
-  {
-    title: "Product Data Hub",
-    label: "TDS & MSDS",
-    description:
-      "Find technical datasheets, safety documents and product files by waterproofing category.",
-    points: ["Technical Datasheets", "MSDS Documents", "Product Documents"],
-  },
-  {
-    title: "Installation & Application Guides",
-    label: "Manuals",
-    description:
-      "Access standard installation methods, substrate preparation notes and project application guidance.",
-    points: ["Torch-applied Guide", "Self-adhesive Guide", "Detail Treatment"],
-  },
-  {
-    title: "Testing & Compliance",
-    label: "Reports",
-    description:
-      "Review product testing items, quality control indicators and compliance support for project bidding.",
-    points: ["Tensile Strength", "Low Temperature Flexibility", "Heat Resistance"],
-  },
-];
-
-const installationGuides = [
-  {
-    title: "Torch-applied Membrane",
-    description:
-      "For SBS / APP modified bitumen membranes installed by heating and bonding.",
-    steps: "Substrate preparation, primer, torch heating, overlap sealing and final inspection.",
-  },
-  {
-    title: "Self-adhesive Membrane",
-    description:
-      "For peel-and-stick membranes used on roofs, basements and underground structures.",
-    steps: "Clean substrate, remove release film, align membrane, press firmly and seal details.",
-  },
-  {
-    title: "TPO / PVC Welding",
-    description:
-      "For polymer membranes requiring hot-air welding and seam inspection.",
-    steps: "Layout, welding temperature control, seam rolling, testing and edge treatment.",
-  },
-  {
-    title: "Detail Waterproofing",
-    description:
-      "For pipe roots, corners, joints, drains, parapets and other critical waterproofing details.",
-    steps: "Reinforcement layer, detail sealing, overlap treatment and protection layer.",
-  },
-];
+}
 
 const testingMetrics = [
   {
@@ -187,17 +50,17 @@ const testingMetrics = [
   },
   {
     metric: "Heat Resistance",
-    purpose: "Confirms membrane stability under high temperature and exposed roofing conditions.",
+    purpose: "Checks stability under the specified test temperature and duration.",
     relatedDocuments: "TDS / Heat Resistance Report",
   },
   {
     metric: "Water Impermeability",
-    purpose: "Verifies waterproofing performance under pressure or long-term moisture exposure.",
+    purpose: "Checks water penetration at the specified pressure and test duration.",
     relatedDocuments: "TDS / Impermeability Test",
   },
   {
     metric: "Aging Resistance",
-    purpose: "Assesses long-term performance under UV, weathering and environmental exposure.",
+    purpose: "Compares performance before and after the specified aging test.",
     relatedDocuments: "TDS / Aging Test",
   },
   {
@@ -211,12 +74,12 @@ const technicalFaqs = [
   {
     question: "SBS vs APP: which membrane is better for your climate?",
     answer:
-      "SBS membranes are usually preferred for cold regions and flexible structures, while APP membranes are suitable for hot climates and exposed roofing applications.",
+      "Compare the low-temperature flexibility, heat resistance and surface protection specified for each roll. Climate alone cannot determine whether the roof system is suitable.",
   },
   {
     question: "What documents can you provide for project bidding?",
     answer:
-      "We can provide TDS, MSDS, product documents, installation guidance and testing support based on the product and project requirements.",
+      "Send the tender clause, product grade and test method. We will confirm which data sheets, test reports and certificates are available for that specification.",
   },
   {
     question: "Can you recommend a waterproofing system for my project?",
@@ -226,9 +89,36 @@ const technicalFaqs = [
   {
     question: "Do you provide installation guidance for membrane products?",
     answer:
-      "Yes. We provide standard installation steps and application guidance for torch-applied, self-adhesive and polymer membrane systems.",
+      "The SBS manual covers torch-applied rolls. For other systems, choose the product above and request the method for your substrate and application.",
   },
 ];
+
+const productGroups = productCategories.map(({slug, title}) => ({
+  slug, title,
+  items: products.filter(({data}) => (data.category === 'asphalt-membranes' ? 'bitumen-membranes' : data.category) === slug)
+    .map(product => ({
+      slug: product.slug,
+      title: product.data.displayName || product.data.title,
+      documents: getDocuments(product),
+    }))
+    .sort((a,b) => a.title.localeCompare(b.title, 'en')),
+})).filter(group => group.items.length);
+
+if (productGroups.flatMap(group => group.items).length !== products.length) {
+  throw new Error('Every published product needs a category in the technical center.');
+}
+
+const published = productGroups.flatMap(group => group.items.flatMap(product =>
+  product.documents.map(doc => ({ ...doc, product: product.title }))
+));
+
+function documentRequest(category: string, product: {slug: string; title: string}) {
+  const query = new URLSearchParams({
+    category, product: product.title, item: product.slug,
+    intent: 'Request technical documents', source: '/technical/',
+  });
+  return '/contact/?' + query.toString() + '#contact-form';
+}
 
 const technicalUrl = 'https://www.tyuanwaterproof.com/technical/';
 const technicalSchema = {
@@ -260,226 +150,96 @@ const technicalSchema = {
   ogType="website"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(technicalSchema)} />
-  <div class="relative bg-[#F5F7FA] text-[#102033]">
-    <section class="relative overflow-hidden bg-[#0E2A47]">
-      <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(14,42,71,0.95),rgba(14,42,71,0.86),rgba(245,138,31,0.18))]"></div>
-
-      <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-20 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:px-10 lg:py-24">
-        <div class="flex flex-col justify-center">
-          <p class="mb-4 inline-flex w-fit rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-[#934300]">
-            Technical Support Center
-          </p>
-
-          <h1 class="max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-            Engineering Support & Product Documentation
+  <div class="relative bg-[#F5F7FA] text-[#102033] [overflow-wrap:anywhere]" data-tech-center>
+    <section class="bg-[#0E2A47] text-white">
+      <div class="mx-auto grid max-w-7xl items-center gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[1.18fr_1fr] lg:gap-12 lg:px-10 lg:py-14">
+        <div>
+          <p class="mb-3 text-sm font-bold text-blue-200">Tianyuan Waterproof</p>
+          <h1 class="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
+            Technical Documentation &amp; TDS Center
           </h1>
-
-          <p class="mt-6 max-w-2xl text-base leading-8 text-white sm:text-lg">
-            Access technical datasheets, safety documents, installation guides and testing information for Tianyuan waterproofing systems.
+          <p class="mt-4 max-w-2xl leading-7 text-slate-100">
+            Open a published file or choose your product to request a specific technical data sheet (TDS), safety data sheet (SDS) or test report.
+          </p>
+          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
+            <a href="#documents" class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-orange-400 px-4 py-3 text-sm font-bold text-navy hover:bg-orange-300">
+              Request document <ArrowDown size={16} aria-hidden="true"/>
+            </a>
+            <a href="/technical/installation-guide/" class="inline-flex min-h-11 items-center font-bold text-white underline underline-offset-4">
+              Waterproofing installation checklist
+            </a>
+          </div>
+        </div>
+        <div id="available-documents" class="min-w-0 scroll-mt-28 rounded-2xl bg-white p-4 text-navy sm:p-6" data-keep-clear>
+          <h2 class="text-xl font-extrabold">Available PDFs</h2>
+          <div class="mt-3 grid gap-2">
+            {published.map(doc => (
+              <a href={doc.href} target="_blank" rel="noopener noreferrer"
+                class="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm font-bold text-[#1F4E8C] underline underline-offset-4 hover:border-blue-500 sm:text-base"
+                aria-label={`Download ${doc.title} for ${doc.product}`}>
+                <FileDown size={22} class="shrink-0" aria-hidden="true"/>
+                <span>{doc.title} (PDF)</span>
+              </a>
+            ))}
+          </div>
+          <p class="mt-3 text-sm leading-6 text-slate-600">
+            Translated editions include the English original. Confirm the exact grade, revision and project requirements before use.
           </p>
         </div>
-
-        <div class="relative">
-          <div class="rounded-[2rem] border border-white/15 bg-white/10 p-4 shadow-2xl shadow-black/20 backdrop-blur">
-            <div class="overflow-hidden rounded-[1.5rem] bg-[#102033]/40">
-              <img
-                src="https://img.tyuanwaterproof.com/factory-main.webp?v=2"
-                alt="Tianyuan Waterproof high-tech production facility"
-                width="1200"
-                height="900"
-                class="h-[320px] w-full object-cover sm:h-[420px]"
-                loading="eager"
-              />
-            </div>
-
-            <div class="grid gap-3 pt-4 sm:grid-cols-3">
-              <div class="rounded-2xl bg-white/10 p-4">
-                <p class="text-2xl font-extrabold text-white">{totalDocumentProducts}</p>
-                <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-white/65">Products Covered</p>
-              </div>
-
-              <div class="rounded-2xl bg-white/10 p-4">
-                <p class="text-2xl font-extrabold text-white">TDS</p>
-                <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-white/65">Technical Data</p>
-              </div>
-
-              <div class="rounded-2xl bg-white/10 p-4">
-                <p class="text-2xl font-extrabold text-white">MSDS</p>
-                <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-white/65">Safety Support</p>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10">
-      <div class="mb-8 max-w-3xl">
-        <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#934300]">
-          The Engineer's Toolbox
-        </p>
-        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[#102033] sm:text-4xl">
-          Technical resources built for project buyers
-        </h2>
-        <p class="mt-4 text-base leading-7 text-[#102033]/70">
-          Find product documents, installation guidance and testing support without searching through unrelated company certificates.
-        </p>
+    <section id="documents" class="mx-auto max-w-7xl scroll-mt-24 px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Request a document by product</h2>
+        <a href="/technical/faq/" class="inline-flex min-h-11 items-center font-bold text-[#1F4E8C] underline underline-offset-4">Technical FAQ</a>
       </div>
-
-      <div class="grid gap-6 lg:grid-cols-3">
-        {
-          toolboxCards.map((card) => (
-            <article class="rounded-[1.5rem] border border-[#dbe7f5] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0E2A47] text-white">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M6 2h9l5 5v15H6V2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M14 2v6h6M9 13h6M9 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-              </div>
-
-              <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#934300]">{card.label}</p>
-              <h3 class="mt-2 text-xl font-extrabold text-[#102033]">{card.title}</h3>
-              <p class="mt-3 text-sm leading-6 text-[#102033]/70">{card.description}</p>
-
-              <ul class="mt-5 space-y-3">
-                {card.points.map((point) => (
-                  <li class="flex items-center gap-3 text-sm font-semibold text-[#102033]">
-                    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#F58A1F]/10 text-[#934300]">
-                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    </span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="mx-auto max-w-7xl px-6 pb-16 sm:px-8 lg:px-10">
-      <div class="rounded-[2rem] border border-[#dbe7f5] bg-white p-6 shadow-sm sm:p-8 lg:p-10">
-        <div class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#934300]">
-              Product Data Hub
-            </p>
-            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[#102033] sm:text-4xl">
-              Technical Document Center
-            </h2>
-            <p class="mt-4 max-w-2xl text-base leading-7 text-[#102033]/70">
-              Download the published files below. For other configurations, safety documents and test reports, request the applicable document before specification or procurement.
-            </p>
-          </div>
-
-          <a
-            href="/contact/"
-            class="inline-flex items-center justify-center rounded-xl bg-[#0E2A47] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#163b61]"
-          >
-            Request Missing Document
+      <p class="mt-3 max-w-3xl leading-7 text-slate-700">
+        Choose a product to fill in the request form. Include the intended use, destination and required test standard so we can check which documents apply.
+      </p>
+      <nav aria-label="Product Categories" class="mt-5 flex flex-wrap gap-2">
+        {productGroups.map(group => (
+          <a href={'#docs-' + group.slug} class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-bold text-navy hover:border-blue-500">
+            <span>{group.title}</span><span class="tabular-nums text-slate-500">{group.items.length}</span>
           </a>
-        </div>
-
-        {
-          productGroups.length > 0 ? (
-            <div class="space-y-8">
-              {productGroups.map((group) => (
-                <section class="rounded-[1.25rem] border border-[#dbe7f5] bg-[#F5F7FA] p-5">
-                  <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <h3 class="text-xl font-extrabold text-[#102033]">{group.categoryName}</h3>
-                    <span class="w-fit rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wide text-slate-600">
-                      {group.items.length} Products
-                    </span>
-                  </div>
-
-                  <div class="grid gap-3">
-                    {group.items.map((product) => (
-                      <div class="flex flex-col gap-4 rounded-2xl border border-[#dbe7f5] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-                        <div>
-                          <a
-                            href={`/products/${product.slug}/`}
-                            class="text-base font-extrabold text-[#102033] transition hover:text-[#934300]"
-                          >
-                            {product.title}
-                          </a>
-                          <p class="mt-1 text-xs text-slate-600">
-                            Published files where available; other documents on request
-                          </p>
-                        </div>
-
-                        <div class="flex flex-wrap gap-2">
-                          {product.documents.map((doc) => (
-                            <a href={doc.href} target="_blank" rel="noopener noreferrer"
-                              class="inline-flex items-center justify-center rounded-lg bg-[#0E2A47] px-4 py-2 text-xs font-bold text-white underline underline-offset-4 hover:bg-[#183d63]"
-                              aria-label={`Download ${doc.title} for ${product.title}`}>
-                              {doc.title} (PDF)
-                            </a>
-                          ))}
-                          {product.documents.length === 0 && (
-                            <a href={`/contact/?${new URLSearchParams({ category: group.categoryName, product: product.title, item: product.slug, intent: "Request technical documents", source: "/technical/" }).toString()}`}
-                              class="inline-flex items-center justify-center rounded-lg border border-[#0E2A47]/30 bg-white px-4 py-2 text-xs font-bold text-[#0E2A47] underline underline-offset-4 hover:bg-slate-100">
-                              Request document
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </section>
+        ))}
+      </nav>
+      <div class="mt-6 grid items-start gap-5 lg:grid-cols-2">
+        {productGroups.map((group) => (
+          <section id={'docs-' + group.slug} class="min-w-0 scroll-mt-28 rounded-2xl border border-slate-200 bg-white">
+            <h3 class="rounded-t-2xl bg-[#E9EFF8] px-4 py-4 text-lg font-extrabold text-navy">{group.title}</h3>
+            <ul class="divide-y divide-slate-200">
+              {group.items.map((product) => (
+                <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2">
+                  <a href={'/products/' + product.slug + '/'} class="flex min-h-11 basis-48 grow items-center py-1.5 font-semibold hover:text-[#934300] hover:underline">
+                    {product.title}
+                  </a>
+                  <a href={documentRequest(group.title,product)} data-doc-request={product.slug} data-keep-clear
+                    class="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-3 py-2 text-start text-sm font-bold text-[#1F4E8C] hover:border-blue-500 hover:underline">
+                    Request document<span class="sr-only"> – </span><span class="sr-only">{product.title}</span>
+                  </a>
+                </li>
               ))}
-            </div>
-          ) : (
-            <div class="rounded-2xl border border-dashed border-[#dbe7f5] bg-[#F5F7FA] p-8 text-center">
-              <p class="text-base font-bold text-[#102033]">No product documents found.</p>
-              <p class="mt-2 text-sm text-[#102033]/65">
-                Add products to the products collection and set category, tds_url or msds_url in frontmatter.
-              </p>
-            </div>
-          )
-        }
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 pb-12 sm:px-8 lg:px-10">
+      <div class="grid items-center gap-5 rounded-2xl border border-blue-200 bg-blue-50 p-5 md:grid-cols-[1fr_auto] sm:p-7">
+        <div>
+          <h2 class="text-xl font-extrabold">Waterproofing installation checklist</h2>
+          <p class="mt-2 max-w-2xl leading-7 text-slate-700">
+            Review product labels, site conditions and inspection records with your installer. Print a copy to take to the site.
+          </p>
+        </div>
+        <a class="inline-flex min-h-11 items-center justify-center rounded-lg bg-navy px-5 py-3 font-bold text-white hover:bg-[#1F4E8C]" href="/technical/installation-guide/">View checklist</a>
       </div>
     </section>
 
     <section class="mx-auto max-w-7xl px-6 pb-16 sm:px-8 lg:px-10">
-      <div class="mb-8 max-w-3xl">
-        <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#934300]">
-          Installation Guides
-        </p>
-        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[#102033] sm:text-4xl">
-          Standard application methods
-        </h2>
-        <p class="mt-4 text-base leading-7 text-[#102033]/70">
-          Help project buyers and contractors understand the correct installation route before they request a quotation.
-        </p>
-      </div>
-
-      <div class="grid gap-5 md:grid-cols-2">
-        {
-          installationGuides.map((guide, index) => (
-            <article class="rounded-[1.5rem] border border-[#dbe7f5] bg-white p-6 shadow-sm">
-              <div class="flex items-start gap-4">
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F58A1F]/12 text-sm font-extrabold text-[#934300]">
-                  {String(index + 1).padStart(2, "0")}
-                </div>
-
-                <div>
-                  <h3 class="text-lg font-extrabold text-[#102033]">{guide.title}</h3>
-                  <p class="mt-2 text-sm leading-6 text-[#102033]/70">{guide.description}</p>
-                  <p class="mt-4 rounded-xl bg-[#F5F7FA] p-4 text-sm leading-6 text-[#102033]/75">
-                    {guide.steps}
-                  </p>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="mx-auto max-w-7xl px-6 pb-16 sm:px-8 lg:px-10">
-      <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div class="rounded-[2rem] bg-[#0E2A47] p-8 text-white lg:p-10">
           <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#F58A1F]">
             Testing & Compliance
@@ -488,7 +248,7 @@ const technicalSchema = {
             Product-level testing support
           </h2>
           <p class="mt-5 text-base leading-8 text-white/75">
-            Technical support focuses on real product performance, not only company certificates. Use this section to guide buyers toward test reports, quality data and bidding documents.
+            Match the test report to the quoted grade, thickness and reinforcement. Compare the test method, unit and conditions before comparing results.
           </p>
 
           <div class="mt-8 rounded-2xl border border-white/15 bg-white/10 p-5">
@@ -506,7 +266,7 @@ const technicalSchema = {
         </div>
 
         <div class="overflow-hidden rounded-[2rem] border border-[#dbe7f5] bg-white shadow-sm">
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Testing &amp; Compliance">
             <table class="w-full min-w-[680px] border-collapse text-left">
               <thead class="bg-[#F5F7FA]">
                 <tr>
@@ -583,7 +343,7 @@ const technicalSchema = {
 
           <div class="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
             <a
-              href="/contact/"
+              href="/contact/#contact-form"
               class="inline-flex items-center justify-center rounded-xl bg-[#C05800] px-6 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#9E4700]"
             >
               Contact Technical Support
@@ -602,4 +362,5 @@ const technicalSchema = {
       </div>
     </section>
   </div>
+  <script src="../../scripts/technical-dock.ts"></script>
 </Layout>

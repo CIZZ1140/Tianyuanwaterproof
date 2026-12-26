@@ -11,6 +11,8 @@ const lastModified = new Map([
   ['/privacy-policy/', '2026-12-27'],
   ['/contact/', '2026-12-27'],
   ['/technical/', '2026-12-27'],
+  ['/technical/faq/', '2026-12-27'],
+  ['/technical/installation-guide/', '2026-12-27'],
   ['/products/', '2026-12-27'],
   ['/categories/asphalt-shingles/', '2026-12-27'],
   ['/categories/geosynthetics/', '2026-12-27'],

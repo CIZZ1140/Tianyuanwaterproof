@@ -8,12 +8,12 @@ const faqs = [
       {
         chat: "test",
         q: "What international standards do your waterproofing membranes meet?",
-        a: "Applicable standards and test methods vary by product, construction system, and destination market. We can provide product-specific TDS and MSDS documentation on request; confirm the required standard, test method, and certification scope with our technical team before specification."
+        a: "Standards vary by product and destination. Send the standard number, edition and test method with the grade you need. We will check whether the available report covers that exact configuration."
       },
       {
         chat: "oem",
         q: "Do you support OEM and private label packaging?",
-        a: "Yes. As a direct factory, we offer full OEM services. We can customize the roll length, thickness, and width, and print your company logo or private label on the product surface and packaging film according to your brand identity."
+        a: "Yes. Send your target roll dimensions, order quantity and packaging artwork. We will confirm which sizes, finishes and private label options are available for that product."
       },
       {
         chat: "sample",
@@ -37,7 +37,7 @@ const faqs = [
       },
       {
         q: "Which ports do you usually ship from?",
-        a: "Our factory is located in Weifang, Shandong. We primarily ship from Qingdao Port, which is one of the largest and most efficient ports in China, ensuring fast transit times to the Middle East, Southeast Asia, and Africa."
+        a: "We usually ship from Qingdao, China. Tell us your destination port and delivery terms so we can confirm the loading port and sailing schedule for your order."
       }
     ]
   },
@@ -47,7 +47,7 @@ const faqs = [
       {
         chat: "guide",
         q: "Do you provide technical support for site installation?",
-        a: "Yes, we provide detailed installation guides, video tutorials, and remote technical consultations. For large-scale infrastructure projects, we can provide professional engineering advice on material selection and joint sealing details."
+        a: "Yes. We publish a manual for torch-applied SBS membranes. For another system, send the product name, substrate and a drawing of the detail so we can check which instructions apply."
       },
       {
         q: "What is the service life of your waterproofing membranes?",
@@ -73,7 +73,7 @@ const jsonLd = {
 ---
 <Layout 
   title="FAQ | Waterproofing Materials Factory Direct Support"
-  description="Find expert answers to common questions about Bitumen Membranes, PVC, TPO, OEM services, MOQ, and international waterproofing standards (ASTM/ISO)."
+  description="Check which details to send for waterproofing test reports, OEM packaging, samples, minimum order quantities, shipping and installation support."
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
@@ -154,6 +154,12 @@ const jsonLd = {
                     <p class="text-slate-600 leading-relaxed text-base md:text-lg">
                       {faq.a}
                     </p>
+                    {'chat' in faq && faq.chat === 'test' && (
+                      <a href="/technical/#documents" class="mt-3 inline-flex min-h-11 items-center font-bold text-[#1F4E8C] underline underline-offset-4">Request a document by product</a>
+                    )}
+                    {'chat' in faq && faq.chat === 'guide' && (
+                      <a href="/technical/installation-guide/" class="mt-3 inline-flex min-h-11 items-center font-bold text-[#1F4E8C] underline underline-offset-4">Waterproofing installation checklist</a>
+                    )}
                     {'chat' in faq && <span data-wa-question={faq.chat}/>}
                   </div>
                 ))}

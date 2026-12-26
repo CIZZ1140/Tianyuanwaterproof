@@ -99,12 +99,47 @@ function verifyProductCards(doc, path, here) {
     assert.equal(item.name, content(heading).trim(), 'Catalog name on ' + here + ' ' + item.url);
   });
 }
+function verifyTechnical(doc, path, locale, here) {
+  if (!path.startsWith('/technical/')) return;
+  const main = nodes(doc, n => n.tagName === 'main')[0];
+  const ids = new Set(nodes(main, n => get(n, 'id')).map(n => get(n, 'id')));
+  const links = nodes(main, n => n.tagName === 'a' && get(n, 'href'));
+  for (const link of links) {
+    const href = get(link, 'href');
+    if (href.startsWith('#')) assert(ids.has(href.slice(1)), 'Broken section ' + here + href);
+  }
+  if (path === '/technical/') {
+    for (const id of ['available-documents', 'documents']) assert(ids.has(id), 'Missing ' + id + ' on ' + here);
+    const requests = links.filter(link => get(link, 'data-doc-request'));
+    assert.deepEqual(requests.map(n => get(n, 'data-doc-request')).sort(), [...productSlugs].sort(), 'Document request coverage on ' + here);
+    for (const link of requests) {
+      const url = new URL(get(link, 'href'), 'https://www.tyuanwaterproof.com');
+      assert.equal(url.pathname, languagePath('/contact/', locale));
+      assert.equal(url.hash, '#contact-form');
+      assert.equal(url.searchParams.get('item'), get(link, 'data-doc-request'));
+      assert.equal(url.searchParams.get('intent'), 'Request technical documents');
+    }
+    assert(links.some(a => get(a, 'href') === languagePath('/technical/installation-guide/', locale)), 'Missing checklist link on ' + here);
+  }
+  if (path === '/technical/installation-guide/') {
+    const list = nodes(main, n => get(n, 'data-site-checklist') !== undefined)[0];
+    assert(list, 'Missing installation checklist on ' + here);
+    assert(!/Replace with product-specific instructions/i.test(content(list)), 'Placeholder text on ' + here);
+    assert(nodes(list, n => get(n, 'type') === 'checkbox').length, 'No checks on ' + here);
+    for (const id of ['print-checklist', 'reset-checklist', 'check-count']) assert(ids.has(id), 'Missing ' + id + ' on ' + here);
+    for (const id of ['available-documents', 'documents']) {
+      assert(links.some(a => get(a, 'href') === languagePath('/technical/', locale) + '#' + id), 'Missing ' + id + ' link on ' + here);
+    }
+  }
+}
+
 function verifyNavigation(doc, path, locale) {
   const origin = 'https://www.tyuanwaterproof.com';
   const here = languagePath(path, locale);
   verifyFaq(doc, here);
   verifyProductCards(doc, path, here);
   inspectInquiry(doc, path, locale, here);
+  verifyTechnical(doc, path, locale, here);
   const expected = languageAlternates(path);
   const alternates = nodes(doc, n => n.tagName === 'link' && get(n, 'rel') === 'alternate' && get(n, 'hreflang'));
   assert.equal(alternates.length, expected.length, 'Alternate link count on ' + here);
