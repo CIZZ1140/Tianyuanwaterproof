@@ -5,6 +5,7 @@ import ProductCard from '../components/ProductCard.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import CTA from '../components/CTA.astro';
 import { getCollection } from 'astro:content';
+import { featuredProducts } from '../lib/product-order';
 import { applications, productCategories, site, stats } from '../data/site';
 
 function normalizeAsset(value: any) {
@@ -13,8 +14,7 @@ function normalizeAsset(value: any) {
   return value?.src || value?.url || "";
 }
 
-const products = (await getCollection('products')).sort((a,b)=>a.data.order-b.data.order);
-const featured = products.filter((p)=>p.data.featured).slice(0,6);
+const featured = featuredProducts(await getCollection('products'), 6);
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -114,7 +114,7 @@ const websiteJsonLd = {
 
   <section class="py-16 md:py-24" id="why-us" aria-labelledby="why-title">
     <div class="container mx-auto">
-      <div class="grid gap-8 lg:grid-cols-2 lg:items-stretch mb-12">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-stretch mb-12">
         <!-- Left: Why Choose Us Content Card -->
         <article class="relative rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-8 lg:p-10 flex flex-col justify-between">
           <div>
@@ -148,7 +148,7 @@ const websiteJsonLd = {
                   </div>
                   <div class="flex flex-col justify-center">
                     <p class="text-xl font-black text-brand leading-none">30+</p>
-                    <p class="mt-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 text-nowrap">Years Experience</p>
+                    <p class="mt-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Years Experience</p>
                   </div>
                 </div>
               </div>
@@ -159,7 +159,7 @@ const websiteJsonLd = {
                   </div>
                   <div class="flex flex-col justify-center">
                     <p class="text-xl font-black text-brand leading-none">5</p>
-                    <p class="mt-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 text-nowrap">Production Lines</p>
+                    <p class="mt-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Production Lines</p>
                   </div>
                 </div>
               </div>
@@ -170,7 +170,7 @@ const websiteJsonLd = {
                   </div>
                   <div class="flex flex-col justify-center">
                     <p class="text-xl font-black text-brand leading-none">50+</p>
-                    <p class="mt-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 text-nowrap">Export Countries</p>
+                    <p class="mt-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Export Countries</p>
                   </div>
                 </div>
               </div>
@@ -211,7 +211,7 @@ const websiteJsonLd = {
       </div>
 
       <!-- Bottom: Key Advantages Grid -->
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
         {[
           ['Factory Direct Supply','Stable production capacity for bulk waterproofing material orders.'],
           ['OEM Packaging','Private label packaging, roll size customization and pallet packing support.'],
@@ -291,7 +291,7 @@ const websiteJsonLd = {
   <section class="bg-slate-50 py-12" aria-labelledby="feat-title">
     <div class="container mx-auto">
       <SectionHeader title="Featured Products" href="/products/" linkLabel="View All Products" id="feat-title" />
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+      <div class="grid gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
         {featured.map((p) => (
           <ProductCard
             title={p.data.displayName || p.data.shortTitle || p.data.title}
@@ -357,4 +357,9 @@ const websiteJsonLd = {
 
   <CTA />
 </Layout>
+
+<style>
+  /* Long localized headings and labels must wrap inside their own grid track. */
+  section { overflow-wrap: anywhere; }
+</style>
 

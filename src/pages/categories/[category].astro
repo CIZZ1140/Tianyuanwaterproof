@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import { byProductPriority } from '../../lib/product-order';
 import Turnstile from '../../components/Turnstile.astro';
 import BitumenCategory from '../../components/bitumen/Category.astro';
 import Coatings from '../../components/coatings/Category.astro';
@@ -117,8 +118,9 @@ function normalizeAsset(value: unknown): string {
 }
 
 const products = await getCollection('products', ({ data }) => {
-  return data.category === cat.id;
+  return !data.draft && data.category === cat.id;
 });
+products.sort(byProductPriority);
 
 const bitumen = cat.id === 'bitumen-membranes';
 if (bitumen) {

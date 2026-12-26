@@ -4,6 +4,9 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
   body { 
     @apply bg-slate-50 text-slate-700 antialiased; 
     text-rendering: optimizeLegibility;

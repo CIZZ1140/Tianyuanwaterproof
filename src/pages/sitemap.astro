@@ -1,161 +1,155 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import { getCollection } from "astro:content";
-import { site, productCategories, applications, nav } from "../data/site";
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { ArrowUpRight, Globe } from 'lucide-astro';
+import { site, productCategories, applications } from '../data/site';
+import { languages, languagePath, localizedPaths } from '../i18n/routes.mjs';
+import { byProductPriority } from '../lib/product-order';
 
-const pageTitle = `Site Map | ${site.brand}`;
-const pageDescription = `Full directory of ${site.brand} waterproofing products, technical resources, and professional construction solutions.`;
+const pageTitle = 'Site Map | ' + site.brand;
+const pageDescription = 'Full directory of ' + site.brand + ' waterproofing products, technical resources, and professional construction solutions.';
 
-// 1. Fetch Data
-const rawProducts = await getCollection("products");
-const products = rawProducts.filter(p => !p.data.draft);
+const products = await getCollection('products', ({ data }) => !data.draft);
+const articles = await getCollection('blog', ({ data }) => !data.draft);
+articles.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+const archives = localizedPaths
+  .filter(path => /^\/blog\/page\/\d+\/$/.test(path))
+  .sort((a, b) => Number(a.split('/')[3]) - Number(b.split('/')[3]));
 
-// 2. Category Mapping (Strict Labeling)
-const categoryMapping = {
-  "bitumen-membranes": "Bitumen Membranes",
-  "asphalt-membranes": "Bitumen Membranes",
-  "polymer-membranes": "Polymer Membranes",
-  "asphalt-shingles": "Asphalt Shingles",
-  "waterproof-tapes": "Waterproof Tapes",
-  "waterproof-coatings": "Waterproof Coatings",
-  "geosynthetics": "Geosynthetics",
-  "roofing-accessories": "Roofing Accessories",
-};
-
-const categoryOrder = [
-  "Bitumen Membranes",
-  "Polymer Membranes",
-  "Asphalt Shingles",
-  "Waterproof Tapes",
-  "Waterproof Coatings",
-  "Geosynthetics",
-  "Roofing Accessories",
-];
-
-// 3. Group Products by Category
-const groupedProducts = categoryOrder.map(label => {
-  const items = products
-    .filter(p => {
-      const categoryId = p.data.category || "bitumen-membranes";
-      return (categoryMapping[categoryId as keyof typeof categoryMapping] || "Bitumen Membranes") === label;
-    })
-    .map(p => ({
-      title: p.data.title,
-      href: `/products/${p.slug}/`,
-      hasTDS: true // Most products have TDS in your V2.0 layout
-    }));
-  return { label, items };
-});
-
-const resources = [
-  { title: "Technical Data Sheets (TDS)", href: "/technical/" },
-  { title: "Installation Guide", href: "/technical/installation-guide/" },
-  { title: "Case Studies", href: "/projects/" },
-  { title: "FAQ", href: "/technical/faq/" }
-];
-
-const corporate = [
-  { title: "About Tianyuan", href: "/about/" },
-  { title: "Production Facility", href: "/about/#factory" },
-  { title: "Quality Certificates", href: "/about/#certifications" },
-  { title: "Contact Us", href: "/contact/" }
+const catalog = productCategories.map(category => ({
+  title: category.title,
+  href: category.href,
+  links: products
+    .filter(item => item.data.category === category.slug)
+    .sort(byProductPriority)
+    .map(item => ({
+      title: item.data.displayName || item.data.title,
+      href: '/products/' + item.slug + '/',
+    })),
+}));
+const sections = [
+  {
+    title: 'Solutions', href: '/applications/',
+    links: applications.map(item => ({ title: item.title, href: '/applications/' + item.slug + '/' })),
+  },
+  {
+    title: 'Resources', href: '/technical/',
+    links: [
+      { title: 'Technical Data Sheets (TDS)', href: '/technical/' },
+      { title: 'Installation Guide', href: '/technical/installation-guide/' },
+      { title: 'Explore the SBS / APP Roof in 3D', href: '/3d/bitumen-roof/' },
+      { title: 'Case Studies', href: '/projects/' },
+      { title: 'FAQ', href: '/technical/faq/' },
+    ],
+  },
+  {
+    title: 'Corporate', href: '/about/',
+    links: [
+      { title: 'Home', href: '/' },
+      { title: 'About Tianyuan', href: '/about/' },
+      { title: 'Production Facility', href: '/about/#factory' },
+      { title: 'Quality Certificates', href: '/about/#certifications' },
+      { title: 'Contact Us', href: '/contact/' },
+      { title: 'Privacy Policy', href: '/privacy-policy/' },
+      { title: 'Terms of Use', href: '/terms-of-use/' },
+    ],
+  },
 ];
 ---
 
 <Layout title={pageTitle} description={pageDescription}>
-  <div class="bg-white min-h-screen">
-    {/* Header */}
-    <section class="bg-gradient-to-r from-[#0B1E3B] to-[#162D55] text-white py-24 px-6">
-      <div class="max-w-7xl mx-auto">
-        <h1 class="text-4xl md:text-6xl font-black mb-6 text-white tracking-tight">Site Map</h1>
-        <p class="text-white/80 max-w-2xl text-lg leading-relaxed font-medium">
+  <div class="directory">
+    <header class="intro">
+      <div class="mx-auto max-w-7xl px-6">
+        <h1 class="text-4xl font-black tracking-tight text-white md:text-6xl">Site Map</h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-blue-100">
           Explore our full directory of high-performance waterproofing materials, technical resources, and professional construction solutions.
         </p>
+        <div class="jump mt-7 flex flex-wrap gap-3">
+          <a href="#products">Products</a>
+          <a href="#guides">Product Guides</a>
+          <a href="#resources">Resources</a>
+          <a href="#languages"><Globe size={17} aria-hidden="true" />Languages</a>
+        </div>
       </div>
-    </section>
+    </header>
 
-    <section class="mx-auto max-w-7xl px-6 pt-10" aria-labelledby="languages-title">
-      <h2 id="languages-title" class="text-2xl font-bold">Languages</h2>
-      <div class="mt-5 flex flex-wrap gap-5"><a class="text-blue-700 underline" href="/th/" lang="th">ภาษาไทย</a><a class="text-blue-700 underline" href="/vi/" lang="vi">Tiếng Việt</a></div>
-    </section>
-    {/* Sitemap Grid */}
-    <section class="max-w-7xl mx-auto px-6 py-20">
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
-        
-        {/* Products Section */}
-        {groupedProducts.map(group => group.items.length > 0 && (
-          <div class="space-y-6">
-            <h2 class="flex items-center text-lg font-bold text-[#0B1E3B] border-b-2 border-slate-100 pb-3">
-              <svg class="w-5 h-5 mr-2 text-[#3B82F6]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-              {group.label}
-            </h2>
-            <ul class="space-y-3">
-              {group.items.map(item => (
-                <li>
-                  <a href={item.href} class="text-[14.5px] text-[#5B6B7C] hover:text-[#3B82F6] hover:underline flex justify-between items-center group">
-                    <span>{item.title}</span>
-                    {item.hasTDS && (
-                      <span class="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-bold uppercase group-hover:bg-[#3B82F6] group-hover:text-white transition-colors">TDS</span>
-                    )}
-                  </a>
-                </li>
-              ))}
-            </ul>
+    <div class="mx-auto max-w-7xl px-6">
+      <section id="products" aria-labelledby="products-title">
+        <div class="section-heading">
+          <h2 id="products-title">Products</h2>
+          <div class="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="/categories/">All Categories</a>
+            <a href="/products/">All Products</a>
+          </div>
+        </div>
+        <div class="grid gap-x-9 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
+          {catalog.map(({ title, href, links }) => (
+            <div>
+              <h3><a href={href}>{title}<ArrowUpRight size={17} aria-hidden="true" /></a></h3>
+              <ul>{links.map(item => <li><a href={item.href}>{item.title}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="guides" aria-labelledby="guides-title">
+        <div class="section-heading">
+          <h2 id="guides-title">Product Guides</h2>
+          <div class="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="/blog/">Blog</a>
+            {archives.map(href => <a href={href}>{'Page ' + href.split('/')[3]}</a>)}
+          </div>
+        </div>
+        <ul class="guides grid gap-x-10 md:grid-cols-2">
+          {articles.map(article => (
+            <li><a href={'/blog/' + article.slug + '/'}>{article.data.title}</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="resources" aria-label="Resources" class="grid gap-9 md:grid-cols-3">
+        {sections.map(({ title, href, links }) => (
+          <div>
+            <h2 class="group-link"><a href={href}>{title}<ArrowUpRight size={17} aria-hidden="true" /></a></h2>
+            <ul>{links.map(item => <li><a href={item.href}>{item.title}</a></li>)}</ul>
           </div>
         ))}
-
-        {/* Applications Section */}
-        <div class="space-y-6">
-          <h2 class="flex items-center text-lg font-bold text-[#0B1E3B] border-b-2 border-slate-100 pb-3">
-            <svg class="w-5 h-5 mr-2 text-[#3B82F6]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-            Solutions
-          </h2>
-          <ul class="space-y-3">
-            {applications.map(app => (
-              <li>
-                <a href={`/applications/${app.slug}/`} class="text-[14.5px] text-[#5B6B7C] hover:text-[#3B82F6] hover:underline">
-                  {app.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Resources Section */}
-        <div class="space-y-6">
-          <h2 class="flex items-center text-lg font-bold text-[#0B1E3B] border-b-2 border-slate-100 pb-3">
-            <svg class="w-5 h-5 mr-2 text-[#3B82F6]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"></path></svg>
-            Resources
-          </h2>
-          <ul class="space-y-3">
-            {resources.map(res => (
-              <li>
-                <a href={res.href} class="text-[14.5px] text-[#5B6B7C] hover:text-[#3B82F6] hover:underline">
-                  {res.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Corporate Section */}
-        <div class="space-y-6">
-          <h2 class="flex items-center text-lg font-bold text-[#0B1E3B] border-b-2 border-slate-100 pb-3">
-            <svg class="w-5 h-5 mr-2 text-[#3B82F6]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1"></path></svg>
-            Corporate
-          </h2>
-          <ul class="space-y-3">
-            {corporate.map(corp => (
-              <li>
-                <a href={corp.href} class="text-[14.5px] text-[#5B6B7C] hover:text-[#3B82F6] hover:underline">
-                  {corp.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-      </div>
-    </section>
+      </section>
+      <section id="languages" aria-labelledby="languages-title">
+        <h2 id="languages-title">Languages</h2>
+        <ul class="mt-3 flex flex-wrap gap-x-7 gap-y-1">
+          {languages.map(({ code, label }) => (
+            <li><a href={languagePath('/sitemap/', code)} lang={code} hreflang={code} dir="auto" translate="no">{label}</a></li>
+          ))}
+        </ul>
+      </section>
+    </div>
   </div>
 </Layout>
+
+<style>
+  .directory { background: #fff; color: #10284b; overflow-wrap: anywhere; }
+  /* The contact buttons stay on the physical right in both reading directions. */
+  .directory .max-w-7xl { padding-right: 4.25rem; }
+  @media (min-width: 640px) {
+    .directory .max-w-7xl { padding-right: clamp(1.5rem, 45.75rem - 50vw, 5.75rem); }
+  }
+  .intro { padding-block: clamp(3rem, 6vw, 5rem); background: linear-gradient(110deg,#0b1e3b,#193b6b); }
+  .jump a { display: inline-flex; align-items: center; gap: .5rem; color: white; border: 1px solid #ffffff6b; border-radius: .5rem; padding: .65rem 1rem; }
+  .jump a:hover { background: #ffffff19; }
+  section { padding-block: clamp(2rem, 4vw, 3.25rem); scroll-margin-top: 6rem; }
+  section + section { border-top: 1px solid #dce5f1; }
+  .section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.75rem; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; line-height: 1.25; }
+  h3, .group-link { font-size: 1.125rem; font-weight: 700; margin-bottom: .5rem; }
+  h3 a, .group-link a { display: flex; gap: .5rem; align-items: center; justify-content: space-between; border-bottom: 2px solid #dbe9f7; padding-bottom:.75rem; }
+  .section-heading a, h3 a, .group-link a, #languages a { color: #15568f; font-weight: 700; }
+  a :global(svg) { flex-shrink: 0; }
+  :global([dir="rtl"]) a :global(.lucide-arrow-up-right) { transform: scaleX(-1); }
+  li a { display: block; color: #3a506c; padding-block: .55rem; line-height: 1.5; }
+  .guides a { padding-block: .85rem; }
+  .guides li { border-top: 1px solid #e5edf7; }
+  a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid #f97316; outline-offset: 3px; }
+</style>

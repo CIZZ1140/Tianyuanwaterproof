@@ -174,11 +174,11 @@ export async function localizePages(directory) {
       prepareChat(document,path,locale);
       walk(document,node => {
         if (node.tagName==='html') set(node,'lang',locale);
-        if (node.tagName==='a' && !hasClass(node.parentNode,'language-switcher')) {
+        // A link with an explicit target language must keep its destination,
+        // including links to English in the directory and both navigation menus.
+        if (node.tagName==='a' && !attr(node,'hreflang')) {
           const original=attr(node,'href');
           if (original) set(node,'href',localizedHref(original,locale));
-          if (original?.startsWith('/') && !original.startsWith('//') && !original.startsWith('/flags/') && localizedHref(original,locale)===original && !original.startsWith(`/${locale}/`)) set(node,'hreflang','en');
-
         }
         if (node.tagName==='link' && attr(node,'rel')==='canonical') set(node,'href',origin+`/${locale}${path}`);
         if (node.tagName==='link' && ['prev','next'].includes(attr(node,'rel'))) set(node,'href',localizedHref(attr(node,'href'),locale));

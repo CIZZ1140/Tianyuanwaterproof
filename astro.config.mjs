@@ -3,7 +3,7 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import { readFileSync, readdirSync } from 'node:fs';
-import { basePath, languageAlternates } from './src/i18n/routes.mjs';
+import { basePath, languageAlternates, localizedPaths } from './src/i18n/routes.mjs';
 import fullPageLocalization from './src/i18n/localize-html.mjs';
 
 // Record substantive changes for pages whose content has no date field.
@@ -13,21 +13,35 @@ const lastModified = new Map([
   ['/products/app-modified-bitumen-waterproofing-membrane-manufacturer/', '2026-12-19'],
   ['/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/', '2026-12-19'],
   ['/products/asphalt-roofing-felt-manufacturer/', '2026-12-19'],
+  ['/', '2026-12-27'],
+  ['/sitemap/', '2026-12-27'],
   ['/blog/', '2026-12-10'],
   ['/3d/bitumen-roof/', '2026-12-09'],
-  ['/categories/waterproof-coatings/', '2026-11-02'],
+  ['/categories/waterproof-coatings/', '2026-12-24'],
   ['/products/metal-roof-steel-structure-waterproof-coating/', '2026-12-21'],
-  ['/products/polyurethane-waterproof-coating-factory/', '2026-12-19']
+  ['/products/polyurethane-waterproof-coating-factory/', '2026-12-24'],
+  ['/products/two-component-polyurethane-waterproof-coating/', '2026-12-24']
 ]);
 
 const blogDirectory = new URL('./src/content/blog/', import.meta.url);
+let latestPublication = '';
 for (const file of readdirSync(blogDirectory).filter(name => name.endsWith('.md'))) {
   const source = readFileSync(new URL(file, blogDirectory), 'utf8');
   const frontmatter = source.match(/^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/)?.[1];
   const updated = frontmatter?.match(/^updatedDate:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
   const published = frontmatter?.match(/^publishDate:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+  if (/^draft:\s*true\b/m.test(frontmatter ?? '')) continue;
+  if (published && published > latestPublication) latestPublication = published;
   const date = updated || published;
   if (date) lastModified.set(`/blog/${file.slice(0, -3)}/`, date);
+}
+
+// A newly published guide shifts the entries on every paginated archive.
+// Editing an older guide alone does not change the order of the listings.
+for (const path of localizedPaths) {
+  if (path === '/sitemap/' || /^\/blog\/(?:page\/\d+\/)?$/.test(path)) {
+    if (latestPublication > (lastModified.get(path) || '')) lastModified.set(path, latestPublication);
+  }
 }
 
 export default defineConfig({

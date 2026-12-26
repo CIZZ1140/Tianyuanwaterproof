@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir, readdir, access } from 'node:fs/promises';
 import { parse } from 'parse5';
-import { localizedPaths, translationLocales, languages } from '../src/i18n/routes.mjs';
+import { localizedPaths, translationLocales, languages, languagePath, languageAlternates } from '../src/i18n/routes.mjs';
 import { outputFile, extractStrings } from '../src/i18n/localize-html.mjs';
 import { technicalUnits as units } from './localization-values.mjs';
 
@@ -12,6 +12,41 @@ function nodes(root,predicate) {
   visit(root); return found;
 }
 function content(node) { return node.nodeName==='#text'?node.value:(node.childNodes||[]).map(content).join(''); }
+function verifyNavigation(doc, path, locale) {
+  const origin = 'https://www.tyuanwaterproof.com';
+  const here = languagePath(path, locale);
+  const expected = languageAlternates(path);
+  const alternates = nodes(doc, n => n.tagName === 'link' && get(n, 'rel') === 'alternate' && get(n, 'hreflang'));
+  assert.equal(alternates.length, expected.length, 'Alternate link count on ' + here);
+  for (const { hreflang, href } of expected) {
+    const alternate = alternates.find(link => get(link, 'hreflang') === hreflang);
+    assert.equal(alternate && get(alternate, 'href'), origin + href, 'Alternate ' + hreflang + ' on ' + here);
+  }
+  const menus = nodes(doc, n => get(n, 'class')?.split(/\s+/).includes('language-switcher'));
+  assert(menus.length, 'Missing language picker on ' + here);
+  if (path === '/sitemap/') {
+    const main = nodes(doc, n => n.tagName === 'main')[0];
+    const links = nodes(main, n => n.tagName === 'a' && get(n, 'href'));
+    const urls = new Set(links.map(a => new URL(get(a, 'href'), origin + here).href));
+    for (const target of localizedPaths) {
+      if (target !== path) assert(urls.has(origin + languagePath(target, locale)), here + ' is missing ' + target);
+    }
+    const directory = nodes(main, n => get(n, 'id') === 'languages')[0];
+    assert(directory, 'Missing directory languages on ' + here);
+    menus.push(directory);
+  }
+  for (const menu of menus) {
+    const links = nodes(menu, n => n.tagName === 'a');
+    assert.equal(links.length, languages.length, 'Language menu on ' + here);
+    for (const { code } of languages) {
+      const link = links.find(a => get(a, 'lang') === code);
+      assert(link, 'Missing language ' + code + ' on ' + here);
+      assert.equal(get(link, 'hreflang'), code, 'Language label on ' + here);
+      assert.equal(get(link, 'href'), languagePath(path, code), 'Language destination on ' + here);
+      if (get(menu, 'id') !== 'languages') assert.equal(get(link, 'aria-current'), code === locale ? 'page' : undefined);
+    }
+  }
+}
 const numbers=value=>(value.match(/\d+(?:[.,]\d+)*/g)||[]).sort();
 const layoutClasses=doc=>nodes(doc,n=>get(n,'class')&&!get(n,'aria-current')&&n.tagName!=='a'&&!['ml-auto shrink-0','lucide lucide-check ml-auto shrink-0'].includes(get(n,'class'))).map(n=>get(n,'class'));
 const dictionaryReport=[];
@@ -41,12 +76,14 @@ for(const locale of translationLocales) {
 const pages=[];
 for(const path of localizedPaths) {
   const english=parse(await readFile(outputFile(output,path),'utf8'));
+  verifyNavigation(english, path, 'en');
   const images=nodes(english,n=>n.tagName==='img'&&!get(n,'src')?.startsWith('/flags/')).map(n=>[get(n,'src'),get(n,'srcset'),get(n,'sizes')]);
   const tables=nodes(english,n=>n.tagName==='table');
   const ids=nodes(english,n=>get(n,'id')).map(n=>get(n,'id'));
   const classes=layoutClasses(english);
   for(const locale of translationLocales) {
     const doc=parse(await readFile(outputFile(output,`/${locale}${path}`),'utf8'));
+    verifyNavigation(doc, path, locale);
     assert.equal(get(nodes(doc,n=>n.tagName==='html')[0],'lang'),locale);
     if(locale==='ar')assert.equal(get(nodes(doc,n=>n.tagName==='html')[0],'dir'),'rtl');
     assert.equal(get(nodes(doc,n=>n.tagName==='link'&&get(n,'rel')==='canonical')[0],'href'),`https://www.tyuanwaterproof.com/${locale}${path}`);
@@ -67,8 +104,6 @@ for(const path of localizedPaths) {
     const forms=nodes(doc,n=>n.tagName==='form');
     assert.equal(forms.length,nodes(english,n=>n.tagName==='form').length);
     forms.forEach(form=>assert(nodes(form,n=>n.tagName==='input'&&get(n,'name')==='Language'&&get(n,'value')===locale).length===1));
-    const alternates=nodes(doc,n=>n.tagName==='link'&&get(n,'rel')==='alternate');
-    assert.equal(alternates.length,languages.length+1);
     const links=nodes(doc,n=>n.tagName==='a'&&get(n,'href')?.startsWith(`/${locale}/`));
     for(const link of links) {
       const url=new URL(get(link,'href'),'https://www.tyuanwaterproof.com');

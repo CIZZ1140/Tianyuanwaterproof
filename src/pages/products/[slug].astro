@@ -3,6 +3,7 @@ import PuBacklink from "../../components/pu-guide/Backlink.astro";
 import { productMaterials } from "../../data/product-materials";
 import { site } from "../../data/site";
 import { getCollection } from "astro:content";
+import { byProductPriority } from "../../lib/product-order";
 import RollDetail from "../../components/bitumen/Detail.astro";
 import rolls from "../../components/bitumen/products.json";
 import MetalDetail from "../../components/metal-roof/Detail.astro";
@@ -109,7 +110,7 @@ function getSpecValue(rows: any[], keywords: string[]) {
 }
 
 export async function getStaticPaths() {
-  const products = await getCollection("products");
+  const products = await getCollection("products", ({ data }) => !data.draft);
   return products.map((entry) => ({
     params: { slug: (entry.slug || entry.id).replace(/\.mdx?$/, "") },
     props: { entry },
@@ -191,17 +192,16 @@ const isSingleCoating = entry.slug === "polyurethane-waterproof-coating-factory"
 const roll = rolls[entry.slug as keyof typeof rolls];
 const faqs = isMetalRoof ? metalFaq : roll ? roll.qa : isSingleCoating ? polyurethaneFaq : (data.faqs || []).filter((f: any) => f.question && f.answer);
 
-const allProducts = await getCollection("products");
-const autoRelated = [
-  ...allProducts.filter(p => p.slug !== entry.slug && p.data.category === entry.data.category),
-  ...allProducts.filter(p => p.slug !== entry.slug && p.data.category !== entry.data.category),
-]
+const allProducts = await getCollection("products", ({ data }) => !data.draft);
+const autoRelated = allProducts
+  .filter(p => p.slug !== entry.slug && p.data.category === entry.data.category)
+  .sort(byProductPriority)
   .map(p => ({
     href: `/products/${p.slug}/`,
     image: normalizeAsset(p.data.main_image || p.data.image),
     title: p.data.displayName || p.data.title,
   }));
-// Keep curated recommendations first, then fill with category siblings and other products.
+// Only editorial recommendations can cross categories.
 const manualRelated = (data.related_products || []).slice(0, 4).map((rp: { href: string; image: string; title: string }) => ({
   href: rp.href,
   image: normalizeAsset(rp.image),

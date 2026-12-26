@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
+import { byProductPriority } from "../../lib/product-order";
 
 function normalizeAsset(value: any) {
   if (!value) return "";
@@ -57,7 +58,7 @@ const processedProducts = products.map(p => {
     imageFitClass: "object-contain p-2",
     href: `/products/${p.slug}/`
   };
-}).sort((a, b) => (b.data.order || 0) - (a.data.order || 0));
+}).sort(byProductPriority);
 
 // 4. Generate Category Stats (Based on Labels)
 const categoryStats = categoryOrder.map(label => {
