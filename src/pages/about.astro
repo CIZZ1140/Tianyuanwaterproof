@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { cardImage } from '../utils/productImages';
 import {
   ArrowRight,
   BookOpenCheck,
@@ -266,7 +267,7 @@ const aboutPageSchema = {
           {productSystems.map((system) => (
             <a href={system.href} class="bg-white border border-slate-200 rounded-3xl overflow-hidden hover:shadow-2xl transition-all duration-300 group cursor-pointer block">
               <div class="aspect-[16/9] overflow-hidden">
-                <img src={system.image} alt={system.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img {...cardImage(system.image, '(min-width: 1536px) 480px, (min-width: 768px) 33vw, 100vw')} alt={system.title} loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div class="p-8">
                 <h3 class="text-xl font-black text-[#0E2A47] uppercase tracking-tight group-hover:text-[#F58A1F] transition-colors">{system.title}</h3>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import ProductCard from '../components/ProductCard.astro';
+import { cardImage } from '../utils/productImages';
 import SectionHeader from '../components/SectionHeader.astro';
 import CTA from '../components/CTA.astro';
 import { getCollection } from 'astro:content';
@@ -60,12 +61,10 @@ const websiteJsonLd = {
           <article class="card overflow-hidden p-5 flex flex-col h-full">
             <a href={cat.href} class="block aspect-[16/9] w-full rounded-xl bg-slate-50 overflow-hidden">
               <img 
-                src={cat.image} 
+                {...cardImage(cat.image, '(min-width: 1536px) 443px, (min-width: 1280px) 358px, (min-width: 1024px) 273px, (min-width: 768px) 314px, (min-width: 640px) 566px, calc(100vw - 74px)')}
                 alt={cat.title} 
                 class="h-full w-full object-cover transition-transform duration-500 hover:scale-105" 
                 loading="lazy"
-                width="400"
-                height="225"
               />
             </a>
             <div class="mt-5 flex flex-col flex-grow">

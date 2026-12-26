@@ -3,11 +3,14 @@ import FormAjax from '../../components/FormAjax.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { byProductPriority } from '../../lib/product-order';
+import { cardImage } from '../../utils/productImages';
 import Turnstile from '../../components/Turnstile.astro';
 import BitumenCategory from '../../components/bitumen/Category.astro';
 import Coatings from '../../components/coatings/Category.astro';
 import catalog from '../../components/coatings/catalog.json';
 import rolls from '../../components/bitumen/products.json';
+
+const cardSizes = '(min-width: 1280px) 340px, (min-width: 768px) calc(33.333vw - 87px), calc(100vw - 82px)';
 
 export async function getStaticPaths() {
   const categories = [
@@ -237,10 +240,7 @@ const categorySchema = {
           </div>
           <div class="grid md:grid-cols-3 gap-10">
             {products.map((p, index) => {
-              let displayImage = normalizeAsset(p.data.main_image || p.data.image);
-              if (displayImage && !displayImage.toLowerCase().endsWith(".webp") && !displayImage.toLowerCase().endsWith(".jpg")) {
-                displayImage = displayImage.replace(/\/$/, "") + ".webp";
-              }
+              const displayImage = normalizeAsset(p.data.main_image || p.data.image);
               
               const fitClass = p.data.image_fit === 'cover' ? 'object-cover' : 'object-contain';
 
@@ -249,12 +249,12 @@ const categorySchema = {
                   <div class="relative overflow-hidden rounded-2xl mb-6 aspect-[4/3] bg-slate-50 flex items-center justify-center">
                     {displayImage ? (
                     <img 
-                      src={displayImage} 
+                      {...cardImage(displayImage, displayImage === heroImage ? undefined : cardSizes)}
                       alt={p.data.title} 
                       class={`${fitClass} w-full h-full group-hover:scale-105 transition-transform duration-500`} 
                       loading="lazy"
                       decoding="async"
-                      onerror="this.src='/placeholder.webp'; this.onerror=null;"
+                      onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='/placeholder.webp';"
                     />
                     ) : (
                       <div class="w-full h-full flex flex-col items-center justify-center text-slate-400 p-6 text-center select-none">

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { ArrowRight, CalendarDays } from 'lucide-astro';
+import { cardImage } from '../utils/productImages';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -19,6 +20,7 @@ const categoryMeta = {
 
 const category = categoryMeta[post.data.category];
 const articleHref = `/blog/${post.slug}/`;
+const imageSizes = '(min-width: 1744px) 545px, (min-width: 1280px) calc(33.333vw - 37px), (min-width: 1024px) calc(50vw - 44px), (min-width: 768px) calc(50vw - 36px), (min-width: 640px) calc(100vw - 50px), calc(100vw - 34px)';
 
 const publishedDate = new Intl.DateTimeFormat('en-US', {
   month: 'short',
@@ -41,10 +43,11 @@ const excerpt =
     {
       post.data.coverImage ? (
         <img
-          src={post.data.coverImage}
+          {...cardImage(post.data.coverImage, imageSizes)}
           alt={post.data.coverAlt ?? post.data.title}
           loading="lazy"
-          class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+          decoding="async"
+          class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
         />
       ) : (
         <div class="flex aspect-[16/10] items-center justify-center bg-slate-200 text-sm font-bold text-slate-500">

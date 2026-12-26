@@ -1,22 +1,22 @@
 ---
+import { cardImage } from '../utils/productImages';
 interface Props { title: string; displayName?: string; href: string; image: string; excerpt?: string; }
 const { title, displayName, href, image, excerpt } = Astro.props;
 
 const displayTitle = displayName || title;
 
 const imageFitClass = "object-contain p-4";
+const sizes = '(min-width: 1536px) 200px, (min-width: 1280px) 160px, (min-width: 1024px) 284px, (min-width: 768px) 200px, (min-width: 640px) 260px, calc(100vw - 66px)';
 ---
 <a href={href} class="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition motion-safe:hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
   <div class="aspect-[4/3] bg-white border-b border-slate-100 flex items-center justify-center overflow-hidden">
     <img 
-      src={image} 
+      {...cardImage(image, sizes)}
       alt={title} 
       decoding="async"
       loading="lazy" 
       class={`h-full w-full ${imageFitClass} transition-transform duration-500 group-hover:scale-105`} 
-      width="400"
-      height="300"
-      onerror="this.src='/placeholder.webp'; this.onerror=null;"
+      onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='/placeholder.webp';"
     />
   </div>
   <div class="flex flex-1 flex-col p-4 [overflow-wrap:anywhere]">

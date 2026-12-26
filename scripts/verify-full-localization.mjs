@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile, mkdir, readdir, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, access, stat } from 'node:fs/promises';
 import { parse } from 'parse5';
 import { localizedPaths, translationLocales, languages, languagePath, languageAlternates, productSlugs } from '../src/i18n/routes.mjs';
 import { outputFile, extractStrings } from '../src/i18n/localize-html.mjs';
@@ -111,6 +111,36 @@ const numbers=value=>(value.match(/\d+(?:[.,]\d+)*/g)||[]).sort();
 const layoutClasses=doc=>nodes(doc,n=>get(n,'class')&&!get(n,'aria-current')&&n.tagName!=='a'&&!['ml-auto shrink-0','lucide lucide-check ml-auto shrink-0'].includes(get(n,'class'))).map(n=>get(n,'class'));
 const dictionaryReport=[];
 const output=process.argv[2] || 'dist';
+const imageVariants = new Map();
+const imageManifest = JSON.parse(await readFile('src/data/product-images.json', 'utf8'));
+for (const [original, image] of Object.entries(imageManifest)) {
+  for (const variant of Object.values(image.variants)) {
+    imageVariants.set(variant.src, { ...variant, original });
+  }
+}
+const checkedImages = new Set();
+async function verifyImages(doc, path) {
+  for (const img of nodes(doc, n => n.tagName === 'img')) {
+    const src = get(img, 'src'), srcset = get(img, 'srcset');
+    assert(!/\.(?:webp|jpe?g|png)\?v=\d+\.(?:webp|jpe?g|png)$/i.test(src ?? ''), 'Image extension added to a version parameter on ' + path);
+    if (!srcset?.includes('/images/product-responsive/')) continue;
+    assert(src && get(img, 'sizes') && Number(get(img, 'width')) > 0 && Number(get(img, 'height')) > 0,
+      'Missing responsive image fallback, dimensions or sizes on ' + path);
+    const original = imageVariants.get(src)?.original ?? src;
+    const widths = new Set();
+    for (const candidate of srcset.split(',')) {
+      const [url, descriptor] = candidate.trim().split(/\s+/);
+      const asset = imageVariants.get(url);
+      assert(asset && asset.original === original && descriptor === asset.width + 'w', 'Incorrect variant on ' + path + ' ' + url);
+      assert(!widths.has(descriptor), 'Repeated image width on ' + path);
+      widths.add(descriptor);
+      if (!checkedImages.has(url)) {
+        assert.equal((await stat(output + url)).size, asset.bytes, 'Unexpected file size for ' + url);
+        checkedImages.add(url);
+      }
+    }
+  }
+}
 const strings=await extractStrings(output);
 // Future English routes must be added to the locale manifest before publishing.
 const englishPaths=[];
@@ -137,6 +167,7 @@ const pages=[];
 for(const path of localizedPaths) {
   const english=parse(await readFile(outputFile(output,path),'utf8'));
   verifyNavigation(english, path, 'en');
+  await verifyImages(english, path);
   const images=nodes(english,n=>n.tagName==='img'&&!get(n,'src')?.startsWith('/flags/')).map(n=>[get(n,'src'),get(n,'srcset'),get(n,'sizes')]);
   const tables=nodes(english,n=>n.tagName==='table');
   const ids=nodes(english,n=>get(n,'id')).map(n=>get(n,'id'));
@@ -182,6 +213,7 @@ for (const { here, locale, slug, category } of inquiryLinks) {
   if (slug) assert.equal(catalog.get(slug), category, 'Mismatched category for ' + slug + ' on ' + here);
 }
 console.log('PASS:', inquiryLinks.length, 'contextual contact links and', inquiryCatalogs.size, 'localized product catalogs.');
+console.log('PASS:', checkedImages.size, 'local image variants match their source, width and file size.');
 const reportDirectory = '.astro/validation';
 await mkdir(reportDirectory,{recursive:true});
 await writeFile(`${reportDirectory}/localization.json`,JSON.stringify({dictionaries:dictionaryReport,pages},null,2)+'\n');

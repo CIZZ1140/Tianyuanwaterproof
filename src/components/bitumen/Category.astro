@@ -1,6 +1,9 @@
 ---
 import { ArrowRight, ArrowUpRight, ChevronRight, Columns2, Box, Layers, MapPin, Snowflake, Thermometer, Hand, Ruler, ClipboardList } from 'lucide-astro';
 import rolls from './products.json';
+import { cardImage } from '../../utils/productImages';
+
+const cardSizes = '(min-width: 1332px) 261px, (min-width: 1121px) calc(25vw - 72px), (min-width: 761px) calc(50vw - 101px), calc(50vw - 41px)';
 
 interface Props { slugs: string[] }
 const {slugs} = Astro.props;
@@ -52,7 +55,7 @@ const properties = [
       <div class="grid4">
         {products.map(({name, url, gallery, focus, tags, Icon})=>
           <a class="product" href={url}>
-            <div class="photo"><img src={gallery[0]} alt="" width="320" height="200" decoding="async" /></div>
+          <div class="photo"><img {...cardImage(gallery[0], cardSizes)} alt="" loading="lazy" decoding="async" /></div>
             <h3>{name}</h3>
             <p><Icon/>{focus}</p>
             <p><Ruler/>{tags[0]}</p>
