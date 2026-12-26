@@ -3,6 +3,7 @@ import { ChevronRight, ZoomIn, Layers, ArrowRight, MessageCircle, PackageOpen, F
 import FormAjax from '../FormAjax.astro';
 import Turnstile from '../Turnstile.astro';
 import {site} from '../../data/site';
+import { cardImage, galleryPreview } from '../../utils/productImages';
 import type products from './products.json';
 
 type Catalog = typeof products;
@@ -50,7 +51,7 @@ const mailUrl='mailto:'+site.email
 <button id="zoom" aria-label="Enlarge image"><ZoomIn aria-hidden="true" /></button></div>
 <div class="thumbs" style={{gridTemplateColumns:"repeat("+images.length+",1fr)"}}>{images.map((v,i)=>
 <button title={v} aria-pressed={!i}>
-<img loading="lazy" fetchpriority="low" alt={v} src={pic(i)} /></button>)}</div>
+<img loading="lazy" fetchpriority="low" alt={v} {...galleryPreview(pic(i), i, images.length)} /></button>)}</div>
 <div class="underGallery">
 <p id="caption">{images[0]}</p><a href="#guide"><Box aria-hidden="true" /> 3D layout</a></div></div>
 <div>
@@ -73,7 +74,7 @@ const mailUrl='mailto:'+site.email
 <h2>{d.short} · <span>Applications</span></h2>
 <div class="three scene">{applications.map(({title:t,description:p,image:f,url})=>
 <article>
-<img loading="lazy" alt={t} src={pic(f)} />
+<img loading="lazy" alt={t} {...cardImage(pic(f), 'auto, (max-width: 800px) 91vw, 400px')} />
 <h3>{t}</h3>
 <p>{p}</p><a href={url}>Explore solution <ArrowUpRight aria-hidden="true" /></a></article>)}</div>
 <div class="three benefits">{d.benefits.map(([icon,t,p])=>{const Icon=rollIcon(icon);return <article><Icon aria-hidden="true"/>
@@ -127,7 +128,7 @@ const mailUrl='mailto:'+site.email
 <div class="two">
 <div>
 <div class="order">
-<img loading="lazy" class="packshot" src={pic(d.packImg)} alt={d.name}>
+<img loading="lazy" class="packshot" {...cardImage(pic(d.packImg), d.packImg ? 'auto, (max-width: 800px) 91vw, 560px' : undefined)} alt={d.name}>
 <h3>Export packing</h3>
 <p>{d.packing}</p></div>
 <table id="loading"><tbody>{d.packTable.map(([k,v])=><tr><td>{k}</td><td>{v}</td></tr>)}<tr class="match"><td>Your selection</td><td class="summary"></td></tr><tr><td>Freight check</td><td id="freight"></td></tr></tbody></table>
@@ -155,7 +156,7 @@ const mailUrl='mailto:'+site.email
 <h2>{d.guide}</h2>
 <div class="motion">
 <div class="poster">
-<img loading="lazy" src={`/images/guide-${d.id}.webp`} alt={d.name}>
+<img loading="lazy" {...cardImage(`/images/guide-${d.id}.webp`)} alt={d.name}>
 <button class="btn" id="launch"><Play aria-hidden="true" /> View 3D application</button></div></div>
 <details class="staticsteps"><summary>Six stages in text</summary>
 <div class="three">{steps.map(([t,p],i)=>
@@ -167,7 +168,7 @@ const mailUrl='mailto:'+site.email
 
 {project && <section class="tint" id="project">
 <div class="wrap two">
-<img class="casepic" loading="lazy" src={project.image} alt="Thailand flat roof waterproofing project">
+<img class="casepic" loading="lazy" {...cardImage(project.image)} alt="Thailand flat roof waterproofing project">
 <div>
 <div class="eyebrow">Project reference · {project.year}</div>
 <h2>Flat Roof Waterproofing in Thailand</h2>
@@ -190,7 +191,7 @@ const mailUrl='mailto:'+site.email
 <div class="eyebrow">Explore alternatives</div>
 <h2>Related Roofing & Waterproofing Products</h2>
 <div class="four rel">{d.rels.map(x=><a href={x.href}>
-<img loading="lazy" src={x.image} alt="" />
+<img loading="lazy" {...cardImage(x.image, 'auto, (max-width: 800px) 45vw, 280px')} alt="" />
 <h3>{x.name}</h3>
 <p>{x.text}</p><b>View product <ArrowUpRight aria-hidden="true" /></b></a>)}</div></div></section>
 {posts.length>0 && <section id="articles">

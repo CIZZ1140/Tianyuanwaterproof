@@ -307,7 +307,33 @@ for (const [original, image] of Object.entries(imageManifest)) {
   }
 }
 const checkedImages = new Set();
+function verifyGallery(doc, path) {
+  const hero = nodes(doc, n => get(n, 'id') === 'mainpic')[0];
+  if (!hero) return;
+  const gallery = nodes(doc, n => get(n, 'class')?.split(/\s+/).includes('thumbs'))[0];
+  assert(gallery, 'Missing product previews on ' + path);
+  const buttons = nodes(gallery, n => n.tagName === 'button');
+  assert(buttons.length > 1, 'Missing alternative product views on ' + path);
+  for (const [i, button] of buttons.entries()) {
+    const img = nodes(button, n => n.tagName === 'img')[0];
+    const src = img && get(img, 'src');
+    const entry = src && Object.hasOwn(imageManifest, src) && imageManifest[src];
+    assert(entry, 'Product zoom needs the original image on ' + path);
+    assert(get(button, 'title')?.trim() && get(img, 'alt')?.trim(), 'Missing preview label on ' + path);
+    assert.equal(get(img, 'loading'), 'lazy');
+    assert.equal(Number(get(img, 'width')), entry.width);
+    assert.equal(Number(get(img, 'height')), entry.height);
+    if (i === 0) {
+      assert.equal(src, get(hero, 'src'), 'First preview must share the main image on ' + path);
+      assert(!get(img, 'srcset'), 'Unexpected duplicate main image request on ' + path);
+    } else {
+      const urls = get(img, 'srcset')?.split(',').map(x => x.trim().split(/\s+/)[0]);
+      assert.deepEqual(urls, [entry.variants[160].src, entry.variants[480].src], 'Unexpected preview files on ' + path);
+    }
+  }
+}
 async function verifyImages(doc, path) {
+  verifyGallery(doc, path);
   for (const figure of nodes(doc, n => n.tagName === 'figure' && get(n, 'class')?.split(/\s+/).includes('detail-illustration'))) {
     const link = nodes(figure, n => n.tagName === 'a')[0];
     const picture = link && nodes(link, n => n.tagName === 'img')[0];
@@ -318,6 +344,7 @@ async function verifyImages(doc, path) {
   }
   for (const img of nodes(doc, n => n.tagName === 'img')) {
     const src = get(img, 'src'), srcset = get(img, 'srcset');
+    if (get(img, 'sizes')?.startsWith('auto,')) assert.equal(get(img, 'loading'), 'lazy', 'Automatic sizing requires lazy loading on ' + path);
     assert(!/\.(?:webp|jpe?g|png)\?v=\d+\.(?:webp|jpe?g|png)$/i.test(src ?? ''), 'Image extension added to a version parameter on ' + path);
     if (!srcset?.includes('/images/product-responsive/')) continue;
     assert(src && get(img, 'sizes') && Number(get(img, 'width')) > 0 && Number(get(img, 'height')) > 0,
@@ -364,7 +391,7 @@ for(const path of localizedPaths) {
   const english=parse(await readFile(outputFile(output,path),'utf8'));
   verifyNavigation(english, path, 'en');
   await verifyImages(english, path);
-  const images=nodes(english,n=>n.tagName==='img'&&!get(n,'src')?.startsWith('/flags/')).map(n=>[get(n,'src'),get(n,'srcset'),get(n,'sizes')]);
+  const images=nodes(english,n=>n.tagName==='img'&&!get(n,'src')?.startsWith('/flags/')).map(n=>[get(n,'src'),get(n,'srcset'),get(n,'sizes'),get(n,'width'),get(n,'height')]);
   const tables=nodes(english,n=>n.tagName==='table');
   const ids=nodes(english,n=>get(n,'id')).map(n=>get(n,'id'));
   const classes=layoutClasses(english);
@@ -377,7 +404,8 @@ for(const path of localizedPaths) {
     assert.equal(nodes(doc,n=>n.tagName==='h1').length,nodes(english,n=>n.tagName==='h1').length);
     assert.deepEqual(nodes(doc,n=>get(n,'id')).map(n=>get(n,'id')),ids,`Module IDs ${locale}${path}`);
     assert.deepEqual(layoutClasses(doc),classes,`Layout classes ${locale}${path}`);
-    assert.deepEqual(nodes(doc,n=>n.tagName==='img'&&!get(n,'src')?.startsWith('/flags/')).map(n=>[get(n,'src'),get(n,'srcset'),get(n,'sizes')]),images,`Images ${locale}${path}`);
+    verifyGallery(doc, languagePath(path, locale));
+    assert.deepEqual(nodes(doc,n=>n.tagName==='img'&&!get(n,'src')?.startsWith('/flags/')).map(n=>[get(n,'src'),get(n,'srcset'),get(n,'sizes'),get(n,'width'),get(n,'height')]),images,`Images ${locale}${path}`);
     const localizedTables=nodes(doc,n=>n.tagName==='table');
     assert.equal(localizedTables.length,tables.length,`Tables ${locale}${path}`);
     tables.forEach((table,index)=>{

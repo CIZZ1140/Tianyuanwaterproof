@@ -5,6 +5,7 @@ import questions from './questions.json';
 import FormAjax from '../FormAjax.astro';
 import Turnstile from '../Turnstile.astro';
 import {site} from '../../data/site';
+import { cardImage, galleryPreview } from '../../utils/productImages';
 interface Props { rows: {label:string;unit?:string;requirement?:string;value?:string}[] }
 const {rows}=Astro.props
 const chatUrl='https://wa.me/'+site.whatsapp.replace(/\D/g,'')
@@ -30,16 +31,16 @@ const mailUrl='mailto:'+site.email
 </div>
 <div class="thumbs">
 <button aria-pressed="true" title="Product packaging">
-<img loading="lazy" src="https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp" alt="Product packaging">
+<img loading="lazy" {...galleryPreview('https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp', 0, 4)} alt="Product packaging">
 </button>
 <button aria-pressed="false" title="Mixing illustration">
-<img loading="lazy" src="/images/coating-singlepu-gallery-stirring-v1.webp" alt="Mixing illustration">
+<img loading="lazy" {...galleryPreview('/images/coating-singlepu-gallery-stirring-v1.webp', 1, 4)} alt="Mixing illustration">
 </button>
 <button aria-pressed="false" title="Detail work illustration">
-<img loading="lazy" src="/images/coating-singlepu-gallery-detail-v1.webp" alt="Detail work illustration">
+<img loading="lazy" {...galleryPreview('/images/coating-singlepu-gallery-detail-v1.webp', 2, 4)} alt="Detail work illustration">
 </button>
 <button aria-pressed="false" title="Balcony application illustration">
-<img loading="lazy" src="/images/coating-singlepu-gallery-balcony-v1.webp" alt="Balcony application illustration">
+<img loading="lazy" {...galleryPreview('/images/coating-singlepu-gallery-balcony-v1.webp', 3, 4)} alt="Balcony application illustration">
 </button>
 </div>
 </div>
@@ -100,28 +101,28 @@ const mailUrl='mailto:'+site.email
 <h2>Polyurethane Waterproof Coating Applications</h2>
 <div class="four scene">
 <article>
-<img loading="lazy" src="/assets/images/optimized/basement-application.webp" alt="Basement Waterproofing application illustration">
+<img loading="lazy" {...cardImage('/assets/images/optimized/basement-application.webp')} alt="Basement Waterproofing application illustration">
 <h3>Basement Waterproofing</h3>
 <p>The liquid coating follows concrete corners and pipe penetrations. Confirm the water pressure, joint design and protection before backfilling.</p>
 <a target="_blank" rel="noopener" href="/applications/underground-waterproofing/">Explore solution <ArrowUpRight aria-hidden="true" />
 </a>
 </article>
 <article>
-<img loading="lazy" src="/assets/images/optimized/bathroom-application.webp" alt="Bathrooms & Kitchens application illustration">
+<img loading="lazy" {...cardImage('/assets/images/optimized/bathroom-application.webp')} alt="Bathrooms & Kitchens application illustration">
 <h3>Bathrooms & Kitchens</h3>
 <p>Use beneath a compatible screed or tile system. Check the drain connection and reinforce wall-to-floor junctions as specified.</p>
 <a target="_blank" rel="noopener" href="/applications/bathroom-waterproofing/">Explore solution <ArrowUpRight aria-hidden="true" />
 </a>
 </article>
 <article>
-<img loading="lazy" src="/images/coating-singlepu-gallery-balcony-v1.webp" alt="Balcony Waterproofing application illustration">
+<img loading="lazy" {...cardImage('/images/coating-singlepu-gallery-balcony-v1.webp', 'auto, (max-width: 800px) 91vw, 300px')} alt="Balcony Waterproofing application illustration">
 <h3>Balcony Waterproofing</h3>
 <p>A continuous film follows door thresholds and upstands. Confirm drainage, movement joints and the final floor finish.</p>
 <a target="_blank" rel="noopener" href="/applications/joint-detail-sealing/">Explore joint sealing <ArrowUpRight aria-hidden="true" />
 </a>
 </article>
 <article>
-<img loading="lazy" src="/assets/images/optimized/commercial-roof.webp" alt="Protected Roofs application illustration">
+<img loading="lazy" {...cardImage('/assets/images/optimized/commercial-roof.webp')} alt="Protected Roofs application illustration">
 <h3>Protected Roofs</h3>
 <p>Use beneath a protective finish. Confirm how the waterproofing connects to outlets and parapets before specifying the assembly.</p>
 <a target="_blank" rel="noopener" href="/applications/roof-waterproofing/">Explore solution <ArrowUpRight aria-hidden="true" />
@@ -208,7 +209,7 @@ const mailUrl='mailto:'+site.email
 <div class="two">
 <div>
 <div class="order">
-<img class="packshot" src="https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp" alt="Tianyuan branded pail">
+<img class="packshot" {...cardImage('https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp')} alt="Tianyuan branded pail">
 <h3>Packaging for your brand</h3>
 <p>Choose a standard pack or share your preferred pail size, label artwork and destination market. We will confirm available options before quoting.</p>
 </div>
@@ -264,7 +265,7 @@ const mailUrl='mailto:'+site.email
 <h2>How to Apply Polyurethane Waterproof Coating</h2>
 <div class="motion">
 <div class="poster">
-<img loading="lazy" src="/images/guide-Polyurethane.webp" alt="Polyurethane film on a protected concrete assembly">
+<img loading="lazy" {...cardImage('/images/guide-Polyurethane.webp')} alt="Polyurethane film on a protected concrete assembly">
 <button class="btn" id="launch">
 <Play aria-hidden="true" /> View 3D application</button>
 </div>
@@ -415,7 +416,7 @@ const mailUrl='mailto:'+site.email
 <a class="textbtn" href="/categories/waterproof-coatings/#compare-polyurethane-waterproof-coating-factory">Compare coating systems <ArrowRight aria-hidden="true"/></a>
 <div class="four rel">
 <a href="/products/two-component-polyurethane-waterproof-coating/">
-<img loading="lazy" src="/images/two-component-pu-packaging-v1.webp" alt="">
+<img loading="lazy" {...cardImage('/images/two-component-pu-packaging-v1.webp')} alt="">
 <h3>Two-Component Polyurethane Waterproof Coating</h3>
 <small>Two-Component A/B · Reaction-Curing</small>
 <p>Compare when on-site mixing of two components is specified.</p>
@@ -423,7 +424,7 @@ const mailUrl='mailto:'+site.email
 </b>
 </a>
 <a href="/products/polymer-cement-js-waterproof-coating-factory/">
-<img loading="lazy" src="/assets/images/optimized/js-polymer-cement-coating-v2.webp" alt="">
+<img loading="lazy" {...cardImage('/assets/images/optimized/js-polymer-cement-coating-v2.webp')} alt="">
 <h3>JS Polymer Cement Waterproof Coating</h3>
 <small>Two-Component JS Coating · Type I / II / III</small>
 <p>Explore a cement-based option for covered wet areas.</p>
@@ -431,7 +432,7 @@ const mailUrl='mailto:'+site.email
 </b>
 </a>
 <a href="/products/spray-polyurea-waterproofing-coating/">
-<img loading="lazy" src="/assets/images/optimized/spray-polyurea-coating-v3.webp" alt="">
+<img loading="lazy" {...cardImage('/assets/images/optimized/spray-polyurea-coating-v3.webp')} alt="">
 <h3>Spray Polyurea Waterproof Coating</h3>
 <small>Pure & Hybrid Grades · Two-Component A+B</small>
 <p>Review spray-applied systems for specialist projects.</p>
@@ -439,7 +440,7 @@ const mailUrl='mailto:'+site.email
 </b>
 </a>
 <a href="/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/">
-<img loading="lazy" src="https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp" alt="">
+<img loading="lazy" {...cardImage('https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp', 'auto, (max-width: 800px) 45vw, 280px')} alt="">
 <h3>Self-Adhesive Bituminous Membrane</h3>
 <small>Cold Applied · Peel & Stick</small>
 <p>Compare a sheet system for below-grade concrete.</p>
