@@ -70,7 +70,7 @@ function verifyFaq(doc, here) {
     }
   }
 }
-const catalogDescriptions = new Map(), categoryDescriptions = [];
+const catalogDescriptions = new Map(), categoryDescriptions = [], englishNames = new Map();
 function verifyProductCards(doc, path, here) {
   if (path !== '/products/' && !path.startsWith('/categories/')) return;
   const main = nodes(doc, n => n.tagName === 'main')[0];
@@ -97,7 +97,27 @@ function verifyProductCards(doc, path, here) {
     assert.equal(item.position, i + 1);
     assert.equal(item.url, 'https://www.tyuanwaterproof.com' + get(card, 'href'));
     assert.equal(item.name, content(heading).trim(), 'Catalog name on ' + here + ' ' + item.url);
+    if (here === '/products/') englishNames.set(get(card, 'href'), item.name);
   });
+}
+async function verifyTextDirectory() {
+  const text = await readFile(output + '/llms.txt', 'utf8');
+  const urls = new Set(), entries = new Set();
+  const destinations = new Set(localizedPaths.flatMap(path => languages.map(l => languagePath(path, l.code))));
+  for (const row of text.split(/\r?\n/).filter(s => s.startsWith('- '))) {
+    const match = row.match(/^- \[(.+)\]\((https:\/\/www\.tyuanwaterproof\.com\/[a-z0-9/-]*)\)(?:: (.+))?$/);
+    assert(match, 'Malformed entry in llms.txt: ' + row);
+    const path = new URL(match[2]).pathname;
+    assert(!urls.has(path) && destinations.has(path), 'Duplicate or non-canonical directory URL ' + path);
+    urls.add(path);
+    if (!/^\/products\/[^/]+\/$/.test(path)) continue;
+    assert.equal(match[1].replace(/\\([\[\]\\])/g, '$1'), englishNames.get(path), 'Directory name ' + path);
+    assert.equal(match[3], catalogDescriptions.get(path), 'Directory summary ' + path);
+    entries.add(path);
+  }
+  assert.deepEqual(entries, new Set(productSlugs.map(slug => `/products/${slug}/`)), 'Directory product coverage');
+  for (const { code } of languages) assert(urls.has(languagePath('/sitemap/', code)), 'Missing directory language ' + code);
+  console.log('PASS:', urls.size, 'public directory links and', entries.size, 'catalog entries.');
 }
 function verifyTechnical(doc, path, locale, here) {
   if (!path.startsWith('/technical/')) return;
@@ -276,6 +296,7 @@ for (const { here, url, summary } of categoryDescriptions) {
   assert.equal(summary, catalogDescriptions.get(url), 'Category summary disagrees with the catalog on ' + here + ' ' + url);
 }
 console.log('PASS:', catalogDescriptions.size, 'catalog cards and', categoryDescriptions.length, 'shared category descriptions.');
+await verifyTextDirectory();
 for (const { here, locale, slug, category } of inquiryLinks) {
   const { choices, catalog } = inquiryCatalogs.get(locale);
   assert(choices.has(category), 'Unknown inquiry category from ' + here);

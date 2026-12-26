@@ -1,31 +1,22 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCatalog } from '../../lib/catalog';
 import { ArrowDown, ArrowRight, Search } from 'lucide-astro';
 import Layout from '../../layouts/Layout.astro';
 import { productCategories } from '../../data/site';
-import { byProductPriority } from '../../lib/product-order';
 import { cardImage } from '../../utils/productImages';
 
 const pageTitle = 'Waterproofing Materials Catalog | Tianyuan Waterproof';
 const pageDescription = 'Compare membranes, coatings and roofing accessories from Tianyuan in Weifang, China. Search by material or application and request a factory quote.';
 const imageSizes = '(min-width: 1280px) 270px, (min-width: 1024px) calc(50vw - 214px), (min-width: 768px) calc(50vw - 54px), calc(100vw - 66px)';
 
-const products = (await getCollection('products', ({ data }) => !data.draft))
-  .map(p => {
-    const id = p.data.category === 'asphalt-membranes' ? 'bitumen-membranes' : p.data.category;
-    const category = productCategories.find(c => c.slug === id);
-    if (!category) throw new Error('Missing product category for ' + p.slug);
-    if (!p.data.catalog_summary?.trim()) throw new Error('Missing catalog summary for ' + p.slug);
-    return { ...p, categoryLabel: category.title, href: `/products/${p.slug}/` };
-  })
-  .sort(byProductPriority);
+const products = await getCatalog();
 
 const categories = [
   { title: 'All Products', href: '/categories/', count: products.length },
   ...productCategories.map(c => ({
     title: c.title,
     href: c.href,
-    count: products.filter(p => p.categoryLabel === c.title).length,
+    count: products.filter(p => p.categoryId === c.slug).length,
   })),
 ];
 const itemListJson = JSON.stringify({
