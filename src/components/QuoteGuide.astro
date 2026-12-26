@@ -1,0 +1,183 @@
+---
+interface Props {
+  faqs: { question: string; answer: string }[];
+}
+const { faqs } = Astro.props;
+const quotes = [
+  { name: 'Quote A', length: '10' },
+  { name: 'Quote B', length: '8' },
+];
+const rows = [
+  { key: 'rollArea', label: 'Area per roll (m²)' },
+  { key: 'rolls', label: 'Whole rolls needed' },
+  { key: 'unitCost', label: 'Price per m²' },
+  { key: 'materialTotal', label: 'Cost of whole rolls' },
+];
+---
+<section id="quote-comparison" class="mt-10 scroll-mt-28" aria-labelledby="quote-title">
+  <h2 id="quote-title" class="text-2xl font-black text-navy sm:text-3xl">Compare two quotes</h2>
+  <p class="mt-4 leading-7 text-slate-700">
+    Use the same currency and delivery terms for both prices. The total covers whole rolls only. Add any separate freight, duties and installation costs to your budget.
+  </p>
+  <div hidden data-quote-tool class="mt-5">
+    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:p-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <label class="block min-w-0 flex-1 basis-52 font-bold text-navy">
+          <span>Gross area required (m²)</span>
+          <input data-quantity="area" type="text" dir="ltr" value="800" inputmode="decimal" autocomplete="off" aria-describedby="quote-format" />
+        </label>
+        <button type="button" data-reset-quotes class="min-h-11 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-navy hover:border-brand focus-visible:outline-brand">
+          Reset example
+        </button>
+      </div>
+      <p id="quote-format" class="mt-3 text-sm leading-6 text-slate-600">
+        Use a decimal point or comma and up to 4 decimal places. Omit thousands separators. The calculator runs in your browser.
+      </p>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {quotes.map(quote => (
+          <fieldset class="min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+            <legend class="rounded-md bg-navy px-3 py-1 text-sm font-bold text-white">{quote.name}</legend>
+            <div class="grid grid-cols-2 gap-3 text-sm font-bold text-navy">
+              {[
+                { key: 'width', label: 'Width (m)', value: '1' },
+                { key: 'length', label: 'Length (m)', value: quote.length },
+                { key: 'price', label: 'Price per roll', value: '' },
+              ].map(field => (
+                <label class:list={['flex min-w-0 flex-col justify-between', field.key === 'price' && 'col-span-2']}>
+                  <span>{field.label}</span>
+                  <input data-quantity={field.key} type="text" dir="ltr" value={field.value} inputmode="decimal" autocomplete="off" aria-describedby="quote-format" />
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </div>
+      <p hidden role="alert" id="quote-error" class="mt-3 text-sm font-semibold text-red-800">
+        Enter a positive number with up to 9 digits before the decimal point and 4 after it.
+      </p>
+    </div>
+    <div class="mt-4 overflow-hidden rounded-xl border border-slate-200">
+      <table class="w-full table-fixed text-start text-sm text-navy sm:text-base">
+        <caption class="sr-only">Quote comparison results</caption>
+        <thead class="bg-navy text-white">
+          <tr>
+            <th scope="col" class="w-[42%] text-start">Material</th>
+            {quotes.map(quote => <th scope="col" class="text-end">{quote.name}</th>)}
+          </tr>
+        </thead>
+        <tbody aria-live="polite" aria-atomic="true">
+          {rows.map(row => (
+            <tr class="border-t border-slate-200 last:bg-sky-50 last:font-bold">
+              <th scope="row" class="text-start">{row.label}</th>
+              {quotes.map((_, i) => (
+                <td class="text-end tabular-nums"><bdi data-total={row.key} data-quote={i}>—</bdi></td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="mt-10 leading-7 text-slate-700">
+  <h2 class="text-2xl font-black leading-tight text-navy sm:text-3xl">What to check before accepting a quote</h2>
+  <ol class="my-5 list-decimal space-y-4 ps-6">
+    <li>Check the specified modifier, reinforcement, thickness and surface finish. If the project calls for SBS, confirm any proposed APP substitution with the specifier.</li>
+    <li>Ask for a technical data sheet and a test report for the quoted product code. Match the standard and its edition to the project documents.</li>
+    <li>Request the roll weight, rolls per pallet, minimum order, named delivery point and quote expiry date. Confirm which charges the supplier has included.</li>
+  </ol>
+  <ul class="flex flex-wrap gap-x-5 gap-y-3 font-bold text-brand underline underline-offset-4">
+    <li><a href="/blog/sbs-vs-app-modified-bitumen-membranes/">Compare SBS and APP membranes</a></li>
+    <li><a href="/blog/how-to-read-sbs-membrane-tds/">Check a membrane data sheet</a></li>
+    <li><a href="/blog/how-many-rolls-of-sbs-membrane-fit-in-a-container/">Check container loading</a></li>
+  </ul>
+  <h3 class="mt-8 text-xl font-black text-navy">Which standard does the report cover?</h3>
+  <dl class="mt-4 space-y-4">
+    <div>
+      <dt><a dir="ltr" class="font-bold text-brand underline underline-offset-4" href="https://std.samr.gov.cn/gb/search/gbDetailed?id=42BA7D06A4E7E936E06397BE0A0ACDC9">GB/T 18242-2025</a></dt>
+      <dd>The Chinese standard covers elastomeric and plastomeric modified bituminous waterproofing sheets.</dd>
+    </div>
+    <div>
+      <dt><a dir="ltr" class="font-bold text-brand underline underline-offset-4" href="https://store.astm.org/d6164_d6164m-26.html">ASTM D6164/D6164M-26</a></dt>
+      <dd>This ASTM specification covers SBS modified bituminous sheets reinforced primarily with polyester.</dd>
+    </div>
+  </dl>
+</section>
+<section class="mt-10">
+  <h2 class="text-2xl font-black text-navy sm:text-3xl">Frequently Asked Questions</h2>
+  {faqs.map(faq => (
+    <div class="mt-6">
+      <h3 class="text-lg font-bold text-navy">{faq.question}</h3>
+      <p class="mt-2 leading-7 text-slate-700">{faq.answer}</p>
+    </div>
+  ))}
+</section>
+
+<style>
+  #quote-comparison { overflow-wrap: anywhere; }
+  input {
+    width: 100%;
+    min-height: 2.75rem;
+    margin-top: .375rem;
+    padding: .5rem .625rem;
+    color: #102033;
+    background: white;
+    border: 1px solid #64748b;
+    border-radius: .5rem;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    scroll-margin-block: 8rem;
+  }
+  input:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+  input[aria-invalid="true"] { border: 2px solid #b91c1c; }
+  th, td { padding: clamp(.375rem, 1.5vw, 1rem); }
+</style>
+
+<script>
+  import { compareRoll, readQuantity } from '../lib/quote-comparison.mjs';
+
+  const tool = document.querySelector<HTMLElement>('[data-quote-tool]');
+  if (tool) {
+    const inputs = tool.querySelectorAll<HTMLInputElement>('input');
+    const groups = tool.querySelectorAll('fieldset');
+    const area = tool.querySelector<HTMLInputElement>('[data-quantity="area"]')!;
+    const error = tool.querySelector<HTMLElement>('#quote-error')!;
+    const format = (digits: number) => new Intl.NumberFormat(document.documentElement.lang, {
+      maximumFractionDigits: digits,
+    });
+    const money = format(4);
+    const areaFormat = format(8);
+    const small = new Intl.NumberFormat(document.documentElement.lang, { maximumSignificantDigits: 4 });
+
+    function update() {
+      let invalid = false;
+      for (const input of inputs) {
+        const missing = input.value.trim() === '';
+        const bad = missing ? input.dataset.quantity !== 'price' : readQuantity(input.value) === null;
+        input.setAttribute('aria-invalid', String(bad));
+        input.setAttribute('aria-describedby', bad ? 'quote-error' : 'quote-format');
+        invalid ||= bad;
+      }
+      error.hidden = !invalid;
+      groups.forEach((group, index) => {
+        const value = (key: string) => group.querySelector<HTMLInputElement>('[data-quantity="' + key + '"]')!.value;
+        const result = compareRoll({ area: area.value, width: value('width'), length: value('length'), price: value('price') });
+        for (const [key, amount] of Object.entries(result)) {
+          const target = tool!.querySelector<HTMLElement>('[data-quote="' + index + '"][data-total="' + key + '"]')!;
+          const formatter = key === 'rollArea' ? areaFormat : amount && amount < 0.0001 ? small : money;
+          const display = amount === null ? '—' : formatter.format(amount);
+          if (target.textContent !== display) target.textContent = display;
+        }
+      });
+    }
+
+    tool.addEventListener('input', update);
+    tool.querySelector('[data-reset-quotes]')!.addEventListener('click', () => {
+      for (const input of inputs) input.value = input.defaultValue;
+      update();
+    });
+    update();
+    tool.hidden = false;
+  }
+</script>

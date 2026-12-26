@@ -17,7 +17,7 @@ tags:
   - "Supplier Selection"
 faqs:
   - question: "Why do SBS membrane prices vary between suppliers?"
-    answer: "The price difference is driven by specification — thickness (3mm, 4mm or 5mm), reinforcement (polyester, fiberglass or composite), surface finish (PE film, sand, granules or foil), performance grade (Type I or II) and container loading efficiency — not by the supplier's brand. Bitumen feedstock costs, linked to crude oil, set the market baseline, but two quotations only become comparable when they cover identical specifications and trade terms."
+    answer: "The price difference is driven by specification — thickness (3mm, 4mm or 5mm), reinforcement (polyester, fiberglass or composite), surface finish (PE film, sand, granules or foil), performance grade (Type I or II) and container loading efficiency — not by the supplier’s brand. Bitumen feedstock costs, linked to crude oil, set the market baseline, but two quotations only become comparable when they cover identical specifications and trade terms."
   - question: "What documents should I request from an SBS membrane supplier?"
     answer: "Request the TDS (technical data sheet), MSDS/SDS, certificate of analysis, batch test report and packing list before ordering. For export projects, confirm the membrane is tested to the standard relevant to your region — GB/T 18242, ASTM or EN — and ask for the corresponding test evidence rather than a generic claim."
   - question: "How should I compare quotations from different SBS suppliers?"

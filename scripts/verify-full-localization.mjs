@@ -42,9 +42,38 @@ function inspectInquiry(doc, path, locale, here) {
     if (slug) assert(params.get('product')?.trim(), 'Missing inquiry product on ' + here);
   }
 }
+function verifyFaq(doc, here) {
+  const scripts = nodes(doc, n => n.tagName === 'script' && get(n, 'type') === 'application/ld+json');
+  const faqs = scripts.flatMap(script => {
+    const data = JSON.parse(content(script));
+    return data['@graph'] ?? data;
+  }).filter(item => item['@type'] === 'FAQPage');
+  if (!faqs.length) return;
+
+  // A JSON-LD block can itself be inside <main>. It cannot serve as the visible answer.
+  function articleText(node) {
+    if (node.nodeName === '#text') return node.value;
+    if (['script', 'style', 'noscript', 'template', 'svg'].includes(node.tagName)) return '';
+    return (node.childNodes || []).map(articleText).join('');
+  }
+  const normalize = value => value?.replace(/\s+/g, ' ').trim();
+  const main = nodes(doc, n => n.tagName === 'main')[0];
+  assert(main, 'Missing main on ' + here);
+  const text = normalize(articleText(main));
+  for (const faq of faqs) {
+    assert(faq.mainEntity?.length, 'Empty FAQ on ' + here);
+    for (const item of faq.mainEntity) {
+      const question = normalize(item.name);
+      const answer = normalize(item.acceptedAnswer?.text);
+      assert(question && text.includes(question), 'Missing FAQ question on ' + here + ' ' + question);
+      assert(answer && text.includes(answer), 'FAQ answer differs on ' + here + ' ' + question);
+    }
+  }
+}
 function verifyNavigation(doc, path, locale) {
   const origin = 'https://www.tyuanwaterproof.com';
   const here = languagePath(path, locale);
+  verifyFaq(doc, here);
   inspectInquiry(doc, path, locale, here);
   const expected = languageAlternates(path);
   const alternates = nodes(doc, n => n.tagName === 'link' && get(n, 'rel') === 'alternate' && get(n, 'hreflang'));

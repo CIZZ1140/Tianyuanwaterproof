@@ -40,7 +40,7 @@
     font-size: 1rem;
   }
   /* Keep the contact dock off active fields while a buyer is typing. */
-  body:has(form[data-ajax]:focus-within) > nav:has([data-floating-quote]) {
+  body:has(form[data-ajax]:focus-within, [data-quote-tool]:focus-within) > nav:has([data-floating-quote]) {
     visibility: hidden;
   }
 }

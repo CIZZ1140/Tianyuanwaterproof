@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, Clock3, UserRound } from 'lucide-a
 import Side from "../../components/pu-guide/Side.astro";
 import Hero from "../../components/pu-guide/Hero.astro";
 import Guide from '../../components/pu-guide/Guide.astro';
+import QuoteGuide from '../../components/QuoteGuide.astro';
 import Layout from '../../layouts/Layout.astro';
 import CTA from '../../components/CTA.astro';
 import { productImage, productImageSet } from '../../utils/productImages';
@@ -16,6 +17,7 @@ export async function getStaticPaths() {
 }
 
 const slug = Astro.params.slug;
+const isQuote = slug === '2026-bitumen-membrane-market-price-index';
 
 const isPU = slug === 'one-component-vs-two-component-polyurethane-waterproofing';
 const allArticles = await getCollection('blog', ({ data }) => !data.draft);
@@ -154,7 +156,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
         {isPU && <Hero title={validArticle.data.title} />}
         <section class="px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div class="mx-auto max-w-[1680px]">
-            <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_320px]">
+            <div class="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_320px]">
               {isPU && <Side />}
               <article class="mx-auto w-full min-w-0 max-w-5xl">
                 <div class="min-w-0 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-9 lg:p-12">
@@ -184,6 +186,12 @@ const faqJsonLd = validArticle?.data.faqs?.length
                     {validArticle.data.description}
                   </p>
                   </>}
+                  {isQuote && (
+                    <a href="#quote-comparison" class="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4">
+                      Compare two quotes
+                      <ArrowRight size={16} class="rotate-90" aria-hidden="true" />
+                    </a>
+                  )}
                   {!isPU && relatedProducts.length > 0 && (
                     <ul data-article-products="intro" aria-label="Related Products" class="mt-5 flex flex-wrap gap-3">
                       {relatedProducts.map(product => (
@@ -221,6 +229,8 @@ const faqJsonLd = validArticle?.data.faqs?.length
                   >
                     {isPU ? <Guide faqs={validArticle.data.faqs ?? []}/> : <Content />}
                   </div>
+
+                  {isQuote && <QuoteGuide faqs={validArticle.data.faqs ?? []} />}
 
                   {relatedProducts.length > 0 && (
                     <section data-article-products="footer" class="mt-12 border-t border-slate-200 pt-8">
