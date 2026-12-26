@@ -35,7 +35,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
           <span><strong>天元防水</strong><small>tyuanwaterproof.com</small></span>
         </a>
         <nav aria-label="看板导航">
-          <a href="/visitor-dashboard/insights/">访客分析 V2</a><a href="#sessions">访客会话</a><a href="#performance">产品表现</a><a href="#history">历史汇总</a>
+          <a href="/visitor-dashboard/insights/">访客分析 V3</a><a href="#sessions">访客会话</a><a href="#performance">产品表现</a><a href="#history">历史汇总</a>
         </nav>
         <button type="button" id="theme-toggle" class="site-link" aria-pressed="false">深色模式</button>
         <a class="site-link" href="/" target="_blank" rel="noopener">打开独立站 <ArrowUpRight size={15} aria-hidden="true" /></a>
@@ -86,7 +86,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
           <span class="metric-icon"><MousePointer2 size={20} stroke-width={1.7} aria-hidden="true" /></span><span class="metric-label">发起联系的会话</span><strong id="contact-total">—</strong><ArrowUpRight class="metric-arrow" size={16} aria-hidden="true" />
         </button>
         <button type="button" data-status="confirmed" class="metric metric-confirmed">
-          <span class="metric-icon"><CheckCircle2 size={20} stroke-width={1.7} aria-hidden="true" /></span><span class="metric-label">已确认询盘的会话</span><strong id="confirmed-total">—</strong><ArrowUpRight class="metric-arrow" size={16} aria-hidden="true" />
+          <span class="metric-icon"><CheckCircle2 size={20} stroke-width={1.7} aria-hidden="true" /></span><span class="metric-label">已人工确认收件的会话</span><strong id="confirmed-total">—</strong><ArrowUpRight class="metric-arrow" size={16} aria-hidden="true" />
         </button>
       </div>
       <details id="wa-analysis" class="panel">

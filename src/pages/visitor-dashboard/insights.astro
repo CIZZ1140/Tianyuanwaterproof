@@ -3,11 +3,16 @@ import {authorize,dashboardHeaders} from '../../lib/dashboard-session'
 import script from '../../scripts/visitor-insights.js?raw'
 import '../../styles/visitor-insights.css'
 import { getCollection } from 'astro:content';
+import { localizedPaths } from '../../i18n/routes.mjs';
 import { visitorHistory } from '../../data/visitor-ga4-history';
 import { campaignChannels } from '../../lib/visitor-campaign';
+import operations from '../../scripts/visitor-operations.js?raw'
+import intelligence from '../../scripts/visitor-intelligence.js?raw'
+import growth from '../../scripts/visitor-growth.js?raw'
 import theme from '../../scripts/visitor-themes.js?raw'
 import reports from '../../scripts/visitor-reports.js?raw'
 import '../../styles/visitor-themes.css'
+import '../../styles/visitor-operations.css'
 export const prerender=false
 for(const [key,value] of Object.entries(dashboardHeaders)) Astro.response.headers.set(key,value)
 const denied=await authorize(Astro.request)
@@ -20,10 +25,11 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex,nofollow"/>
-<title>天元访客分析</title>
-</head><body><div id="dream"><img alt="莉莉" id="portrait" data-src="/api/visitor-art/?name=lily"></div><div aria-hidden="true" id="garden"></div><main><header><div class="brand"><img src="/api/visitor-art/?name=avatar" alt=""><b>天元访客分析</b></div><div id="tabs"></div><div id="tools"></div></header><div id="lytitle"><b>✧</b><h1 id="lyname">访客概览</h1><small>花眠幻梦</small><button id="lconfig" onclick="customize()">✿　主题设置</button></div>
-<section><div class="fields" id="topbar"></div><div class="row" id="range" hidden style="margin-top:12px">起止日期<input type="date" id="start">至<input type="date" id="end"></div><div class="fields more" id="extra" hidden></div><div class="row" id="tags"></div></section>
-<div id="sub"></div>
+<title>天元 · 访客与询盘管理 V3</title>
+</head><body><div id="dream"><img alt="" id="portrait" data-src="/api/visitor-art/?name=lily"></div><div aria-hidden="true" id="garden"></div><main><header><div class="brand"><img src="/api/visitor-art/?name=avatar" alt="" onerror="this.hidden=true"><b>天元访客分析 <sup>V3</sup></b></div><div id="tabs"></div><div id="tools"></div></header><div id="lytitle"><b>✧</b><h1 id="lyname">访客概览</h1><small>花眠幻梦</small><button id="lconfig" onclick="customize()">✿　主题设置</button></div>
+<section id="filters"><button id="compactFilters" type="button" aria-expanded="false" onclick="toggleCompact()"></button><div class="fields" id="topbar"></div><div class="row" id="range" hidden style="margin-top:12px">起止日期<input type="date" id="start">至<input type="date" id="end"></div><div class="fields more" id="extra" hidden></div><div class="row" id="tags"></div></section>
+<div id="lens" class="row"></div><div id="coverage" role="status"></div><div id="tasks"></div>
+<div id="sub" data-catalog={JSON.stringify(localizedPaths)}></div>
 <div id="metrics" class="metrics"></div><div id="sessions"></div>
 <section id="contact-analysis" hidden><details id="wa-analysis" open class="wa-original">
         <summary>WhatsApp 点击分析与消息匹配</summary>
@@ -64,7 +70,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
             </form></details></section>
 <section id="historical" hidden><details open id="history" data-start={visitorHistory.start} data-end={visitorHistory.end}>
         <summary>GA4 历史汇总 <span>{visitorHistory.start} 至 {visitorHistory.end}</span></summary>
-        <p>上线前 30 天的固定报表，包含整个区间的统计。</p>
+        <p>固定快照，非实时同步，不受上方筛选影响。</p>
         <dl class="history-totals">
           <div><dt>会话开始事件</dt><dd>{visitorHistory.events.sessionStarts}</dd></div>
           <div><dt>页面浏览</dt><dd>{visitorHistory.events.pageViews}</dd></div>
@@ -79,9 +85,12 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
           ))}</tbody>
         </table></div>
       </details></section>
-<footer><small id="footLive"></small><small>访客判定和采购评分仅供参考。默认加载近 90 天，可自定义更早区间。</small></footer></main><dialog id="dlg"><div id="pop" class="flex"></div><div id="content"></div></dialog><div id="toast" popover="manual" style="inset:auto auto 20px 50%;margin:0;border:0"></div>
+<footer><small id="footLive"></small><small>访客判定和采购评分仅供参考。默认加载近 90 天，可自定义更早区间。</small></footer></main><dialog id="dlg"><div id="pop" class="flex"></div><div id="content"></div></dialog><div role="status" id="toast" popover="manual" style="inset:auto auto 20px 50%;margin:0;border:0"></div>
 
 <script src="../../scripts/visitor-bridge.ts"></script>
+<script is:inline set:html={operations}></script>
+<script is:inline set:html={intelligence}></script>
+<script is:inline set:html={growth}></script>
 <script is:inline set:html={reports}></script>
 <script is:inline set:html={theme}></script>
 <script is:inline set:html={script}></script></body></html>

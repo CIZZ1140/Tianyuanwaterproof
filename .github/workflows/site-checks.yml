@@ -20,5 +20,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: node scripts/test-visitor-v2.mjs && node scripts/test-visitor-modules.mjs && node scripts/test-visitor-operations.mjs
       - run: npm run check
       - run: npm run build

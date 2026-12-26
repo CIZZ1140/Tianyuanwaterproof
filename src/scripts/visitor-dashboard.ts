@@ -8,10 +8,10 @@ type Visit = {
   last_at: string; last_page: string | null; clicks: number;
   utm_source: string | null; utm_medium: string | null; utm_campaign: string | null;
   key_click: boolean; requested_tds: boolean; opened_quote: boolean; opened_download: boolean;
-  entry: string; pages: number; contacted: boolean; whatsapp: boolean; email: boolean; confirmed: boolean; pending: boolean;
+  entry: string; pages: number; contacted: boolean; whatsapp: boolean; email: boolean; confirmed: boolean; pending: boolean; filtered_receipt: boolean;
 };
 type VisitEvent = {
-  id: string; kind: string; received_at: string; path: string; target: string; title: string; confirmed_at: string | null;
+  id: string; kind: string; received_at: string; path: string; target: string; title: string; confirmed_at: string | null; receipt: string | null;
 };
 type PageOption = { path: string; title: string | null };
 type DashboardData = {
@@ -345,7 +345,7 @@ function renderVisits(visits: Visit[]) {
     status.className = 'badge ' + (visit.confirmed ? 'confirmed' : visit.contacted ? 'pending' : '');
     const actions = [visit.whatsapp && 'WhatsApp', visit.email && '邮件'].filter(Boolean).join('、');
     status.textContent = visit.confirmed ? (visit.pending ? '已确认 · 另有待确认' : '已确认收件')
-      : actions ? '已点' + actions
+      : visit.filtered_receipt && !visit.pending ? '已被过滤' : actions ? '已点' + actions : visit.pending ? '表单成功 · 待核实'
       : visit.requested_tds ? '申请 TDS' : visit.opened_quote ? '打开询价表单' : visit.opened_download ? '点击资料'
       : visit.key_click ? '点击产品' : visit.pages > 1 ? '浏览 ' + visit.pages + ' 页' : '未记录联系动作';
     cell(row, '').append(status);
@@ -422,13 +422,15 @@ async function details() {
         path.append(targetInfo);
       }
       item.append(path);
-      if (event.kind === 'whatsapp' || event.kind === 'email') {
+      if (event.kind === 'whatsapp' || event.kind === 'email' || event.kind === 'form') {
         const ref = document.createElement('p');
         const internal = event.kind==='whatsapp' && event.target.startsWith('wa:');
         ref.textContent = internal ? '预设含义 · '+describeTarget(event.target)+' · 语言 '+(event.path.match(/^\/(es|fr|ar|pt-br|vi|th)\//)?.[1]||'en') : '询价编号 TY-' + event.id;
         item.append(ref);
         if (event.confirmed_at) {
           item.append('已确认收件');
+        } else if (event.receipt) {
+          item.append((event.receipt==='filtered'?'已被过滤':event.receipt==='missing'?'未找到':'待核实')+' · 请在 V3 询盘管理中更新');
         } else {
           const button = document.createElement('button');
           button.type = 'button';
@@ -445,7 +447,7 @@ async function details() {
               void refresh(true);
             } catch {
               button.disabled = false;
-              detailStatus.textContent = '保存失败，请重试。';
+              detailStatus.textContent = '请在访客分析 V3 的询盘管理中核实并保存。';
             }
           });
           item.append(button);

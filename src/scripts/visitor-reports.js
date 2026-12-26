@@ -94,13 +94,13 @@ function aggregateVisits(list, start, end) {
   }
   return { products, errors };
 }
-function reportRange() {
-  const d = F.v[0];
+function reportRange(filter = F) {
+  const d = filter.v[0];
   return d === 5
-    ? [F.from, F.to]
+    ? [filter.from, filter.to]
     : d === 1
       ? [day(1), day(1)]
-      : [day([1, 2, 7, 14, 30][d] - 1), day(0)];
+      : [day([1, 2, 7, 14, 30, 0, 90][d] - 1), day(0)];
 }
 function previousRange() {
   const [from, to] = reportRange();
@@ -120,9 +120,10 @@ function visitorReport() {
     [prior] = previousRange();
   const breakdown = [],
     candidates = [];
-  for (const r of rows) {
-    if (!match(r, F, true) || (hideIn && internal(r)) || (hideBot && bot(r)))
-      continue;
+  for (const r of [
+    ...selectPeriod(reportRange()),
+    ...selectPeriod(previousRange()),
+  ]) {
     for (const e of r.contactEvents) {
       if (e.day < prior || e.day > end) continue;
       const hit = {
@@ -157,9 +158,17 @@ function related(index) {
 }
 function showReports() {
   $("lyname").textContent = navNames[moduleNo];
-  $("tabs").innerHTML = navNames
-    .map((x, i) =>
-      btn(ic(i) + x, "switchTo(" + i + ")", i === moduleNo ? "current" : ""),
+  const order = [0, 2, 1, 5, 7, 3, 4, 6];
+  $("tabs").innerHTML = order
+    .map((i) =>
+      btn(
+        ic([0, 1, 2, 3, 4, 12, 13, 14][i]) + navNames[i],
+        "switchTo(" + i + ")",
+        i === moduleNo ? "current" : "",
+      ).replace(
+        "<button ",
+        i === moduleNo ? '<button aria-current="page" ' : "<button ",
+      ),
     )
     .join("");
   $("metrics").hidden = $("sessions").hidden = moduleNo !== 0;
@@ -168,10 +177,22 @@ function showReports() {
   const sub = $("sub");
   sub.innerHTML = "";
   if (!moduleNo) return;
+  if (moduleNo === 6) {
+    renderSEO();
+    return;
+  }
   const [start, end] = reportRange(),
     a = filtered,
     period = start === end ? start : start + " 至 " + end;
   const exportBtn = btn("↓ 导出关联会话", "csv(exportList)", "link");
+  if (moduleNo === 5) {
+    sub.innerHTML = marketReport(a, period);
+    return;
+  }
+  if (moduleNo === 7) {
+    sub.innerHTML = behaviorReport(a, period);
+    return;
+  }
   if (moduleNo === 1 || moduleNo === 3) {
     const missing = moduleNo === 3;
     const data = aggregateVisits(a, start, end);
@@ -213,53 +234,7 @@ function showReports() {
           exportBtn,
         );
     } else {
-      sub.innerHTML =
-        boxes([
-          ["访问产品数", reportGroups.length, "多语言版本合并"],
-          ["产品访问会话", ids.size, "按会话去重"],
-          ["产品浏览量", sum("views"), "不含错误页"],
-          ["该页联系点击", sum("hits"), "WhatsApp 与邮件"],
-        ]) +
-        panel(
-          "产品访问排名",
-          period,
-          gridRows(
-            "产品名称|浏览会话|浏览量|平均有效停留|查看参数|下载资料|联系点击|联系率",
-            reportGroups.map((item, i) => [
-              btn(
-                item.page ? products[product(item.page)] : esc(item.key),
-                "related(" + i + ")",
-                "link",
-              ),
-              '<div class="meter">' +
-                bar(
-                  (100 * item.ids.size) / Math.max(1, reportGroups[0].ids.size),
-                ) +
-                item.ids.size +
-                "</div>",
-              item.views,
-              item.measured
-                ? dur(Math.round(item.seconds / item.measured))
-                : "未采集",
-              item.spec.size,
-              item.downloads.size,
-              item.hits,
-              item.ids.size
-                ? badge(
-                    Math.round(
-                      (100 *
-                        [...item.leads].filter((id) => item.ids.has(id))
-                          .length) /
-                        item.ids.size,
-                    ) + "%",
-                    item.leads.size ? "green" : "gray",
-                  )
-                : "—",
-            ]),
-          ) +
-            "<footer>点击产品名称查看访客。平均停留仅计有测量值的浏览。联系率按本页发起联系或成功提交表单的浏览会话占比计算。</footer>",
-          exportBtn,
-        );
+      sub.innerHTML = productResults(a, data, period);
     }
     return;
   }
@@ -272,7 +247,7 @@ function showReports() {
       )
       .sort((x, y) => y.e.ms - x.e.ms);
     const count = (k) => pairs.filter(({ e }) => e.kind === k).length;
-    const ok = (e) => e.kind === "form" || e.confirmed_at;
+    const ok = received;
     const total = pairs.filter(({ e }) => ok(e)).length;
     exportList = [...new Set(pairs.map((x) => x.r))];
     sub.innerHTML =
@@ -280,53 +255,24 @@ function showReports() {
         ["WhatsApp 点击", count("whatsapp"), "点击不代表已发送"],
         ["邮件点击", count("email"), "打开邮件入口"],
         ["表单提交", count("form"), "提交成功"],
-        ["已核实收件", total, "待核实 " + (pairs.length - total) + " 条"],
-      ]) +
-      panel(
-        "联系记录",
-        period,
-        gridRows(
-          "联系时间|国家 / 地区|发起页面|渠道|收件状态|站内编号",
-          pairs.map(({ r, e }) => [
-            btn(
-              e.day.slice(5) + " " + clock(e.ms),
-              "detail(" + r.id + ")",
-              "link",
-            ),
-            r.c,
-            products[product(e)],
-            eventLabels[e.kind],
-            badge(ok(e) ? "已确认" : "待核实", ok(e) ? "green" : "orange"),
-            '<span title="TY-' + e.id + '">TY-' + e.id.slice(0, 8) + "…</span>",
-          ]),
-        ) + "<footer>点击联系时间查看完整轨迹并人工核实收件。</footer>",
-        exportBtn,
-      );
+        [
+          "已核实收件",
+          total,
+          "待核实 " + pairs.filter(({ e }) => waiting(e)).length + " 条",
+        ],
+      ]) + workflow();
+    bindWorkflow();
     window.dispatchEvent(new Event("report-update"));
     return;
   }
-  const current = rows.filter(
-    (r) =>
-      match(r, F, true) && !((hideIn && internal(r)) || (hideBot && bot(r))),
-  );
-  const days = Array.from({ length: 7 }, (_, j) => {
-    let date = new Date(Date.parse(end) - (6 - j) * 86400000)
-      .toISOString()
-      .slice(0, 10);
-    const list = current.filter((r) => r.events.some((e) => e.day === date)),
-      hits = list.filter((r) => r.contactEvents.some((e) => e.day === date));
-    return {
-      date,
-      n: list.length,
-      people: list.filter((r) => kind(r) === 0).length,
-      hits: hits.length,
-      done: hits.filter((r) =>
-        r.contactEvents.some(
-          (e) => e.day === date && (e.kind === "form" || e.confirmed_at),
-        ),
-      ).length,
-    };
-  });
+  const counts = dailyCounts(end);
+  const days = counts.map((x, i) => ({
+    date: shiftDay(end, i - 6),
+    n: x[0],
+    people: x[1],
+    hits: x[7],
+    done: x[9],
+  }));
   const base = a.filter((r) => !bot(r) && !internal(r));
   exportList = a;
   sub.innerHTML =
@@ -353,7 +299,7 @@ function showReports() {
         ),
     ) +
     panel(
-      "联系转化 · 排除内部与爬虫",
+      "行为覆盖 · 排除内部与爬虫，各项可重叠",
       period,
       [
         ["外部会话", base.length],
@@ -361,6 +307,10 @@ function showReports() {
         ["深度浏览产品", base.filter((r) => flags(r)[2]).length],
         ["发起联系", base.filter((r) => r.contact).length],
         ["核实收件", base.filter(done).length],
+        [
+          "关联有效需求的会话",
+          base.filter((r) => r.contactEvents.some(qualified)).length,
+        ],
       ]
         .map(
           ([x, n]) =>

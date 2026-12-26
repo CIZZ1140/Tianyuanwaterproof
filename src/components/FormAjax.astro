@@ -72,7 +72,8 @@
         params.pu_application = String(fd.get('Guide application') || '');
       }
       Object.assign(params, extra);
-      trackingWindow.__track?.(name, params);
+      // An analytics failure must never retry an already accepted submission.
+      try { trackingWindow.__track?.(name, params); } catch { /* optional analytics */ }
     }
 
     forms.forEach(function (form) {
@@ -83,7 +84,10 @@
         if (form.dataset.sending) return false;
         form.dataset.sending = '1';
         const { landingPage, referrerHost } = getInquiryAttribution();
+        // The same random reference travels with the submission and the success event.
+        const reference = globalThis.crypto?.randomUUID?.();
         const attribution = [
+          ['Inquiry Reference', reference ? 'TY-' + reference : ''],
           ['Landing Page', landingPage],
           ['Referrer Host', referrerHost],
           ['Source Page', String(new FormData(form).get('Source Page') || window.location.pathname)]
@@ -103,6 +107,7 @@
         if (btn) btn.disabled = true;
         clearMessages(form);
 
+        window.dispatchEvent(new Event('tianyuan:form-attempt'));
         fetch(form.action, {
           method: 'POST',
           body: new FormData(form),
@@ -111,7 +116,7 @@
           .then(function (res) {
             if (res.ok) {
               fire(form, 'form_submit_success');
-              window.dispatchEvent(new Event('tianyuan:form-success'));
+              window.dispatchEvent(new CustomEvent('tianyuan:form-success', { detail: { reference } }));
               showSuccess(form);
               return;
             }
@@ -123,6 +128,7 @@
               } else if (j && j.error) {
                 msg = String(j.error);
               }
+              window.dispatchEvent(new Event('tianyuan:form-error'));
               fire(form, 'form_submit_error', { reason: 'server_' + res.status });
               showError(form, form.dataset.errorMessage || msg);
               form.dataset.sending = '';
@@ -132,6 +138,7 @@
           .catch(function () {
             // Network / CSP failure: degrade to the original native POST so the
             // inquiry still reaches Formspree (worst case = the old redirect UX).
+            window.dispatchEvent(new Event('tianyuan:form-error'));
             fire(form, 'form_submit_error', { reason: 'network_fallback' });
             form.dataset.sending = '';
             if (btn) btn.disabled = false;

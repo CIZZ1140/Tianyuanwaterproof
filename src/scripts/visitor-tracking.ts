@@ -102,6 +102,7 @@ if (
 
   let pageId = crypto.randomUUID(),
     pageSession = session(),
+    signals = 0,
     seconds = 0,
     depth = 0,
     specs = false,
@@ -132,6 +133,7 @@ if (
       seconds: Math.floor(seconds),
       depth,
       specs,
+      signals,
       image,
     });
     if (data === last) return;
@@ -151,7 +153,7 @@ if (
       if (fresh !== pageSession) {
         pageSession = fresh;
         pageId = crypto.randomUUID();
-        specTicks = 0;
+        specTicks = packTicks = signals = 0;
         seconds = depth = 0;
         specs = image = false;
         track("page", "", pageId);
@@ -172,9 +174,73 @@ if (
     },
     true,
   );
-  let specTicks = 0;
+  let specTicks = 0,
+    packTicks = 0;
+  // Per page flags. Observe fixed controls only, never field values.
+  const quoteSelector =
+    '[data-ask="Quote" i],[data-intent="quote"],[data-request="quote"],a[href*="intent=quote"],#applyCount';
+  const dataSelector =
+    '[data-ask="Technical data"],[data-ask="Test report"],[data-intent="tds"],[data-intent="test"],[data-request="tds"]';
+  function signal(bit: number) {
+    if (signals & bit || !allowed()) return;
+    signals |= bit;
+    flush();
+  }
+  if ("IntersectionObserver" in window) {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.intersectionRatio >= 0.5) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        if (visible.size && !document.hidden) signals |= 1;
+      },
+      { threshold: [0, 0.5] },
+    );
+    document
+      .querySelectorAll(quoteSelector)
+      .forEach((el) => observer.observe(el));
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && visible.size) signals |= 1;
+    });
+  }
+  document.addEventListener(
+    "input",
+    (e) => {
+      if (
+        e.isTrusted &&
+        e.target instanceof Element &&
+        e.target.closest("form[data-ajax]") &&
+        e.target.matches(
+          'input:not([type="hidden"]):not([name="_gotcha"]),textarea,select',
+        )
+      )
+        signal(2);
+    },
+    true,
+  );
+  document.addEventListener(
+    "playing",
+    (e) => {
+      if (e.target instanceof HTMLVideoElement && !e.target.autoplay) signal(8);
+    },
+    true,
+  );
+  window.addEventListener("tianyuan:form-error", () => signal(32));
+  window.addEventListener("tianyuan:form-attempt", () => signal(64));
   setInterval(() => {
     measure();
+    if (!(signals & 4) && !document.hidden && Date.now() - active < 30000) {
+      const pack = document
+        .querySelector("#oem,section#packaging,#packing")
+        ?.getBoundingClientRect();
+      packTicks =
+        pack && pack.bottom > 60 && pack.top < innerHeight - 60
+          ? packTicks + 1
+          : 0;
+      if (packTicks >= 3) signals |= 4;
+    } else packTicks = 0;
     if (!specs && !document.hidden && Date.now() - active < 30000) {
       const box = document
         .querySelector(
@@ -195,13 +261,30 @@ if (
   });
   window.addEventListener("pagehide", flush);
 
-  window.addEventListener("tianyuan:form-success", () => track("form"));
+  window.addEventListener("tianyuan:form-success", (event) => {
+    const reference = (event as CustomEvent).detail?.reference;
+    track("form", "", reference);
+  });
   document.addEventListener(
     "click",
     (event) => {
       if (!(event.target instanceof Element)) return;
       const control = event.target.closest('a[href], button, [role="button"]');
+      if (
+        event.target.closest(
+          "#launch,.studio button,.studio canvas,[data-scene],.v-canvas",
+        )
+      )
+        signal(16);
       if (!control) return;
+      if (control.matches(quoteSelector)) return track("click", "quote");
+      if (control.matches(dataSelector)) return track("click", "tds");
+      if (
+        control.matches(
+          '[data-ask="Sample"],[data-intent="sample"],[data-request="sample"]',
+        )
+      )
+        return track("click", "sample");
       if (!(control instanceof HTMLAnchorElement)) {
         const label = (control.getAttribute("aria-label") || "").toLowerCase();
         track(

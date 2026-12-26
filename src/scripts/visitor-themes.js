@@ -1,4 +1,13 @@
-const navNames = ["访客概览", "产品分析", "联系分析", "404 监测", "历史数据"],
+const navNames = [
+    "访客概览",
+    "产品分析",
+    "询盘管理",
+    "404 监测",
+    "历史趋势",
+    "市场渠道",
+    "SEO 台账",
+    "行为诊断",
+  ],
   icons = [
     "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
     "M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5",
@@ -19,7 +28,9 @@ function ic(i) {
 }
 let moduleNo = 0;
 function switchTo(i) {
+  if (i === 2 && moduleNo !== 2 && queueMode === "all") casePage = 0;
   moduleNo = i;
+  if (i === 6 && !seoRows) loadSEO();
   tab = 0;
   pg = 0;
   render();
@@ -208,3 +219,9 @@ function restoreLily() {
   effects();
   customize();
 }
+
+icons.push(
+  "M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20",
+  "M10 17a7 7 0 1 0 0-14 7 7 0 1 0 0 14M15 15l6 6",
+  "M2 12h5l3-8 4 16 3-8h5",
+);

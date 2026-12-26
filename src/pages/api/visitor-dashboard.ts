@@ -41,8 +41,8 @@ export const GET: APIRoute = async ({ request, url }) => {
   try {
     if (session) {
       const events = await sql`
-        SELECT id, kind, path, target, title, received_at, confirmed_at
-        FROM visitor_events WHERE session_id = ${session}
+        SELECT id, kind, path, target, title, received_at, confirmed_at, c.data->>'receipt' AS receipt
+        FROM visitor_events v LEFT JOIN visitor_cases c ON c.source_event=v.id WHERE session_id = ${session}
         ORDER BY received_at, id
       `;
       return json(events);
@@ -74,14 +74,15 @@ export const GET: APIRoute = async ({ request, url }) => {
           bool_or(kind IN ('whatsapp','email','form')) AS contacted,
           bool_or(kind = 'whatsapp') AS whatsapp,
           bool_or(kind = 'email') AS email,
-          bool_or(kind IN ('whatsapp','email') AND confirmed_at IS NULL) AS pending,
-          bool_or(kind = 'form' OR confirmed_at IS NOT NULL) AS confirmed,
+          bool_or(kind IN ('whatsapp','email','form') AND confirmed_at IS NULL AND coalesce(c.data->>'receipt','pending')<>'filtered') AS pending,
+          bool_or(coalesce(c.data->>'receipt','')='filtered') AS filtered_receipt,
+          bool_or(confirmed_at IS NOT NULL) AS confirmed,
           bool_or(kind = 'click' AND (target IN ('tds','quote','download') OR starts_with(target,'download:') OR target ~ '^/([a-z-]+/)?products/[^/]+/?$')) AS key_click,
           bool_or(kind = 'click' AND target = 'tds') AS requested_tds,
           bool_or(kind = 'click' AND target = 'quote') AS opened_quote,
           bool_or(kind = 'click' AND (target = 'download' OR starts_with(target, 'download:'))) AS opened_download,
           bool_or(kind = 'page' AND path = ${page}) AS matches_page
-        FROM visitor_events v JOIN active USING (session_id)
+        FROM visitor_events v JOIN active USING (session_id) LEFT JOIN visitor_cases c ON c.source_event=v.id
         GROUP BY v.session_id
       ), scoped AS (
       SELECT * FROM sessions WHERE nullif(${reference}, '') IS NOT NULL OR (
@@ -192,7 +193,7 @@ export const POST: APIRoute = async ({ request }) => {
     if (typeof id !== 'string' || !idPattern.test(id)) return json({ error: '编号无效' }, 400);
     const rows = await sql`
       UPDATE visitor_events SET confirmed_at = coalesce(confirmed_at, now())
-      WHERE id = ${id} AND kind IN ('whatsapp', 'email') RETURNING id
+      WHERE id = ${id} AND kind IN ('whatsapp', 'email', 'form') AND NOT EXISTS (SELECT 1 FROM visitor_cases WHERE event_id=visitor_events.id) RETURNING id
     `;
     return rows.length ? json({ ok: true }) : json({ error: '找不到联系记录' }, 404);
   } catch {

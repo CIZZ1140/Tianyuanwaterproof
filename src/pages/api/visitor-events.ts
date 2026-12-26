@@ -35,10 +35,19 @@ export const POST: APIRoute = async ({ request }) => {
     const payload = JSON.parse(body);
     if (payload.kind === "metrics") {
       const m = metrics(payload);
-      if (!m || !idPattern.test(payload.id) || !idPattern.test(payload.session))
+      const signals = payload.signals ?? 0;
+      if (
+        !Number.isInteger(signals) ||
+        signals < 0 ||
+        signals > 127 ||
+        !m ||
+        !idPattern.test(payload.id) ||
+        !idPattern.test(payload.session)
+      )
         return new Response(null, { status: 400 });
       await sql`UPDATE visitor_page_metrics m SET seconds=greatest(m.seconds,least(${m[0]}::int,ceil(extract(epoch from now()-e.received_at))::int+2)),
-        depth=greatest(m.depth,${m[1]}::int),specs=m.specs OR ${payload.specs === true},image_view=m.image_view OR ${payload.image === true},updated_at=now()
+        depth=greatest(m.depth,${m[1]}::int),specs=m.specs OR ${payload.specs === true},image_view=m.image_view OR ${payload.image === true},
+        signals=coalesce(m.signals,0) | ${signals}::int,updated_at=now()
         FROM visitor_events e WHERE m.event_id=e.id AND e.id=${payload.id} AND e.session_id=${payload.session} AND m.seen_at>now()-interval '24 hours'`;
       return new Response(null, { status: 204 });
     }
@@ -73,7 +82,7 @@ export const POST: APIRoute = async ({ request }) => {
           : ""
         : typeof target === "string" &&
             (pathPattern.test(target) ||
-              /^(button|download|external|quote|tds|menu|language|#[a-z0-9_-]{1,80})$/i.test(
+              /^(button|download|external|quote|tds|sample|menu|language|#[a-z0-9_-]{1,80})$/i.test(
                 target,
               ) ||
               (target.startsWith("download:") &&

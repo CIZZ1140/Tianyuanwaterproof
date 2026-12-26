@@ -1,4 +1,5 @@
 ---
+import FormAjax from '../../components/FormAjax.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { byProductPriority } from '../../lib/product-order';
@@ -302,7 +303,7 @@ const categorySchema = {
             <h3 class="text-2xl font-bold mb-2">Request Bulk Catalog</h3>
             <p class="text-slate-400 text-xs mb-6">Send us your technical specs, required sizes, and destination port. We will supply direct factory prices and OEM catalogs.</p>
 
-            <form class="space-y-4" action="https://formspree.io/f/mzdqdpwd" method="POST">
+            <form data-ajax class="space-y-4" action="https://formspree.io/f/mzdqdpwd" method="POST">
               <!-- Honeypot -->
               <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off" />
               
@@ -333,6 +334,7 @@ const categorySchema = {
                 Get Wholesale Catalog
               </button>
             </form>
+            <FormAjax />
           </div>
         </div>
       )}

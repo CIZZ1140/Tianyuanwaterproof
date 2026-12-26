@@ -21,7 +21,10 @@ export const GET: APIRoute = async ({ url, request }) => {
     id = url.searchParams.get("id") || "";
   if (
     ![from, to].every(
-      (v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(v)),
+      (v) =>
+        /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+        Number.isFinite(Date.parse(v)) &&
+        new Date(v).toISOString().slice(0, 10) === v,
     ) ||
     from > to ||
     (cursor && (!Number.isFinite(Date.parse(cursor)) || !idPattern.test(id)))
@@ -29,11 +32,11 @@ export const GET: APIRoute = async ({ url, request }) => {
     return json({}, 400);
   try {
     const events = await sql`
- SELECT e.id,e.session_id,e.kind,e.path,e.title,e.target,e.country,e.device,e.source,e.channel,e.utm_source,
+ SELECT e.id,e.session_id,e.kind,e.path,e.title,e.target,e.country,e.device,e.source,e.channel,e.utm_source,e.utm_medium,e.utm_campaign,
  floor(extract(epoch from e.received_at)*1000)::bigint AS epoch_ms,to_char(e.received_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS stamp,e.confirmed_at,
  CASE WHEN m.seen_at>now()-interval '90 days' THEN host(m.address) END AS ip,
  CASE WHEN m.seen_at>now()-interval '90 days' THEN m.visitor_id END AS visitor,
- m.browser,m.suspect,m.seconds,m.depth,m.specs,m.image_view
+ m.browser,m.suspect,m.seconds,m.depth,m.specs,m.image_view,m.signals
  FROM visitor_events e LEFT JOIN visitor_page_metrics m ON m.event_id=e.id
  WHERE e.received_at>=${from}::date::timestamp AT TIME ZONE 'Asia/Shanghai'
  AND e.received_at<(${to}::date+1)::timestamp AT TIME ZONE 'Asia/Shanghai'
@@ -42,7 +45,12 @@ export const GET: APIRoute = async ({ url, request }) => {
     const rules = cursor
       ? []
       : await sql`SELECT kind,key,value FROM visitor_rules WHERE kind='network' OR changed_at>now()-interval '90 days'`;
+    const [coverage] =
+      cursor || url.searchParams.get("refresh") === "1"
+        ? []
+        : await sql`SELECT to_char(min(received_at) AT TIME ZONE 'Asia/Shanghai','YYYY-MM-DD') AS first_day FROM visitor_events`;
     return json({
+      firstDay: coverage?.first_day,
       events: events.slice(0, 1000),
       more: events.length > 1000,
       rules,
@@ -78,7 +86,7 @@ export const POST: APIRoute = async ({ request }) => {
     ) {
       const changed =
         await sql`UPDATE visitor_events SET confirmed_at=CASE WHEN ${value}='yes' THEN coalesce(confirmed_at,now()) ELSE NULL END
- WHERE id=${key} AND kind IN ('whatsapp','email') RETURNING id`;
+ WHERE id=${key} AND kind IN ('whatsapp','email','form') AND NOT EXISTS (SELECT 1 FROM visitor_cases WHERE event_id=visitor_events.id) RETURNING id`;
       return json({}, changed.length ? 200 : 404);
     }
     if (

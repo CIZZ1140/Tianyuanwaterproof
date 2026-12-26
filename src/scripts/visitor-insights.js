@@ -1,4 +1,21 @@
 const chinese = {
+  "asphalt-roofing-felt-manufacturer": "屋面沥青油毡",
+  "butyl-waterproof-sealing-tape-supplier": "丁基防水密封胶带",
+  "epoxy-floor-coating-manufacturer": "环氧地坪涂料",
+  "geotextile-fabric-manufacturer": "土工布",
+  "hdpe-geomembrane-liner-manufacturer": "HDPE 土工膜",
+  "metal-roof-steel-structure-waterproof-coating": "金属屋面防水涂料",
+  "non-curing-rubber-asphalt-waterproof-coating": "非固化橡胶沥青涂料",
+  "polymer-cement-js-waterproof-coating-factory": "JS 聚合物水泥涂料",
+  "polymer-modified-asphalt-waterproof-coating": "聚合物改性沥青涂料",
+  "pp-pe-composite-membrane-factory": "聚乙烯丙纶复合卷材",
+  "pre-applied-hdpe-membrane-supplier": "预铺 HDPE 防水卷材",
+  "self-adhesive-bitumen-tape-wholesale": "自粘沥青胶带",
+  "spray-polyurea-waterproofing-coating": "喷涂聚脲防水涂料",
+  "spraying-quick-setting-rubber-asphalt-waterproof-coating":
+    "喷涂速凝橡胶沥青涂料",
+  "tpe-joint-lap-tape-reinforcement": "TPE 接缝增强带",
+  "tpo-walkway-pad-manufacturer": "TPO 走道板",
   "laminated-asphalt-shingles-manufacturer": "层压沥青瓦",
   "3-tab-asphalt-shingles-wholesale": "三片式沥青瓦",
   "artistic-asphalt-shingles-supplier": "艺术沥青瓦",
@@ -87,8 +104,9 @@ const langs = [
     ["查看技术参数", 10],
     ["浏览多个相关产品", 10],
     ["多次回访", 15],
-    ["点击下载技术资料", 20],
-    ["点击联系入口", 20],
+    ["下载资料或申请资料、样品", 15],
+    ["点击报价或开始填写", 10],
+    ["联系点击或提交成功", 15],
   ];
 
 const paths = [],
@@ -105,8 +123,8 @@ let rows = [],
   browsers = [],
   manual = {},
   tab = 0,
-  hideIn = false,
-  hideBot = false,
+  hideIn = true,
+  hideBot = true,
   pg = 0,
   shown = [],
   filtered = [],
@@ -191,6 +209,7 @@ function materialize(events, rules) {
     e.lang = langs[Math.max(0, codes.indexOf(e.path.split("/")[1]))];
     if (!groups.has(e.session_id)) groups.set(e.session_id, []);
     groups.get(e.session_id).push(e);
+    e.burst = false;
     if (e.kind === "page" && e.ip) {
       if (!bursts.has(e.ip)) bursts.set(e.ip, []);
       bursts.get(e.ip).push(e);
@@ -217,9 +236,7 @@ function materialize(events, rules) {
       page = views[0] || first,
       visitor = page.visitor || "";
     const contactEvents = events.filter((e) => eventLabels[e.kind]),
-      contactEvent =
-        contactEvents.find((e) => !e.confirmed_at && e.kind !== "form") ||
-        contactEvents.at(-1);
+      contactEvent = contactEvents.find(waiting) || contactEvents.at(-1);
     const clicks = events.filter((e) =>
       ["email", "whatsapp", "click"].includes(e.kind),
     ).length;
@@ -277,12 +294,16 @@ function materialize(events, rules) {
       p: (views.length ? views : [first]).map(product),
       a,
       b,
-      kind:
-        suspect || burst
+      kind: /^(qa_visit_v2|qa_scroll_73)$/.test(first.utm_source)
+        ? 4
+        : suspect || burst
           ? 1
           : !page.visitor && !page.ip && a === null
             ? 5
-            : clicks || a >= 10
+            : clicks ||
+                contactEvent ||
+                a >= 10 ||
+                views.some((e) => hasSignal(e, 2 | 8 | 16))
               ? 0
               : 5,
       suspect,
@@ -316,20 +337,18 @@ const prev = (r) => r.prior,
     (browsers.includes(r.visit) ? 4 : company.includes(r.ip) ? 3 : r.kind),
   internal = (r) => [3, 4].includes(kind(r)),
   bot = (r) => [1, 2].includes(kind(r)),
-  done = (r) =>
-    r.contactEvents.some((e) => e.kind === "form" || e.confirmed_at),
-  pending = (r) =>
-    r.contactEvents.some((e) => e.kind !== "form" && !e.confirmed_at),
+  done = (r) => r.contactEvents.some(received),
+  pending = (r) => r.contactEvents.some(waiting),
   state = (r) =>
-    pending(r)
-      ? "已点 " + r.contact
-      : done(r)
-        ? "已确认收件"
-        : r.down
-          ? "资料下载"
-          : r.spec
-            ? "查看技术参数"
-            : "无联系动作",
+    r.contactEvent
+      ? receipts[receipt(r.contactEvent)] +
+        " · " +
+        eventLabels[r.contactEvent.kind]
+      : r.down
+        ? "资料下载"
+        : r.spec
+          ? "查看技术参数"
+          : "无联系动作",
   flags = (r) => [
     r.views.some(
       (e) =>
@@ -344,13 +363,28 @@ const prev = (r) => r.prior,
         e.depth > 75,
     ),
     r.spec,
-    new Set(r.p.filter((i) => categories[i] === 1)).size > 1,
+    new Set(
+      r.views
+        .filter((e) => !e.title?.startsWith("404 |") && isProduct(e.path))
+        .map((e) => product(e)),
+    ).size > 1,
     prev(r) >= 2,
-    r.down,
+    r.down ||
+      r.events.some(
+        (e) => e.kind === "click" && ["tds", "sample"].includes(e.target),
+      ),
+    r.events.some(
+      (e) => (e.kind === "click" && e.target === "quote") || hasSignal(e, 2),
+    ),
     !!r.contact,
   ],
   score = (r) =>
-    kind(r) ? -1 : points.reduce((s, x, i) => s + (flags(r)[i] ? x[1] : 0), 0),
+    kind(r)
+      ? -1
+      : (r.points ??= flags(r).reduce(
+          (s, yes, i) => s + (yes ? points[i][1] : 0),
+          0,
+        )),
   level = (r) =>
     score(r) < 0
       ? "不评分"
@@ -379,7 +413,9 @@ const prev = (r) => r.prior,
             : "同一 IP 两秒内访问至少五条不同路径。",
           "管理员已核实爬虫身份。",
           "匹配公司网络规则，共享地址不能确认个人身份。",
-          "匹配已标记的本机浏览器。",
+          browsers.includes(r.visit)
+            ? "匹配已标记的本机浏览器。"
+            : "来源标记为已知的站点验收活动，可人工纠正。",
           "当前证据不足，暂不确定身份。",
         ][kind(r)];
 const labels = [
@@ -396,14 +432,22 @@ const labels = [
     "历史询价编号",
   ],
   choices = [
-    ["今天", "昨天", "近 7 天", "近 14 天", "近 30 天", "自定义范围"],
+    [
+      "今天",
+      "昨天",
+      "近 7 天",
+      "近 14 天",
+      "近 30 天",
+      "自定义范围",
+      "近 90 天",
+    ],
     ["全部来源", ...sources],
     ["全部国家 / 地区", ...countries],
     null,
     [
       "全部状态",
       "有互动",
-      "已发起联系",
+      "有联系动作",
       "已点 WhatsApp",
       "已点邮件",
       "待确认收件",
@@ -414,7 +458,7 @@ const labels = [
     ["全部设备", ...devices],
     ["全部访客", ...types],
     ["全部等级", ...levels],
-    ["全部访问", "首次访问", "回访访客", "多次回访"],
+    ["全部访问", "窗口内首次", "回访访客", "多次回访"],
   ];
 let pages = [],
   lang = 0,
@@ -444,7 +488,8 @@ $("topbar").innerHTML =
   btn("", "more()").replace("<button", '<button id="more"') +
   btn("↻ 重置", "resetAll()") +
   btn("应用筛选", "apply()", "primary");
-$("extra").innerHTML = fields.slice(5).join("");
+$("extra").innerHTML =
+  fields.slice(5).join("") + btn("跨日期查编号", "lookupReference()", "link");
 $("range").onchange = () => sync();
 function read() {
   return {
@@ -458,6 +503,21 @@ function read() {
     from: $("start").value,
     to: $("end").value,
   };
+}
+function toggleCompact() {
+  const expanded = $("filters").classList.toggle("expanded");
+  $("compactFilters").setAttribute("aria-expanded", String(expanded));
+  updateCompact();
+}
+function updateCompact() {
+  if (!F) return;
+  const n =
+    F.v.slice(1).filter(Boolean).length + Number(!!(F.pages.length || F.lang));
+  $("compactFilters").textContent =
+    (F.v[0] === 5 ? F.from + " 至 " + F.to : choices[0][F.v[0]]) +
+    (n ? " · " + n + " 项筛选" : " · 北京时间") +
+    "　" +
+    ($("filters").classList.contains("expanded") ? "收起 ⌃" : "筛选 ⌄");
 }
 function more() {
   $("extra").hidden = !$("extra").hidden;
@@ -485,12 +545,13 @@ function sync() {
   $("more").textContent =
     "更多筛选" + (n ? " (" + n + ")" : "") + ($("extra").hidden ? " ⌄" : " ⌃");
   dirty = JSON.stringify(a) !== JSON.stringify(F);
+  if ($("lens")) $("lens").classList.toggle("dirty", dirty);
   $("tags").innerHTML =
     "<small>已选条件</small>" +
     (v[0] ? "" : "今天") +
     v
       .map((x, i) =>
-        !x && !(i === 3 && pages.length)
+        !x && !(i === 3 && (pages.length || lang))
           ? ""
           : btn(
               esc(
@@ -522,6 +583,7 @@ function resetAll() {
   $("end").value = day(0);
   $("extra").hidden = true;
   sort = 0;
+  hideIn = hideBot = true;
   apply();
 }
 function apply() {
@@ -536,38 +598,40 @@ function apply() {
   )
     return tell("请选择有效的起止日期");
   F = a;
+  if ($("filters").classList.contains("expanded")) toggleCompact();
+  updateCompact();
   tab = pg = 0;
-  hideIn = hideBot = false;
+  if (a.v[10] || [4, 5].includes(a.v[6])) hideIn = false;
+  if (a.v[10] || [2, 3].includes(a.v[6])) hideBot = false;
+  casePage = 0;
+  queueMode = "all";
+  caseStage = caseReceipt = caseQuery = "";
   sync();
   render();
   if (
     loadedFrom &&
-    (previousRange()[0] < loadedFrom || reportRange()[1] > loadedTo)
+    (clipped || previousRange()[0] < loadedFrom || reportRange()[1] > loadedTo)
   )
     reload();
 }
-function match(r, a, skipDate = false) {
-  let v = a.v,
-    d = v[0];
-  if (
-    !skipDate &&
-    !r.events.some((e) => {
-      const stamp = e.day;
-      return d === 5
-        ? stamp >= a.from && stamp <= a.to
-        : d === 1
-          ? stamp === day(1)
-          : stamp >= day([1, 2, 7, 14, 30][d] - 1);
-    })
-  )
-    return false;
-  let chosen = [
+function scopeEvents(r, scope) {
+  return [
     r.views,
     r.views.slice(0, 1),
     r.views.slice(-1),
     r.contactEvents,
     r.downloads,
-  ][a.scope];
+  ][scope];
+}
+function match(r, a) {
+  const v = a.v;
+  const chosen = scopeEvents(r, a.scope);
+  if (
+    a.lang &&
+    !a.pages.length &&
+    !chosen.some((e) => e.lang === langs[a.lang - 1])
+  )
+    return false;
   if (a.pages.length) {
     let p = chosen
       .filter((e) => !a.lang || langs[a.lang - 1] === e.lang)
@@ -620,6 +684,19 @@ function pick() {
   a.lang = $("pl").selectedIndex;
   a.scope = $("sc").selectedIndex;
   a.mode = 0;
+  a.pages = [];
+  const hits = new Map(),
+    bounds = reportRange(a);
+  for (const session of rows) {
+    const r = inPeriod(session, bounds);
+    if (!r || (hideIn && internal(r)) || (hideBot && bot(r)) || !match(r, a))
+      continue;
+    const values = scopeEvents(r, a.scope).filter(
+      (e) => !a.lang || e.lang === langs[a.lang - 1],
+    );
+    for (const key of new Set(values.map(product)))
+      hits.set(key, (hits.get(key) || 0) + 1);
+  }
   $("cats").innerHTML = names
     .map((x, i) => btn(x, "cat=" + i + ";pick()", cat === i ? "on" : ""))
     .join("");
@@ -635,7 +712,7 @@ function pick() {
           !(x + "/" + paths[i]).toLowerCase().includes(q)
         )
           return "";
-        a.pages = [i];
+
         return (
           '<label class="item" title="/' +
           paths[i] +
@@ -648,7 +725,7 @@ function pick() {
           "<small>" +
           (langs[a.lang - 1] || "多语言合并") +
           '</small><b class="right">' +
-          rows.filter((r) => match(r, a)).length +
+          (hits.get(i) || 0) +
           "</b></label>"
         );
       })
@@ -670,7 +747,7 @@ let tabs = [
   "爬虫",
   "内部访问",
   "有互动",
-  "已联系",
+  "联系动作",
   "待确认收件",
   "已确认收件",
 ];
@@ -691,6 +768,7 @@ function go(k) {
   tab = k;
   pg = 0;
   if (k === 4) hideBot = false;
+
   if (k === 5) hideIn = false;
   render();
 }
@@ -707,14 +785,19 @@ const table = (heads, body, cl = "mini") =>
   "</tbody></table></div>";
 const csvBtn = btn("↓ 导出明细", "csv(shown)", "link");
 function render() {
-  let all = rows.filter((r) => match(r, F));
+  const bounds = reportRange();
+  let all = rows
+    .map((r) => inPeriod(r, bounds))
+    .filter((r) => r && match(r, F));
   filtered = all.filter(
     (r) => !((hideIn && internal(r)) || (hideBot && bot(r))),
   );
   shown = filtered.filter((r) => test(r, tab));
   if (sort)
     shown.sort((a, b) => (sort === 1 ? score(b) - score(a) : b.a - a.a));
-  let count = (k) => filtered.filter((r) => test(r, k)).length;
+  const count = (k) =>
+    (k === 4 || k === 5 ? all : filtered).filter((r) => test(r, k)).length;
+  const trend = dailyCounts(bounds[1]);
   $("metrics").innerHTML = [0, 1, 2, 3, 8, 9]
     .map((k, i) => {
       let c = [
@@ -725,17 +808,7 @@ function render() {
           "#c58323",
           "#15816e",
         ][i],
-        values = Array.from(
-          { length: 7 },
-          (_, j) =>
-            rows.filter(
-              (r) =>
-                r.d === 6 - j &&
-                test(r, k) &&
-                match(r, F, true) &&
-                !((hideIn && internal(r)) || (hideBot && bot(r))),
-            ).length,
-        );
+        values = trend.map((t) => t[k]);
       return (
         '<button class="metric ' +
         (tab === k ? "active" : "") +
@@ -751,10 +824,10 @@ function render() {
           "按会话统计",
           "参考分 ≥ 70",
           "同一浏览器",
-          "点击未核实",
-          "含表单成功",
+          "含未核实表单",
+          "仅人工核实",
         ][i] +
-        '</small><svg width="62" height="34" viewBox="0 0 62 34"><title>近 7 天趋势</title><polyline points="' +
+        '</small><svg width="62" height="34" viewBox="0 0 62 34"><title>截至所选末日的 7 天趋势</title><polyline points="' +
         values
           .map((v, j) =>
             [j * 10 + 1, 31 - (28 * v) / Math.max(...values, 1)].join(","),
@@ -773,15 +846,63 @@ function render() {
   let body = cur
     .map(
       (r) =>
-        `<tr data-r data-ip="${r.ip}" onclick="detail(${r.id})"><td>${btn(r.t, "", "link")}<small>${r.d ? r.date.slice(5) : "今天"} · ${!r.visit ? "未识别" : prev(r) ? "回访 " + prev(r) + " 次" : "首次"}</small></td><td>${r.c}<button class="link ip" onmouseenter="light('${r.ip}')" onmouseleave="light('')" onclick="event.stopPropagation();ipView('${r.ip}')">${r.ip || "未采集"}</button></td><td>${r.dev}<small>${r.browser}</small></td><td title="${why(r)}">${mark(r)}</td><td>${products[r.p[0]]}<small>${r.src} · ${r.lang}</small></td><td>${r.views.length} 页<small>${r.clicks} 次点击</small></td><td>${dur(r.a)}</td><td>${r.b == null ? "未采集" : r.b + "%"}${r.b == null ? "" : bar(r.b)}</td><td>${rank(r)}</td><td>${r.contact ? badge(state(r), done(r) ? "green" : "orange") : state(r)}<small>${pending(r) ? "未确认收件" : done(r) ? r.contact : ""}</small></td><td>›</td></tr>`,
+        `<tr data-r data-ip="${r.ip}" onclick="detail(${r.id})"><td>${btn(r.t, "", "link")}<small>${r.d ? r.date.slice(5) : "今天"} · ${!r.visit ? "未识别" : prev(r) ? "回访 " + prev(r) + " 次" : "窗口内首次"}</small></td><td>${r.c}<button class="link ip" onmouseenter="light('${r.ip}')" onmouseleave="light('')" onclick="event.stopPropagation();ipView('${r.ip}')">${r.ip || "未采集"}</button></td><td>${r.dev}<small>${r.browser}</small></td><td title="${why(r)}">${mark(r)}</td><td>${products[r.p[0]]}<small>${r.src} · ${r.lang}</small></td><td>${r.views.length} 页<small>${r.clicks} 次点击</small></td><td>${dur(r.a)}</td><td>${r.b == null ? "未采集" : r.b + "%"}${r.b == null ? "" : bar(r.b)}</td><td>${rank(r)}</td><td>${r.contact ? badge(state(r), received(r.contactEvent) ? "green" : "orange") : state(r)}<small>${r.contactEvents.length > 1 ? "共 " + r.contactEvents.length + " 条" : ""}</small></td><td>›</td></tr>`,
     )
     .join("");
   $("sessions").innerHTML =
-    `<section><div class="flex"><h2>访客会话</h2><small>共 ${shown.length} 条 · 点击查看详情</small><span class="right"></span>${sel("sort", ["最新访问", "意向分优先", "有效停留最长"], ["最新访问", "意向分优先", "有效停留最长"][sort], "sort=this.selectedIndex;go(tab)")}${csvBtn}</div><nav>${tabs.map((x, i) => btn(x + " " + count(i), "go(" + i + ")", tab === i ? "on" : "")).join("")}<label class="right"><input type="checkbox" ${hideIn ? "checked" : ""} onchange="hideIn=this.checked;go(tab===5?0:tab)"> 隐藏内部</label><label><input type="checkbox" ${hideBot ? "checked" : ""} onchange="hideBot=this.checked;go(tab===4?0:tab)"> 隐藏爬虫</label></nav>
-${body ? table("来访时间|国家 / 地区|设备|访客判定|入口页 / 来源|浏览 / 点击|有效停留|滚动深度|采购意向|联系状态|", body, "wide") : '<div class="box">没有符合条件的会话。 ' + btn("清除筛选", "resetAll()", "link") + "</div>"}
+    `<section><div class="flex"><h2>访客会话</h2><small>共 ${shown.length} 条 · 点击查看详情</small><span class="right"></span>${sel("sort", ["最新访问", "意向分优先", "有效停留最长"], ["最新访问", "意向分优先", "有效停留最长"][sort], "sort=this.selectedIndex;go(tab)")}${csvBtn}</div><nav>${tabs.map((x, i) => btn(x + " " + count(i), "go(" + i + ")", tab === i ? "on" : "")).join("")}</nav>
+${body ? table("来访时间|国家 / 地区|设备|访客判定|入口页 / 来源|浏览 / 点击|有效停留|滚动深度|采购意向|联系状态|", body, "wide") : '<div class="box">没有符合条件的会话。 ' + btn("查看近 7 天", "recentWeek()", "link") + btn("清除筛选", "resetAll()", "link") + "</div>"}
 <div class="compact">${cur.map((r) => '<div class="history"><div class="flex">' + btn(r.t, "detail(" + r.id + ")", "link") + r.c + mark(r) + rank(r) + '</div><p style="margin:9px 0" onclick="detail(' + r.id + ')">' + products[r.p[0]] + " · " + state(r) + " ›</p><small>" + r.date + " · " + r.dev + " · " + dur(r.a) + " · 滚动 " + (r.b == null ? "未采集" : r.b + "%") + "</small>" + btn(r.ip || "未采集", "ipView('" + r.ip + "')", "link") + "</div>").join("")}</div>
 <footer>悬停 IP 高亮同址记录，点击查看历史。<span class="right"></span>${pg ? btn("上一页", "pg--;render()") : ""} ${pg + 1} / ${pagesCount} ${pg + 1 < pagesCount ? btn("下一页", "pg++;render()") : ""}</footer></section>`;
+  $("tasks").innerHTML = ready && [0, 2].includes(moduleNo) ? taskBanner() : "";
+  $("lens").hidden = moduleNo === 6;
+  $("lens").innerHTML =
+    opsBtn("使用说明", "instructions()") +
+    "<span>" +
+    (!ready
+      ? "加载中"
+      : readFailed
+        ? "更新失败"
+        : clipped
+          ? "数据不完整"
+          : "北京时间 · " + reportRange().join(" — ")) +
+    "</span>" +
+    '<span class="right"></span>' +
+    '<label><input type="checkbox" ' +
+    (hideIn ? "checked" : "") +
+    ' onchange="hideIn=this.checked;go(0)"> 排除内部和测试</label>' +
+    '<label><input type="checkbox" ' +
+    (hideBot ? "checked" : "") +
+    ' onchange="hideBot=this.checked;go(0)"> 排除爬虫</label>';
+  const notice = readFailed
+    ? "数据读取失败，请刷新。当前显示不代表最新结果。"
+    : !ready
+      ? "正在读取数据，请稍候…"
+      : clipped
+        ? "仅包含最近 30,000 条事件，结果可能不完整。请缩短日期范围。"
+        : "";
+  const partial = firstDay && previousRange()[0] < firstDay && moduleNo !== 0;
+  $("coverage").textContent =
+    notice ||
+    (partial
+      ? "最早记录为 " +
+        firstDay +
+        "，所选期或对比期覆盖不足。空白日期表示未记录，不能视为零流量。"
+      : "");
+  $("filters").hidden = moduleNo === 6;
+  $("coverage").hidden = moduleNo === 6;
   showReports();
+  if (!ready && moduleNo !== 6)
+    for (const id of [
+      "metrics",
+      "sessions",
+      "sub",
+      "contact-analysis",
+      "campaign",
+      "historical",
+    ])
+      $(id).hidden = true;
+  else $("sub").hidden = false;
 }
 function light(ip) {
   document
@@ -837,6 +958,8 @@ function onlyIP(ip) {
   $("f0").selectedIndex = 4;
   $("f9").value = ip;
   apply();
+  hideIn = hideBot = false;
+  switchTo(0);
   scrollTo(0, 0);
 }
 function stats(a) {
@@ -857,7 +980,7 @@ function detail(id) {
       : e.kind === "click"
         ? e.target.startsWith("download")
           ? "点击下载资料"
-          : "站内点击"
+          : targetText[e.target] || "站内点击"
         : e.kind === "form"
           ? "表单提交成功"
           : "点击 " + eventLabels[e.kind],
@@ -866,6 +989,7 @@ function detail(id) {
           e.lang,
           e.specs ? "参数区可见 ≥ 3 秒" : "",
           e.image_view ? "点击过图片" : "",
+          ...signalsText.filter((_, i) => hasSignal(e, 1 << i)),
         ]
           .filter(Boolean)
           .join(" · ")
@@ -873,7 +997,7 @@ function detail(id) {
   ]);
   modal(
     "访客详情 · " + r.date,
-    `<section><div class="flex">${mark(r)}${r.c} · ${btn(r.ip, "ipView('" + r.ip + "')", "link")}${r.dev} · ${r.browser}<small>访客 V-${r.visit.slice(0, 8) || "未知"} · ${!r.visit ? "未识别" : prev(r) ? "第 " + (prev(r) + 1) + " 次访问" : "首次访问"}</small><span class="right"></span>${sel("manual", ["自动判定", ...types], types[manual[id]], "classify(" + id + ",this.selectedIndex-1)")}${btn("标记单次测试", "classify(" + id + ",4)")}</div><small style="margin-top:9px">判定依据　${why(r)}</small><div class="stat">${stats(
+    `<section><div class="flex">${mark(r)}${r.c} · ${btn(r.ip, "ipView('" + r.ip + "')", "link")}${r.dev} · ${r.browser}<small>访客 V-${r.visit.slice(0, 8) || "未知"} · ${!r.visit ? "未识别" : prev(r) ? "第 " + (prev(r) + 1) + " 次访问" : "窗口内首次"}</small><span class="right"></span>${sel("manual", ["自动判定", ...types], types[manual[id]], "classify(" + id + ",this.selectedIndex-1)")}${btn("标记单次测试", "classify(" + id + ",4)")}</div><small style="margin-top:9px">判定依据　${why(r)}</small><div class="stat">${stats(
       [
         ["来访时间", r.t],
         ["有效停留", dur(r.a)],
@@ -882,7 +1006,7 @@ function detail(id) {
         ["点击次数", r.clicks + " 次"],
       ],
     )}</div></section>
-<div class="grid"><article><h2>行为时间线</h2><div style="margin-top:20px">${ev.map(([t, x, y]) => '<div class="line"><time>' + t + '</time><span class="dot"></span><div><b>' + x + "</b><small>" + y + "</small></div></div>").join("")}</div><div class="box">${r.contactEvents.map((e) => '<div class="history">' + badge(eventLabels[e.kind], e.confirmed_at || e.kind === "form" ? "green" : "orange") + " " + clock(e.ms) + "<small>" + (e.kind === "form" ? "提交成功" : (e.confirmed_at ? "已人工核实" : "仅记录点击，尚未核实发送") + " · TY-" + e.id) + "</small>" + (e.kind === "form" ? "" : btn(e.confirmed_at ? "撤销确认" : "人工核实后确认收件", "confirmR(" + id + ",'" + e.id + "')", "link")) + "</div>").join("") || "未记录联系动作"}</div></article>
+<div class="grid"><article><h2>行为时间线</h2><div style="margin-top:20px">${ev.map(([t, x, y]) => '<div class="line"><time>' + t + '</time><span class="dot"></span><div><b>' + x + "</b><small>" + y + "</small></div></div>").join("")}</div><div class="box">${r.contactEvents.map((e) => '<div class="history">' + badge(phoneLabel(e), received(e) ? "green" : "orange") + " " + e.day.slice(5) + " " + clock(e.ms) + "<small>" + receipts[receipt(e)] + " · " + stages[sale(e)?.stage || "review"] + " · TY-" + e.id + "</small>" + btn("核实与跟进", "editCase('" + e.id + "')", "link") + "</div>").join("") || "未记录联系动作"}</div></article>
 <div><article><h2>页面停留与滚动深度</h2>${r.views
       .map((e) => {
         let x = products[product(e)],
@@ -936,19 +1060,6 @@ async function classify(id, v) {
   render();
   detail(id);
 }
-async function confirmR(id, key) {
-  const e = rows[id].contactEvents.find((x) => x.id === key);
-  if (
-    !confirm(
-      e.confirmed_at ? "撤销这条收件确认？" : "已在实际收件箱核实此条询盘？",
-    )
-  )
-    return;
-  if (!(await change("confirm", key, e.confirmed_at ? "no" : "yes"))) return;
-  e.confirmed_at = e.confirmed_at ? null : new Date().toISOString();
-  render();
-  detail(id);
-}
 async function saveNote(ip) {
   const v = $("memo").value;
   if (await change("note", ip, v)) {
@@ -977,7 +1088,7 @@ async function browserRule(key) {
 function settings() {
   modal(
     "内部访问设置",
-    `<section><div class="cards"><article><h2>本机浏览器</h2><small>仅当前浏览器资料生效</small>${localID ? btn(browsers.includes(localID) ? "暂停本机标记" : "标记本机", "browserRule(localID)") : "请先在同一浏览器访问网站首页，随后刷新此页。"}</article><article><h2>公司网络 IP</h2><small>共享出口只作为辅助依据</small><input id="newIP" style="width:100%" placeholder="IPv4 或 IPv6">${btn("添加地址", "addIP()", "link")}</article><article><h2>单次测试</h2><small>进入访客详情后标记本次访问</small>${btn("选择会话", "$('dlg').close();resetAll();$('sessions').scrollIntoView()")}</article></div><h2>已标记规则</h2>
+    `<section><div class="cards"><article><h2>本机浏览器</h2><small>仅当前浏览器资料生效</small>${localID ? btn(browsers.includes(localID) ? "暂停本机标记" : "标记本机", "browserRule(localID)") : "请先在同一浏览器访问网站首页，随后刷新此页。"}</article><article><h2>公司网络 IP</h2><small>共享出口只作为辅助依据</small><input id="newIP" style="width:100%" placeholder="IPv4 或 IPv6">${btn("添加地址", "addIP()", "link")}</article><article><h2>单次测试</h2><small>进入访客详情后标记本次访问</small>${btn("选择会话", "$('dlg').close();resetAll();switchTo(0);$('sessions').scrollIntoView()")}</article></div><h2>已标记规则</h2>
 ${browsers.map((k) => '<div class="history flex">浏览器 ' + esc(k.slice(0, 8)) + (k === localID ? " · 本机" : "") + btn("移除", "browserRule('" + k + "')", "link right") + "</div>").join("")}
 ${company.map((ip) => '<div class="history flex">公司内部　' + ip + btn("移除", "setIP('" + ip + "',true)", "link right") + "</div>").join("")}
 ${Object.keys(manual)
@@ -1021,6 +1132,7 @@ async function logout() {
 }
 
 function csv(a) {
+  const withIP = confirm("导出是否需要完整 IP？选择取消将导出不含 IP 的明细。");
   let str = [
       [
         "时间",
@@ -1039,7 +1151,7 @@ function csv(a) {
       ...a.map((r) => [
         r.date + " " + r.t,
         r.c,
-        r.ip,
+        withIP ? r.ip : "",
         r.dev,
         r.src,
         products[r.p[0]],
@@ -1073,7 +1185,11 @@ function csv(a) {
   el.click();
   setTimeout(() => URL.revokeObjectURL(el.href), 3000);
 }
-let loadedFrom = "",
+let firstDay = "",
+  lastCasesLoad = 0,
+  readFailed = false,
+  pendingLoad = false,
+  loadedFrom = "",
   loadedTo = "";
 let cache = [],
   latestDay = "",
@@ -1085,14 +1201,23 @@ const skipUpdate = () =>
   dirty ||
   document.activeElement?.matches("input,select,textarea");
 async function reload(incremental = false) {
-  if (busy || $("dlg").open) return;
+  if ($("dlg").open) return;
+  if (busy) {
+    if (!incremental) pendingLoad = true;
+    return;
+  }
   busy = true;
   if (!incremental) $("live").textContent = "正在更新…";
   try {
     const [prior] = previousRange(),
       end = reportRange()[1],
-      deep = prior < day(89);
-    const quick = incremental && !deep && latestDay === day(0);
+      deep = prior < day(89) || clipped;
+    const quick =
+      incremental &&
+      !clipped &&
+      loadedFrom <= prior &&
+      latestDay === day(0) &&
+      loadedTo === day(0);
     const params = new URLSearchParams({
       from: quick
         ? day(0)
@@ -1106,10 +1231,15 @@ async function reload(incremental = false) {
           : day(89),
       to: deep ? end : day(0),
     });
+    const docs =
+      quick && Date.now() - lastCasesLoad < 60000 ? null : await api(opsURL);
+    if (moduleNo === 6 && !incremental) await loadSEO();
     const ev = [];
+    if (quick) params.set("refresh", "1");
     let rules, more;
     do {
       const data = await api(endpoint + "?" + params);
+      if (data.firstDay) firstDay = data.firstDay;
       rules ??= data.rules;
       ev.push(...data.events);
       more = data.more;
@@ -1123,6 +1253,7 @@ async function reload(incremental = false) {
       return;
     }
     if (incremental && skipUpdate()) return;
+
     if (quick)
       ev.push(...cache.filter((e) => localDate(e.ms).slice(0, 10) < day(0)));
     if (ev.length > 30000) {
@@ -1133,9 +1264,17 @@ async function reload(incremental = false) {
       loadedFrom = params.get("from");
       loadedTo = params.get("to");
     }
+    clipped = more;
+    ready = true;
+    readFailed = false;
+    if (docs) {
+      cases = new Map(docs.map((x) => [x.id, x]));
+      lastCasesLoad = Date.now();
+    }
     cache = ev;
     latestDay = day(0);
     materialize(ev, rules);
+    indexContacts();
     render();
     $("live").textContent =
       clock(Date.now()) +
@@ -1144,8 +1283,14 @@ async function reload(incremental = false) {
   } catch (err) {
     console.error(err);
     $("live").textContent = "读取失败，请刷新";
+    readFailed = true;
+    render();
   } finally {
     busy = false;
+    if (pendingLoad) {
+      pendingLoad = false;
+      reload();
+    }
   }
 }
 $("start").value = day(6);
@@ -1166,5 +1311,7 @@ window.addEventListener("pageshow", (e) => {
 });
 
 setInterval(() => {
-  if (!skipUpdate()) reload(true);
+  $("start").max = $("end").max = day(0);
+  if (!skipUpdate() && !clipped && (!ready || reportRange()[1] === day(0)))
+    reload(true);
 }, 15000);

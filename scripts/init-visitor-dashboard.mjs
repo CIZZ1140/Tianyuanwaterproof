@@ -19,7 +19,11 @@ if (
     new URL("./visitor-v2.sql", import.meta.url),
     "utf8",
   );
-  const statements = (schema + "\n;" + metrics)
+  const operations = await readFile(
+    new URL("./visitor-operations.sql", import.meta.url),
+    "utf8",
+  );
+  const statements = (schema + "\n;" + metrics + "\n;" + operations)
     .split(";")
     .map((statement) => statement.trim())
     .filter(Boolean);
@@ -31,6 +35,8 @@ if (
       ? [
           sql`CREATE TABLE IF NOT EXISTS visitor_before_v2 AS TABLE visitor_events`,
           sql`REVOKE ALL ON visitor_before_v2 FROM PUBLIC`,
+          sql`CREATE TABLE IF NOT EXISTS visitor_before_v3 AS SELECT id, confirmed_at FROM visitor_events WHERE kind IN ('form','email','whatsapp')`,
+          sql`REVOKE ALL ON visitor_before_v3 FROM PUBLIC`,
         ]
       : []),
   ]);
