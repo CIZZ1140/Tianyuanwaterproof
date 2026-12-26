@@ -75,13 +75,16 @@ export const POST: APIRoute = async ({ request }) => {
         !data.every(validSeo)
       )
         return json({}, 400);
-      const inserted = await sql`WITH entries AS (
+      const [, inserted] = await sql.transaction([
+        sql`SELECT pg_advisory_xact_lock(746681059)`,
+        sql`WITH entries AS (
         SELECT DISTINCT ON (item->>'path',item->>'version') item FROM jsonb_array_elements(${JSON.stringify(data)}::jsonb) item
       ), added AS (
         INSERT INTO visitor_seo (id,data) SELECT gen_random_uuid(),item FROM entries
         WHERE NOT EXISTS (SELECT 1 FROM visitor_seo WHERE data->>'path'=item->>'path' AND data->>'version'=item->>'version')
         ON CONFLICT DO NOTHING RETURNING id,revision,data
-      ) INSERT INTO visitor_revisions(kind,id,revision,data) SELECT 'seo',id,revision,data FROM added RETURNING id`;
+      ) INSERT INTO visitor_revisions(kind,id,revision,data) SELECT 'seo',id,revision,data FROM added RETURNING id`,
+      ]);
       return json({ count: inserted.length });
     }
     if (

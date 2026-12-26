@@ -137,6 +137,78 @@ const [imported] = dashboard.mapLedger({
 });
 assert.equal(imported.impressions, "");
 assert.equal(imported.clicks, "0");
+Object.assign(dashboard, {
+  rows: [session],
+  F: {},
+  hideBot: false,
+  hideIn: false,
+  firstDay: "2026-12-11",
+  loadedFrom: "2026-12-06",
+  loadedTo: "2026-12-13",
+  clipped: false,
+  match: () => true,
+  test: (r, k) => k === 0 || (k === 7 && r.contactEvents.length > 0),
+});
+const chart = dashboard.buildTrend("2026-12-07", "2026-12-13");
+assert.equal(chart.length, 7);
+assert.equal(chart[0].values[0], null);
+assert.equal(chart[4].values[0], 1);
+assert.equal(chart[4].values[4], 0);
+assert.equal(chart[5].values[0], 1);
+assert.equal(chart[5].values[4], 1);
+assert.equal(chart[6].values[0], 0);
+assert.equal(dashboard.buildTrend("2026-12-13", "2026-12-13").length, 7);
+assert.equal(dashboard.buildTrend("2026-09-15", "2026-12-13").length, 90);
+assert.equal(dashboard.buildTrend("2020-12-13", "2026-12-13").length, 366);
+// Offline desktop exports contain a JSON block, a script, and optional browser-saved reviews.
+const productUrl =
+  "https://www.tyuanwaterproof.com/products/sbs-bitumen-waterproofing-membrane-manufacturer/";
+const archive = (review, url = productUrl) =>
+  '<p>2026/11/14 – 12/11</p><script type="application/json" id="seed">' +
+  JSON.stringify([[["Example", url, 33, 0, 4.5]], { [url]: review }]) +
+  '</script><script>throw Error("ty-seo-v1:")</script>';
+const [baseline, later] = dashboard.desktopRecords(
+  archive({
+    launch: "2026-12-14",
+    indexed: "2026-12-22",
+    im: "34",
+    cl: "1",
+    lead: "0",
+    deal: "",
+    pos: "3.4",
+  }),
+);
+assert.equal(validSeo(baseline), true);
+assert.equal(validSeo(later), true);
+assert.equal(baseline.clicks, "0");
+assert.equal(baseline.inquiries, "");
+assert.match(baseline.before, /-25°C/);
+assert.match(baseline.after, /3mm/);
+assert.equal(later.inquiries, "0");
+assert.equal(later.deals, "");
+assert.equal(later.position, "3.4");
+assert.equal(later.from, "2026-12-23");
+assert.equal(later.to, "2027-01-19");
+assert.equal(validSeo({ ...later, position: "-7" }), false);
+assert.equal(validSeo({ ...later, deals: "1.5" }), false);
+assert.throws(() =>
+  dashboard.desktopRecords(
+    archive({}, "https://example.invalid/products/alternate/"),
+  ),
+);
+assert.throws(() =>
+  dashboard.desktopRecords(archive({ indexed: "2026-12-14" })),
+);
+assert.throws(() => dashboard.desktopRecords(archive({ cl: "0" })));
+assert.throws(() =>
+  dashboard.desktopRecords(archive({ launch: "2026-02-29" })),
+);
+assert.throws(() =>
+  dashboard.desktopRecords(archive({}).replace("11/14", "10/14")),
+);
+const [unverified] = dashboard.desktopRecords(archive({}));
+assert.equal(unverified.launched, "");
+assert.equal(unverified.before, "");
 console.log(
   "Visitor operations: validation, deduplication, date boundaries, acquisition and SEO passed",
 );

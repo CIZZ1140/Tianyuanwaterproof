@@ -98,8 +98,23 @@ export function validSeo(d) {
     plain(d.source, 120) &&
     [d.launched, d.indexed, d.from, d.to].every((v) => optional(v, date)) &&
     (!d.indexed || (!!d.launched && d.indexed >= d.launched)) &&
-    [d.clicks, d.impressions, d.inquiries].every(count) &&
-    ((!d.from && !d.to && !d.clicks && !d.impressions && !d.inquiries) ||
+    [
+      d.clicks,
+      d.impressions,
+      d.inquiries,
+      d.deals === undefined ? "" : d.deals,
+    ].every(count) &&
+    (d.position === undefined ||
+      d.position === "" ||
+      (typeof d.position === "string" &&
+        /^\d{1,6}(?:\.\d{1,8})?$/.test(d.position))) &&
+    ((!d.from &&
+      !d.to &&
+      !d.clicks &&
+      !d.impressions &&
+      !d.inquiries &&
+      !d.deals &&
+      !d.position) ||
       (!!d.from && !!d.to && d.from <= d.to && !!d.source.trim())) &&
     Object.keys(d).every((k) =>
       [
@@ -116,6 +131,8 @@ export function validSeo(d) {
         "clicks",
         "impressions",
         "inquiries",
+        "position",
+        "deals",
       ].includes(k),
     )
   );

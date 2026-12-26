@@ -3,6 +3,7 @@ import {authorize,dashboardHeaders} from '../../lib/dashboard-session'
 import script from '../../scripts/visitor-insights.js?raw'
 import '../../styles/visitor-insights.css'
 import { getCollection } from 'astro:content';
+import metal from '../../components/metal-roof/copy.json';
 import { localizedPaths } from '../../i18n/routes.mjs';
 import { visitorHistory } from '../../data/visitor-ga4-history';
 import { campaignChannels } from '../../lib/visitor-campaign';
@@ -18,7 +19,12 @@ for(const [key,value] of Object.entries(dashboardHeaders)) Astro.response.header
 const denied=await authorize(Astro.request)
 if(denied?.status===401)return new Response(null,{status:303,headers:{...dashboardHeaders,Location:'/visitor-dashboard/login/'}})
 if(denied)return denied
-const productNames = Object.fromEntries((await getCollection('products')).map(product =>
+const catalogue = await getCollection('products');
+const seoTitles = Object.fromEntries(catalogue.map(({slug,data}) => [
+  '/products/' + slug + '/', slug === 'metal-roof-steel-structure-waterproof-coating' ? metal.seo :
+    data.displayName && data.title.trim() !== data.displayName.trim() ? data.title.trim() : (data.displayName || data.title).trim() + ' | Tianyuan Waterproof'
+]));
+const productNames = Object.fromEntries(catalogue.map(product =>
   [product.slug, product.data.title.split(' | ')[0]]
 ));
 ---
@@ -29,7 +35,7 @@ const productNames = Object.fromEntries((await getCollection('products')).map(pr
 </head><body><div id="dream"><img alt="" id="portrait" data-src="/api/visitor-art/?name=lily"></div><div aria-hidden="true" id="garden"></div><main><header><div class="brand"><img src="/api/visitor-art/?name=avatar" alt="" onerror="this.hidden=true"><b>天元访客分析 <sup>V3</sup></b></div><div id="tabs"></div><div id="tools"></div></header><div id="lytitle"><b>✧</b><h1 id="lyname">访客概览</h1><small>花眠幻梦</small><button id="lconfig" onclick="customize()">✿　主题设置</button></div>
 <section id="filters"><button id="compactFilters" type="button" aria-expanded="false" onclick="toggleCompact()"></button><div class="fields" id="topbar"></div><div class="row" id="range" hidden style="margin-top:12px">起止日期<input type="date" id="start">至<input type="date" id="end"></div><div class="fields more" id="extra" hidden></div><div class="row" id="tags"></div></section>
 <div id="lens" class="row"></div><div id="coverage" role="status"></div><div id="tasks"></div>
-<div id="sub" data-catalog={JSON.stringify(localizedPaths)}></div>
+<div id="sub" data-catalog={JSON.stringify(localizedPaths)} data-titles={JSON.stringify(seoTitles)}></div>
 <div id="metrics" class="metrics"></div><div id="sessions"></div>
 <section id="contact-analysis" hidden><details id="wa-analysis" open class="wa-original">
         <summary>WhatsApp 点击分析与消息匹配</summary>

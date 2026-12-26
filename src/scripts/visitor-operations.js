@@ -554,7 +554,7 @@ async function revisionLog(id) {
       log
         .map(
           ({ revision, data: d, saved_at }) =>
-            `<div class="history"><b>v${revision} · ${stampText(saved_at)}</b><small>${esc((d.path ? [d.path, d.version, d.before, d.after, d.launched, d.indexed, d.from, d.to, d.source, d.impressions && "展现 " + d.impressions, d.clicks && "点击 " + d.clicks, d.inquiries && "询盘 " + d.inquiries, d.note] : [receipts[d.receipt], stages[d.stage], d.owner, d.review && "复核 " + d.review, d.next && "跟进 " + d.next, d.parent, d.product, d.reason, d.quote && "报价 " + d.currency + " " + d.quote, d.paid && "实收 " + d.currency + " " + d.paid, d.note]).filter(Boolean).join(" · "))}</small></div>`,
+            `<div class="history"><b>v${revision} · ${stampText(saved_at)}</b><small>${esc((d.path ? [d.path, d.version, d.before, d.after, d.launched, d.indexed, d.from, d.to, d.source, d.impressions && "展现 " + d.impressions, d.clicks && "点击 " + d.clicks, d.inquiries && "询盘 " + d.inquiries, d.position && "平均排名 " + d.position, d.deals && "成交 " + d.deals, d.note] : [receipts[d.receipt], stages[d.stage], d.owner, d.review && "复核 " + d.review, d.next && "跟进 " + d.next, d.parent, d.product, d.reason, d.quote && "报价 " + d.currency + " " + d.quote, d.paid && "实收 " + d.currency + " " + d.paid, d.note]).filter(Boolean).join(" · "))}</small></div>`,
         )
         .join("");
   } catch {
@@ -686,7 +686,7 @@ function instructions() {
   <h2>把同一需求合为一单</h2><p>核对买家和需求后，先保存主单。再打开其他渠道的联系记录，选中主单并保存。各次收件独立保留，报价、实收和销售进度以主单为准。需要拆分时选回独立需求。实收按币种分开显示，修改记录可查最近 50 版。</p>
   <h2>找到历史记录</h2><p>在更多筛选中粘贴完整 TY 编号，点「跨日期查编号」。旧表单可能没有外部编号。WhatsApp 不会把内部编号写入客户消息，可在询盘管理底部按时间匹配。无法关联的站外联系可单独补录。</p>
   <h2>识别值得回看的访问</h2><p>在访客概览选择近 7 天，按意向分排序，再检查回访和产品路径。分数只作核查参考。市场渠道按入口统计，行为诊断只用有信号的记录。站点测试、内部网络和爬虫默认排除，可取消勾选来恢复显示。地区基于网络估算，一个地址可能对应多人。</p>
-  <h2>复盘页面</h2><p>SEO 台账支持按语言选择页面，或导入原台账下载的 JSON 文件。保存上线日期后按 7、28、90 天安排复盘，收录确认后另看完整 28 天。历史趋势中的 GA4 仅为固定快照。</p>
+  <h2>复盘页面</h2><p>SEO 台账可按语言选页面。通过「导入旧台账」预览桌面 HTML 副本或 CIZZ HUB 的 JSON，核对后再确认。历史趋势可切换指标，滑动图表选日期，回看当天会话或导出每日数据。保存上线日期后按 7、28、90 天安排复盘，收录确认后另看完整 28 天。历史趋势中的 GA4 仅为固定快照。</p>
   <div class="box">默认加载近 90 天，最多 30,000 条事件。当前最早可查日期 ${firstDay || "尚无记录"}。访客概览空闲时每 15 秒更新今天，其他页签请点刷新。提醒只在面板内显示，关闭后不推送。请勿在备注中输入客户原文或联系方式。</div>
   <a href="/visitor-dashboard/?classic=1" target="_blank" rel="noopener">打开经典版</a>
   </section>`,

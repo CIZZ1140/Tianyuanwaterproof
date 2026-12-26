@@ -35,9 +35,9 @@ function selectPeriod(bounds) {
         r && !((hideIn && internal(r)) || (hideBot && bot(r))) && match(r, F),
     );
 }
-function dailyCounts(end) {
-  const days = Array.from({ length: 7 }, () => Array(10).fill(0));
-  const start = shiftDay(end, -6);
+function dailyCounts(end, length = 7) {
+  const days = Array.from({ length }, () => Array(10).fill(0));
+  const start = shiftDay(end, 1 - length);
   for (const r of rows) {
     if (
       r.first.day > end ||
@@ -423,12 +423,12 @@ function behaviorReport(a, period) {
   const groupList = actions.map(([name, check]) => {
     const rs = measured.filter(check);
     return [
-      group(name, rs),
+      measured.length ? group(name, rs) : name,
       measured.length ? rs.length : "—",
       bar((rs.length * 100) / (measured.length || 1)) +
         ratio(rs.length, measured.length),
-      rs.filter(done).length,
-      dealIDs(rs.flatMap((r) => r.contactEvents)).size,
+      measured.length ? rs.filter(done).length : "—",
+      measured.length ? dealIDs(rs.flatMap((r) => r.contactEvents)).size : "—",
     ];
   });
   const warnings = [
@@ -500,7 +500,11 @@ function behaviorReport(a, period) {
       period,
       gridRows(
         "可回看会话|会话数|建议",
-        warnings.map(([name, rs, note]) => [group(name, rs), rs.length, note]),
+        warnings.map(([name, rs, note], i) =>
+          !measured.length && i < 3
+            ? [name, "—", "本期没有新版信号，暂时无法判断。"]
+            : [group(name, rs), rs.length, note],
+        ),
       ),
     ) +
     panel(

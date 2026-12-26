@@ -265,39 +265,10 @@ function showReports() {
     window.dispatchEvent(new Event("report-update"));
     return;
   }
-  const counts = dailyCounts(end);
-  const days = counts.map((x, i) => ({
-    date: shiftDay(end, i - 6),
-    n: x[0],
-    people: x[1],
-    hits: x[7],
-    done: x[9],
-  }));
   const base = a.filter((r) => !bot(r) && !internal(r));
   exportList = a;
   sub.innerHTML =
-    panel(
-      "访问会话趋势",
-      "截至 " + end + " 的 7 天",
-      '<div class="chart">' +
-        days
-          .map(
-            (d) =>
-              "<div>" +
-              d.n +
-              '<i style="height:' +
-              (d.n * 80) / Math.max(1, ...days.map((x) => x.n)) +
-              '%"></i><small>' +
-              d.date.slice(5) +
-              "</small></div>",
-          )
-          .join("") +
-        '</div><div style="height:36px"></div>' +
-        gridRows(
-          "日期|会话|疑似真人|发起联系|已核实",
-          days.map((d) => [d.date, d.n, d.people, d.hits, d.done]),
-        ),
-    ) +
+    trendReport(start, end) +
     panel(
       "行为覆盖 · 排除内部与爬虫，各项可重叠",
       period,
@@ -324,4 +295,165 @@ function showReports() {
         .join(""),
       exportBtn,
     );
+  chooseTrend(trendMetric);
+}
+const trendLabels = [
+  "访问会话",
+  "疑似真人",
+  "重点关注",
+  "回访访客",
+  "发起联系",
+  "待核收件",
+  "核实收件",
+];
+let trendSeries = [],
+  trendMetric = 0,
+  trendCursor = 0;
+function buildTrend(start, end) {
+  const requested =
+    1 + Math.round((Date.parse(end) - Date.parse(start)) / 86400000);
+  const length = requested === 1 ? 7 : Math.min(366, requested);
+  const counts = dailyCounts(end, length);
+  const edge =
+    clipped && cache.length ? localDate(cache.at(-1).ms).slice(0, 10) : "";
+  return counts.map((d, i) => {
+    const date = shiftDay(end, i - length + 1);
+    const known =
+      !!firstDay &&
+      date >= firstDay &&
+      date >= loadedFrom &&
+      date <= loadedTo &&
+      (!edge || date > edge);
+    return {
+      date,
+      known,
+      values: [0, 1, 2, 3, 7, 8, 9].map((k) => (known ? d[k] : null)),
+    };
+  });
+}
+function trendReport(start, end) {
+  trendSeries = buildTrend(start, end);
+  trendCursor = trendSeries.length - 1;
+  const span = trendSeries[0].date + " 至 " + end;
+  const dates = trendSeries.map(({ date, values, known }, i) => [
+    known && values[0] ? opsBtn(date, "trendOpen(" + i + ")") : date,
+    ...values.map((v) => v ?? "—"),
+  ]);
+  const nav = trendLabels
+    .map(
+      (text, i) =>
+        '<button aria-pressed="' +
+        (i === trendMetric) +
+        '" onclick="chooseTrend(' +
+        i +
+        ')" type="button">' +
+        text +
+        "</button>",
+    )
+    .join("");
+  return panel(
+    "每日趋势",
+    span,
+    '<div id="trendControls" class="row area">' +
+      nav +
+      "</div>" +
+      '<div id="periodGraph"></div>' +
+      "<small>" +
+      (start === end
+        ? "选择单日时向前展示 7 天。"
+        : start < trendSeries[0].date
+          ? "时间跨度较长，图表和按日导出显示最近 366 天。"
+          : "") +
+      "按日统计，跨日会话可重复出现。斜纹和「—」表示历史覆盖不足，今天只统计至当前时间。</small>" +
+      '<details class="trend-list"><summary>每日明细 · ' +
+      dates.length +
+      " 天</summary>" +
+      gridRows(["日期", ...trendLabels].join("|"), dates.reverse()) +
+      "</details>",
+    opsBtn("导出按日数据", "exportTrend()", "link"),
+  );
+}
+function exportTrend() {
+  downloadOps("每日趋势", [
+    ["北京时间", ...trendLabels, "覆盖说明"],
+    ...trendSeries.map(({ date, values, known }) => [
+      date,
+      ...values,
+      known ? (date === day(0) ? "今日截至当前" : "已加载") : "覆盖不足",
+    ]),
+  ]);
+}
+function trendOpen(i) {
+  const d = trendSeries[i];
+  if (!d?.known || !d.values[0]) return;
+  const rs = selectPeriod([d.date, d.date]);
+  modal(
+    d.date + " · " + rs.length + " 次访问",
+    "<section>" + historyList(rs) + "</section>",
+  );
+}
+function chooseTrend(metric) {
+  trendMetric = metric;
+  document
+    .querySelectorAll("#trendControls button")
+    .forEach((b, i) => b.setAttribute("aria-pressed", String(i === metric)));
+  const max = Math.max(0, ...trendSeries.map((d) => d.values[metric] || 0));
+  const bars = trendSeries
+    .map(({ known, values }) => {
+      const v = values[metric];
+      return (
+        '<i class="' +
+        (known ? (v ? "" : "zero") : "unknown") +
+        '" style="--meter:' +
+        ((v || 0) * 100) / (max || 1) +
+        '%"></i>'
+      );
+    })
+    .join("");
+  const days = trendSeries.length;
+  const caption = trendLabels[metric] + " · 选择日期";
+  $("periodGraph").innerHTML =
+    `<div class="dayline"><b id="trendLabel"></b><span id="trendDetail"></span></div>
+ <div class="sparkbars"><div id="trendBars" aria-hidden="true">${bars}</div>
+ <input type="range" id="trendSlider" min="0" max="${days - 1}" value="${trendCursor}" aria-label="${caption}" oninput="showTrendPoint(Number(this.value))">
+ </div><div class="dayline"><small>${trendSeries[0].date}</small><small>峰值 ${max || (trendSeries.some((d) => d.known) ? 0 : "—")}</small><small>${trendSeries.at(-1).date}</small></div>`;
+  const slider = $("trendSlider");
+  slider.onpointermove = (e) => {
+    if (e.pointerType !== "mouse" || e.buttons) return;
+    const rect = slider.getBoundingClientRect();
+    showTrendPoint(
+      Math.max(
+        0,
+        Math.min(
+          days - 1,
+          Math.floor(((e.clientX - rect.left) * days) / rect.width),
+        ),
+      ),
+    );
+  };
+  showTrendPoint(trendCursor);
+}
+function showTrendPoint(i) {
+  const bars = $("trendBars").children;
+  bars[trendCursor]?.classList.remove("cursor");
+  trendCursor = i;
+  bars[i].classList.add("cursor");
+  const { date, known, values } = trendSeries[i];
+  const text =
+    date +
+    "　" +
+    trendLabels[trendMetric] +
+    "　" +
+    (known ? values[trendMetric] : "覆盖不足");
+  $("trendLabel").textContent = text;
+  $("trendSlider").value = String(i);
+  $("trendSlider").setAttribute("aria-valuetext", text);
+  $("trendDetail").innerHTML =
+    known && values[0]
+      ? opsBtn(
+          "回看当天 " + values[0] + " 次访问",
+          "trendOpen(" + i + ")",
+          "link",
+        )
+      : "";
 }

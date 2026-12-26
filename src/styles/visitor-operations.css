@@ -650,3 +650,162 @@ body.sand {
 #organic .paneltitle {
   margin: 12px 0;
 }
+
+.release-baseline {
+  margin: 18px 0 14px;
+  border-block: 1px solid var(--ops-border);
+  padding: 12px 0;
+}
+.release-baseline summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.release-baseline table td {
+  white-space: normal;
+  min-width: 95px;
+  max-width: 410px;
+  overflow-wrap: anywhere;
+}
+#importLedger .opfields > div {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  min-width: 0;
+}
+#importLedger .opfields small {
+  display: block;
+}
+#importLedger label,
+#importSelector {
+  max-width: 100%;
+  min-width: 0;
+}
+
+#trendControls {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#trendControls [aria-pressed="true"] {
+  color: var(--ops-surface);
+  background: var(--ops-accent);
+  border-color: transparent;
+}
+.dark #trendControls [aria-pressed="true"] {
+  color: var(--ops-surface);
+}
+#periodGraph {
+  padding: 10px 0 14px;
+}
+.dayline {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 36px;
+}
+.dayline b {
+  color: var(--ops-accent);
+  font-variant-numeric: tabular-nums;
+}
+.sparkbars {
+  position: relative;
+  height: 180px;
+  padding: 0;
+  margin: 10px 0 4px;
+}
+#trendBars {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--ops-border);
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent calc(25% - 1px),
+    var(--ops-border) calc(25% - 1px),
+    var(--ops-border) 25%
+  );
+}
+#trendBars i {
+  flex: 1;
+  position: relative;
+  height: 100%;
+}
+#trendBars i:after {
+  content: "";
+  position: absolute;
+  width: 78%;
+  left: 11%;
+  bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background: var(--ops-accent);
+  opacity: 0.64;
+  height: var(--meter);
+}
+#trendBars .cursor {
+  background: var(--ops-tint);
+  outline: 1px solid var(--ops-accent);
+}
+#trendBars .cursor:after {
+  opacity: 1;
+}
+#trendBars .unknown {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ops-border) 0px 2px,
+    transparent 2px 6px
+  );
+}
+#trendBars .zero:after {
+  height: 2px;
+}
+#periodGraph #trendSlider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  cursor: crosshair;
+  opacity: 0;
+  padding: 0;
+  border: none;
+  margin: 0;
+  touch-action: pan-y;
+}
+.sparkbars:focus-within {
+  outline: 2px solid var(--ops-accent);
+  outline-offset: 3px;
+}
+.trend-list summary {
+  cursor: pointer;
+  padding: 14px 0 4px;
+  font-weight: 600;
+}
+.trend-list .scroll {
+  max-height: 360px;
+  overflow: auto;
+}
+.trend-list .scroll th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--ops-tint) !important;
+}
+@media (max-width: 680px) {
+  #trendControls button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .sparkbars {
+    height: 150px;
+  }
+  #trendDetail {
+    height: 36px;
+  }
+  #periodGraph .dayline:first-child {
+    flex-direction: column;
+    align-items: start;
+  }
+}
