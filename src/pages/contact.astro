@@ -19,9 +19,15 @@ const buyerTypes = [
 ];
 
 const products = await getCollection('products', ({ data }) => !data.draft);
+const inquiryItems = products.map(({ slug, data }) => ({
+  slug,
+  name: data.displayName || data.title,
+  documents: (data.downloads || []).filter((d: { href?: string }) => !d.href || d.href === '#')
+    .map((d: { title: string }) => d.title),
+})).sort((a, b) => a.slug.localeCompare(b.slug, 'en'));
 const productInterests = inquiryCategories.map(category => ({
   ...category,
-  items: products.filter(p => p.data.category === category.slug).map(p => p.slug).sort().join(' '),
+  items: products.filter(p => (p.data.category === 'asphalt-membranes' ? 'bitumen-membranes' : p.data.category) === category.slug).map(p => p.slug).sort().join(' '),
 }));
 
 const contactCards = [
@@ -321,7 +327,7 @@ const contactPageSchema = {
 
               <div>
                 <label class={labelClass} for="productInterest">Product Interest</label>
-                <select id="productInterest" name="Product Interest" class={inputClass}>
+                <select id="productInterest" name="Product Interest" data-items={JSON.stringify(inquiryItems)} class={inputClass}>
                   <option value="">Select product interest...</option>
                   {productInterests.map(item => (
                     <option value={item.title} data-category={item.slug} data-products={item.items}>{item.title}</option>
@@ -420,37 +426,45 @@ const contactPageSchema = {
 
   <!-- Inquiry context and phone selector logic -->
   <script>
-    const inquiryParams = new URLSearchParams(window.location.search);
+    import { resolveInquiry } from '@/lib/inquiry-context.mjs';
     const productInterest = document.getElementById('productInterest') as HTMLSelectElement;
     const specificProduct = document.getElementById('specific-product') as HTMLInputElement;
     const inquiryIntent = document.getElementById('inquiry-intent') as HTMLInputElement;
     const sourcePage = document.getElementById('source-page') as HTMLInputElement;
-    const category = inquiryParams.get('category') || '';
-    const product = inquiryParams.get('product') || '';
-    const intent = inquiryParams.get('intent') || '';
-    const source = inquiryParams.get('source') || '';
-
-    // Resolve the product from the site catalog, including old document links
-    // that only supplied an item slug. Never display raw query parameters.
-    const slug = source.match(/^\/(?:[a-z-]+\/)?products\/([a-z0-9-]+)\/?$/)?.[1] || inquiryParams.get('item') || '';
+    const items = JSON.parse(productInterest.dataset.items || '[]');
     const catalog: Record<string, string> = JSON.parse(document.body.dataset.waCatalog || '{}');
     const options = Array.from(productInterest.options);
-    const match = slug && options.find(option => option.dataset.products?.split(' ').includes(slug));
-    const initial = match || options.find(option => option.value === category);
-    if (initial) productInterest.value = initial.value;
     const context = document.getElementById('product-context');
     const name = document.getElementById('product-context-name');
-    if (context && name && match && intent && Object.prototype.hasOwnProperty.call(catalog, slug)) {
-      name.textContent = catalog[slug];
-      context.hidden = false;
+
+    function applyInquiry() {
+      const params = new URLSearchParams(window.location.search);
+      const fromGuide = productInterest.form?.dataset.guideProduct;
+      if (fromGuide && !['item', 'product', 'source', 'category', 'intent'].some(key => params.has(key))) {
+        params.set('source', fromGuide);
+      }
+      const { slug, product, intent, source } = resolveInquiry(params, items);
+      const match = slug && options.find(option => option.dataset.products?.split(' ').includes(slug));
+      const initial = match || options.find(option => option.value === params.get('category'));
+      if (initial) productInterest.value = initial.value;
+      if (context && name && match && Object.prototype.hasOwnProperty.call(catalog, slug)) {
+        name.textContent = catalog[slug];
+        context.hidden = false;
+        productInterest.dataset.item = slug;
+      }
+      specificProduct.value = product;
+      inquiryIntent.value = intent;
+      sourcePage.value = source || window.location.pathname;
+      document.dispatchEvent(new Event('wa:sync'));
     }
-    if (specificProduct) specificProduct.value = product;
-    if (inquiryIntent) inquiryIntent.value = intent;
-    if (sourcePage) sourcePage.value = source || window.location.pathname;
+    // Either module may run first when the product page hands over the guide choices.
+    productInterest.form?.addEventListener('pu:product', applyInquiry, { once: true });
+    applyInquiry();
     productInterest.addEventListener('change', () => {
+      delete productInterest.dataset.item;
       if (context) context.hidden = true;
-      if (specificProduct) specificProduct.value = '';
-      if (inquiryIntent) inquiryIntent.value = '';
+      specificProduct.value = '';
+      inquiryIntent.value = '';
     });
 
     const selector = document.getElementById('country-selector');

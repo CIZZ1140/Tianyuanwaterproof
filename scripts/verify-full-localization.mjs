@@ -4,6 +4,7 @@ import { parse } from 'parse5';
 import { localizedPaths, translationLocales, languages, languagePath, languageAlternates, productSlugs } from '../src/i18n/routes.mjs';
 import { outputFile, extractStrings } from '../src/i18n/localize-html.mjs';
 import { technicalUnits as units } from './localization-values.mjs';
+import { resolveInquiry } from '../src/lib/inquiry-context.mjs';
 
 const get=(node,name)=>node.attrs?.find(item=>item.name===name)?.value;
 function nodes(root,predicate) {
@@ -14,7 +15,27 @@ function nodes(root,predicate) {
 function content(node) { return node.nodeName==='#text'?node.value:(node.childNodes||[]).map(content).join(''); }
 const inquiryCatalogs = new Map();
 const inquiryLinks = [];
+const quickProducts = [];
 function inspectInquiry(doc, path, locale, here) {
+  for (const form of nodes(doc, n => n.tagName === 'form' && get(n, 'data-ajax') !== undefined)) {
+    const language = nodes(form, n => n.tagName === 'input' && get(n, 'name') === 'Language');
+    assert.deepEqual(language.map(n => get(n, 'value')), [locale], 'One language field per form on ' + here);
+    const quick = nodes(form, n => get(n, 'id') === 'interested-product')[0];
+    const slug = path.match(/^\/products\/([^/]+)\/$/)?.[1];
+    if (!quick || !slug) continue;
+    const selected = nodes(quick, n => n.tagName === 'option' && get(n, 'selected') !== undefined);
+    const product = nodes(form, n => n.tagName === 'input' && get(n, 'name') === 'Specific Product');
+    assert.equal(selected.length, 1, 'Expected a product category on ' + here);
+    assert.equal(product.length, 1, 'Expected one product checkbox on ' + here);
+    assert.equal(get(product[0], 'type'), 'checkbox');
+    assert.equal(get(product[0], 'data-category'), get(selected[0], 'value'));
+    assert(get(product[0], 'value')?.trim() && get(product[0], 'checked') !== undefined);
+    const name = get(product[0], 'value');
+    const label = nodes(form, n => get(n, 'id') === 'quick-item')[0];
+    const headline = nodes(doc, n => n.tagName === 'h1')[0];
+    assert.equal(content(label).trim(), content(headline).trim(), 'Product name on ' + here);
+    quickProducts.push({ here, locale, slug, name, category: get(selected[0], 'value') });
+  }
   if (path === '/contact/') {
     const select = nodes(doc, n => get(n, 'id') === 'productInterest')[0];
     assert(select, 'Missing product interest on ' + here);
@@ -29,7 +50,10 @@ function inspectInquiry(doc, path, locale, here) {
       }
     }
     assert.deepEqual([...catalog.keys()].sort(), [...productSlugs].sort(), 'Contact catalog on ' + here);
-    inquiryCatalogs.set(locale, { catalog, choices });
+    const items = JSON.parse(get(select, 'data-items'));
+    assert.deepEqual(items.map(x => x.slug).sort(), [...productSlugs].sort());
+    assert.equal(new Set(items.map(x => x.name)).size, items.length, 'Unique product names for old links');
+    inquiryCatalogs.set(locale, { catalog, choices, items });
   }
   for (const a of nodes(doc, n => n.tagName === 'a' && get(n, 'href')?.includes('/contact/?'))) {
     const url = new URL(get(a, 'href'), 'https://www.tyuanwaterproof.com');
@@ -38,7 +62,7 @@ function inspectInquiry(doc, path, locale, here) {
     assert.equal(url.pathname, languagePath('/contact/', locale), 'Contact language on ' + here);
     assert.equal(params.get('source'), here, 'Inquiry source on ' + here);
     const slug = path.match(/^\/products\/([^/]+)\/$/)?.[1] || params.get('item');
-    inquiryLinks.push({ here, locale, slug, category: params.get('category') });
+    inquiryLinks.push({ here, locale, slug, category: params.get('category'), params });
     if (slug) assert(params.get('product')?.trim(), 'Missing inquiry product on ' + here);
   }
 }
@@ -377,12 +401,22 @@ for (const { here, url, summary } of categoryDescriptions) {
 console.log('PASS:', catalogDescriptions.size, 'catalog cards and', categoryDescriptions.length, 'shared category descriptions.');
 await verifySiteAssets(output);
 await verifyTextDirectory();
-for (const { here, locale, slug, category } of inquiryLinks) {
-  const { choices, catalog } = inquiryCatalogs.get(locale);
+for (const { here, locale, slug, category, name, params } of [...inquiryLinks, ...quickProducts]) {
+  const { choices, catalog, items } = inquiryCatalogs.get(locale);
   assert(choices.has(category), 'Unknown inquiry category from ' + here);
-  if (slug) assert.equal(catalog.get(slug), category, 'Mismatched category for ' + slug + ' on ' + here);
+  const resolved = params ? resolveInquiry(params, items) : null;
+  if (resolved) {
+    assert.equal(resolved.source, here, 'Unrecognized source on ' + here);
+    assert.equal(resolved.intent, params.get('intent'), 'Unrecognized intent on ' + here);
+    assert.equal(resolved.product, params.get('product') || '', 'Unrecognized product on ' + here);
+  } else {
+    assert.equal(items.find(x => x.slug === slug)?.name, name, 'Product field on ' + here);
+  }
+  const id = slug || resolved?.slug;
+  if (id) assert.equal(catalog.get(id), category, 'Mismatched category for ' + id + ' on ' + here);
 }
 console.log('PASS:', inquiryLinks.length, 'contextual contact links and', inquiryCatalogs.size, 'localized product catalogs.');
+console.log('PASS:', quickProducts.length, 'quick inquiry products match their categories.');
 console.log('PASS:', checkedImages.size, 'local image variants match their source, width and file size.');
 const reportDirectory = '.astro/validation';
 await mkdir(reportDirectory,{recursive:true});

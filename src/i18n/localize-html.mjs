@@ -136,6 +136,18 @@ function configureLanguagePicker(document, path, locale) {
     });
   });
 }
+function setFormLanguage(form, locale) {
+  const existing = form.childNodes.find(n => n.tagName === 'input' && attr(n, 'name') === 'Language');
+  if (existing) {
+    set(existing, 'value', locale);
+    return;
+  }
+  const field = {nodeName:'input', tagName:'input', namespaceURI:'http://www.w3.org/1999/xhtml', attrs:[], childNodes:[], parentNode:form};
+  set(field, 'type', 'hidden');
+  set(field, 'name', 'Language');
+  set(field, 'value', locale);
+  form.childNodes.push(field);
+}
 export async function localizePages(directory) {
   const dictionaries = Object.fromEntries(await Promise.all(translationLocales.map(async locale => [locale,JSON.parse(await readFile(new URL(`./full-${locale}.json`,import.meta.url),'utf8'))])));
   // Provide working links even before hydration. Resolve product names from the
@@ -163,6 +175,9 @@ export async function localizePages(directory) {
   for (const path of [...localizedPaths].sort((a,b)=>productFirst(a)-productFirst(b))) {
     const source = await readFile(outputFile(directory,path),'utf8');
     const english=parse(source);
+    walk(english, node => {
+      if (node.tagName === 'form' && attr(node, 'data-ajax') !== undefined) setFormLanguage(node, 'en');
+    });
     prepareChat(english,path,'en');
     await writeFile(outputFile(directory,path),serialize(english),'utf8');
     for (const locale of translationLocales) {
@@ -191,8 +206,7 @@ export async function localizePages(directory) {
           set(node,'data-success-title',ui[locale].success);
           set(node,'data-success-note',ui[locale].successNote);
           set(node,'data-error-message',ui[locale].error);
-          const input={nodeName:'input',tagName:'input',namespaceURI:'http://www.w3.org/1999/xhtml',attrs:[{name:'type',value:'hidden'},{name:'name',value:'Language'},{name:'value',value:locale}],childNodes:[],parentNode:node};
-          node.childNodes.push(input);
+          setFormLanguage(node, locale);
         }
         // Canonical source page in inquiry metadata must describe the localized page.
         if (node.tagName==='input' && /source page/i.test(attr(node,'name')||'')) set(node,'value',`/${locale}${path}`);

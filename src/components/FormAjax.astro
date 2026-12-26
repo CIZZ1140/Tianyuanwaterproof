@@ -55,9 +55,10 @@
 
     function fire(form: HTMLFormElement, name: string, extra: Record<string, string> = {}) {
       var fd = new FormData(form);
+      const productPage = form.querySelector('#quick-item');
       const params: Record<string, string> = {
-        category: String(fd.get('Product Interest') || fd.get('category') || ''),
-        product: String(fd.get('Specific Product') || fd.get('Product') || ''),
+        category: String(fd.get('Product Interest') || fd.get('category') || (productPage && fd.get('Product')) || ''),
+        product: String(fd.get('Specific Product') || (!productPage && fd.get('Product')) || ''),
         intent: String(fd.get('Inquiry Intent') || 'contact_form'),
         source: String(fd.get('Source Page') || window.location.pathname),
         language: document.documentElement.lang,
@@ -77,6 +78,23 @@
     }
 
     forms.forEach(function (form) {
+      const context = form.querySelector<HTMLElement>('#quick-item');
+      const item = context?.querySelector<HTMLInputElement>('input[type="checkbox"]');
+      const category = form.querySelector<HTMLSelectElement>('#interested-product');
+      if (context && item && category) {
+        // The buyer can remove the suggested product or choose a different category.
+        // A disabled checkbox is also omitted from the native fallback submission.
+        const updateItem = () => {
+          const active = category.value === item.dataset.category;
+          context.hidden = !active;
+          item.disabled = !active;
+        };
+        category.addEventListener('change', updateItem);
+        window.addEventListener('pageshow', updateItem);
+        form.addEventListener('reset', () => queueMicrotask(updateItem));
+        form.addEventListener('submit', updateItem, { capture: true });
+        updateItem();
+      }
       form.addEventListener('submit', function (e) {
         if (form.dataset.fallback) return; // native fallback path: allow default navigation
         if (e.defaultPrevented) return; // another handler (e.g. phone/country validation) already blocked the submit

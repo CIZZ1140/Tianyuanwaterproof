@@ -41,13 +41,10 @@ function resumeProject(){
  const form=document.querySelector('form[data-ajax] textarea[name="Message"]')?.form;
  if(form){
   attribute(form,state);
-  const category=form.querySelector('select#interested-product');
-  if(category){
-   category.value='Waterproof Coatings';
-   putField(form,'Specific Product',document.querySelector('h1').textContent.trim());
-   category.addEventListener('change',()=>{
-    putField(form,'Specific Product',category.value==='Waterproof Coatings'?document.querySelector('h1').textContent.trim():'');
-   });
+  if(!code){
+   // The contact link in the site navigation has no product parameters.
+   form.dataset.guideProduct=state.from;
+   form.dispatchEvent(new Event('pu:product'));
   }
   const message=form.elements.namedItem('Message');
   if(state.brief&&!message.value.trim()){
@@ -62,6 +59,8 @@ function resumeProject(){
   if(!a||a.origin!==location.origin||localPath(a.pathname)!=='/contact/')return;
   const src=new URL(a.href).searchParams.get('source');
   if(src&&codeFor(src)!==code)return;
+  const item=form?.querySelector('#quick-item input[type="checkbox"]');
+  if(item&&(!item.checked||item.disabled))return;
   passProject(a,state);
  },true);
 }

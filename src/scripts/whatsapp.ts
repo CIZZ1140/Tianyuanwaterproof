@@ -20,21 +20,17 @@ const base = pageTopic(
   document.querySelector("h1")?.textContent || "",
   lang,
 );
-const params = new URLSearchParams(location.search);
 const catalog: Record<string, string> = JSON.parse(
   document.body.dataset.waCatalog || "{}",
 );
-const source =
-  params
-    .get("source")
-    ?.match(/^\/(?:[a-z-]+\/)?products\/([a-z0-9-]+)\/?$/)?.[1] ||
-  params.get("item") ||
-  "";
 const category = select("#productInterest");
 const missingPage = document.querySelector<HTMLElement>("[data-missing-page]");
+const quickItem = document.querySelector<HTMLInputElement>(
+  '#quick-item input[type="checkbox"]',
+);
+const quickCategory = quickItem && select("#interested-product");
 const filters = all("[data-category-filter]");
 const selectedKeys = new Set<string>();
-let useSource = !!params.get("intent") && Object.hasOwn(catalog, source);
 let explicitIntent = false;
 
 let lastDraft = "";
@@ -74,7 +70,8 @@ function context(link: HTMLElement) {
     intent = slug ? "types" : "advice";
   }
   if (category) {
-    const original = params.get("intent") || "";
+    const source = category.dataset.item || "";
+    const original = document.querySelector<HTMLInputElement>("#inquiry-intent")?.value || "";
     const requested = /^request /i.test(original)
       ? /test|report/i.test(original)
         ? "test"
@@ -82,7 +79,7 @@ function context(link: HTMLElement) {
           ? "guide"
           : "tds"
       : original;
-    if (useSource) {
+    if (source && Object.hasOwn(catalog, source)) {
       slug = source;
       topic = catalog[source];
       intent = [
@@ -104,12 +101,16 @@ function context(link: HTMLElement) {
         lang === "en" && idx >= 0
           ? englishCategories[idx]
           : value("#productInterest");
-      intent =
-        requested === "Project advice" &&
-        category.value === params.get("category")
-          ? "advice"
-          : "types";
+      intent = requested === "Project advice" ? "advice" : "types";
     }
+  }
+  if (quickItem && quickCategory &&
+      (!quickItem.checked || quickCategory.value !== quickItem.dataset.category)) {
+    const selected = quickCategory.selectedOptions[0]?.dataset.category || "";
+    const index = categories.indexOf(selected);
+    slug = index >= 0 || selected === "other" ? selected : "";
+    topic = !slug ? "" : lang === "en" && index >= 0 ? englishCategories[index] : value("#interested-product");
+    intent = slug ? "types" : "advice";
   }
   if (link.dataset.waProduct) {
     slug = link.dataset.waProduct;
@@ -247,9 +248,6 @@ function sync() {
     helpTitle.textContent = (name ? name + " · " : "") + t("help");
   }
 }
-category?.addEventListener("change", () => {
-  useSource = false;
-});
 document.addEventListener("change", (e) => {
   if (e.target instanceof Element && e.target.matches("#kind,#mr-kind,#intent"))
     explicitIntent = true;
@@ -270,6 +268,7 @@ document.addEventListener("click", (event) => {
   if (!button.matches('a[href^="https://wa.me/"]')) sync();
 });
 document.addEventListener("wa:sync", sync);
+quickItem?.form?.addEventListener("reset", () => queueMicrotask(sync));
 window.addEventListener("pageshow", sync);
 sync();
 
