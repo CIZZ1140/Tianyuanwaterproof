@@ -28,6 +28,7 @@ interface Props {
 	preloadImage?: string;
 	preloadImageMobile?: string;
 	isHomePage?: boolean;
+	readerActions?: boolean;
 	ogImage?: string;
 	/** Per-page robots directive. Pass "noindex, follow" on non-indexable pages (e.g. 404). */
 	robots?: string;
@@ -41,6 +42,7 @@ const {
 	preloadImage,
 	preloadImageMobile,
 	isHomePage = false,
+	readerActions = false,
 	ogImage = "https://img.tyuanwaterproof.com/og-default.webp",
 	robots = "index, follow",
 	ogType = isHomePage ? "website" : "article"
@@ -167,7 +169,7 @@ const whatsappLink = 'https://wa.me/' + site.whatsapp.replace(/\D/g, '') + '?tex
 		</main>
 		<Footer {...footerProps} />
 
-		<nav aria-label={ui?.contact || "Quick contact"} class="fixed bottom-3 right-3 z-[100] flex flex-col items-end gap-2 sm:bottom-6 sm:right-6">
+		<nav data-reader-actions={readerActions || undefined} aria-label={ui?.contact || "Quick contact"} class="fixed bottom-3 right-3 z-[100] flex flex-col items-end gap-2 sm:bottom-6 sm:right-6">
 		<a href={`mailto:${site.email}?subject=${encodeURIComponent(emailSubject)}`}
 			aria-label={emailLabel} title={emailLabel}
 			class="grid h-11 w-11 place-items-center rounded-full bg-[#0E2A47] text-white shadow-lg hover:bg-[#1F4E8C] sm:h-14 sm:w-14">
