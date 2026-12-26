@@ -30,6 +30,21 @@
   animation: fadeIn 0.3s ease-out;
 }
 
+@media (max-width: 767px) {
+  /* Long product names must wrap without widening a one-column mobile grid. */
+  main { overflow-wrap: anywhere; }
+  main :is(h1, h2, h3) { hyphens: auto; }
+  form[data-ajax] :is(input:not([type="hidden"]), select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 1rem;
+  }
+  /* Keep the contact dock off active fields while a buyer is typing. */
+  body:has(form[data-ajax]:focus-within) > nav:has([data-floating-quote]) {
+    visibility: hidden;
+  }
+}
+
 @layer components {
   .container-wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8; }
   .eyebrow { @apply inline-flex items-center rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.22em] text-accent; }

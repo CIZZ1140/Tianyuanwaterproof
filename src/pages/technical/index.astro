@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import { site } from "../../data/site";
 
-const products = await getCollection("products");
+const products = await getCollection("products", ({ data }) => !data.draft);
 
 const categoryMap: Record<string, string> = {
   "bitumen-membranes": "Bitumen Membranes",
@@ -264,7 +264,7 @@ const technicalSchema = {
     <section class="relative overflow-hidden bg-[#0E2A47]">
       <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(14,42,71,0.95),rgba(14,42,71,0.86),rgba(245,138,31,0.18))]"></div>
 
-      <div class="relative mx-auto grid max-w-7xl gap-10 px-6 py-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-24">
+      <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-20 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:px-10 lg:py-24">
         <div class="flex flex-col justify-center">
           <p class="mb-4 inline-flex w-fit rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-[#934300]">
             Technical Support Center
@@ -416,7 +416,7 @@ const technicalSchema = {
                             </a>
                           ))}
                           {product.documents.length === 0 && (
-                            <a href={`/contact/?${new URLSearchParams({ product: product.title, item: product.slug, intent: "Request technical documents", source: "/technical/" }).toString()}`}
+                            <a href={`/contact/?${new URLSearchParams({ category: group.categoryName, product: product.title, item: product.slug, intent: "Request technical documents", source: "/technical/" }).toString()}`}
                               class="inline-flex items-center justify-center rounded-lg border border-[#0E2A47]/30 bg-white px-4 py-2 text-xs font-bold text-[#0E2A47] underline underline-offset-4 hover:bg-slate-100">
                               Request document
                             </a>
@@ -542,7 +542,7 @@ const technicalSchema = {
           </h2>
         </div>
 
-        <div class="grid gap-4 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           {
             technicalFaqs.map((faq) => (
               <details class="group rounded-2xl border border-[#dbe7f5] bg-[#F5F7FA] p-5">

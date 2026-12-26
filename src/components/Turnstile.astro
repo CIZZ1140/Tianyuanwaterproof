@@ -13,6 +13,11 @@ const sitekey = "0x4AAAAAAEFV-aa3nhpRSCsJ";
       if (loaded) return;
       loaded = true;
       if (document.querySelector('script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]')) return;
+      // The normal widget needs 300px. Select the documented compact size
+      // before implicit rendering, using the actual form column on this page.
+      widgets.forEach(widget => {
+        if (widget.clientWidth < 300) widget.dataset.size = 'compact';
+      });
       const script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
       script.async = true;

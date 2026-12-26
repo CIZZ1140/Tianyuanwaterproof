@@ -133,6 +133,12 @@ export const productCategories = [
   }
 ];
 
+// The quote forms use stable English values, with localized option labels.
+export const inquiryCategories = [
+  ...productCategories.map(({ slug, title }) => ({ slug, title })),
+  { slug: 'other', title: 'Other Waterproof Products' },
+];
+
 export const applications = [
   {
     title: 'Roof Waterproofing',

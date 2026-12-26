@@ -6975,5 +6975,6 @@
   "Destination and quantity (optional)": "ปลายทางและปริมาณ (ไม่บังคับ)",
   "Edit the project details below before sending.": "แก้ไขรายละเอียดโครงการก่อนส่ง",
   "Remove suggested text": "ลบข้อความแนะนำ",
-  "PU waterproof coating": "สารเคลือบกันซึม PU"
+  "PU waterproof coating": "สารเคลือบกันซึม PU",
+  "No matching country. Try the dialing code or email us.": "ไม่พบประเทศที่ตรงกัน ลองค้นหาด้วยรหัสโทรศัพท์ระหว่างประเทศหรือติดต่อเราทางอีเมล"
 }

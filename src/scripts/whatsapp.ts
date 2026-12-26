@@ -86,10 +86,11 @@ function context(link: HTMLElement) {
         ? requested
         : "product";
     } else if (category.value) {
-      const idx = category.selectedIndex - 1;
-      slug = idx < 6 ? categories[idx] : "other";
+      const selected = category.selectedOptions[0]?.dataset.category || "other";
+      const idx = categories.indexOf(selected);
+      slug = idx >= 0 ? selected : "other";
       topic =
-        lang === "en" && idx < 6
+        lang === "en" && idx >= 0
           ? englishCategories[idx]
           : value("#productInterest");
       intent =
@@ -237,10 +238,6 @@ function sync() {
 }
 category?.addEventListener("change", () => {
   useSource = false;
-  for (const id of ["specific-product", "inquiry-intent"]) {
-    const field = document.getElementById(id) as HTMLInputElement | null;
-    if (field) field.value = "";
-  }
 });
 document.addEventListener("change", (e) => {
   if (e.target instanceof Element && e.target.matches("#kind,#mr-kind,#intent"))

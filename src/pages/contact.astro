@@ -1,7 +1,8 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { site } from '@/data/site';
-import { ChevronDown, Search, MessageCircle, Mail, MapPin, Store, ArrowRight, CheckCircle2 } from 'lucide-astro';
+import { inquiryCategories, site } from '@/data/site';
+import { getCollection } from 'astro:content';
+import { ChevronDown, MessageCircle, Mail, MapPin, Store, ArrowRight, CheckCircle2 } from 'lucide-astro';
 import Turnstile from '@/components/Turnstile.astro';
 import FormAjax from '@/components/FormAjax.astro';
 import EmailLink from '@/components/EmailLink.astro';
@@ -16,15 +17,11 @@ const buyerTypes = [
   'Other',
 ];
 
-const productInterests = [
-  'Bitumen Membranes',
-  'Polymer Membranes',
-  'Asphalt Shingles',
-  'Waterproof Tapes',
-  'Waterproof Coatings',
-  'Geosynthetics',
-  'Other Waterproof Products',
-];
+const products = await getCollection('products', ({ data }) => !data.draft);
+const productInterests = inquiryCategories.map(category => ({
+  ...category,
+  items: products.filter(p => p.data.category === category.slug).map(p => p.slug).sort().join(' '),
+}));
 
 const contactCards = [
   {
@@ -236,7 +233,7 @@ const contactPageSchema = {
       background: #555;
     }
   </style>
-  <div class="min-h-screen bg-[#F9F7F2] py-16 sm:py-24 font-sans">
+  <div class="min-h-screen bg-[#F9F7F2] py-16 sm:py-24 font-sans [overflow-wrap:anywhere]">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
       <!-- Header -->
       <div class="mb-12 max-w-2xl">
@@ -252,7 +249,7 @@ const contactPageSchema = {
         </p>
       </div>
 
-      <div class="grid gap-8 lg:grid-cols-[1.35fr_0.85fr] lg:items-start">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:items-start">
         <!-- Form Section -->
         <div class="min-w-0 rounded-[2rem] border border-[#D1C7B7] bg-white/80 p-6 shadow-sm sm:p-8 lg:p-10">
           <h2 class="font-serif text-3xl font-semibold text-[#241F1A]">
@@ -277,60 +274,64 @@ const contactPageSchema = {
               <input type="hidden" name="Inquiry Intent" id="inquiry-intent" />
               <input type="hidden" name="Source Page" id="source-page" />
             
-            <div class="grid gap-6 sm:grid-cols-2">
+            <div id="product-context" class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy" hidden>
+              <span class="font-bold">Product</span>
+              <bdi class="ms-2" id="product-context-name"></bdi>
+            </div>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
                 <label class={labelClass} for="fullName">Full Name *</label>
-                <input id="fullName" name="Full Name" type="text" required placeholder="Your full name" class={inputClass} />
+                <input id="fullName" name="Full Name" type="text" autocomplete="name" required placeholder="Your full name" class={inputClass} />
               </div>
 
               <div>
                 <label class={labelClass} for="company">Company</label>
-                <input id="company" name="Company" type="text" placeholder="Company name" class={inputClass} />
+                <input id="company" name="Company" type="text" autocomplete="organization" placeholder="Company name" class={inputClass} />
               </div>
 
               <div>
                 <label class={labelClass} for="email">Email *</label>
-                <input id="email" name="Email" type="email" required placeholder="name@company.com" class={inputClass} />
+                <input id="email" name="Email" type="email" autocomplete="email" required placeholder="name@company.com" class={inputClass} />
               </div>
 
               <div>
                 <label class={labelClass} for="country">Country</label>
-                <input id="country" name="Country" type="text" placeholder="Your country" class={inputClass} />
+                <input id="country" name="Country" type="text" autocomplete="country-name" placeholder="Your country" class={inputClass} />
               </div>
 
-              <!-- Searchable Phone Selector (復刻同行的專業組件) -->
-              <div class="relative">
+              <div class="relative min-w-0">
                 <label class={labelClass} for="phone">WhatsApp / Phone *</label>
                 <div class="flex items-stretch rounded-lg border border-[#E8E2D8] bg-white overflow-visible transition focus-within:border-[#A87835]">
                   <!-- Country Code Trigger -->
-                  <div class="relative" id="country-selector">
-                    <button type="button" class="flex items-center gap-1.5 h-full px-4 border-r border-[#E8E2D8] bg-slate-50/30 hover:bg-slate-50 text-sm font-bold text-[#4A453E] transition-colors rounded-l-lg">
-                      <span id="current-code">Code</span>
+                  <div id="country-selector">
+                    <button type="button" aria-expanded="false" aria-controls="country-dropdown" aria-describedby="code-hint" class="flex min-h-11 items-center gap-1.5 h-full px-3 border-e border-[#E8E2D8] bg-slate-50/30 hover:bg-slate-50 text-sm font-bold text-[#4A453E] transition-colors rounded-s-lg">
+                      <span id="current-code" dir="ltr">Code</span>
                       <ChevronDown size={14} class="text-slate-400" />
                     </button>
                     <!-- Searchable Dropdown -->
-                    <div id="country-dropdown" class="hidden absolute left-0 top-full z-50 mt-2 w-64 bg-white border border-[#D1C7B7] rounded-xl shadow-2xl overflow-hidden">
+                    <div id="country-dropdown" class="hidden absolute start-0 top-full z-50 mt-2 w-full max-w-sm bg-white border border-[#D1C7B7] rounded-xl shadow-2xl overflow-hidden">
                       <div class="p-3 border-b border-slate-100">
-                        <div class="relative">
-                          <Search size={14} class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                          <input type="text" id="country-search" placeholder="Search country..." class="w-full pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-lg outline-none focus:border-[#A87835]" />
-                        </div>
+                        <input type="search" id="country-search" aria-label="Search country..." placeholder="Search country..." autocomplete="off" class="min-h-11 w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#A87835]" />
+                      </div>
+                      <div id="country-empty" role="status" class="p-3 text-sm text-slate-700" hidden>
+                        <p>No matching country. Try the dialing code or email us.</p>
+                        <EmailLink className="mt-2 inline-block font-semibold text-blue-800 underline" />
                       </div>
                       <div class="max-h-60 overflow-y-auto custom-scrollbar" id="country-list">
                         {countries.map(c => (
-                          <div class="country-item px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-[#784a16] cursor-pointer flex justify-between items-center transition-colors" data-code={c.code} data-name={c.name}>
-                            <span class="font-medium">{c.code}</span>
-                            <span class="text-xs text-slate-400">{c.name}</span>
-                          </div>
+                          <button type="button" class="country-item flex w-full min-h-11 items-center justify-between gap-2 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 focus-visible:bg-blue-50 focus-visible:outline-blue-700" data-code={c.code} data-name={c.name}>
+                            <span dir="ltr" class="font-medium">{c.code}</span>
+                            <span class="text-sm text-slate-600">{c.name}</span>
+                          </button>
                         ))}
                       </div>
                     </div>
                   </div>
-                  <input id="phone" name="Phone" type="text" required placeholder="Please enter your mobile phone" class="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm text-[#4A453E] outline-none" />
+                  <input id="phone" name="Phone" type="tel" autocomplete="tel-national" dir="ltr" required placeholder="Please enter your mobile phone" class="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-[#4A453E] outline-none" />
                   <input type="hidden" name="Full Phone" id="full-phone" />
                   <input type="hidden" name="Selected Code" id="selected-code" value="" />
                 </div>
-                <p id="code-hint" class="mt-1.5 text-xs text-red-500/80 hidden">Please select your country code</p>
+                <p id="code-hint" class="mt-1.5 text-sm text-red-700 hidden" role="alert">Please select your country code</p>
               </div>
 
               <div>
@@ -345,7 +346,9 @@ const contactPageSchema = {
                 <label class={labelClass} for="productInterest">Product Interest</label>
                 <select id="productInterest" name="Product Interest" class={inputClass}>
                   <option value="">Select product interest...</option>
-                  {productInterests.map((item) => <option value={item}>{item}</option>)}
+                  {productInterests.map(item => (
+                    <option value={item.title} data-category={item.slug} data-products={item.items}>{item.title}</option>
+                  ))}
                 </select>
               </div>
 
@@ -450,42 +453,102 @@ const contactPageSchema = {
     const intent = inquiryParams.get('intent') || '';
     const source = inquiryParams.get('source') || '';
 
-    if (category && productInterest && Array.from(productInterest.options).some(option => option.value === category)) {
-      productInterest.value = category;
+    // Resolve the product from the site catalog, including old document links
+    // that only supplied an item slug. Never display raw query parameters.
+    const slug = source.match(/^\/(?:[a-z-]+\/)?products\/([a-z0-9-]+)\/?$/)?.[1] || inquiryParams.get('item') || '';
+    const catalog: Record<string, string> = JSON.parse(document.body.dataset.waCatalog || '{}');
+    const options = Array.from(productInterest.options);
+    const match = slug && options.find(option => option.dataset.products?.split(' ').includes(slug));
+    const initial = match || options.find(option => option.value === category);
+    if (initial) productInterest.value = initial.value;
+    const context = document.getElementById('product-context');
+    const name = document.getElementById('product-context-name');
+    if (context && name && match && intent && Object.prototype.hasOwnProperty.call(catalog, slug)) {
+      name.textContent = catalog[slug];
+      context.hidden = false;
     }
     if (specificProduct) specificProduct.value = product;
     if (inquiryIntent) inquiryIntent.value = intent;
     if (sourcePage) sourcePage.value = source || window.location.pathname;
+    productInterest.addEventListener('change', () => {
+      if (context) context.hidden = true;
+      if (specificProduct) specificProduct.value = '';
+      if (inquiryIntent) inquiryIntent.value = '';
+    });
 
     const selector = document.getElementById('country-selector');
     const trigger = selector?.querySelector('button');
     const dropdown = document.getElementById('country-dropdown');
     const searchInput = document.getElementById('country-search') as HTMLInputElement;
+    const emptyResult = document.getElementById('country-empty')!;
     const currentCodeDisplay = document.getElementById('current-code');
     const selectedCodeInput = document.getElementById('selected-code') as HTMLInputElement;
-    const countryItems = document.querySelectorAll('.country-item');
+    const countryItems = Array.from(document.querySelectorAll<HTMLButtonElement>('.country-item'));
+    const phoneInput = document.getElementById('phone') as HTMLInputElement;
+    const phoneContainer = selector?.closest('.flex');
+
+    function setPicker(open: boolean) {
+      dropdown?.classList.toggle('hidden', !open);
+      trigger?.setAttribute('aria-expanded', String(open));
+      if (open) {
+        searchInput.value = '';
+        searchInput.dir = 'auto';
+        emptyResult.hidden = true;
+        countryItems.forEach(item => { item.style.display = ''; });
+        searchInput.focus();
+      }
+    }
 
     // Toggle Dropdown
     trigger?.addEventListener('click', (e) => {
       e.stopPropagation();
-      dropdown?.classList.toggle('hidden');
-      if (!dropdown?.classList.contains('hidden')) searchInput?.focus();
+      setPicker(trigger.getAttribute('aria-expanded') !== 'true');
     });
 
     // Close on outside click
-    document.addEventListener('click', () => dropdown?.classList.add('hidden'));
+    document.addEventListener('click', () => setPicker(false));
+    selector?.addEventListener('focusout', event => {
+      if (event.relatedTarget instanceof Node && !selector.contains(event.relatedTarget)) setPicker(false);
+    });
 
     // Prevent closing when clicking inside dropdown (search input, list etc.)
     dropdown?.addEventListener('click', (e) => e.stopPropagation());
+    selector?.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setPicker(false);
+        trigger?.focus();
+        return;
+      }
+      const visible = countryItems.filter(item => item.style.display !== 'none');
+      if (event.target === searchInput && event.key === 'Enter') {
+        event.preventDefault();
+        if (visible.length === 1) visible[0].click();
+        else visible[0]?.focus();
+        return;
+      }
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      if (event.target === trigger) {
+        setPicker(true);
+        return;
+      }
+      const current = visible.indexOf(document.activeElement as HTMLButtonElement);
+      const next = current + (event.key === 'ArrowDown' ? 1 : -1);
+      if (next < 0) searchInput.focus();
+      else visible[next]?.focus();
+    });
 
     // Search Logic
     searchInput?.addEventListener('input', (e) => {
-      const term = (e.target as HTMLInputElement).value.toLowerCase();
+      const term = (e.target as HTMLInputElement).value.trim().toLowerCase();
+      searchInput.dir = /^[+\d]/.test(term) ? 'ltr' : 'auto';
       countryItems.forEach(item => {
         const name = item.getAttribute('data-name')?.toLowerCase() || '';
         const code = item.getAttribute('data-code')?.toLowerCase() || '';
-        (item as HTMLElement).style.display = (name.includes(term) || code.includes(term)) ? 'flex' : 'none';
+        item.style.display = (name.includes(term) || code.includes(term)) ? 'flex' : 'none';
       });
+      emptyResult.hidden = countryItems.some(item => item.style.display !== 'none');
     });
 
     // Select Logic
@@ -495,14 +558,15 @@ const contactPageSchema = {
         if (currentCodeDisplay) currentCodeDisplay.innerText = code;
         if (selectedCodeInput) selectedCodeInput.value = code;
         document.getElementById('code-hint')?.classList.add('hidden');
-        dropdown?.classList.add('hidden');
+        phoneContainer?.classList.remove('!border-red-400');
+        trigger?.removeAttribute('aria-invalid');
+        setPicker(false);
+        phoneInput.focus();
       });
     });
 
     // Form validation — require country code + phone number
     const form = selector?.closest('form');
-    const phoneContainer = selector?.closest('.flex');
-    const phoneInput = document.getElementById('phone') as HTMLInputElement;
     const fullPhoneInput = document.getElementById('full-phone') as HTMLInputElement;
     form?.addEventListener('submit', (e) => {
       // Populate before FormAjax constructs the submission payload.
@@ -511,11 +575,14 @@ const contactPageSchema = {
         e.preventDefault();
         document.getElementById('code-hint')?.classList.remove('hidden');
         phoneContainer?.classList.add('!border-red-400');
-        selector?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        trigger?.setAttribute('aria-invalid', 'true');
+        trigger?.focus();
+        selector?.scrollIntoView({ block: 'center' });
         return;
       }
-      fullPhoneInput.value = selectedCodeInput.value + phoneInput.value.trim().replace(/[\s().-]/g, '');
-    });
+      const number = phoneInput.value.trim().replace(/[\s().-]/g, '');
+      fullPhoneInput.value = number.startsWith(selectedCodeInput.value) ? number : selectedCodeInput.value + number;
+    }, { capture: true });
   </script>
 <FormAjax />
 </Layout>

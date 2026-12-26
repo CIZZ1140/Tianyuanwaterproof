@@ -170,11 +170,12 @@ const blogSchema = {
       <section id={topic.id} class="scroll-mt-24 px-4 pb-8 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-[1680px] rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
           <h2 class="text-2xl font-black text-navy">{topic.title}</h2>
-          <ul class="mt-4 grid gap-3 md:grid-cols-3">
+          <ul class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
             {articles.filter(article => topic.slugs.includes(article.slug)).map(article => (
               <li>
                 <a href={`/blog/${article.slug}/`} class="flex h-full min-h-11 items-center justify-between gap-3 rounded-lg border border-slate-200 px-4 py-3 font-bold text-brand hover:border-brand">
-                  {article.data.title} <ArrowRight size={16} class="shrink-0" aria-hidden="true" />
+                  <span class="min-w-0 [overflow-wrap:anywhere]">{article.data.title}</span>
+                  <ArrowRight size={16} class="shrink-0" aria-hidden="true" />
                 </a>
               </li>
             ))}

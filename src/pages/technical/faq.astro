@@ -96,7 +96,7 @@ const jsonLd = {
 
   <section class="py-20 bg-[#F5F7FA]">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="grid lg:grid-cols-[340px_1fr] gap-16">
+      <div class="grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] gap-16">
         <!-- REDESIGNED Sidebar Navigation -->
         <aside class="hidden lg:block">
           <div class="sticky top-24">
@@ -145,7 +145,7 @@ const jsonLd = {
 
               <div class="grid gap-8">
                 {cat.questions.map((faq) => (
-                  <div class="group bg-white rounded-[2rem] p-10 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-500 hover:border-blue-200 relative overflow-hidden">
+                  <div class="group bg-white rounded-[2rem] p-5 sm:p-10 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-500 hover:border-blue-200 relative overflow-hidden">
                     <div class="absolute top-0 left-0 w-2 h-0 bg-blue-600 group-hover:h-full transition-all duration-500"></div>
                     <h3 class="text-xl md:text-2xl font-black text-[#0B1E3B] mb-6 leading-tight group-hover:text-blue-600 transition-colors">
                       {faq.q}

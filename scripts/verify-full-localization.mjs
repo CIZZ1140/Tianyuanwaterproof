@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir, readdir, access } from 'node:fs/promises';
 import { parse } from 'parse5';
-import { localizedPaths, translationLocales, languages, languagePath, languageAlternates } from '../src/i18n/routes.mjs';
+import { localizedPaths, translationLocales, languages, languagePath, languageAlternates, productSlugs } from '../src/i18n/routes.mjs';
 import { outputFile, extractStrings } from '../src/i18n/localize-html.mjs';
 import { technicalUnits as units } from './localization-values.mjs';
 
@@ -12,9 +12,40 @@ function nodes(root,predicate) {
   visit(root); return found;
 }
 function content(node) { return node.nodeName==='#text'?node.value:(node.childNodes||[]).map(content).join(''); }
+const inquiryCatalogs = new Map();
+const inquiryLinks = [];
+function inspectInquiry(doc, path, locale, here) {
+  if (path === '/contact/') {
+    const select = nodes(doc, n => get(n, 'id') === 'productInterest')[0];
+    assert(select, 'Missing product interest on ' + here);
+    const catalog = new Map(), choices = new Set();
+    for (const option of nodes(select, n => n.tagName === 'option' && get(n, 'value'))) {
+      const category = get(option, 'value');
+      assert(!choices.has(category) && get(option, 'data-category'), 'Invalid category on ' + here);
+      choices.add(category);
+      for (const slug of (get(option, 'data-products') || '').split(' ').filter(Boolean)) {
+        assert(!catalog.has(slug), 'Duplicate product in contact form ' + slug);
+        catalog.set(slug, category);
+      }
+    }
+    assert.deepEqual([...catalog.keys()].sort(), [...productSlugs].sort(), 'Contact catalog on ' + here);
+    inquiryCatalogs.set(locale, { catalog, choices });
+  }
+  for (const a of nodes(doc, n => n.tagName === 'a' && get(n, 'href')?.includes('/contact/?'))) {
+    const url = new URL(get(a, 'href'), 'https://www.tyuanwaterproof.com');
+    const params = url.searchParams;
+    if (!params.has('intent')) continue;
+    assert.equal(url.pathname, languagePath('/contact/', locale), 'Contact language on ' + here);
+    assert.equal(params.get('source'), here, 'Inquiry source on ' + here);
+    const slug = path.match(/^\/products\/([^/]+)\/$/)?.[1] || params.get('item');
+    inquiryLinks.push({ here, locale, slug, category: params.get('category') });
+    if (slug) assert(params.get('product')?.trim(), 'Missing inquiry product on ' + here);
+  }
+}
 function verifyNavigation(doc, path, locale) {
   const origin = 'https://www.tyuanwaterproof.com';
   const here = languagePath(path, locale);
+  inspectInquiry(doc, path, locale, here);
   const expected = languageAlternates(path);
   const alternates = nodes(doc, n => n.tagName === 'link' && get(n, 'rel') === 'alternate' && get(n, 'hreflang'));
   assert.equal(alternates.length, expected.length, 'Alternate link count on ' + here);
@@ -116,6 +147,12 @@ for(const path of localizedPaths) {
     pages.push({path:`/${locale}${path}`,images:images.length,tables:tables.length,forms:forms.length,ids:ids.length,layoutParity:true,interactionParity:true,numericParity:true});
   }
 }
+for (const { here, locale, slug, category } of inquiryLinks) {
+  const { choices, catalog } = inquiryCatalogs.get(locale);
+  assert(choices.has(category), 'Unknown inquiry category from ' + here);
+  if (slug) assert.equal(catalog.get(slug), category, 'Mismatched category for ' + slug + ' on ' + here);
+}
+console.log('PASS:', inquiryLinks.length, 'contextual contact links and', inquiryCatalogs.size, 'localized product catalogs.');
 const reportDirectory = '.astro/validation';
 await mkdir(reportDirectory,{recursive:true});
 await writeFile(`${reportDirectory}/localization.json`,JSON.stringify({dictionaries:dictionaryReport,pages},null,2)+'\n');
