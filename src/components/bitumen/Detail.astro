@@ -157,8 +157,8 @@ const mailUrl='mailto:'+site.email
 <div class="motion">
 <div class="poster">
 <img loading="lazy" {...cardImage(`/images/guide-${d.id}.webp`)} alt={d.name}>
-<button class="btn" id="launch"><Play aria-hidden="true" /> View 3D application</button></div></div>
-<details class="staticsteps"><summary>Six stages in text</summary>
+<button class="btn" type="button" id="launch" hidden><Play aria-hidden="true" /> View 3D application</button></div></div>
+<details class="staticsteps" open><summary>Six stages in text</summary>
 <div class="three">{steps.map(([t,p],i)=>
 <article class="step">
 <div class="row">0{i+1} <Layers aria-hidden="true" /></div>

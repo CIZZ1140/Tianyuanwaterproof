@@ -1,19 +1,17 @@
-// Detail pages may preload on desktop. Category guides always require intent.
+// All six text steps are readable before JavaScript loads. The viewer is opt-in.
 export function setupGuide(root, labels, title, roll, onCategoryOpen) {
   const container = root.querySelector(".motion");
   const button = container.querySelector("#launch");
   const poster = container.firstElementChild;
   const steps = root.querySelector(".staticsteps");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const desktop = matchMedia("(min-width: 1024px) and (pointer: fine)");
   let loading = false;
-  let preload;
   let player;
 
-  async function launch(userInitiated) {
+  async function launch(event) {
     if (loading) return;
     loading = true;
-    preload?.disconnect();
+    const keyboard = event.detail === 0;
     const frame = document.createElement("iframe");
     frame.title = root.querySelector("#guide h2").textContent;
     frame.allowFullscreen = true;
@@ -33,6 +31,8 @@ export function setupGuide(root, labels, title, roll, onCategoryOpen) {
       clearTimeout(timeout);
       removeEventListener("message", resize);
       player?.pause();
+      const focusWithin = document.activeElement === frame ||
+        (keyboard && document.activeElement === document.body);
       const status = document.createElement("p");
       status.setAttribute("role", "status");
       status.textContent = labels.fallback;
@@ -41,6 +41,8 @@ export function setupGuide(root, labels, title, roll, onCategoryOpen) {
       container.replaceChildren(image, status);
       container.removeAttribute("aria-busy");
       steps.open = true;
+      if (focusWithin && !document.hidden)
+        steps.querySelector("summary")?.focus({ preventScroll: true });
     }
     const timeout = setTimeout(fallback, 15000);
     try {
@@ -62,9 +64,13 @@ export function setupGuide(root, labels, title, roll, onCategoryOpen) {
           view.document.querySelector("canvas").addEventListener("webglcontextlost", fallback, { once: true });
           clearTimeout(timeout);
           container.removeAttribute("aria-busy");
-          if (!userInitiated || document.hidden) return;
+          if (document.hidden) return;
           const box = container.getBoundingClientRect();
           if (box.bottom <= 0 || box.top >= innerHeight) return;
+          if (keyboard && document.activeElement === document.body) {
+            // The embedded heading is hidden. Focus the first visible control.
+            view.document.querySelector("#split")?.focus({ preventScroll: true });
+          }
           onCategoryOpen?.();
           if (!reduce.matches) player.play();
         } catch {
@@ -80,12 +86,7 @@ export function setupGuide(root, labels, title, roll, onCategoryOpen) {
     }
   }
 
-  button.onclick = () => launch(true);
-  if (!onCategoryOpen && "IntersectionObserver" in window) {
-    preload = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && desktop.matches && !navigator.connection?.saveData)
-        launch(false);
-    }, { rootMargin: "400px 0px" });
-    preload.observe(container);
-  }
+  button.onclick = launch;
+  button.hidden = false;
+  if (!steps.contains(document.activeElement) && location.hash !== "#guide") steps.open = false;
 }

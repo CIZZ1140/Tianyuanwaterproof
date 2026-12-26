@@ -244,10 +244,34 @@ function verifyTechnical(doc, path, locale, here) {
   }
 }
 
+function verifyApplicationGuide(doc, here) {
+  const section = nodes(doc, n => get(n, 'id') === 'guide')[0];
+  if (!section) return;
+  const launches = nodes(section, n => get(n, 'id') === 'launch');
+  const details = nodes(section, n => n.tagName === 'details' && get(n, 'class')?.split(/\s+/).includes('staticsteps'));
+  if (!launches.length && !details.length) return;
+  assert.equal(launches.length, 1, 'Expected the guide control on ' + here);
+  assert.equal(launches[0].tagName, 'button');
+  assert(get(launches[0], 'hidden') !== undefined, 'Do not show an inactive 3D control before its script loads on ' + here);
+  assert.equal(nodes(section, n => n.tagName === 'iframe').length, 0, 'Load the guide on demand on ' + here);
+  assert.equal(details.length, 1, 'Missing text alternative for the guide on ' + here);
+  assert(get(details[0], 'open') !== undefined, 'Keep the text guide readable without scripts on ' + here);
+  // The viewer and the static guide share the same six stages.
+  const steps = nodes(details[0], n => n.tagName === 'article');
+  assert.equal(steps.length, 6, 'Incomplete guide on ' + here);
+  for (const step of steps) {
+    for (const tag of ['h3', 'p']) {
+      const item = nodes(step, n => n.tagName === tag)[0];
+      assert(item && content(item).trim(), 'Missing ' + tag + ' in a guide step on ' + here);
+    }
+  }
+}
+
 function verifyNavigation(doc, path, locale) {
   const origin = 'https://www.tyuanwaterproof.com';
   const here = languagePath(path, locale);
   verifyPageIdentity(doc, path, here);
+  verifyApplicationGuide(doc, here);
   if (path === '/products/tpo-walkway-pad-manufacturer/') {
     const chart = nodes(doc, n => n.tagName === 'table' && get(n, 'class')?.split(' ').includes('walkway-sizes'))[0];
     assert(chart, 'Missing walkway sizes on ' + here);
