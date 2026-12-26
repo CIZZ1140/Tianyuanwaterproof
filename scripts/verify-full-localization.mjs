@@ -70,10 +70,40 @@ function verifyFaq(doc, here) {
     }
   }
 }
+const catalogDescriptions = new Map(), categoryDescriptions = [];
+function verifyProductCards(doc, path, here) {
+  if (path !== '/products/' && !path.startsWith('/categories/')) return;
+  const main = nodes(doc, n => n.tagName === 'main')[0];
+  const cards = nodes(main, n => n.tagName === 'a' && nodes(n, c => get(c, 'data-product-summary') !== undefined).length);
+  for (const card of cards) {
+    const url = get(card, 'href');
+    const summary = content(nodes(card, n => get(n, 'data-product-summary') !== undefined)[0]).trim();
+    assert(summary && url, 'Empty catalog description on ' + here);
+    if (path === '/products/') {
+      assert(!catalogDescriptions.has(url), 'Repeated product on ' + here + ' ' + url);
+      catalogDescriptions.set(url, summary);
+    } else {
+      categoryDescriptions.push({ here, url, summary });
+    }
+  }
+  if (path !== '/products/') return;
+  const list = nodes(main, n => n.tagName === 'script' && get(n, 'type') === 'application/ld+json')
+    .map(n => JSON.parse(content(n))).find(v => v['@type'] === 'ItemList');
+  assert.equal(cards.length, productSlugs.length, 'Product card count on ' + here);
+  assert.equal(list?.numberOfItems, cards.length, 'Catalog count on ' + here);
+  assert.equal(list.itemListElement.length, cards.length, 'Catalog schema on ' + here);
+  cards.forEach((card, i) => {
+    const item = list.itemListElement[i], heading = nodes(card, n => n.tagName === 'h3')[0];
+    assert.equal(item.position, i + 1);
+    assert.equal(item.url, 'https://www.tyuanwaterproof.com' + get(card, 'href'));
+    assert.equal(item.name, content(heading).trim(), 'Catalog name on ' + here + ' ' + item.url);
+  });
+}
 function verifyNavigation(doc, path, locale) {
   const origin = 'https://www.tyuanwaterproof.com';
   const here = languagePath(path, locale);
   verifyFaq(doc, here);
+  verifyProductCards(doc, path, here);
   inspectInquiry(doc, path, locale, here);
   const expected = languageAlternates(path);
   const alternates = nodes(doc, n => n.tagName === 'link' && get(n, 'rel') === 'alternate' && get(n, 'hreflang'));
@@ -207,6 +237,10 @@ for(const path of localizedPaths) {
     pages.push({path:`/${locale}${path}`,images:images.length,tables:tables.length,forms:forms.length,ids:ids.length,layoutParity:true,interactionParity:true,numericParity:true});
   }
 }
+for (const { here, url, summary } of categoryDescriptions) {
+  assert.equal(summary, catalogDescriptions.get(url), 'Category summary disagrees with the catalog on ' + here + ' ' + url);
+}
+console.log('PASS:', catalogDescriptions.size, 'catalog cards and', categoryDescriptions.length, 'shared category descriptions.');
 for (const { here, locale, slug, category } of inquiryLinks) {
   const { choices, catalog } = inquiryCatalogs.get(locale);
   assert(choices.has(category), 'Unknown inquiry category from ' + here);

@@ -1,6 +1,7 @@
 ---
 title: "Metal Roof & Steel Structure Waterproof Coating"
 displayName: "Metal Roof Waterproof Coating"
+catalog_summary: "For metal roof seams, gutters and flashing. Specify the substrate and primer."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:

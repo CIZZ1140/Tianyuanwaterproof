@@ -1,6 +1,7 @@
 ---
 title: "Damp-Substrate PP/PE Composite Waterproof Membrane Factory"
 displayName: "PP-PE Composite Membrane"
+catalog_summary: "Composite sheets for damp concrete with cement-based bonding."
 category: "polymer-membranes"
 featured: true
 order: 75

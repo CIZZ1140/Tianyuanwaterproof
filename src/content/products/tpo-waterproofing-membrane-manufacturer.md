@@ -1,6 +1,7 @@
 ---
 title: "TPO Waterproofing Membrane Manufacturer | Cool Roof"
 displayName: "TPO Waterproofing Membrane"
+catalog_summary: "Single-ply roof sheets with hot-air welded seams. Compare H, L and P types."
 category: "polymer-membranes"
 featured: true
 order: 90

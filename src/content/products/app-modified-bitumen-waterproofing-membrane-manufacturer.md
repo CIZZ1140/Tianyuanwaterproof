@@ -1,6 +1,7 @@
 ---
 title: "APP Modified Bitumen Membrane Manufacturer for Hot Climates"
 displayName: "APP Modified Bitumen Membrane"
+catalog_summary: "Reinforced torch-applied rolls for hot-climate roofs. Check the reinforcement and finish."
 category: "bitumen-membranes"
 featured: true
 order: 95

@@ -1,6 +1,7 @@
 ---
 title: "Asphalt Roofing Felt Manufacturer | 15#/30# Underlayment"
 displayName: "Asphalt Roofing Felt"
+catalog_summary: "Asphalt-saturated underlayment for roof decks beneath shingles."
 category: "bitumen-membranes"
 featured: true
 order: 80

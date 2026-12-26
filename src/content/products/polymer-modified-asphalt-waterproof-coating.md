@@ -1,6 +1,7 @@
 ---
 title: "Polymer Modified Asphalt Waterproof Coating | L & H Grades"
 displayName: "Polymer Modified Asphalt Coating"
+catalog_summary: "Water-based coating for concrete. Compare L and H grades."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:

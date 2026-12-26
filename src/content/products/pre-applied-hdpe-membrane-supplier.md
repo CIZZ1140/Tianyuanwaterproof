@@ -1,6 +1,7 @@
 ---
 title: "Pre-Applied HDPE Waterproof Membrane Manufacturer | OEM"
 displayName: "Pre-applied HDPE Membrane"
+catalog_summary: "Sheets installed before the concrete pour for foundations and tunnels."
 category: "polymer-membranes"
 featured: true
 order: 70

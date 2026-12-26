@@ -1,6 +1,7 @@
 ---
 title: "EPDM Rubber Membrane Manufacturer | Cold-Bonded Seams"
 displayName: "EPDM Waterproofing Membrane"
+catalog_summary: "Rubber sheets in vulcanized and non-vulcanized grades. Confirm the seam system."
 category: "polymer-membranes"
 featured: true
 order: 85

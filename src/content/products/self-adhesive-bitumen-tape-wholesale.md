@@ -1,6 +1,7 @@
 ---
 title: "Self-Adhesive Bitumen Flashing Tape | Aluminum-Faced Rolls"
 displayName: "Self-Adhesive Bitumen Flashing Tape"
+catalog_summary: "Aluminum-faced tape for roof edges, gutters and changes of material."
 category: "waterproof-tapes"
 featured: true
 order: 75

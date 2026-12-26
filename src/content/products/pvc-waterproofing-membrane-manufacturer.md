@@ -1,6 +1,7 @@
 ---
 title: "PVC Waterproofing Membrane Manufacturer | Roofing & Tunnel"
 displayName: "PVC Waterproofing Membrane"
+catalog_summary: "Hot-air weldable sheets for roofs and tunnels. Specify the reinforcement."
 category: "polymer-membranes"
 featured: true
 order: 80

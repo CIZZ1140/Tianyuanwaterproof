@@ -1,6 +1,7 @@
 ---
 title: "HDPE Geomembrane Liner | Smooth & Textured Rolls"
 displayName: "HDPE Geomembrane"
+catalog_summary: "Smooth or textured liners for water containment and landfill projects."
 category: "geosynthetics"
 product_category: "HDPE Geomembrane"
 image: "https://img.tyuanwaterproof.com/products/hdpe-geomembrane-liner-roll.webp?v=2"

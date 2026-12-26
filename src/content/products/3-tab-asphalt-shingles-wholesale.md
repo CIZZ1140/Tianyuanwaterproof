@@ -1,6 +1,7 @@
 ---
 title: "3-Tab Asphalt Shingles | 1000 × 333 mm Roof Tiles"
 displayName: "3-Tab Asphalt Shingles"
+catalog_summary: "Single-layer fiberglass shingles with a three-tab cut and mineral granules."
 category: "asphalt-shingles"
 product_category: "Asphalt Shingles"
 main_image: "https://img.tyuanwaterproof.com/products/asphalt-shingles-3-tab.webp"

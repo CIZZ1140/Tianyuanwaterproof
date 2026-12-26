@@ -1,6 +1,7 @@
 ---
 title: "Fish-Scale & Mosaic Asphalt Shingles | Roof Tile Supply"
 displayName: "Artistic Asphalt Shingles"
+catalog_summary: "Fish-scale or mosaic profiles for pitched roofs."
 category: "asphalt-shingles"
 product_category: "Asphalt Shingles"
 main_image: "https://img.tyuanwaterproof.com/products/asphalt-shingles-artistic.webp"

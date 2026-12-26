@@ -1,6 +1,7 @@
 ﻿---
 title: "Self-Adhesive Bitumen Membrane Manufacturer | Cold-Applied"
 displayName: "Self-Adhesive Bituminous Membrane"
+catalog_summary: "Peel-and-stick rolls for projects that restrict open flames."
 category: "bitumen-membranes"
 featured: true
 order: 95

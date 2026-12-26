@@ -1,6 +1,7 @@
 ---
 title: "SBS Waterproofing Membrane Manufacturer | 3mm, 4mm & 5mm"
 displayName: "SBS Waterproofing Membrane"
+catalog_summary: "Modified bitumen rolls for roofs and foundations in 3 mm, 4 mm and 5 mm thicknesses."
 category: "bitumen-membranes"
 featured: true
 order: 100

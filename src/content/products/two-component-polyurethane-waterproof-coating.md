@@ -1,6 +1,7 @@
 ---
 title: "Two-Component Polyurethane Waterproof Coating | Tianyuan"
 displayName: "Two-Component Polyurethane Waterproof Coating"
+catalog_summary: "Two-part PU for basements, wet areas and protected roofs."
 category: "waterproof-coatings"
 order: 66
 detail_layout: "coating-v1"

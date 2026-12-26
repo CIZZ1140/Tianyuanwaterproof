@@ -1,6 +1,7 @@
 ---
 title: "Non-Curing Rubber Asphalt Coating Manufacturer | Hot-Applied"
 displayName: "Non-Curing Rubber Asphalt Waterproof Coating"
+catalog_summary: "Hot-applied coating that stays tacky under a protective membrane."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:

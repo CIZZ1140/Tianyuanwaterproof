@@ -1,6 +1,7 @@
 ---
 title: "Laminated Asphalt Shingles | Architectural Roof Supply"
 displayName: "Laminated Asphalt Shingles"
+catalog_summary: "Double-layer shingles for pitched roofs. Compare exposed area per bundle."
 category: "asphalt-shingles"
 product_category: "Asphalt Shingles"
 main_image: "https://img.tyuanwaterproof.com/products/asphalt-shingles-laminated.webp"

@@ -1,6 +1,7 @@
 ---
 title: "Needle-Punched Nonwoven Geotextile Fabric | PP & PET Rolls"
 displayName: "Nonwoven Geotextile Fabric"
+catalog_summary: "Needle-punched PP or PET rolls for filtration, separation and liner protection."
 category: "geosynthetics"
 product_category: "Geotextile Nonwoven"
 image: "https://img.tyuanwaterproof.com/products/geotextile-nonwoven.webp"

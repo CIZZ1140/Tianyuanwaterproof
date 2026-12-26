@@ -19,6 +19,11 @@
     content-visibility: auto;
     contain-intrinsic-size: 1px 24px;
   }
+  /* Measure the short catalog rows before filtering or scrolling into view. */
+  [data-catalog] p, p[data-product-summary] {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
 }
 
 @keyframes fadeIn {

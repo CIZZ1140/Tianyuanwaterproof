@@ -1,6 +1,7 @@
 ---
 title: "TPO Walkway Pad Manufacturer | Anti-Slip Roof Protection"
 displayName: "TPO Walkway Pad"
+catalog_summary: "Weldable protection for maintenance routes on TPO roofs."
 category: "roofing-accessories"
 featured: false
 order: 70

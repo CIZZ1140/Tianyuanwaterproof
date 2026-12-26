@@ -1,6 +1,7 @@
 ---
 title: "TPE Expansion Joint Tape | 120 mm Fleece-Edge Rolls"
 displayName: "TPE Expansion Joint Tape"
+catalog_summary: "Flexible center and fleece edges for movement joints and wall transitions."
 category: "waterproof-tapes"
 product_category: "Waterproof Tapes"
 image: "https://img.tyuanwaterproof.com/products/tpe-joint-expansion-tape.webp"

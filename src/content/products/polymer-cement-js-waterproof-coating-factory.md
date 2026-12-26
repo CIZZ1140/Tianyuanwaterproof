@@ -1,6 +1,7 @@
 ---
 title: "JS Polymer Cement Waterproof Coating | Type I, II & III"
 displayName: "JS Polymer Cement Waterproof Coating"
+catalog_summary: "Cement and polymer components for wet areas, balconies and concrete walls."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:

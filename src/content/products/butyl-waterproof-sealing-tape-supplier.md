@@ -1,6 +1,7 @@
 ---
 title: "Butyl Waterproof Sealing Tape for Metal Roof Joints | Roll Supply"
 displayName: "Butyl Rubber Waterproof Sealing Tape"
+catalog_summary: "Pressure-sensitive tape for metal roof laps and building joints."
 category: "waterproof-tapes"
 featured: true
 order: 80

@@ -1,6 +1,7 @@
 ---
 title: "Spray Polyurea Waterproof Coating | Pure & Hybrid A+B"
 displayName: "Spray Polyurea Waterproof Coating"
+catalog_summary: "Pure or hybrid spray systems for waterproofing and protective linings."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:

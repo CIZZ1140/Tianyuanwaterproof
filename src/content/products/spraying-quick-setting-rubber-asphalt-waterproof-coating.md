@@ -1,6 +1,7 @@
 ---
 title: "Spray Quick-Setting Rubber Asphalt Coating | A+B System"
 displayName: "Spray Quick-Setting Rubber Asphalt Coating"
+catalog_summary: "Two-component cold spray for large surfaces and complex details."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:

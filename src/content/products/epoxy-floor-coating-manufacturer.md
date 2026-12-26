@@ -1,6 +1,7 @@
 ---
 title: "Epoxy Color Sand Self-Leveling Floor Coating | Project Supply"
 displayName: "Epoxy Color Sand Self-Leveling Floor Coating"
+catalog_summary: "Two-part epoxy with colored quartz for indoor concrete floors."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:
