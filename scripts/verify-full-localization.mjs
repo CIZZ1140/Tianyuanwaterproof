@@ -224,6 +224,17 @@ function verifyNavigation(doc, path, locale) {
   const origin = 'https://www.tyuanwaterproof.com';
   const here = languagePath(path, locale);
   verifyPageIdentity(doc, path, here);
+  if (path === '/products/tpo-walkway-pad-manufacturer/') {
+    const chart = nodes(doc, n => n.tagName === 'table' && get(n, 'class')?.split(' ').includes('walkway-sizes'))[0];
+    assert(chart, 'Missing walkway sizes on ' + here);
+    const rows = nodes(chart, n => n.tagName === 'tbody').flatMap(body => nodes(body, n => n.tagName === 'tr'));
+    assert(rows.length, 'Missing walkway options on ' + here);
+    for (const row of rows) {
+      const values = nodes(row, n => n.tagName === 'td').map(n => content(n).replace(/\s+/g, ''));
+      assert.equal(values.length, 3, 'Expected code, width and thickness on ' + here);
+      assert(values[0] && values[0] !== '—' && values.slice(1).every(v => /\dmm/.test(v)), 'Incomplete walkway dimensions on ' + here);
+    }
+  }
   verifyFaq(doc, here);
   verifyProductCards(doc, path, here);
   inspectInquiry(doc, path, locale, here);

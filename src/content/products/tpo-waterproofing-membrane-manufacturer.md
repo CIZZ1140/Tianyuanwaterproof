@@ -277,6 +277,13 @@ TPO (Thermoplastic Polyolefin) waterproofing membrane is a single-ply roofing sh
 
 For projects where a flame-free, self-adhered installation is preferred over mechanical fastening, see our [Self-Adhesive Bitumen Membrane](/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/). Where a rubber-sheet system with taped or bonded seams is required, compare our [EPDM Waterproofing Membrane](/products/epdm-waterproofing-membrane-wholesale/) — and for a polymer sheet with strong chemical resistance, review our [PVC Waterproofing Membrane](/products/pvc-waterproofing-membrane-manufacturer/).
 
+### Maintenance routes on TPO roofs
+
+The roofing membrane keeps water out. A walkway pad protects the surface along service routes. Specify them separately and confirm that the pad and its attachment are compatible with the roof system.
+
+- [Plan the route and estimate walkway rolls](/blog/tpo-walkway-pad-selection-guide/)
+- [Compare TPO walkway pad sizes](/products/tpo-walkway-pad-manufacturer/)
+
 ### TPO Type Selection Guide — H, L, or P?
 
 Selecting the right TPO type is the most important specification decision:

@@ -4,7 +4,7 @@ seoTitle: "SBS vs APP Membranes: Roof Selection & Buying Guide"
 description: "Compare SBS and APP membranes by climate, roof build-up, surfacing and installation. Check test data and quotation scope before choosing a waterproofing system."
 category: "product-guides"
 publishDate: 2026-07-10
-updatedDate: 2026-12-10
+updatedDate: 2026-12-27
 coverImage: "https://img.tyuanwaterproof.com/products/sbs-torch-membrane-main.webp"
 coverAlt: "SBS modified bitumen membrane rolls on a pallet in a warehouse"
 author: "Tianyuan Waterproof Technical Team"
@@ -138,6 +138,8 @@ Ask suppliers to price the same requirements and identify any departures. A prac
 5. **Delivery basis:** packaging, lead time, destination, delivery terms and quotation validity.
 
 Compare cost per net covered area as well as price per roll. For a multi-layer assembly, include every layer and its accessories. Keep labour and local installation provisions on the same basis when evaluating the installed cost.
+
+If roll sizes differ, [compare whole-roll quantities and cost per square metre](/blog/2026-bitumen-membrane-market-price-index/#quote-comparison) for each offer. Use the same project area and compare prices in the same currency on the same delivery terms.
 
 Before ordering, agree how the delivered roll labels, product code and batch information will be checked against the order and supporting documents. Confirm which TDS, test reports, installation instructions and samples Tianyuan can supply for the selected item; do not assume every listed option has the same documentation.
 

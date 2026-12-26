@@ -30,6 +30,8 @@ const lastModified = new Map([
   ['/3d/bitumen-roof/', '2026-12-09'],
   ['/categories/waterproof-coatings/', '2026-12-24'],
   ['/products/metal-roof-steel-structure-waterproof-coating/', '2026-12-21'],
+  ['/products/tpo-walkway-pad-manufacturer/', '2026-12-27'],
+  ['/products/tpo-waterproofing-membrane-manufacturer/', '2026-12-27'],
   ['/products/polyurethane-waterproof-coating-factory/', '2026-12-24'],
   ['/products/two-component-polyurethane-waterproof-coating/', '2026-12-24']
 ]);
