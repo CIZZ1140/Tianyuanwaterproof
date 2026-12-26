@@ -32,7 +32,12 @@ faqs:
 
 **4mm is the most common specification for single-layer SBS membrane systems, but the right thickness depends on the system design — not on climate.** Low-temperature flexibility is set by the performance grade (Type I -20°C / Type II -25°C), not by thickness. Thickness controls puncture resistance, durability, system layers and container loading efficiency. Choose 3mm for two-layer base sheets, 4mm for single-layer exposed roofing, and 5mm only where the project specification demands it.
 
-![SBS membrane thickness comparison](https://img.tyuanwaterproof.com/blog/sbs-thickness-schematic.svg)
+<figure class="detail-illustration">
+<a href="https://img.tyuanwaterproof.com/blog/sbs-thickness-schematic.svg" target="_blank" rel="noopener noreferrer">
+<img src="https://img.tyuanwaterproof.com/blog/sbs-thickness-schematic.svg" width="820" height="340" alt="SBS membrane thickness comparison" loading="lazy" decoding="async" />
+<span>View full-size image</span>
+</a>
+</figure>
 
 ## The Most Common Mistake: Thickness vs. Performance Grade
 

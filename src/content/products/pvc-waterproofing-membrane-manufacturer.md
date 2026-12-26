@@ -14,8 +14,8 @@ hero_description: "Professional-grade PVC (Polyvinyl Chloride) waterproofing mem
 hero_tags:
   - "Hot-Air Weldable"
   - "Polyester Reinforced"
-  - "Root Penetration Resistant"
-  - "Chemical & Oil Resistance"
+  - "Fleece-backed options"
+  - "1.2–2.0 mm"
 
 gallery:
   - image: "https://img.tyuanwaterproof.com/products/pvc-membrane-roll.jpg"
@@ -29,7 +29,7 @@ gallery:
 
 spec_table:
   - label: "Standard"
-    value: "GB 12952-2011 / ASTM D4434"
+    value: "GB 12952-2011 / ASTM D4434/D4434M (reinforced roofing)"
   - label: "Type Options"
     value: "H (Homogeneous), P (Reinforced), L (Fleece-backed), G (Glass fiber)"
   - label: "Thickness"
@@ -41,23 +41,25 @@ spec_table:
 
 quick_facts:
   - title: "Internal Scrim Reinforcement"
-    text: "Engineered with a high-tenacity polyester scrim core that provides exceptional dimensional stability and tear resistance. This reinforced structure allows the membrane to withstand heavy wind uplift loads and foot traffic on large-scale industrial roofs."
+    text: "Type P uses a polyester scrim. For a wind uplift requirement, request evidence for the complete roof assembly, including the deck and fastening pattern."
   - title: "Fusion-Welded Seam Integrity"
-    text: "Unlike adhesive-dependent systems, PVC seams are fused using automatic hot-air welding technology. Properly prepared and tested welds create a continuous seam for the waterproofing system; installation conditions and quality control remain essential."
-  - title: "Chemical & Fire Resistance"
-    text: "Possesses inherent self-extinguishing properties and high resistance to common industrial chemicals, oils, and greases. It is the mandatory specification for chemical storage facilities and industrial plants with strict fire safety protocols."
+    text: "Specify the membrane, compatible accessories and seam inspection method together. Ask the installer for a record of trial welds under site conditions."
+  - title: "Chemical exposure and fire performance"
+    text: "Name the chemicals, concentration, temperature and contact time. Request a compatibility review and the fire classification of the proposed assembly separately."
   - title: "Designed for Long-Term Use"
     text: "PVC membranes are used in long-term roofing and waterproofing systems. Actual service life depends on the formulation, exposure, system design, installation quality, and maintenance. Confirm project-specific performance requirements with our technical team."
 
 features:
   - title: "Cool Roof Reflective Surface"
     text: "White PVC roofing options can help reduce solar heat gain. Request measured solar reflectance and thermal emittance for the proposed configuration, and an SRI result if required. These metrics are distinct and do not by themselves establish building energy savings."
-  - title: "Root-Proof for Green Systems"
-    text: "Naturally resistant to root penetration without the need for additional biocides, making it the premier choice for vegetated roof gardens and landscaped podium decks in modern urban architecture."
-  - title: "Adaptive Low-Temp Workability"
-    text: "Maintains its flexibility and detailing capability in temperatures down to -25°C, ensuring that installation can proceed safely and reliably during winter months without the risk of membrane cracking."
-  - title: "Total Accessory Ecosystem"
-    text: "Supported by a full range of prefabricated corners, pipe boots, and drain flashings. These factory-molded components eliminate the variables of field fabrication and ensure uniform security across the entire project."
+  - title: "Green roofs"
+    text: "Ask for root penetration test evidence for the exact sheet or the specified root barrier."
+  - title: "Cold-weather work"
+    text: "A low-temperature bend test does not set the installation temperature. Check the limits for the sheet, substrate and adhesive in the written installation instructions."
+  - title: "Compatible accessories"
+    text: "List the corners, pipe boots and drains by quantity and size. Confirm which components the quotation includes."
+
+technical_scope: "These catalogue figures cover different configurations. Ask for the data sheet and test report for the quoted type and thickness. Compare results only when the method, specimen and units match."
 
 technical_data:
   - label: "Tensile Strength"
@@ -120,7 +122,7 @@ applications:
     text: "PVC-P geomembrane blind-side lining for bored and cut-and-cover tunnels."
   - title: "Green Roof & Plaza Decks"
     icon: "leaf"
-    text: "Root-resistant membrane beneath vegetated layers and pedestrian pavers."
+    text: "Confirm root protection and the drainage and protection layers specified for the assembly."
   - title: "Basement & Foundation"
     icon: "building"
     text: "Below-grade tanking for deep excavations and retaining walls."
@@ -153,78 +155,74 @@ faqs:
   - question: "What is PVC waterproofing membrane and how is it different from TPO?"
     answer: "PVC (polyvinyl chloride) waterproofing membrane is a single-ply thermoplastic sheet that can be supplied with internal polyester reinforcement. Compared with TPO, PVC formulations and project suitability differ in flexibility, chemical resistance, welding behavior, environmental profile, and fire performance. Compare the product-specific TDS with the project requirements before selection."
   - question: "Is PVC membrane good for flat roofs, and how thick should it be?"
-    answer: "Yes, PVC membrane is widely used on flat and low-slope commercial roofs. For exposed mechanically-fastened systems, 1.5 mm (60 mil) is the standard thickness; for high-traffic or fully adhered applications, 1.8-2.0 mm (72-80 mil) is recommended. The membrane's hot-air welded seams create a monolithic barrier that performs reliably even under ponding water conditions."
+    answer: "For a flat roof, compare the specified assembly with the available 1.2, 1.5, 1.8 and 2.0 mm sheets. Confirm exposure, attachment, drainage and maintenance access with the designer before selecting the thickness."
   - question: "How do you install and weld PVC waterproofing membrane?"
     answer: "Use the attachment method and compatible components specified for the roof assembly. Prepare clean, dry weld surfaces and establish temperature, speed and airflow through trial welds with the supplied membrane and actual site conditions. Follow the applicable seam inspection and testing procedure rather than relying on a fixed equipment temperature."
   - question: "Can PVC membrane be installed over existing bitumen roofing?"
-    answer: "Yes, PVC membrane can be installed as a retrofit over existing bitumen roofing, but a separation layer (geotextile fleece or gypsum board) must be placed between the bitumen and the PVC. This prevents plasticizer migration from the PVC into the bitumen, which can cause embrittlement, and protects the new membrane from bitumen-related chemical attack."
+    answer: "Have the existing roof assessed for moisture, condition and compatibility. Obtain an approved separation detail and attachment design for the specific PVC system before ordering a retrofit."
   - question: "How long does PVC roofing membrane last, and is it UV resistant?"
     answer: "PVC service life depends on the formulation, thickness, exposure, system design, installation quality, and maintenance. UV performance and solar reflectance also vary by formulation and surface color. Request the product-specific TDS and confirm the expected operating conditions before specification."
   - question: "How do you repair a leaking PVC membrane seam?"
-    answer: "PVC membrane seams can be repaired by cleaning the affected area, applying a PVC-compatible solvent cleaner, and hot-air welding a patch of the same material over the damaged seam. The patch must be round-cut at the corners to prevent peeling and should extend at least 75 mm beyond the damaged area in all directions. For extensive seam leakage, a new strip of membrane should be welded over the entire seam line rather than patching individual points."
+    answer: "Have a qualified roofer trace the leak and check the seam, adjacent sheet and layers below. Obtain the repair detail for that membrane and agree how the repaired joint will be tested."
 ---
 
-## Why Choose PVC for Critical Engineering?
+### 1. Choose the sheet construction
 
-PVC waterproofing membranes are the smart choice for modern infrastructure. Unlike traditional bitumen products, PVC remains flexible for decades and uses **thermoplastic welding** to create an inseparable bond. At Tianyuan Waterproof, we ensure our PVC meets global engineering standards for durability and environmental resistance.
+For exposed roofing, start with the specified attachment system. For a tunnel lining, start with the approved waterproofing detail. The table below compares the four constructions available for enquiry.
 
-### 1. Internal Reinforced Structure (The Secret of Strength)
+[GB 12952-2011](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D801EED3A7E05397BE0A0AB82A) · [ASTM D4434/D4434M](https://store.astm.org/d4434_d4434m-21.html)
 
-The reliability of a PVC membrane starts from within. Our **Type P (Reinforced)** series is engineered with a high-tenacity polyester fabric core.
+The ASTM specification covers reinforced PVC sheets for exposed roofing. It does not establish wind uplift or fire performance for a finished roof, or qualify a tunnel liner. Identify the required standard and edition in the enquiry.
 
-*   **Internal Polyester Scrim**: Acts as the "skeleton" of the membrane, preventing stretching and providing exceptional tear resistance.
-*   **UV-Resistant Top Layer**: Specifically formulated to reflect solar heat (Cool Roof effect) and resist degradation from long-term UV exposure.
-*   **Durable Bottom Layer**: Optimizes adhesion to various substrates while maintaining overall sheet flexibility.
+<figure class="detail-illustration">
+<a href="https://img.tyuanwaterproof.com/products/pvc-structure.png?v=1" target="_blank" rel="noopener noreferrer">
+<img src="https://img.tyuanwaterproof.com/products/pvc-structure.png?v=1" width="1376" height="768" alt="PVC Internal Structure Schematic" loading="lazy" decoding="async" />
+<span>View full-size image</span>
+</a>
+</figure>
 
-![PVC Internal Structure Schematic](https://img.tyuanwaterproof.com/products/pvc-structure.png?v=1)
+### 2. Specify how seams will be accepted
 
----
+Ask for the welding procedure, inspection frequency and acceptance criteria. Record the sheet type and batch with the trial weld results. Agree who signs off the seams before they are covered.
 
-### 2. High-Precision Installation: Monolithic Seams
+<figure class="detail-illustration">
+<a href="https://img.tyuanwaterproof.com/products/pvc-welding.png?v=1" target="_blank" rel="noopener noreferrer">
+<img src="https://img.tyuanwaterproof.com/products/pvc-welding.png?v=1" width="1376" height="768" alt="PVC Hot-Air Welding Process" loading="lazy" decoding="async" />
+<span>View full-size image</span>
+</a>
+</figure>
 
-The weakest point of any waterproofing system is usually the joint. PVC solves this through **Hot-Air Welding**. Hot-air welding joins compatible overlapping sheet surfaces. Establish the equipment settings through trial welds and follow the supplied installation and seam inspection requirements.
+### 3. Match the accessories
 
-*   **No Adhesives Needed**: Unlike EPDM or bitumen, the joint itself becomes the strongest part of the system.
-*   **Automatic Welding**: Our membranes are designed for high-speed automatic welding machines (like Leister), ensuring consistent quality across large-scale projects.
-*   **Continuous Welded Seams**: Once cooled, a properly executed seam forms a continuous connection. Weld settings, substrate preparation, and seam testing must follow the project installation requirements.
+Include a drawing of each corner, penetration and drain. Match the accessories to the membrane and get an approved transition detail wherever the material changes.
 
-![PVC Hot-Air Welding Process](https://img.tyuanwaterproof.com/products/pvc-welding.png?v=1)
+[PVC vs TPO roofing membrane selection](/blog/pvc-vs-tpo-roofing-membrane-selection/) · [TPO roofing membrane systems](/products/tpo-waterproofing-membrane-manufacturer/)
 
----
+<figure class="detail-illustration">
+<a href="https://img.tyuanwaterproof.com/products/pvc-accessories.png?v=1" target="_blank" rel="noopener noreferrer">
+<img src="https://img.tyuanwaterproof.com/products/pvc-accessories.png?v=1" width="1024" height="1024" alt="PVC Waterproofing System Accessories" loading="lazy" decoding="async" />
+<span>View full-size image</span>
+</a>
+</figure>
 
-### 3. Integrated System Solutions: Accessories & Parts
+### 4. Send a comparable quotation request
 
-A professional project requires more than just a roll of membrane. Tianyuan offers a **complete accessory matrix** to handle complex architectural details. Using prefabricated parts reduces labor costs and eliminates human error at corners and drains.
+Include the application, country, project area, sheet type, thickness, roll width, colour, attachment method, required documents and delivery port. Ask the supplier to separate membrane, accessory, freight and testing costs.
 
-*   **Prefabricated Corners**: Pre-molded inside and outside corners for 90-degree transitions.
-*   **Mechanical Fasteners**: Specialized screws and stress plates for wind-resistant steel roof systems.
-*   **Roof Drains & Vents**: PVC-compatible outlets designed to weld to the main membrane. Detail design and seam testing should follow the project waterproofing system requirements.
-
-Select PVC-compatible welded accessories for the specified PVC sheet. Our [TPO roofing membrane systems](/products/tpo-waterproofing-membrane-manufacturer/) require their own compatible components. PVC and TPO must not be welded directly to each other; transitions require an approved detail.
-
-![PVC Waterproofing System Accessories](https://img.tyuanwaterproof.com/products/pvc-accessories.png?v=1)
-
----
-
-### 4. Proven Performance: Global Project Showcases
-
-From 50,000 sqm industrial plants to complex metro tunnel linings, our PVC membranes have been proven in the field. 
-
-*   **Industrial Cool Roofs**: Confirm the exact white membrane's measured solar reflectance, thermal emittance and any required SRI value. Building energy effects depend on climate, insulation, operation and the complete roof design.
-*   **Tunnel & Subway**: Our H-type (homogeneous) membranes provide reliable anti-seepage for high-pressure underground environments. See our [technical documentation](/technical/) for project-specific waterproofing system design.
-*   **Green Roofs**: Inherent root resistance makes PVC the primary choice for sustainable rooftop gardens.
-
-![Industrial PVC Roofing Project Overview](https://img.tyuanwaterproof.com/products/pvc-roof-project.png?v=1)
-
----
+<figure class="detail-illustration">
+<a href="https://img.tyuanwaterproof.com/products/pvc-roof-project.png?v=1" target="_blank" rel="noopener noreferrer">
+<img src="https://img.tyuanwaterproof.com/products/pvc-roof-project.png?v=1" width="1376" height="768" alt="Industrial PVC Roofing Project Overview" loading="lazy" decoding="async" />
+<span>View full-size image</span>
+</a>
+</figure>
 
 ### 5. Technical Comparison: Choosing Between H, P, L, and G Types
 
 | Type | Name | Structure | Typical Application |
 | :--- | :--- | :--- | :--- |
-| **Type H** | Homogeneous | Pure PVC sheet | Tunnels, underground, and detail applications |
+| **Type H** | Homogeneous | Homogeneous PVC sheet | Tunnels, underground, and detail applications |
 | **Type P** | Reinforced | Internal Polyester Scrim | **Exposed roofing (Mechanically Fastened)** |
 | **Type L** | Fleece-backed | Fabric/Fleece Backing | **Fully Adhered systems** and renovations |
 | **Type G** | Glass Fiber | Internal Glass Fiber | Systems requiring enhanced dimensional stability |
 
-[PVC Roofing Membrane Specifications: TDS Checklist](/blog/pvc-roofing-membrane-specifications-tds-checklist/)
+[Technical documentation](/technical/) · [PVC Roofing Membrane Specifications: TDS Checklist](/blog/pvc-roofing-membrane-specifications-tds-checklist/)

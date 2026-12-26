@@ -308,6 +308,14 @@ for (const [original, image] of Object.entries(imageManifest)) {
 }
 const checkedImages = new Set();
 async function verifyImages(doc, path) {
+  for (const figure of nodes(doc, n => n.tagName === 'figure' && get(n, 'class')?.split(/\s+/).includes('detail-illustration'))) {
+    const link = nodes(figure, n => n.tagName === 'a')[0];
+    const picture = link && nodes(link, n => n.tagName === 'img')[0];
+    assert(picture && get(picture, 'alt')?.trim() && content(link).trim(), 'Missing figure or accessible label on ' + path);
+    assert(Number(get(picture, 'width')) > 0 && Number(get(picture, 'height')) > 0, 'Missing illustration dimensions on ' + path);
+    assert.equal(get(link, 'href'), get(picture, 'src'), 'Illustration points to another file on ' + path);
+    assert.equal(new URL(get(link, 'href')).origin, 'https://img.tyuanwaterproof.com');
+  }
   for (const img of nodes(doc, n => n.tagName === 'img')) {
     const src = get(img, 'src'), srcset = get(img, 'srcset');
     assert(!/\.(?:webp|jpe?g|png)\?v=\d+\.(?:webp|jpe?g|png)$/i.test(src ?? ''), 'Image extension added to a version parameter on ' + path);

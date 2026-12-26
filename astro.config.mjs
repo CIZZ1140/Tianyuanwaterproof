@@ -32,6 +32,7 @@ const lastModified = new Map([
   ['/products/metal-roof-steel-structure-waterproof-coating/', '2026-12-21'],
   ['/products/tpo-walkway-pad-manufacturer/', '2026-12-27'],
   ['/products/tpo-waterproofing-membrane-manufacturer/', '2026-12-27'],
+  ['/products/pvc-waterproofing-membrane-manufacturer/', '2026-12-27'],
   ['/products/polyurethane-waterproof-coating-factory/', '2026-12-24'],
   ['/products/two-component-polyurethane-waterproof-coating/', '2026-12-24']
 ]);

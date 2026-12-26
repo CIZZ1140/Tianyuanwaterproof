@@ -189,6 +189,7 @@ const downloads = (data.downloads || []).filter((d: any) => d.title);
 const configurations = Array.isArray(data.configurations) ? data.configurations : [];
 const isWalkwayPad = entry.slug === "tpo-walkway-pad-manufacturer";
 const isTpo = isWalkwayPad || entry.slug === "tpo-waterproofing-membrane-manufacturer";
+const isPvc = entry.slug === "pvc-waterproofing-membrane-manufacturer";
 const supplyInfo = normalizeCards(data.supply_info ?? []);
 const projectReferences = Array.isArray(data.project_references) ? data.project_references : [];
 const isSingleCoating = entry.slug === "polyurethane-waterproof-coating-factory";
@@ -298,7 +299,7 @@ const breadcrumbLd = {
 };
 ---
 
-<Layout title={seoTitle} description={isMetalRoof ? metal.desc : data.meta_description || heroDesc} ogImage={mainImage} ogType="product" readerActions={isTpo}>
+<Layout title={seoTitle} description={isMetalRoof ? metal.desc : data.meta_description || heroDesc} ogImage={mainImage} ogType="product" readerActions={!isMetalRoof && !roll && !isSingleCoating}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(productJsonLd)} />
   {faqs.length > 0 && (
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -518,8 +519,8 @@ const breadcrumbLd = {
       )}
 
       {hasBody && (
-        <section class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-12 shadow-sm" data-sbs-buying={isSbs || undefined} data-tpo-overview={isTpo || undefined}>
-          <h2 class="text-xl font-black text-slate-950 sm:text-2xl mb-10 tracking-tight">{isSbs ? "SBS Membrane Pricing & Bulk Orders" : "Product overview"}</h2>
+        <section class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-12 shadow-sm" data-sbs-buying={isSbs || undefined} data-tpo-overview={isTpo || undefined} data-pvc-overview={isPvc || undefined}>
+          <h2 class="text-xl font-black text-slate-950 sm:text-2xl mb-10 tracking-tight">{isSbs ? "SBS Membrane Pricing & Bulk Orders" : isPvc ? "How to specify PVC waterproofing membrane" : "Product overview"}</h2>
           <div class="product-editorial-content prose prose-slate max-w-none overflow-x-auto prose-headings:font-black prose-headings:text-slate-950 prose-p:text-slate-600 prose-p:leading-8 prose-img:rounded-3xl prose-img:shadow-xl prose-table:rounded-xl prose-table:overflow-hidden prose-table:border prose-table:border-slate-100 prose-th:bg-slate-50 prose-th:font-black prose-hr:my-12 prose-hr:border-slate-100">
             <Content />
           </div>
@@ -931,6 +932,21 @@ const breadcrumbLd = {
       [data-tpo-overview] .product-editorial-content p { content-visibility: visible; margin-bottom: .9rem; }
       [data-tpo-overview] .product-editorial-content a { color: #1e40af; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
       [data-tpo-overview] .product-editorial-content li + li { margin-top: .6rem; }
+      [data-pvc-overview] .product-editorial-content { color: #334155; line-height: 1.75; }
+      [data-pvc-overview] > h2 { margin-bottom: 1.5rem; }
+      [data-pvc-overview] h3 { font-size: 1.125rem; line-height: 1.45; font-weight: 750; margin-bottom: .625rem; }
+      [data-pvc-overview] p { margin: .8rem 0; content-visibility: visible; }
+      [data-pvc-overview] hr { margin: 0 0 1.5rem; }
+      [data-pvc-overview] p a { color: #1e40af; text-decoration: underline; text-underline-offset: .22em; font-weight: 650; }
+      [data-pvc-overview] figure { max-width: 54rem; }
+      [data-pvc-overview] table { font-size: .9375rem; line-height: 1.5; text-align: start; }
+      [data-pvc-overview] :is(th, td) { text-align: start; vertical-align: top; padding: .75rem; border: 1px solid #cbd5e1; }
+      [data-pvc-overview] th { background: #f1f5f9; color: #0f2945; font-weight: 750; }
+      [data-pvc-overview] td:first-child { white-space: nowrap; }
+      @media(max-width: 640px) {
+        [data-pvc-overview] :is(th,td):not(:first-child) { min-width: 8.5rem; }
+        [data-pvc-overview] tr > :first-child { position: sticky; inset-inline-start: 0; background-color: #f1f5f9; }
+      }
       @media (max-width: 639px) {
         .walkway-sizes :is(th,td) { padding: .75rem .4rem; font-size: clamp(.75rem, 3.4vw, .875rem); }
         .walkway-sizes th { hyphens: auto; }

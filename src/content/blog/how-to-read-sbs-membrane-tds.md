@@ -90,7 +90,12 @@ Lap seams are the most common failure location in installed systems. Seam peel s
 
 ## How to Read a TDS in Five Steps
 
-![Reading an SBS membrane TDS in a factory quality-control room](https://img.tyuanwaterproof.com/blog/sbs-tds-reading-flow.svg)
+<figure class="detail-illustration">
+<a href="https://img.tyuanwaterproof.com/blog/sbs-tds-reading-flow.svg" target="_blank" rel="noopener noreferrer">
+<img src="https://img.tyuanwaterproof.com/blog/sbs-tds-reading-flow.svg" width="860" height="540" alt="Five checks for reading an SBS membrane data sheet" loading="lazy" decoding="async" />
+<span>View full-size image</span>
+</a>
+</figure>
 
 1. **Check the grade first.** Find Type I / II and the reinforcement (PY / G / PYG) — every other value must be read against these.
 2. **Verify the standard edition.** Values declared under GB 18242-2008 (historical) differ from GB/T 18242-2025 (current, effective 1 May 2026). Require current-edition values for new orders.

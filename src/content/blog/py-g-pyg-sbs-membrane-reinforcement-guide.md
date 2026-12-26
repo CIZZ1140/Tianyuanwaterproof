@@ -40,7 +40,12 @@ Under the current GB/T 18242-2025 standard, PY and G are the principal reinforce
 2. **G — glass fiber mat.** A fiberglass-based reinforcement designed primarily for tensile strength and dimensional stability. Compared with polyester reinforcement, it has substantially lower elongation and limited ability to accommodate substrate movement.
 3. **PYG — glass-reinforced polyester composite (legacy).** A reinforcement classification from the former GB 18242-2008 standard that combined polyester with glass-fiber reinforcement to improve tensile strength and dimensional stability while retaining part of polyester's toughness.
 
-![SBS membrane reinforcement structure comparison — PY polyester felt, G glass fiber mat, PYG composite](https://img.tyuanwaterproof.com/blog/sbs-reinforcement-structure.svg)
+<figure class="detail-illustration">
+<a href="https://img.tyuanwaterproof.com/blog/sbs-reinforcement-structure.svg" target="_blank" rel="noopener noreferrer">
+<img src="https://img.tyuanwaterproof.com/blog/sbs-reinforcement-structure.svg" width="990" height="560" alt="SBS membrane reinforcement structure comparison — PY polyester felt, G glass fiber mat, PYG composite" loading="lazy" decoding="async" />
+<span>View full-size image</span>
+</a>
+</figure>
 
 ## What Changed Under GB/T 18242-2025?
 

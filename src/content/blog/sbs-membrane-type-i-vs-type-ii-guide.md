@@ -39,7 +39,12 @@ The grade is a material performance classification set by the standard, not a br
 2. **Low-temperature flexibility** — the specified test temperature at which the membrane must remain crack-free during the standard flexibility test (-20°C for Type I, -25°C for Type II).
 3. **Mechanical requirements** — tensile strength and elongation, which are higher for Type II.
 
-![Type I vs Type II temperature performance — low-temperature flexibility and heat resistance scale](https://img.tyuanwaterproof.com/blog/sbs-type-temperature-range.svg)
+<figure class="detail-illustration">
+<a href="https://img.tyuanwaterproof.com/blog/sbs-type-temperature-range.svg" target="_blank" rel="noopener noreferrer">
+<img src="https://img.tyuanwaterproof.com/blog/sbs-type-temperature-range.svg" width="990" height="560" alt="Type I vs Type II temperature performance — low-temperature flexibility and heat resistance scale" loading="lazy" decoding="async" />
+<span>View full-size image</span>
+</a>
+</figure>
 
 ## Type I vs Type II: Performance Compared
 

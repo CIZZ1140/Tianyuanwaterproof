@@ -20,7 +20,6 @@ export async function getStaticPaths() {
 
 const slug = Astro.params.slug;
 const isFreight = slug === 'how-many-rolls-of-sbs-membrane-fit-in-a-container';
-const fieldGuide = isFreight || slug === 'bubbles-in-sbs-membrane-torch-application-guide' || slug === 'self-adhesive-vs-torch-applied-membrane-comparison';
 const isQuote = slug === '2026-bitumen-membrane-market-price-index';
 const isWalkway = slug === 'tpo-walkway-pad-selection-guide';
 
@@ -135,7 +134,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
   : undefined;
 ---
 
-<Layout title={pageTitle} description={pageDescription} ogImage={validArticle?.data.coverImage} readerActions={fieldGuide || isWalkway || slug === 'sbs-vs-app-modified-bitumen-membranes'}>
+<Layout title={pageTitle} description={pageDescription} ogImage={validArticle?.data.coverImage} readerActions={!isPU}>
   {articleJsonLd && (
     <script type="application/ld+json" is:inline set:html={JSON.stringify(articleJsonLd)} />
   )}
