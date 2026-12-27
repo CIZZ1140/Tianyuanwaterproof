@@ -239,14 +239,14 @@ const categorySchema = {
             <h2 class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Available Products</h2>
             <p class="text-3xl font-extrabold text-slate-900">{cat.id === 'waterproof-coatings' ? 'Compare Waterproof Coating Products' : 'Standard Specifications'}</p>
           </div>
-          <div class="grid md:grid-cols-3 gap-10">
+          <div class="grid gap-10 md:grid-cols-3 md:gap-5 lg:gap-10">
             {products.map((p, index) => {
               const displayImage = normalizeAsset(p.data.main_image || p.data.image);
               
               const fitClass = p.data.image_fit === 'cover' ? 'object-cover' : 'object-contain';
 
               return (
-                <a href={`/products/${p.slug}/`} class="group block bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-all cursor-pointer">
+                <a href={`/products/${p.slug}/`} class="group block min-w-0 bg-white rounded-3xl p-6 md:p-4 lg:p-6 shadow-sm border border-slate-100 hover:shadow-md transition-all cursor-pointer">
                   <div class="relative overflow-hidden rounded-2xl mb-6 aspect-[4/3] bg-slate-50 flex items-center justify-center">
                     {displayImage ? (
                     <img 
@@ -267,7 +267,7 @@ const categorySchema = {
                     )}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                   </div>
-                  <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2" title={p.data.displayName || p.data.title}>{p.data.displayName || p.data.title}</h3>
+                  <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors [overflow-wrap:anywhere]" title={p.data.displayName || p.data.title}>{p.data.displayName || p.data.title}</h3>
                   <p data-product-summary class="text-slate-600 mb-6 text-sm leading-relaxed">{p.data.catalog_summary}</p>
                   <span class="inline-flex items-center gap-2 font-bold text-blue-600 text-sm">Learn More <span class="text-xl leading-none">›</span></span>
                 </a>

@@ -64,7 +64,7 @@ const { title, overview, notice, applications, features, specs, technical, steps
     <h2 class="text-2xl font-black tracking-tight text-slate-950">Product at a glance</h2>
     <a href={tdsHref} class="inline-flex items-center gap-2 text-sm font-bold text-blue-800"><FileText class="h-4 w-4" />Request TDS</a>
   </div>
-  <dl class="mt-5 grid gap-x-8 md:grid-cols-2">{specs.map(row => <div class="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-4 border-b border-slate-100 py-4 text-sm"><dt class="font-bold text-slate-600">{row.label}</dt><dd class="leading-6 text-slate-900">{row.value}</dd></div>)}</dl>
+  <dl class="mt-5 grid gap-x-8 lg:grid-cols-2">{specs.map(row => <div class="grid grid-cols-1 gap-1 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-4 border-b border-slate-100 py-4 text-sm"><dt class="font-bold text-slate-600">{row.label}</dt><dd class="leading-6 text-slate-900">{row.value}</dd></div>)}</dl>
   {selectionNotes.length > 0 && <details class="mt-5 rounded-xl border border-slate-200 px-4 py-4">
     <summary class="cursor-pointer text-sm font-bold text-blue-800">Grade selection &amp; ordering notes</summary>
     <dl class="mt-4 space-y-4">{selectionNotes.map(item => <div><dt class="text-sm font-bold text-slate-900">{item.title}</dt><dd class="mt-1 text-sm leading-6 text-slate-600">{item.text}</dd></div>)}</dl>
