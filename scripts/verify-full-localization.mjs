@@ -17,6 +17,24 @@ function nodes(root,predicate) {
   visit(root); return found;
 }
 function content(node) { return node.nodeName==='#text'?node.value:(node.childNodes||[]).map(content).join(''); }
+// Compare against the full guide length supplied by the product entry, before rendering any cards.
+function verifyInstallationSteps(doc, route) {
+  const lists = nodes(doc, n => get(n, 'data-installation-steps') !== undefined);
+  for (const list of lists) {
+    const expected = Number(get(list, 'data-installation-steps'));
+    assert(Number.isInteger(expected) && expected > 0, 'Invalid number of installation steps on ' + route);
+    assert.equal(list.tagName, 'ol', 'Installation order on ' + route);
+    const steps = list.childNodes.filter(n => n.tagName === 'li');
+    assert.equal(steps.length, expected, 'Incomplete installation guide on ' + route);
+    for (const [index, step] of steps.entries()) {
+      for (const tag of ['h3', 'p']) {
+        const fields = nodes(step, n => n.tagName === tag);
+        assert(fields.length === 1 && content(fields[0]).trim(), 'Missing ' + tag + ' in step ' + (index + 1) + ' on ' + route);
+      }
+    }
+  }
+  return lists.map(list => get(list, 'data-installation-steps'));
+}
 const inquiryCatalogs = new Map();
 const inquiryLinks = [];
 const quickProducts = [];
@@ -556,6 +574,7 @@ const pages=[];
 for(const path of localizedPaths) {
   const english=parse(await readFile(outputFile(output,path),'utf8'));
   verifyNavigation(english, path, 'en');
+  const guideLengths = verifyInstallationSteps(english, path);
   await verifyImages(english, path);
   const images=nodes(english,n=>n.tagName==='img'&&!get(n,'src')?.startsWith('/flags/')).map(n=>[get(n,'src'),get(n,'srcset'),get(n,'sizes'),get(n,'width'),get(n,'height')]);
   const tables=nodes(english,n=>n.tagName==='table');
@@ -564,6 +583,7 @@ for(const path of localizedPaths) {
   for(const locale of translationLocales) {
     const doc=parse(await readFile(outputFile(output,`/${locale}${path}`),'utf8'));
     verifyNavigation(doc, path, locale);
+    assert.deepEqual(verifyInstallationSteps(doc, locale + path), guideLengths, 'Installation guide mismatch on ' + locale + path);
     assert.equal(get(nodes(doc,n=>n.tagName==='html')[0],'lang'),locale);
     if(locale==='ar') {
       assert.equal(get(nodes(doc,n=>n.tagName==='html')[0],'dir'),'rtl');

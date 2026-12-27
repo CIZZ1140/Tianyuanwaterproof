@@ -68,15 +68,15 @@ technical_data:
 
 application_guide:
   - title: "Substrate Preparation"
-    text: "Ensure the surface is firm and clean. Minor surface irregularities are acceptable as the cement adhesive will fill them."
+    text: "Check flatness, soundness and the moisture condition allowed by the selected mortar. Repair voids and remove contaminants before bonding."
   - title: "Adhesive Mixing"
     text: "Prepare polymer cement waterproof adhesive. Mix thoroughly to a uniform consistency suitable for trowel application."
   - title: "Membrane Laying"
-    text: "Lay the PP/PE membrane smoothly onto the wet adhesive. Maintain a minimum 100mm side overlap."
+    text: "Bed the sheet in the specified mortar within its open time. Check the approved side and end laps before covering them."
   - title: "Compaction & Air Removal"
     text: "Press the membrane firmly using a rubber roller, working from the center outward to expel trapped air."
   - title: "Joint Sealing"
-    text: "Treat all lap joints with compatible sealing tape or additional adhesive paste. Pay special attention to corners."
+    text: "Confirm the joint material and corner detail. Check continuity at seams, drains and penetrations before tiling."
 
 faqs:
   - question: "Can I install tiles directly over this membrane?"

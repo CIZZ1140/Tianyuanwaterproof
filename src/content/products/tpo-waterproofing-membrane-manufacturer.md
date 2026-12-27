@@ -131,11 +131,11 @@ application_guide:
   - title: "Layout & Pre-Paving"
     text: "Mark reference lines according to the roof layout plan. Pre-pave the TPO membrane and allow it to relax."
   - title: "Mechanical Fastening"
-    text: "Secure the membrane at the overlap area using approved fastening components (screws and plates)."
+    text: "For a mechanically fastened roof, check fastener type and spacing against the layout for the field, perimeter and corners."
   - title: "Hot-Air Seam Welding"
-    text: "Using calibrated hot-air welding equipment, weld all overlapping seams. A continuous bead of molten material should be visible at the edge."
+    text: "Make trial welds with the actual equipment and sheet. Check cooled seams by the specified procedure and record any repairs."
   - title: "Detail Treatment"
-    text: "Reinforce all penetrations, parapets, drains, and corners with compatible TPO flashing and pre-formed accessories."
+    text: "Check flashing and accessory details at penetrations, parapets, drains and corners. Include these joints in the final inspection."
 
 applications:
   - title: "Commercial Low-Slope Roofing"

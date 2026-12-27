@@ -250,7 +250,6 @@ const heroSpecCards = isThreeTabShingleIndexTable ? [
 
 const applicationIcons = [Factory, Box, Truck, Wrench, Droplets, ShieldCheck];
 const benefitIcons = [ShieldCheck, Ruler, Snowflake, Sun];
-const installationIcons = [Hammer, Droplets, Ruler, Flame, Package, ClipboardCheck];
 const packagingIcons = [Package, Truck, Box, Factory, FileText, FlaskConical];
 
 const hasBody = (entry.body ?? "").replace(/---[\s\S]*?---/, "").trim().length > 0;
@@ -579,18 +578,21 @@ const breadcrumbLd = {
             <h2 class="text-xl font-black text-slate-950 sm:text-2xl">Installation guide</h2>
             {downloads.length > 0 && <a href="#technical-downloads" class="text-xs font-bold text-blue-700 hover:text-blue-900">View documents ↓</a>}
           </div>
-          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {applicationGuide.slice(0, 4).map((item, index) => {
-              const Icon = installationIcons[index % installationIcons.length];
-              return (
-                <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                  <Icon class="mb-5 h-8 w-8 text-blue-700" />
-                  <h3 class="text-sm font-black text-slate-950 mb-3">{item.title}</h3>
-                  <p class="text-sm font-medium leading-relaxed text-slate-600">{item.text}</p>
-                </article>
-              );
-            })}
-          </div>
+          <ol class="mt-6 flex flex-wrap gap-4" role="list" data-installation-steps={applicationGuide.length}>
+            {applicationGuide.map((item, index) => (
+              <li class:list={[
+                "min-w-0 grow basis-full rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:basis-[calc(50%_-_1rem)] [overflow-wrap:anywhere]",
+                applicationGuide.length === 4 ? "lg:basis-[calc(25%_-_1rem)]" : "lg:basis-[calc(33.333%_-_1rem)]"
+              ]}>
+                <div class="mb-4 flex items-center gap-3" aria-hidden="true">
+                  <span class="font-mono text-sm font-bold tabular-nums text-blue-700" dir="ltr">{String(index + 1).padStart(2, "0")}</span>
+                  <span class="h-px flex-1 bg-slate-200"></span>
+                </div>
+                <h3 class="mb-2 text-base font-bold leading-snug text-slate-950">{item.title}</h3>
+                <p class="text-sm font-medium leading-relaxed text-slate-600">{item.text}</p>
+              </li>
+            ))}
+          </ol>
           {data.guide_links?.length > 0 && (
             <div class="mt-6 border-t border-slate-100 pt-5">
               <p class="mb-3 text-sm font-bold text-slate-900">Related technical guides</p>
