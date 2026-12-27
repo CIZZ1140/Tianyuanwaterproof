@@ -1,13 +1,15 @@
 ---
 import {site} from '../../data/site';
+import RelatedProductImage from '../RelatedProductImage.astro';
+import { cardImage } from '../../utils/productImages';
 const {faqs} = Astro.props as {faqs:{question:string,answer:string}[]};
 import './guide.css';
 import Viewer from './Viewer.astro';
 import Process from './Process.astro';
 import Cut from './Cut.astro';
 const products=[
- {code:'1K',title:'One component',detail:'No A/B mixing required',url:'/products/polyurethane-waterproof-coating-factory/',img:'/assets/images/optimized/polyurethane-coating-bucket.webp'},
- {code:'2K',title:'Two components',detail:'Controlled A/B mixing',url:'/products/two-component-polyurethane-waterproof-coating/',img:'/images/two-component-pu-packaging-v1.webp'}
+ {code:'1K',title:'One component',detail:'No A/B mixing required',url:'/products/polyurethane-waterproof-coating-factory/'},
+ {code:'2K',title:'Two components',detail:'Controlled A/B mixing',url:'/products/two-component-polyurethane-waterproof-coating/'}
 ];
 const prompts=["Get a Basement Waterproofing Proposal", "Request a Bathroom Waterproofing Solution", "Get a Balcony Coating Recommendation", "Request a Roof Waterproofing Proposal", "Get a Bulk Project Quote"];
 ---
@@ -32,9 +34,9 @@ const prompts=["Get a Basement Waterproofing Proposal", "Request a Bathroom Wate
 <h2 id="pu7"><b>02</b>Curing</h2>
 <Viewer work />
 <div class="pu-offers" id="pu-products" data-article-products="animation">
- {products.map(({code,title,detail,url,img})=><div data-offer={code}>
+ {products.map(({code,title,detail,url})=><div data-offer={code}>
    <a href={url} class="pu-offer-main">
-    <img src={img} alt={title} loading="lazy" width="180" height="140"/>
+    <RelatedProductImage href={url} alt={title} sizes="auto, 160px" />
     <span><b>{code}</b><strong>{title}</strong><span>PU waterproof coating</span></span>
    </a>
    <span>{detail}</span>
@@ -50,7 +52,7 @@ const prompts=["Get a Basement Waterproofing Proposal", "Request a Bathroom Wate
 <div class="pu-clock"><span>Time after mixing</span><span>Interval between coats</span><span>Full cure</span></div>
 <p>Check dates separately for mixing, recoating and full cure. Ask for the temperature and humidity behind each figure.</p>
 <h2 id="pu8"><b>03</b>Site workflow</h2>
-<p>Walk the area with the site supervisor before opening any material. Mark incomplete repairs, standing water, service penetrations and movement joints on a plan. Agree which trade will complete each detail. Confirm the selected primer and reinforcement, and keep a sample of the accepted detail for subsequent crews. Use the current application instructions and safety data sheet (SDS) for the exact product, including the required handling controls.</p><div class="pair"><img loading="lazy" src="/images/coating-singlepu-gallery-stirring-v1.webp" alt="Waterproofing details shown for illustration"/><img loading="lazy" src="/images/two-component-pu-application-pipe-detail-v1.webp" alt="Waterproofing details shown for illustration"/></div><small>Waterproofing details shown for illustration</small>
+<p>Walk the area with the site supervisor before opening any material. Mark incomplete repairs, standing water, service penetrations and movement joints on a plan. Agree which trade will complete each detail. Confirm the selected primer and reinforcement, and keep a sample of the accepted detail for subsequent crews. Use the current application instructions and safety data sheet (SDS) for the exact product, including the required handling controls.</p><div class="pair"><img loading="lazy" decoding="async" {...cardImage('/images/coating-singlepu-gallery-stirring-v1.webp', 'auto, (max-width: 640px) 91vw, 400px')} alt="Worker mixing coating in a pail with a paddle mixer"/><img loading="lazy" decoding="async" {...cardImage('/images/two-component-pu-application-pipe-detail-v1.webp', 'auto, (max-width: 640px) 91vw, 400px')} alt="Brush applying coating at the joint between a pipe and the floor"/></div><small>Waterproofing details shown for illustration</small>
 <div class="steps"><b>1K</b><span>Stir as directed</span><i>→</i><span>After opening</span></div>
 <p>For a single pail, check the stirring requirement and the handling instructions after opening. Allocate an area the crew can complete without leaving a partly used container unattended. If work stops, consult the supplier about the remaining material. Do not assume the unopened shelf life applies once the seal has been broken.</p>
 <div class="steps"><b>2K</b><span>Measure and mix</span><i>→</i><span>Pot life after mixing</span></div>
@@ -67,15 +69,15 @@ const prompts=["Get a Basement Waterproofing Proposal", "Request a Bathroom Wate
  <a data-pu-wa="model" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
 </div>
 <div class="tabs" hidden><button type="button" aria-pressed="true">Basement</button><button type="button" aria-pressed="false">Bathroom</button><button type="button" aria-pressed="false">Balcony</button><button type="button" aria-pressed="false">Roof</button><button type="button" aria-pressed="false">Large project</button></div>
-<section><img loading="lazy" src="/images/coating-singlepu-application-v1.webp" alt="Waterproofing details shown for illustration"/><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={0} /></details><strong class="pu-point">Wall joint, water pressure and protection before backfilling</strong>
+<section><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={0} /></details><strong class="pu-point">Wall joint, water pressure and protection before backfilling</strong>
 <p>Show the construction joint, wall penetrations and which side of the concrete will receive the coating. Provide the design water conditions and protection before backfilling. Confirm that the proposed assembly is specified for that location before comparing handling methods.</p><a href="/applications/underground-waterproofing/">Basement ↗</a></section>
-<section hidden><img loading="lazy" src="/images/two-component-pu-application-pipe-detail-v1.webp" alt="Waterproofing details shown for illustration"/><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={1} /></details><strong class="pu-point">Drain collar, pipe penetrations and tile compatibility</strong>
+<section hidden><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={1} /></details><strong class="pu-point">Drain collar, pipe penetrations and tile compatibility</strong>
 <p>Count the rooms ready on each shift. Include wall returns and the area around drains. A single pail can simplify work across scattered rooms if the opening instructions allow that schedule. Check the proposed screed or tile assembly with the supplier.</p><a href="/applications/bathroom-waterproofing/">Bathroom ↗</a></section>
-<section hidden><img loading="lazy" src="/images/coating-singlepu-gallery-balcony-v1.webp" alt="Waterproofing details shown for illustration"/><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={2} /></details><strong class="pu-point">Threshold clearance, drainage slope and movement joints</strong>
+<section hidden><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={2} /></details><strong class="pu-point">Threshold clearance, drainage slope and movement joints</strong>
 <p>Send a section through the doorway, drain and perimeter. Mark the movement joint and the finished floor level. Check that the proposed protective finish fits below the threshold and that drainage remains clear after all layers are installed.</p></section>
-<section hidden><img loading="lazy" src="/assets/images/optimized/commercial-roof.webp" alt="Protected Roofs application illustration"/><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={3} /></details><strong class="pu-point">Parapet upstand, outlet and protection from sun and traffic</strong>
+<section hidden><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={3} /></details><strong class="pu-point">Parapet upstand, outlet and protection from sun and traffic</strong>
 <p>Identify the layer that receives sunlight and maintenance traffic. These two roof options sit beneath protection. If the waterproofing itself must remain exposed, pause the selection and request a documented exposed roof assembly, including any compatible finish.</p><a href="/applications/roof-waterproofing/">Roof ↗</a></section>
-<section hidden><img loading="lazy" src="/images/coating-singlepu-gallery-stirring-v1.webp" alt="Waterproofing details shown for illustration"/><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={4} /></details><strong class="pu-point">Work zones, batch records and transport time from the mixing point</strong>
+<section hidden><details class="flat-scene"><summary>Static diagrams</summary><Cut scene={4} /></details><strong class="pu-point">Work zones, batch records and transport time from the mixing point</strong>
 <p>Divide the work by crew and shift. Trial a representative section including pipes and corners, then compare actual output with the pack size. If several crews share a mixing station, include the time to carry material to each zone in the batch plan.</p>
 <h3>A simple acceptance record</h3>
 <p>Keep a marked-up drawing with one entry for each completed zone. Include product and batch identification, the measured area, material issued, unopened returns and the time of each coat. Attach the inspection result for the required thickness and any photographs of details that will disappear under protection. The material balance helps flag unusual usage. It cannot establish the thickness at a drain, a corner or a high spot on the concrete. Inspect those locations separately using the agreed procedure.</p><a href="/applications/industrial-building/">Large project ↗</a></section>
@@ -114,8 +116,10 @@ const prompts=["Get a Basement Waterproofing Proposal", "Request a Bathroom Wate
 <h3>Preliminary selection</h3><div class="pu-verdict"><strong>Compare both product data sheets against your specification.</strong><strong>Review the exposure, specification or mixing constraints with a technician before ordering.</strong><strong>Consider 1K and verify conditions for moisture curing.</strong><strong>Consider 2K and confirm batch size and pot life.</strong>
 </div>
 <div class="pu-picks" data-article-products="selection">
-<a href="/products/polyurethane-waterproof-coating-factory/"><img alt="One component" src="/assets/images/optimized/polyurethane-coating-bucket.webp"/><b>1K</b><span>View product</span></a>
-<a href="/products/two-component-polyurethane-waterproof-coating/"><img alt="Two components" src="/images/two-component-pu-packaging-v1.webp"/><b>2K</b><span>View product</span></a></div>
+{products.map(({url,code,title}) => <>
+  <a href={url}><RelatedProductImage href={url} alt={title} sizes="auto, 86px" /><b>{code}</b><span>View product</span></a>{' '}
+</>)}</div>
+
 <h4>Confirm before ordering</h4><p class="pu-review"></p>
 <p class="pu-ask">Please recommend a PU waterproofing system and send the TDS and quotation.</p><pre></pre>
 <a href="#inquiry" data-request="tds">Request the technical data sheet</a>
@@ -127,7 +131,7 @@ const prompts=["Get a Basement Waterproofing Proposal", "Request a Bathroom Wate
 <p>If the tender names a paired product and the contractor prefers a single pail, send the designer a side-by-side schedule. Put each tender requirement in the first column, the proposed value and test method in the next, and the document page reference alongside it. Flag any change to primer, detail treatment, recoat timing or protection. Keep the originally specified option in the quotation until the designer confirms the alternative in writing. That gives purchasing a clear record of what was accepted and prevents an unapproved change from reaching site.</p><div class="checks"><label><input type="checkbox"/>Specified system</label><label><input type="checkbox"/>TDS</label><label><input type="checkbox"/>SDS</label><label><input type="checkbox"/>Mix ratio and pot life</label><label><input type="checkbox"/>Dry film thickness</label><label><input type="checkbox"/>Consumption</label><label><input type="checkbox"/>Pack size</label><label><input type="checkbox"/>Storage and shelf life</label><label><input type="checkbox"/>Quantity and destination port</label></div>
 <div class="pu-tech"><h3>What to send Tianyuan for a technical review</h3>
 <p>Send the destination country, site photos, substrate moisture reading and test method, roof or floor section, required dry thickness and acceptance criteria. Include the mixing equipment, expected temperatures, packing limits and destination port. Ask for the matching product code, current TDS and safety sheet for each part.</p><a data-request="tech" href="#inquiry">Contact the technical team</a></div>
-<div class="pu-proof"><img loading="lazy" src="/images/coatings/factory.webp" alt="Factory"/>
+<div class="pu-proof"><img loading="lazy" decoding="async" {...cardImage('/images/coatings/factory.webp')} alt="Factory building with loading bays"/>
 <div><h3>Before placing a factory order</h3><p>Ask Tianyuan for the product code, current technical data sheet, test report and packing details for your destination.</p>
 <a href="/about/">About Tianyuan</a> · <a href="#inquiry" data-request="tds" data-slot="factory">Request the technical data sheet</a></div></div>
 <h2 id="pu14"><b>09</b>Questions</h2>

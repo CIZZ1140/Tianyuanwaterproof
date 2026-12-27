@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { imageMetadata } from 'astro/assets/utils';
 import { readFile, writeFile, mkdir, readdir, access, stat } from 'node:fs/promises';
 import { parse } from 'parse5';
 import { localizedPaths, translationLocales, languages, languagePath, languageAlternates, productSlugs } from '../src/i18n/routes.mjs';
@@ -162,7 +164,20 @@ function verifyFaq(doc, here) {
   }
 }
 const catalogDescriptions = new Map(), categoryDescriptions = [], englishNames = new Map();
+const catalogImages = new Map(), recommendations = [];
 function verifyProductCards(doc, path, here) {
+  if (/^\/products\/[^/]+\/$/.test(path) || path === '/blog/one-component-vs-two-component-polyurethane-waterproofing/') {
+    const main = nodes(doc, n => n.tagName === 'main')[0];
+    for (const link of nodes(main, n => n.tagName === 'a')) {
+      const url = get(link, 'href');
+      if (!url || !/\/products\/[^/]+\/$/.test(url)) continue;
+      for (const image of nodes(link, n => n.tagName === 'img')) {
+        assert.equal(get(image, 'loading'), 'lazy', 'Eager product recommendation on ' + here);
+        assert(get(image, 'srcset') && get(image, 'sizes'), 'Missing preview variants on ' + here);
+        recommendations.push({ here, url, src: get(image, 'src') });
+      }
+    }
+  }
   if (path !== '/products/' && !path.startsWith('/categories/')) return;
   const main = nodes(doc, n => n.tagName === 'main')[0];
   const cards = nodes(main, n => n.tagName === 'a' && nodes(n, c => get(c, 'data-product-summary') !== undefined).length);
@@ -173,6 +188,9 @@ function verifyProductCards(doc, path, here) {
     if (path === '/products/') {
       assert(!catalogDescriptions.has(url), 'Repeated product on ' + here + ' ' + url);
       catalogDescriptions.set(url, summary);
+      const image = nodes(card, n => n.tagName === 'img')[0];
+      assert(image && get(image, 'src'), 'Missing catalog image on ' + here);
+      catalogImages.set(url, get(image, 'src'));
     } else {
       categoryDescriptions.push({ here, url, summary });
     }
@@ -352,7 +370,22 @@ const dictionaryReport=[];
 const output=process.argv[2] || 'dist';
 const imageVariants = new Map();
 const imageManifest = JSON.parse(await readFile('src/data/product-images.json', 'utf8'));
-for (const [original, image] of Object.entries(imageManifest)) {
+const previewManifest = JSON.parse(await readFile('src/data/inline-previews.json', 'utf8'));
+const digest = data => createHash('sha256').update(data).digest('hex');
+for (const [original, entry] of Object.entries(previewManifest)) {
+  assert(!Object.hasOwn(imageManifest, original), 'Duplicate image manifest entry ' + original);
+  const bytes = await readFile(output + original);
+  assert.equal(digest(bytes), entry.sha256, 'Regenerate inline previews for ' + original);
+  for (const asset of [entry, ...Object.values(entry.variants)]) {
+    const file = asset.src || original;
+    const buffer = asset.src ? await readFile(output + file) : bytes;
+    const dims = await imageMetadata(buffer, file);
+    assert.equal(asset.width, dims.width, 'Wrong image width ' + file);
+    assert.equal(asset.height, dims.height, 'Wrong image height ' + file);
+    if (asset.src) assert(file.endsWith('/' + digest(buffer).slice(0, 16) + '-' + dims.width + '.webp'), 'Preview content changed ' + file);
+  }
+}
+for (const [original, image] of Object.entries({ ...imageManifest, ...previewManifest })) {
   for (const variant of Object.values(image.variants)) {
     imageVariants.set(variant.src, { ...variant, original });
   }
@@ -385,6 +418,11 @@ function verifyGallery(doc, path) {
 }
 async function verifyImages(doc, path) {
   verifyGallery(doc, path);
+  const main = nodes(doc, n => n.tagName === 'main')[0];
+  for (const img of nodes(main, n => n.tagName === 'img' && get(n, 'src') && get(n, 'id') !== 'mainpic')) {
+    assert(Number(get(img, 'width')) > 0 && Number(get(img, 'height')) > 0,
+      'Missing image dimensions on ' + path + ' ' + get(img, 'src'));
+  }
   for (const figure of nodes(doc, n => n.tagName === 'figure' && get(n, 'class')?.split(/\s+/).includes('detail-illustration'))) {
     const link = nodes(figure, n => n.tagName === 'a')[0];
     const picture = link && nodes(link, n => n.tagName === 'img')[0];
@@ -489,6 +527,10 @@ console.log('PASS:', fragmentLinks.length, 'fragment links and', pageIds.size, '
 for (const { here, url, summary } of categoryDescriptions) {
   assert.equal(summary, catalogDescriptions.get(url), 'Category summary disagrees with the catalog on ' + here + ' ' + url);
 }
+for (const { here, url, src } of recommendations) {
+  assert(src && catalogImages.get(url) === src, 'Recommendation disagrees with catalog ' + here + ' ' + url);
+}
+console.log('PASS:', recommendations.length, 'product previews match their localized catalog.');
 console.log('PASS:', catalogDescriptions.size, 'catalog cards and', categoryDescriptions.length, 'shared category descriptions.');
 await verifySiteAssets(output);
 await verifyTextDirectory();

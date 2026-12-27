@@ -1,0 +1,108 @@
+{
+  "/images/two-component-pu-packaging-v1.webp": {
+    "width": 1254,
+    "height": 1254,
+    "sha256": "1862c3d56391a0adf20765ee42272c4c999e7ce42b42c264ca72f09492913e96",
+    "variants": {
+      "160": {
+        "src": "/images/product-responsive/7d46c4ee5718280a-160.webp",
+        "width": 160,
+        "height": 160,
+        "bytes": 5888
+      },
+      "320": {
+        "src": "/images/product-responsive/3d02d76c98ca2819-320.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 16142
+      },
+      "480": {
+        "src": "/images/product-responsive/f7b74b8bd3743475-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 25626
+      },
+      "640": {
+        "src": "/images/product-responsive/23d3b74811fbfa3b-640.webp",
+        "width": 640,
+        "height": 640,
+        "bytes": 36514
+      }
+    }
+  },
+  "/images/two-component-pu-reference1-v4.webp": {
+    "width": 1254,
+    "height": 1254,
+    "sha256": "aa58854650587029f072ccc41b145a8bebd9f5657cd377320e483ddc17409a38",
+    "variants": {
+      "160": {
+        "src": "/images/product-responsive/90c4e99fa8582ff4-160.webp",
+        "width": 160,
+        "height": 160,
+        "bytes": 5936
+      },
+      "320": {
+        "src": "/images/product-responsive/55ac75febf90ea16-320.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 19718
+      },
+      "480": {
+        "src": "/images/product-responsive/cc0bdd44c7826f5d-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 39778
+      }
+    }
+  },
+  "/images/two-component-pu-reference3-v4.webp": {
+    "width": 1254,
+    "height": 1254,
+    "sha256": "ebb367cff785a2d71096af0c4ccd74a2f155d5da3ab74fd381db9b696ac043a2",
+    "variants": {
+      "160": {
+        "src": "/images/product-responsive/b8190aa3e9d1b195-160.webp",
+        "width": 160,
+        "height": 160,
+        "bytes": 4914
+      },
+      "320": {
+        "src": "/images/product-responsive/2277fc83b69d60cf-320.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 17384
+      },
+      "480": {
+        "src": "/images/product-responsive/c7c450083587ae20-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 35914
+      }
+    }
+  },
+  "/images/two-component-pu-reference9-v4.webp": {
+    "width": 1261,
+    "height": 1247,
+    "sha256": "a13325ef02581d929e60ec52b4073d9a0db3db717c1f3241c142a88ff94d7f0e",
+    "variants": {
+      "160": {
+        "src": "/images/product-responsive/1550e575ea886ee5-160.webp",
+        "width": 160,
+        "height": 158,
+        "bytes": 4616
+      },
+      "320": {
+        "src": "/images/product-responsive/68e4533f20755296-320.webp",
+        "width": 320,
+        "height": 316,
+        "bytes": 14720
+      },
+      "480": {
+        "src": "/images/product-responsive/871111b2cce1efce-480.webp",
+        "width": 480,
+        "height": 475,
+        "bytes": 30200
+      }
+    }
+  }
+}

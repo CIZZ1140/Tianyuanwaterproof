@@ -21,7 +21,7 @@ const layers=['Concrete','Primer','Reinforcement','Polyurethane coating','Protec
      <div class="v-scenes">{['Basement','Bathroom','Balcony','Roof','Large project'].map((s,i)=><button data-tab={i} type="button" aria-pressed={i===0?'true':'false'}>{s}</button>)}</div>}
   </div>
   <div class="v-field" dir="ltr">
-    <img class="v-poster" src={'/images/pu3d/'+(work?'work':'0')+'.webp'} alt={work?'Compare 1K and 2K polyurethane waterproof coatings':'Waterproofing details shown for illustration'} loading="lazy"/>
+    <img class="v-poster" src={'/images/pu3d/'+(work?'work':'0')+'.webp'} alt={work?'Compare 1K and 2K polyurethane waterproof coatings':'Cross-section of the selected waterproofing detail'} width="860" height="490" loading="lazy"/>
     <button type="button" class="v-load"><Play size={18} fill="currentColor"/><span>Explore in 3D</span><span hidden>Loading 3D guide…</span></button>
     <div class="v-canvas"></div>
     {work ? <div class="v-tags"><b>1K</b><b>2K</b></div> : <div class="v-pins">{[1,2,3].map(n=><button type="button">{n}</button>)}</div>}

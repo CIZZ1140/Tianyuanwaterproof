@@ -1,0 +1,18 @@
+---
+import { getEntry } from 'astro:content';
+import { previewImage } from '../utils/productImages';
+
+interface Props {
+  href: string;
+  alt?: string;
+  class?: string;
+  sizes?: string;
+}
+const { href, alt = '', sizes, class: className } = Astro.props;
+const slug = href.match(/^\/products\/([^/]+)\/?$/)?.[1];
+const product = slug && await getEntry('products', slug);
+if (!product || product.data.draft) throw new Error('Invalid related product ' + href);
+const cover = product.data.main_image || product.data.image;
+if (typeof cover !== 'string' || !cover) throw new Error('Missing catalog cover ' + href);
+---
+<img {...previewImage(cover, sizes)} alt={alt} loading="lazy" decoding="async" class={className} />

@@ -1,6 +1,5 @@
 .pu .studio{scroll-margin-top:100px;overflow:hidden;border:1px solid #c6d3df;border-radius:16px;background:white;line-height:1.4;isolation:isolate;color:#132f4b}
 .pu .cases{padding:0;background:transparent}
-.pu .cases section>img{display:none}
 .pu .studio button{min-width:0;border:1px solid transparent;min-height:38px;padding:7px 11px;font-size:14px;font-weight:650;gap:7px;color:#1c405d;background:transparent}
 .pu .studio :is(button[aria-pressed=true],button:hover){background:#113758;color:white}
 .studio-bar,.v-modes,.v-utilities,.v-scenes,.v-playbar,.v-steps,.v-layers,.v-actions,.v-focus>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}

@@ -1,8 +1,10 @@
 import manifest from '../data/product-images.json';
+import inlinePreviews from '../data/inline-previews.json';
 
 type Variant = { src: string; width: number; height: number; bytes: number };
 type ImageEntry = { width: number; height: number; variants: Record<string, Variant> };
 const images = manifest as Record<string, ImageEntry>;
+const previews = inlinePreviews as Record<string, ImageEntry>;
 
 /** Only use derivatives actually generated; never guess remote variant URLs. */
 export function productImage(url: string, size = 800) {
@@ -26,6 +28,7 @@ const covers: Record<string, [number, number]> = {
   '/assets/images/optimized/basement-application.webp': [800, 600],
   '/assets/images/optimized/bathroom-application.webp': [800, 600],
   '/assets/images/optimized/tunnel.webp': [800, 450],
+  '/images/coatings/factory.webp': [560, 420],
   '/assets/images/optimized/js-polymer-cement-coating-v2.webp': [1254, 1254],
   '/assets/images/optimized/spray-polyurea-coating-v3.webp': [1254, 1254],
   '/images/guide-APP.webp': [960, 442],
@@ -51,6 +54,30 @@ export function cardImage(src: string, sizes?: string) {
   const [width, height] = image ? [image.width, image.height] : covers[src] ?? [];
   const srcset = sizes ? productImageSet(src) : undefined;
   return { src, width, height, srcset, sizes: srcset ? sizes : undefined };
+}
+
+// These derivatives are for small placements only. Never use them to select
+// a gallery's main image or the full-resolution image behind the zoom control.
+export function previewImage(src: string, sizes?: string) {
+  const image = previews[src] ?? images[src];
+  if (!image) return cardImage(src);
+  // Standard related cards fit inside a 280px, 4:3 frame with a 1px border.
+  // Account for object-contain and the 5% hover zoom when sizing square packs.
+  const slot = Math.ceil(Math.min(278, 208 * image.width / image.height) * 1.05);
+  // Keep fixed 280px cards within the previous 480px asset budget.
+  // Wider layouts pass a sizes attribute. The local preview set is already capped.
+  const maxWidth = sizes ? 800 : 480;
+  const variants = Object.values(image.variants).filter(v => previews[src] || v.width <= maxWidth);
+  const candidates = new Map(variants.map(v => [v.width, v.src]));
+  const srcset = [...candidates].map(([width, file]) => `${file} ${width}w`).join(', ');
+  return { src, width: image.width, height: image.height, srcset, sizes: sizes ?? slot + 'px' };
+}
+
+export function thumbnail(src: string, index: number) {
+  if (index === 0 && previews[src]) return cardImage(src);
+  if (previews[src]) return previewImage(src, 'auto, 96px');
+  const thumb = productImage(src, 160);
+  return thumb ? { src: thumb.src, width: thumb.width, height: thumb.height } : cardImage(src);
 }
 
 // The zoom and selection handlers read img.src. Keep that full-size original

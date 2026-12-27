@@ -4,6 +4,7 @@ import FormAjax from '../FormAjax.astro';
 import Turnstile from '../Turnstile.astro';
 import {site} from '../../data/site';
 import { cardImage, galleryPreview } from '../../utils/productImages';
+import RelatedProductImage from '../RelatedProductImage.astro';
 import type products from './products.json';
 
 type Catalog = typeof products;
@@ -191,7 +192,7 @@ const mailUrl='mailto:'+site.email
 <div class="eyebrow">Explore alternatives</div>
 <h2>Related Roofing & Waterproofing Products</h2>
 <div class="four rel">{d.rels.map(x=><a href={x.href}>
-<img loading="lazy" {...cardImage(x.image, 'auto, (max-width: 800px) 45vw, 280px')} alt="" />
+<RelatedProductImage href={x.href} sizes="auto, (max-width: 800px) 45vw, 280px" />
 <h3>{x.name}</h3>
 <p>{x.text}</p><b>View product <ArrowUpRight aria-hidden="true" /></b></a>)}</div></div></section>
 {posts.length>0 && <section id="articles">

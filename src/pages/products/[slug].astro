@@ -16,7 +16,8 @@ import Layout from "../../layouts/Layout.astro";
 import CTA from "../../components/CTA.astro";
 import CoatingProductDetails from "../../components/CoatingProductDetails.astro";
 import ProductTechnicalSpecifications from "../../components/ProductTechnicalSpecifications.astro";
-import { productImage, productImageSet } from "../../utils/productImages";
+import { productImage, productImageSet, thumbnail } from "../../utils/productImages";
+import RelatedProductImage from "../../components/RelatedProductImage.astro";
 import {
   ArrowRight,
   Box,
@@ -202,13 +203,11 @@ const autoRelated = allProducts
   .sort(byProductPriority)
   .map(p => ({
     href: `/products/${p.slug}/`,
-    image: normalizeAsset(p.data.main_image || p.data.image),
     title: p.data.displayName || p.data.title,
   }));
 // Only editorial recommendations can cross categories.
-const manualRelated = (data.related_products || []).slice(0, 4).map((rp: { href: string; image: string; title: string }) => ({
+const manualRelated = (data.related_products || []).slice(0, 4).map((rp: { href: string; title: string }) => ({
   href: rp.href,
-  image: normalizeAsset(rp.image),
   title: rp.title,
 }));
 const relatedHrefs = new Set([`/products/${entry.slug}`]);
@@ -366,7 +365,7 @@ const breadcrumbLd = {
                     aria-label={`View product image ${index + 1}`}
                   >
                     <div class="aspect-[4/3] w-full bg-slate-50 p-1 flex items-center justify-center pointer-events-none">
-                      <img src={productImage(item.image, 160)?.src || item.image} width={productImage(item.image, 160)?.width} height={productImage(item.image, 160)?.height} alt={item.alt || item.title} class="h-full w-full object-contain transition group-hover:scale-105" loading="lazy" />
+                      <img {...thumbnail(item.image, index)} alt={item.alt || item.title} class="h-full w-full object-contain transition group-hover:scale-105" loading="lazy" />
                     </div>
                   </button>
                 ))}
@@ -747,10 +746,10 @@ const breadcrumbLd = {
             <div class={downloads.length > 0
               ? "grid grid-cols-1 min-[480px]:grid-cols-2 gap-4 max-w-xl"
               : "grid grid-cols-1 min-[480px]:grid-cols-2 xl:grid-cols-4 gap-4 max-w-[1168px]"}>
-              {relatedProducts.map((rp: { href: string; image: string; title: string }) => (
+              {relatedProducts.map((rp: { href: string; title: string }) => (
                 <a href={rp.href} class="group flex min-w-0 max-w-[280px] flex-col gap-2">
                   <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100 border border-slate-200">
-                    <img src={productImage(rp.image, 480)?.src || rp.image} width={productImage(rp.image, 480)?.width} height={productImage(rp.image, 480)?.height} loading="lazy" decoding="async" class="h-full w-full object-contain transition duration-500 group-hover:scale-105" alt={rp.title} />
+                    <RelatedProductImage href={rp.href} class="h-full w-full object-contain transition duration-500 group-hover:scale-105" alt={rp.title} />
                   </div>
                   <h3 class="text-xs font-black text-slate-900 line-clamp-2 group-hover:text-blue-700 transition-colors">{rp.title}</h3>
                 </a>

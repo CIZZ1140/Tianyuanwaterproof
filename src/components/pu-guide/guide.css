@@ -126,7 +126,6 @@
 @keyframes pu-roll{0%,24%{transform:translateX(0);opacity:0}25%{transform:translateX(0);opacity:1}49%{transform:translateX(250px);opacity:1}50%,100%{transform:translateX(250px);opacity:0}}
 @keyframes pu-set{0%,49%{opacity:0;transform:translateY(0)}52%,68%{opacity:1}75%,100%{opacity:0;transform:translateY(90px)}}
 @keyframes pu-react{0%,49%{opacity:0}52%,69%{opacity:1}75%,100%{opacity:0}}
-.pu .cases section>img{max-height:340px;object-fit:cover}
 .pu-cut{background:white;margin-block:15px;padding:14px;border-radius:10px}
 .pu .cut-tabs,.cut-key{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;font-size:14px}
 .pu .cut-tabs button{font-size:14px}

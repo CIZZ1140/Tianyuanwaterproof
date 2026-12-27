@@ -6,10 +6,37 @@ import FormAjax from '../FormAjax.astro';
 import Turnstile from '../Turnstile.astro';
 import {site} from '../../data/site';
 import { cardImage, galleryPreview } from '../../utils/productImages';
+import RelatedProductImage from '../RelatedProductImage.astro';
 interface Props { rows: {label:string;unit?:string;requirement?:string;value?:string}[] }
 const {rows}=Astro.props
 const chatUrl='https://wa.me/'+site.whatsapp.replace(/\D/g,'')
 const mailUrl='mailto:'+site.email
+const related = [
+  {
+    href: '/products/two-component-polyurethane-waterproof-coating/',
+    name: 'Two-Component Polyurethane Waterproof Coating',
+    type: 'Two-Component A/B · Reaction-Curing',
+    description: 'Compare when on-site mixing of two components is specified.',
+  },
+  {
+    href: '/products/polymer-cement-js-waterproof-coating-factory/',
+    name: 'JS Polymer Cement Waterproof Coating',
+    type: 'Two-Component JS Coating · Type I / II / III',
+    description: 'Explore a cement-based option for covered wet areas.',
+  },
+  {
+    href: '/products/spray-polyurea-waterproofing-coating/',
+    name: 'Spray Polyurea Waterproof Coating',
+    type: 'Pure & Hybrid Grades · Two-Component A+B',
+    description: 'Review spray-applied systems for specialist projects.',
+  },
+  {
+    href: '/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/',
+    name: 'Self-Adhesive Bituminous Membrane',
+    type: 'Cold Applied · Peel & Stick',
+    description: 'Compare a sheet system for below-grade concrete.',
+  },
+];
 ---
 <div id="coating-detail">
 <div class="wrap">
@@ -415,38 +442,13 @@ const mailUrl='mailto:'+site.email
 <h2>Related Waterproofing Products</h2>
 <a class="textbtn" href="/categories/waterproof-coatings/#compare-polyurethane-waterproof-coating-factory">Compare coating systems <ArrowRight aria-hidden="true"/></a>
 <div class="four rel">
-<a href="/products/two-component-polyurethane-waterproof-coating/">
-<img loading="lazy" {...cardImage('/images/two-component-pu-packaging-v1.webp')} alt="">
-<h3>Two-Component Polyurethane Waterproof Coating</h3>
-<small>Two-Component A/B · Reaction-Curing</small>
-<p>Compare when on-site mixing of two components is specified.</p>
-<b>View product <ArrowUpRight aria-hidden="true" />
-</b>
-</a>
-<a href="/products/polymer-cement-js-waterproof-coating-factory/">
-<img loading="lazy" {...cardImage('/assets/images/optimized/js-polymer-cement-coating-v2.webp')} alt="">
-<h3>JS Polymer Cement Waterproof Coating</h3>
-<small>Two-Component JS Coating · Type I / II / III</small>
-<p>Explore a cement-based option for covered wet areas.</p>
-<b>View product <ArrowUpRight aria-hidden="true" />
-</b>
-</a>
-<a href="/products/spray-polyurea-waterproofing-coating/">
-<img loading="lazy" {...cardImage('/assets/images/optimized/spray-polyurea-coating-v3.webp')} alt="">
-<h3>Spray Polyurea Waterproof Coating</h3>
-<small>Pure & Hybrid Grades · Two-Component A+B</small>
-<p>Review spray-applied systems for specialist projects.</p>
-<b>View product <ArrowUpRight aria-hidden="true" />
-</b>
-</a>
-<a href="/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/">
-<img loading="lazy" {...cardImage('https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp', 'auto, (max-width: 800px) 45vw, 280px')} alt="">
-<h3>Self-Adhesive Bituminous Membrane</h3>
-<small>Cold Applied · Peel & Stick</small>
-<p>Compare a sheet system for below-grade concrete.</p>
-<b>View product <ArrowUpRight aria-hidden="true" />
-</b>
-</a>
+{related.map(item => <a href={item.href}>
+<RelatedProductImage href={item.href} sizes="auto, (max-width: 800px) 45vw, 280px" />
+<h3>{item.name}</h3>
+<small>{item.type}</small>
+<p>{item.description}</p>
+<b>View product <ArrowUpRight aria-hidden="true" /></b>
+</a>)}
 </div>
 </div>
 </section>
