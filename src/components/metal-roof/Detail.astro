@@ -69,9 +69,11 @@ const intents = {quote:'Factory quote',sample:'Request a Sample',guide:t.guide,t
       <div class="mr-kicker">Technical Data</div><h2 id="quick-specifications">Product at a glance</h2>
       <dl class="mr-facts">{specs.map(s=><div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
       <p>{t.verify}</p>
-      <table id="technical-specifications"><thead><tr>{[t.testName,'Test Method','Requirement',t.result].map(s=><th scope="col">{s}</th>)}</tr></thead>
+      <div data-comparison="roof-tests">
+      <table id="technical-specifications" aria-labelledby="quick-specifications"><thead><tr>{[t.testName,'Test Method','Requirement',t.result].map(s=><th scope="col">{s}</th>)}</tr></thead>
         <tbody>{tests.map(r=><tr><th scope="row">{r.label} {r.unit==='MPa' && <bdi>MPa</bdi>}</th><td>{r.standard}</td><td>{r.requirement}</td><td>{r.value}</td></tr>)}</tbody>
       </table>
+      </div>
       <div class="mr-links" id="technical-downloads"><a href="#inquiry" data-intent="guide"><FileText/>{t.guide}</a><a href="#inquiry" data-intent="test"><ClipboardCheck/>Request a Test Report</a><a href="#inquiry" data-intent="tds"><FileText/>Request Technical Data</a></div>
     </section>
     <Diagrams installation/>

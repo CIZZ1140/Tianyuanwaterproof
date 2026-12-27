@@ -320,7 +320,7 @@ const breadcrumbLd = {
   )}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)} />
   {isMetalRoof ? <MetalDetail gallery={gallery} specs={specTable} tests={data.technical_data ?? []} /> : roll ? <RollDetail product={roll}/> : isSingleCoating ? <PolyurethaneDetail rows={data.technical_data ?? []}/> : (
-  <div class="bg-slate-50 text-slate-950 pb-12">
+  <div class="bg-slate-50 text-slate-950 pb-12" data-walkway-pad={isWalkwayPad || undefined}>
     
     <!-- 1. Breadcrumb -->
     <nav class="mx-auto w-full max-w-[1680px] px-4 pt-4 pb-2 sm:px-6 lg:px-8" aria-label="Breadcrumb">
@@ -498,10 +498,10 @@ const breadcrumbLd = {
       )}
 
       {configurations.length > 0 && (
-        <section id={isSbs ? "sbs-options" : undefined} class:list={["rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm", isSbs && "scroll-mt-28"]}>
+        <section id={isSbs ? "sbs-options" : undefined} class:list={["rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm", isSbs && "scroll-mt-28", isWalkwayPad && "walkway-options"]}>
           <h2 class="text-xl font-black text-slate-950 sm:text-2xl mb-8 tracking-tight">Available configurations</h2>
           <p class="mb-6 max-w-3xl text-sm font-medium leading-7 text-slate-600">Select the configuration that matches your substrate, exposure condition and project specification.</p>
-          <div data-comparison={isWalkwayPad ? undefined : "options"} class="overflow-x-auto rounded-2xl border border-slate-200">
+          <div data-comparison={isWalkwayPad ? "compact" : "options"} class="overflow-x-auto rounded-2xl border border-slate-200">
             <table class:list={["w-full border-collapse text-left text-sm", isWalkwayPad && "walkway-sizes"]}>
               <caption class="sr-only">Available configurations of {title}</caption>
               <thead class="bg-slate-50 text-slate-950">
@@ -941,7 +941,7 @@ const breadcrumbLd = {
     <style is:global>
       .walkway-sizes :is(th,td) { text-align: start; }
       .walkway-sizes td { text-wrap: balance; }
-      .walkway-sizes td:first-child { white-space: nowrap; }
+      .walkway-sizes tbody th { white-space: nowrap; }
       /* Only the standard product overview uses the shared Markdown layout. */
       [data-product-reading] > h2 { margin-bottom: 1.25rem; }
       html:has([data-product-reading] a:focus-visible) { scroll-padding-block: 7rem; }
@@ -1024,9 +1024,16 @@ const breadcrumbLd = {
       [data-pvc-overview] th { background: #f1f5f9; color: #0f2945; font-weight: 750; }
       [data-pvc-overview] tbody th { white-space: nowrap; }
       @media (max-width: 639px) {
-        .walkway-sizes :is(th,td) { padding: .75rem .4rem; font-size: clamp(.75rem, 3.4vw, .875rem); }
-        .walkway-sizes th { hyphens: auto; }
-        .walkway-sizes td { overflow-wrap: normal; }
+        .walkway-options { padding-inline: 1rem; }
+        .walkway-sizes :is(th,td) {
+          padding: .75rem .375rem;
+          font-size: clamp(.75rem, 3.4vw, .875rem);
+          hyphens: none;
+          overflow-wrap: normal;
+        }
+        .walkway-sizes td { text-wrap: wrap; }
+        [data-walkway-pad] #technical-specifications .compact { table-layout: auto; }
+        [data-walkway-pad] #technical-specifications .compact :is(th,td) { padding-inline: .3125rem; overflow-wrap: normal; }
       }
       [data-sbs-buying] .product-editorial-content { line-height: 1.8; color: #334155; }
       [data-sbs-buying] .product-editorial-content ul { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin: 1.25rem 0; }

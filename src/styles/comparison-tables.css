@@ -47,11 +47,11 @@ table[data-compare-table] {
 }
 
 @container comparison (max-width: 50rem) {
-  table[data-compare-table]:not([data-compare-table="grades"]),
-  table[data-compare-table]:not([data-compare-table="grades"]) tbody {
+  table[data-compare-table]:not([data-compare-table="grades"], [data-compare-table="compact"]),
+  table[data-compare-table]:not([data-compare-table="grades"], [data-compare-table="compact"]) tbody {
     display: block;
   }
-  [data-compare-table]:not([data-compare-table="grades"]) thead {
+  [data-compare-table]:not([data-compare-table="grades"], [data-compare-table="compact"]) thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -59,11 +59,11 @@ table[data-compare-table] {
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  [data-compare-table]:not([data-compare-table="grades"]) tbody tr {
+  [data-compare-table]:not([data-compare-table="grades"], [data-compare-table="compact"]) tbody tr {
     display: block;
     padding-bottom: .5rem;
   }
-  table[data-compare-table]:not([data-compare-table="grades"]) tbody th,
+  table[data-compare-table]:not([data-compare-table="grades"], [data-compare-table="compact"]) tbody th,
   #coating-detail [data-compare-table="rolls"] tbody th {
     display: block;
     width: 100%;
@@ -75,7 +75,7 @@ table[data-compare-table] {
     text-align: start;
     white-space: normal;
   }
-  table[data-compare-table]:not([data-compare-table="grades"]) tbody td,
+  table[data-compare-table]:not([data-compare-table="grades"], [data-compare-table="compact"]) tbody td,
   #coating-detail [data-compare-table="rolls"] tbody td {
     display: grid;
     grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
@@ -87,7 +87,7 @@ table[data-compare-table] {
     border: none;
     overflow-wrap: anywhere;
   }
-  [data-compare-table]:not([data-compare-table="grades"]) [data-column-label] {
+  [data-compare-table]:not([data-compare-table="grades"], [data-compare-table="compact"]) [data-column-label] {
     display: block;
     color: #455e75;
     font-weight: 600;
@@ -146,7 +146,7 @@ table[data-compare-table] {
   [data-freight-comparison] [data-comparison-value] { white-space: nowrap; }
 }
 @container comparison (max-width: 24rem) {
-  table[data-compare-table]:not([data-compare-table="grades"]) tbody td,
+  table[data-compare-table]:not([data-compare-table="grades"], [data-compare-table="compact"]) tbody td,
   #coating-detail [data-compare-table="rolls"] tbody td {
     padding: .375rem .6875rem;
     gap: .625rem;

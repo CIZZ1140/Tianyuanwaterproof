@@ -18,7 +18,7 @@
 [data-article-content] .pu table{display:table;margin:0;width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.45}
 [data-article-content] .pu :is(th,td){padding:13px 11px;min-width:0;text-align:start;border:0;border-bottom:1px solid #dfe6ed}
 .pu tr:nth-child(odd){background:var(--fog)}
-[data-article-content] .pu tr:first-child th{background:var(--ink);color:white}
+[data-article-content] .pu thead th{background:var(--ink);color:white}
 .pu :is(.links,.steps,.grade,.tabs){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pu .links a,.pu button,.pu #pu-result a,.pu fieldset span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:7px;padding:9px 15px;border:1px solid #ccd6df;font-size:15px;font-weight:700;cursor:pointer;line-height:1.4}
 .pu .demo,.pu .grade{background:var(--ink);color:white;padding:20px;border-radius:14px;text-align:center}
@@ -266,4 +266,32 @@ html:has(.pu-mobile-bar){scroll-padding-bottom:calc(88px + env(safe-area-inset-b
 body:has(.pu) #inquiry .grid:has(>div>form[data-ajax]){display:flex;flex-direction:column-reverse}
 body:has(.pu) #inquiry{padding-top:16px}
 body:has(.pu) #inquiry .grid:has(>div>form[data-ajax])>div:has(>form):before{content:attr(data-heading);display:block;font-size:21px;font-weight:800;margin-bottom:12px;color:#103554}
+}
+/* Keep the formulation and cost comparisons in three native columns. */
+@media (max-width: 640px) {
+  [data-article-content] .pu table { table-layout: auto; }
+  [data-article-content] .pu :is(th,td) {
+    overflow-wrap: normal;
+    hyphens: none;
+    padding-inline: clamp(3px, 5vw - 13px, 7px);
+  }
+}
+/* Grade and component count are different. Retain the full table title
+   and line up grade I and II above their respective test values. */
+@container comparison (max-width: 26rem) {
+  .pu table[data-compare-table="grades"],
+  .pu table[data-compare-table="grades"] :is(thead,tbody) { display: block; }
+  .pu table[data-compare-table="grades"] tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-article-content] .pu [data-compare-table="grades"] :is(th,td) {
+    padding: .4rem .625rem;
+    font-size: .875rem;
+    text-align: center;
+  }
+  .pu [data-compare-table="grades"] th:first-child { grid-column: 1 / -1; }
+  .pu [data-compare-table="grades"] tbody th { background: var(--fog); color: var(--ink); }
+  .pu [data-compare-table="grades"] td { background: white; white-space: nowrap; }
+  .pu [data-compare-table="grades"] tr > :last-child { border-inline-start: 1px solid #dfe6ed; }
 }

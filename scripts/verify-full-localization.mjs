@@ -456,7 +456,10 @@ function verifyNavigation(doc, path, locale) {
     const rows = nodes(chart, n => n.tagName === 'tbody').flatMap(body => nodes(body, n => n.tagName === 'tr'));
     assert(rows.length, 'Missing walkway options on ' + here);
     for (const row of rows) {
-      const values = nodes(row, n => n.tagName === 'td').map(n => content(n).replace(/\s+/g, ''));
+      const cells = row.childNodes.filter(n => n.tagName === 'th' || n.tagName === 'td');
+      assert.deepEqual(cells.map(n => n.tagName), ['th', 'td', 'td'], 'Expected a code heading and two dimensions on ' + here);
+      assert.equal(get(cells[0], 'scope'), 'row', 'Missing walkway code scope on ' + here);
+      const values = cells.map(n => content(n).replace(/\s+/g, ''));
       assert.equal(values.length, 3, 'Expected code, width and thickness on ' + here);
       assert(values[0] && values[0] !== '—' && values.slice(1).every(v => /\dmm/.test(v)), 'Incomplete walkway dimensions on ' + here);
     }
