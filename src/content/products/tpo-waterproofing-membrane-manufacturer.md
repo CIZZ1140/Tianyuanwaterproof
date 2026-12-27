@@ -68,10 +68,10 @@ quick_facts:
     text: "White roofing surfaces can help reduce solar heat gain. Request measured solar reflectance, thermal emittance and any required SRI result for the exact configuration. These are different metrics; energy effects depend on climate, insulation and building use."
   - title: "Hot-Air Welding Quality Control"
     text: "Establish temperature, speed and airflow through trial welds using the supplied membrane, equipment and site conditions. Inspect the prepared seams using the applicable installation procedure; no single temperature range guarantees weld quality."
-  - title: "Chlorine-Free, Plasticizer-Free Formulation"
-    text: "The polyolefin matrix contains no chlorine and no migrating plasticizers — the property that distinguishes TPO from flexible PVC. Nothing leaches out over service life, so the sheet stays dimensionally stable and remains compatible with recycling streams that reject halogenated materials."
-  - title: "-40°C Low-Temperature Flexibility"
-    text: "TPO retains flexibility down to -40°C without cracking (GB 27789 low-temperature bending). Cold-climate projects and refrigerated facilities can specify the same membrane used on hot-climate roofs — one product family across the temperature range."
+  - title: "Formulation and Compatibility"
+    text: "Request a material declaration for the exact sheet. Check compatibility with existing membranes, insulation facers and any separation layer."
+  - title: "Low-Temperature Bending Test"
+    text: "Compare the reported bending temperature, test method and sheet type. Installation limits for adhesives and welds need separate checks."
 
 technical_data:
   - label: "Tensile Strength (H type)"
@@ -141,21 +141,21 @@ applications:
   - title: "Commercial Low-Slope Roofing"
     text: "A single-ply option for offices, retail and institutional roofs. Verify the proposed assembly and any required cool-roof test results against the project requirements; membrane color alone does not establish compliance or energy savings."
   - title: "Industrial & Warehouse Roofing"
-    text: "Large-span industrial decks are mechanically fastened with P-type TPO (≥ 250 N/cm max tension), delivering wind-uplift resistance and fast installation without open flames — a key advantage over torch-applied systems on occupied or fire-sensitive plants."
+    text: "For mechanically fastened roofs, match the deck, insulation, fasteners and attachment pattern to the required wind uplift resistance in each roof zone."
   - title: "Cold Storage & Refrigerated Facilities"
-    text: "The -40°C low-temperature flexibility and plasticizer-free matrix suit cold rooms, freezer plants, and logistics hubs, where PVC-type sheets can stiffen or lose plasticizer over time at sustained low temperatures."
+    text: "For a refrigerated building, request the roof section and vapour control design. Check penetrations and transitions between cold and warm areas."
   - title: "Roof Renovation & Re-cover Systems"
-    text: "Lightweight TPO re-cover systems can be laid over existing membranes after surface preparation, avoiding tear-off costs and roof downtime. Hot-air welded seams keep the retrofit fully watertight without bitumen kettles or torches."
+    text: "Before pricing a re-cover, check trapped moisture, deck condition, attachment and separation from the old membrane. Allow for removal where the existing roof cannot stay."
 
 features:
-  - title: "Homogeneous Seam Fusion"
-    text: "Hot-air welding fuses the sheet into one continuous surface. GB 27789 joint peeling strength is ≥ 4.0 N/mm — the seam performs as part of the membrane, not as a weak line."
+  - title: "Hot-Air Weld Inspection"
+    text: "Ask how trial welds, seam checks and any repairs will be recorded. Compare peel results only for matching methods, units and conditioning."
   - title: "Installation Flexibility"
-    text: "Mechanically fastened, fully adhered, and ballasted assemblies are all supported. The same H/L/P product family covers exposed roofs, bonded systems, and protected membranes."
-  - title: "Plasticizer-Free Aging"
-    text: "With no migrating plasticizers, the sheet does not shrink, harden, or become brittle as it ages. Dimensional stability under heat aging (≤ 1.0% change) keeps fasteners and seams under control."
-  - title: "Recycling-Compatible Material"
-    text: "The halogen-free polyolefin formulation is compatible with polyolefin recycling streams, supporting EPD documentation and LEED / BREEAM material credit objectives where product documentation is available."
+    text: "Select the sheet and accessories for the proposed attachment method. Confirm the complete build-up for an adhered, fastened or ballasted roof."
+  - title: "Dimensional Stability"
+    text: "Compare the measured dimensional change after heat exposure with the specified limit. Check the test duration and temperature on the report."
+  - title: "End-of-Life Options"
+    text: "Ask the local recycler which sheets, backing and residues it accepts. Request a product-specific environmental declaration if required by the tender."
 
 faqs:
   - question: "What is the difference between TPO Type H, L, and P?"
@@ -167,11 +167,11 @@ faqs:
   - question: "Is TPO better than PVC for roofing?"
     answer: "Neither material is best for every roof. Compare the specific membrane and complete assembly against chemical exposure, attachment, substrate compatibility, reflective performance and required documentation. PVC and TPO require compatible welded accessories and must not be welded directly to each other."
   - question: "What thickness should I choose?"
-    answer: "1.2mm is common for general and adhered applications, 1.5mm is the industry standard for mechanically fastened exposed roofs, and 2.0mm is specified for heavy-traffic or ballasted assemblies. Thicker sheets improve puncture resistance but add cost and roll weight — 1.5mm is the value-optimal default for most commercial projects."
+    answer: "Compare 1.2, 1.5 and 2.0 mm options against the roof specification. For reinforced sheets, ask for the thickness above the reinforcement as well as total thickness. Plan protection along maintenance routes."
   - question: "How long does TPO membrane last?"
-    answer: "Industry typical design service life for TPO roofing is 20 to 30 years, driven by membrane thickness, surface color, installation quality, and climate. White surfaces age better than dark ones because lower surface temperature slows polymer degradation. Confirm the warranty period and service-life documentation for the specific formulation before specification."
+    answer: "There is no single lifespan for every TPO roof. Request service records for comparable roofs and a written warranty. Compare the term, exclusions and responsibility for materials, welded seams and installation."
   - question: "Can TPO be installed without an open flame?"
-    answer: "Yes — this is one of TPO's key safety advantages. All seams are fused with hot-air welding equipment and the membrane is secured by mechanical fastening or adhesive. There is no torch work, so TPO can be installed on fire-sensitive, occupied, or combustible-adjacent buildings where torch-applied systems are restricted."
+    answer: "TPO seams use heated air without a torch. Check site hot-work rules for the welder and review the safety data sheets for cleaners and adhesives before choosing the assembly."
 
 related_products:
   - title: "PVC Waterproofing Membrane"
@@ -274,6 +274,8 @@ loading_data:
 ## High-Performance Thermoplastic Polyolefin Roofing Membrane
 
 TPO (Thermoplastic Polyolefin) waterproofing membrane is a single-ply roofing sheet with hot-air welded seams. Select the configuration for the proposed roof assembly and confirm its technical documentation. White surface options require measured reflectance and thermal emittance data; SRI, where specified, is a separate calculated index. Welding settings must be established through trial welds under actual installation conditions.
+
+Read the [ASTM D6878/D6878M scope](https://store.astm.org/d6878_d6878m-21.html) for TPO sheet properties. Request separate evidence for field seams, fire performance and wind uplift of the installed roof.
 
 For projects where a flame-free, self-adhered installation is preferred over mechanical fastening, see our [Self-Adhesive Bitumen Membrane](/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/). Where a rubber-sheet system with taped or bonded seams is required, compare our [EPDM Waterproofing Membrane](/products/epdm-waterproofing-membrane-wholesale/) — and for a polymer sheet with strong chemical resistance, review our [PVC Waterproofing Membrane](/products/pvc-waterproofing-membrane-manufacturer/).
 

@@ -39,14 +39,14 @@ spec_table:
     value: "20m × 1.5m (at 1.5mm)"
 
 features:
-  - title: "Saturated Backbone, Nothing to Attack"
-    text: "EPDM's ethylene-propylene backbone is fully saturated — no double bonds for UV, ozone, or oxygen to attack. The degradation pathways open to asphalt-based and PVC membranes do not exist in this molecule, which is why the same chemistry seals automotive weatherstrips for decades."
-  - title: "Elastic Memory Absorbs Movement"
-    text: "Vulcanized EPDM stretches past 450% and returns to shape, absorbing thermal cycling, structural settlement, and substrate cracking without stress concentration. Rigid membranes transfer that movement to the seam line; EPDM absorbs it in the sheet itself."
+  - title: "Weathering of Exposed EPDM"
+    text: "For exposed roofs, ask for weathering and ozone test results for the proposed grade. Check the approved exposure of the flashings and accessories as well."
+  - title: "Movement at Roof Details"
+    text: "Elongation at break describes a sheet sample. For a moving joint, ask for the detail drawing and the movement it accommodates."
   - title: "Cold-Bonded Seams, No Open Flame"
-    text: "Lap joints are fused with contact adhesive or self-adhering splicing tape — no torch, no hot-air welder, no fume risk. EPDM becomes specifiable where open flame is restricted: storage facilities, hospitals, retrofit of occupied buildings, and insulation-sensitive assemblies."
-  - title: "Repairable in the Field, Forever"
-    text: "Damage is repaired with uncured EPDM patch or liquid EPDM that vulcanizes in place, restoring a monolithic membrane. Unlike coatings that need re-application or sheets that need seam re-welding, an EPDM roof can be patched in minutes at any age."
+    text: "EPDM laps can use primer and splice tape or a specified adhesive. Solvent vapours can still pose a risk. Check ventilation and ignition precautions in each safety data sheet."
+  - title: "Repairing an Existing Roof"
+    text: "Identify the existing sheet and age, and send photos of the damage. Confirm cleaning, compatibility and the repair detail before ordering patches."
 
 applications:
   - title: "Single-Ply Roofing"
@@ -134,17 +134,17 @@ configurations:
 
 application_guide:
   - title: "Substrate Preparation"
-    text: "Ensure the base course is flat, solid, smooth, and dry (moisture content < 9%). Corners at parapets should be radiused to 20mm."
+    text: "Check the deck, surface condition and moisture limit in the approved assembly. Resolve wet insulation or damaged decking before covering it."
   - title: "Primer Treatment"
-    text: "Apply polyurethane primer evenly on the prepared substrate using a roller. Allow the primer to dry fully before proceeding."
+    text: "Check whether the adhesive or seam tape needs a primer. Match it to the surface and follow the specified drying conditions."
   - title: "Membrane Positioning"
-    text: "Unroll the EPDM membrane and allow it to relax for at least 30 minutes before bonding to prevent internal stress."
+    text: "Lay out the rolls and let the sheet relax as specified for the product and site conditions. Check the seam layout before bonding."
   - title: "Adhesive Application"
-    text: "Apply adhesive on both the substrate and the membrane underside. Allow the adhesive to dry until tack-free (15–30 mins)."
+    text: "Confirm which faces to coat, coverage and open time for the selected adhesive. Temperature and humidity can change the waiting time."
   - title: "Bonding & Rolling"
-    text: "Roll the membrane onto the substrate smoothly. Use a heavy iron roller to ensure full, uniform contact and expel air."
+    text: "Use the specified tools and pressure for the bonding method. Check for wrinkles and areas of poor contact before closing the laps."
   - title: "Joint Sealing"
-    text: "Apply professional butyl rubber adhesive on lap joints. Press firmly and seal edges with polyurethane sealant."
+    text: "Use the approved joint detail for lap width, primer, tape or adhesive and any edge treatment. Record seam checks before covering the joints."
 
 supply_info:
   - title: "Minimum Order"
@@ -156,7 +156,7 @@ supply_info:
   - title: "OEM / Private Label"
     text: "Custom width, color, roll length, and printed labeling available"
   - title: "Documentation"
-    text: "TDS, batch test reports, and GB / ASTM / EN certificates on request"
+    text: "Request the current data sheet and reports for the exact grade. Specify any certificate the project requires."
 
 packaging:
   - title: "Core-Wound Under Tension"
@@ -192,15 +192,15 @@ faqs:
   - question: "What is the difference between vulcanized and non-vulcanized EPDM?"
     answer: "Vulcanized EPDM is cross-linked during production, delivering higher mechanical performance — tensile strength ≥ 7.5 MPa, elongation ≥ 450%, tear strength ≥ 25 kN/m — and better low-temperature flexibility. Non-vulcanized grades (tensile ≥ 4.0 MPa, elongation ≥ 400%) are easier to bond and shape around complex details, at slightly lower strength. Select the type based on the mechanical demand of the project; vulcanized is the standard for exposed roofing."
   - question: "How does EPDM compare to TPO for roofing?"
-    answer: "The two use different polymer systems and, critically, different seaming methods. EPDM is a cured rubber sheet bonded with cold-applied contact adhesive or splicing tape — no heat source needed — which suits buildings where open flame or hot-air welding is restricted. TPO is a thermoplastic sheet fused by hot-air welding within a +400°C to +620°C window for monolithic seams and is often chosen where weldability and recyclability are specified. Compare the product-specific TDS, detailing method, exposure, and project requirements before selection."
+    answer: "EPDM laps use compatible tape or adhesive. TPO laps use hot air. Compare the two seam details, site restrictions and inspection methods. For TPO, confirm settings by trial welding with the actual sheet and equipment."
   - question: "Is EPDM safe for fish ponds and potable water?"
     answer: "Check the exact grade first. For fish ponds, request evidence for aquatic use. For drinking water, verify the approval required at the project site for the sheet, seams and repairs. A roofing data sheet alone cannot establish either use."
   - question: "How long does an EPDM membrane last?"
-    answer: "Industry field experience for vulcanized EPDM in roofing is typically 30–50 years, with factory warranties commonly covering 10–20 years depending on thickness and system. Actual service life depends on formulation, sheet thickness, UV exposure, detailing quality, and maintenance. The saturated backbone chemistry gives EPDM one of the longest documented service records among single-ply membranes."
+    answer: "A service life in years cannot be inferred from EPDM thickness alone. Ask for references in a similar climate and the written warranty for the proposed roof. Check who covers the sheet, seams and labour, for how long, and what maintenance is required."
   - question: "How are EPDM lap seams made, and how strong are they?"
-    answer: "Lap seams are bonded with contact adhesive or self-adhering splicing tape over a lap width of 75–100mm. Adhesive is applied to both faces and allowed to dry until tack-free (15–30 minutes); after rolling, the seam reaches working strength within about 24 hours. In shear, a properly made lap joint typically outperforms the sheet itself because the overlap area doubles the load path — but joint quality depends on clean surfaces and correct adhesive selection for the substrate."
+    answer: "A taped or bonded lap needs its own test evidence. Ask for the seam detail, preparation method and peel or shear results for that joint. Sheet tensile strength alone cannot predict field seam strength."
   - question: "Can EPDM be installed in cold weather?"
-    answer: "The membrane itself remains flexible to -40°C, so the sheet can be handled and laid in freezing conditions. However, solvent-based contact adhesives generally require ambient temperatures above 5°C to bond reliably — in cold weather use low-temperature adhesive grades or self-adhering tape, and warm the splice area if condensation is present. Plan detailing for wind chill, since the adhesive, not the membrane, sets the practical installation temperature window."
+    answer: "Check all components first. The sheet’s low-temperature flexibility test gives no installation limit for primers, tapes or adhesives. Verify air and surface temperatures and stop bonding on wet or frosted surfaces."
 
 related_products:
   - title: "TPO Waterproofing Membrane"
@@ -221,9 +221,9 @@ downloads:
     href: "#"
 ---
 
-## The Gold Standard in Synthetic Polymer Waterproofing
+<h2 id="the-gold-standard-in-synthetic-polymer-waterproofing">Selecting EPDM for a Roof Project</h2>
 
-EPDM (Ethylene-Propylene Diene Monomer) is a cured rubber membrane used where flexible sheet performance and weathering resistance are the deciding factors: exposed roofing, bridge decks, water infrastructure, and buried applications. Where modified bitumen and PVC membranes lose flexibility as plasticizers migrate or oxidation advances, EPDM's saturated backbone stays chemically inert — there is simply no double bond left for UV, ozone, or oxygen to attack. That is why EPDM field service records in roofing routinely pass three decades while the sheet remains elastic enough to stretch past 450%.
+EPDM (ethylene propylene diene monomer) is a synthetic rubber used for flexible waterproofing sheets. For a roof quotation, specify the deck, insulation, fastening method and exposure. These details determine which sheet, seams and accessories to price together.
 
 ### Vulcanized vs Non-Vulcanized — Selecting the Right EPDM Type
 
@@ -244,7 +244,7 @@ EPDM (Ethylene-Propylene Diene Monomer) is a cured rubber membrane used where fl
 
 ### Why Cold-Bonded Seams Matter
 
-Every membrane system is only as strong as its seam — and seam construction is where EPDM fundamentally differs from [TPO membrane](/products/tpo-waterproofing-membrane-manufacturer/) and modified bitumen sheets. EPDM lap joints are bonded with contact adhesive or self-adhering splicing tape over a 75–100mm overlap, cured in place, and fully watertight without a single flame or hot-air gun on the roof. For a retrofit over an occupied building, a hospital, or a warehouse holding flammable stock, that removes the entire risk class of torch- or welder-related fires. It also removes the operator skill dependency: a clean, rolled adhesive lap is far more forgiving than a heat-welded seam that depends on nozzle temperature, travel speed, and wind conditions.
+An EPDM quotation should identify the splice tape or adhesive, primer and details at drains and corners. A [TPO membrane](/products/tpo-waterproofing-membrane-manufacturer/) quotation should identify the welding and inspection procedure. Include surface preparation, crew training and seam checks in both prices.
 
 ### EPDM in Water Infrastructure
 
@@ -254,6 +254,6 @@ For a Canadian example, see [Health Canada’s guidance on materials in contact 
 
 For underground structures, see our [tunnel waterproofing membrane selection guide](/blog/tunnel-waterproofing-membrane-selection/). For a welded sheet, compare [PVC waterproofing membrane](/products/pvc-waterproofing-membrane-manufacturer/).
 
-### Engineered for the Most Demanding Environments
+<h3 id="engineered-for-the-most-demanding-environments">Which Documents Cover the Roof System?</h3>
 
-EPDM's performance advantages are not marketing claims — they are the direct result of its molecular architecture. The saturated polymer backbone means there are no vulnerable double bonds for UV, ozone, or oxygen to attack. This is the same chemistry that makes EPDM the material of choice for automotive weather seals, radiator hoses, and window gaskets — components that sit in direct sun and ozone-rich air for the life of a vehicle.
+[ASTM D4637/D4637M scope](https://store.astm.org/d4637_d4637m-15r21e01.html) describes EPDM roofing sheet. Ask separately for field seam checks, wind uplift evidence and the fire classification of the proposed assembly.
