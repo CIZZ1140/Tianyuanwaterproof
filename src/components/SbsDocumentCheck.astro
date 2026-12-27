@@ -1,0 +1,100 @@
+---
+import { getCatalog } from '../lib/catalog';
+
+const sbs = (await getCatalog()).find(p => p.slug === 'sbs-bitumen-waterproofing-membrane-manufacturer');
+if (!sbs) throw new Error('No published SBS sheet for the document request');
+const params = new URLSearchParams({
+  category: sbs.categoryLabel,
+  product: sbs.data.displayName || sbs.data.title,
+  item: sbs.slug,
+  intent: 'tds',
+  source: '/blog/how-to-read-sbs-membrane-tds/',
+});
+const checks = [
+  ['Product identity', 'Which roll code, thickness, carrier and finishes does this report cover?'],
+  ['Project requirements', 'Which edition and test methods were used for the properties in the tender?'],
+  ['Performance limits', 'Which figures are guaranteed limits and which are typical values?'],
+  ['Test evidence', 'Can you provide the matching test report with sample details, units and results?'],
+  ['Delivery records', 'How can we link the labels on the delivered rolls to the batch records?'],
+];
+---
+<section id="checklist-what-to-send-your-supplier" class="mt-12 scroll-mt-28 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-7" aria-labelledby="sbs-check-title">
+  <h2 id="sbs-check-title" class="text-2xl font-black leading-tight text-navy sm:text-3xl">SBS document checklist</h2>
+  <p class="mt-3 leading-7 text-slate-700">Use these questions for one offer at a time. A document match still requires a separate technical review.</p>
+  <p hidden data-sbs-ui class="mt-3 text-sm leading-6 text-slate-600">Choose a status for each item. The download lists your selections and any questions still open. Your selections stay in this tab.</p>
+  <ol class="mt-4 divide-y divide-slate-200">
+    {checks.map(([title, question], i) => (
+      <li class="grid items-center gap-3 py-4 sm:grid-cols-[minmax(0,1fr)_12rem]">
+        <div>
+          <span id={'sbs-item-' + i} data-sbs-name class="font-bold text-navy">{title}</span>
+          <p id={'sbs-question-' + i} data-sbs-question class="mt-1 leading-6 text-slate-700">{question}</p>
+        </div>
+        <select hidden data-sbs-ui aria-labelledby={'sbs-item-' + i} aria-describedby={'sbs-question-' + i} autocomplete="off"
+          class="min-h-12 w-full min-w-0 rounded-lg border border-slate-400 bg-white px-2 text-base text-navy focus-visible:outline-2 focus-visible:outline-brand">
+          <option value="open">To confirm</option>
+          <option value="match">Matches</option>
+          <option value="conflict">Differs</option>
+        </select>
+      </li>
+    ))}
+  </ol>
+  <div hidden data-sbs-ui>
+    <div role="status" aria-live="polite" aria-atomic="true" class="rounded-lg border-s-4 border-brand bg-white p-4 font-bold text-navy">
+      <p><span>Open questions</span> <bdi data-sbs-count></bdi></p>
+      <p hidden data-sbs-conflict class="mt-2 text-red-800">Resolve differences in writing before accepting the offer.</p>
+      <p hidden data-sbs-done class="mt-2">Keep the matched documents for inspection at delivery.</p>
+    </div>
+    <div class="my-4 flex flex-wrap gap-2">
+      <button type="button" data-sbs-save class="min-h-12 rounded-lg bg-navy px-4 py-2 text-sm font-bold text-white focus-visible:outline-brand">Download checklist (.txt)</button>
+      <button type="button" data-sbs-reset class="min-h-12 rounded-lg border border-slate-400 bg-white px-4 py-2 text-sm font-bold text-navy focus-visible:outline-brand">Start over</button>
+    </div>
+  </div>
+  <a class="inline-flex min-h-11 items-center font-bold text-brand underline underline-offset-4" href={'/contact/?' + params.toString() + '#contact-form'}>Request the SBS data sheet</a>
+</section>
+
+<style>
+  #checklist-what-to-send-your-supplier p { content-visibility: visible; }
+</style>
+<script>
+  const list = document.getElementById('checklist-what-to-send-your-supplier');
+  if (list) {
+    const rows = Array.from(list.querySelectorAll('li'), row => ({
+      field: row.querySelector('select')!,
+      name: row.querySelector('[data-sbs-name]')!.textContent!.trim(),
+      question: row.querySelector('[data-sbs-question]')!.textContent!.trim(),
+    }));
+    const count = list.querySelector<HTMLElement>('[data-sbs-count]')!;
+    const conflict = list.querySelector<HTMLElement>('[data-sbs-conflict]')!;
+    const done = list.querySelector<HTMLElement>('[data-sbs-done]')!;
+    const number = new Intl.NumberFormat(document.documentElement.lang);
+    function update() {
+      const open = rows.filter(row => row.field.value !== 'match').length;
+      count.textContent = number.format(open);
+      conflict.hidden = !rows.some(row => row.field.value === 'conflict');
+      done.hidden = open > 0;
+    }
+    list.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    list.querySelector('[data-sbs-reset]')!.addEventListener('click', () => {
+      for (const row of rows) row.field.value = 'open';
+      update();
+      rows[0].field.focus();
+    });
+    list.querySelector('[data-sbs-save]')!.addEventListener('click', () => {
+      const lines = [list.querySelector('h2')!.textContent!, location.origin + location.pathname];
+      for (const { field, name, question } of rows) {
+        lines.push('', name + ' — ' + field.selectedOptions[0].textContent);
+        if (field.value !== 'match') lines.push(question);
+      }
+      lines.push('', list.querySelector<HTMLElement>('[role="status"]')!.innerText);
+      const url = URL.createObjectURL(new Blob(['\uFEFF', lines.join('\r\n')], { type: 'text/plain;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'SBS-TDS-' + document.documentElement.lang + '.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    });
+    update();
+    list.querySelectorAll<HTMLElement>('[data-sbs-ui]').forEach(el => el.hidden = false);
+  }
+</script>

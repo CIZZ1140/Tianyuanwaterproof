@@ -6,6 +6,7 @@ import Side from "../../components/pu-guide/Side.astro";
 import Hero from "../../components/pu-guide/Hero.astro";
 import Guide from '../../components/pu-guide/Guide.astro';
 import PalletEstimate from '../../components/PalletEstimate.astro';
+import SbsDocumentCheck from '../../components/SbsDocumentCheck.astro';
 import QuoteGuide from '../../components/QuoteGuide.astro';
 import Layout from '../../layouts/Layout.astro';
 import CTA from '../../components/CTA.astro';
@@ -20,6 +21,7 @@ export async function getStaticPaths() {
 
 const slug = Astro.params.slug;
 const isFreight = slug === 'how-many-rolls-of-sbs-membrane-fit-in-a-container';
+const isSbsTds = slug === 'how-to-read-sbs-membrane-tds';
 const isQuote = slug === '2026-bitumen-membrane-market-price-index';
 const isWalkway = slug === 'tpo-walkway-pad-selection-guide';
 
@@ -190,6 +192,12 @@ const faqJsonLd = validArticle?.data.faqs?.length
                     {validArticle.data.description}
                   </p>
                   </>}
+                  {isSbsTds && (
+                    <a href="#checklist-what-to-send-your-supplier" class="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4">
+                      Check the documents for one offer
+                      <ArrowRight size={16} class="rotate-90" aria-hidden="true" />
+                    </a>
+                  )}
                   {isQuote && (
                     <a href="#quote-comparison" class="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4">
                       Compare two quotes
@@ -237,6 +245,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
 
                   {isQuote && <QuoteGuide faqs={validArticle.data.faqs ?? []} />}
                   {isFreight && <PalletEstimate />}
+                  {isSbsTds && <SbsDocumentCheck />}
 
                   {relatedProducts.length > 0 && (
                     <section data-article-products="footer" class="mt-12 border-t border-slate-200 pt-8">
