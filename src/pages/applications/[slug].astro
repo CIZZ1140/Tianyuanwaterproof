@@ -39,6 +39,7 @@ const selection = {
       ['Full roof renovation', 'Evaluate a TPO or PVC assembly where the existing deck and attachment design support it. Check wind loads, insulation, condensation risk and drainage.']
     ],
     checks: ['Metal sheet laps and fastener heads', 'Skylight curbs and service penetrations', 'Corrosion and roof movement'],
+    resource: ['Compare roof quotations by scope', '/applications/roof-waterproofing/#roof-quote-scope'],
     related: ['Roof Waterproofing', 'roof-waterproofing']
   },
   'tunnel-waterproofing': {
@@ -49,6 +50,7 @@ const selection = {
       ['Membrane and protection layers', 'Confirm the specified membrane grade, compatible protection layers, fire requirements and seam inspection criteria before requesting a submittal.']
     ],
     checks: ['Protection against rough shotcrete', 'Welded seams and inspection access', 'Invert transitions and compartment boundaries'],
+    resource: ['Check the tunnel membrane purchase specification', '/blog/tunnel-waterproofing-membrane-selection/#tunnel-waterproofing-procurement-checklist'],
   },
   'bridge-infrastructure': {
     intro: 'Select a bridge deck waterproofing system around the concrete substrate, wearing course and project specification.',
@@ -57,7 +59,8 @@ const selection = {
       ['Liquid-applied systems', 'Evaluate a liquid-applied bridge-deck system accepted for the project. Verify the full assembly, including primer, membrane, overlay bond layer and cure requirements.'],
       ['Drainage and terminations', 'Coordinate deck drains, edge terminations and movement joints with the drainage and paving designs.']
     ],
-    checks: ['Concrete preparation and adhesion', 'Deck drains, kerbs and terminations', 'Overlay compatibility and paving temperature']
+    checks: ['Concrete preparation and adhesion', 'Deck drains, kerbs and terminations', 'Overlay compatibility and paving temperature'],
+    resource: ['Review the general installation checklist', '/technical/installation-guide/'],
   },
   'bathroom-waterproofing': {
     intro: 'Plan waterproofing for tiled bathrooms, showers and other wet areas, with separate checks for balconies and exposed locations.',
@@ -76,7 +79,8 @@ const selection = {
       ['Compatible bituminous repairs', 'Evaluate self-adhesive bitumen flashing where the substrate and existing waterproofing allow it. Check temperature, primer and exposure requirements.'],
       ['Structural movement joints', 'Use a designed joint assembly matched to the movement range and project specification. Check how it connects to the surrounding waterproofing.']
     ],
-    checks: ['Lap orientation and water runoff', 'Substrate and sealant compatibility', 'Joint movement and exposure']
+    checks: ['Lap orientation and water runoff', 'Substrate and sealant compatibility', 'Joint movement and exposure'],
+    resource: ['Request the data sheet for a flashing or joint tape', '/technical/#docs-waterproof-tapes'],
   }
 }[app.slug];
 if (!selection) throw new Error(`Missing system selection for application: ${app.slug}`);
@@ -102,13 +106,42 @@ const roofDetails = [
   ['Roof drain', 'Check the membrane connection to the drain flange and confirm positive drainage.'],
   ['Pipe penetration', 'Use a compatible collar or flashing and confirm the upper termination.']
 ];
-const references: Record<string, string> = {
-  'roof-waterproofing': 'https://www.elevatecommercialbp.com/content/dam/elevateamericas/migrated-document/us/en/16/166964.pdf',
-  'underground-waterproofing': 'https://gcpat.uk/en-gb/waterproofing-documents',
-  'industrial-building': 'https://www.elevatecommercialbp.com/content/dam/elevateamericas/migrated-document/us/en/74/749886.pdf',
-  'tunnel-waterproofing': 'https://www.sika.com/en/construction/waterproofing-systems/tunnel.html',
-  'bridge-infrastructure': 'https://www.sika.com/en/construction/waterproofing-systems/bridge-deck.html',
-  'bathroom-waterproofing': 'https://www.schluter.com/schluter-us/en_US/article-water-management-tiled-showers'
+const references: Record<string, { href: string; title: string; detail: string }> = {
+  'roof-waterproofing': {
+    href: 'https://www.elevatecommercialbp.com/content/dam/elevateamericas/migrated-document/us/en/16/166964.pdf',
+    title: 'Elevate UltraPly TPO roofing guide (PDF)',
+    detail: 'Elevate describes its own TPO assembly. Request the flashing and attachment details for the roof system in your quotation.'
+  },
+  'underground-waterproofing': {
+    href: 'https://gcpat.uk/en-gb/waterproofing-documents',
+    title: 'GCP waterproofing documents and detail drawings',
+    detail: 'Compare the joint drawings with the planned pour sequence. Ask for a drawing of the transition from the slab to the wall.'
+  },
+  'industrial-building': {
+    href: 'https://www.elevatecommercialbp.com/content/dam/elevateamericas/migrated-document/us/en/74/749886.pdf',
+    title: 'Elevate UltraPly TPO metal roof retrofit guide (PDF)',
+    detail: 'This guide covers a TPO retrofit. For a coating proposal, request a separate assessment of the metal surface, fasteners and seams.'
+  },
+  'tunnel-waterproofing': {
+    href: 'https://www.sika.com/en/construction/waterproofing-systems/tunnel.html',
+    title: 'Sika tunnel waterproofing systems',
+    detail: 'Identify the drainage concept and lining sequence in the drawings. Ask how the proposed membrane connects to the invert and waterstops.'
+  },
+  'bridge-infrastructure': {
+    href: 'https://www.sika.com/en/construction/waterproofing-systems/bridge-deck.html',
+    title: 'Sika bridge deck waterproofing systems',
+    detail: 'Ask the supplier to identify the primer, membrane and wearing course covered by the proposed test reports.'
+  },
+  'bathroom-waterproofing': {
+    href: 'https://www.schluter.com/schluter-us/en_US/article-water-management-tiled-showers',
+    title: 'Schluter guide to drainage in tiled showers',
+    detail: 'Compare the drain connection in the example with the drain on your drawing. Ask which membrane and flange can be used together.'
+  },
+  'joint-detail-sealing': {
+    href: 'https://bsesc.energy.gov/energy-basics/fully-flashed-window-and-door-openings-sill-flashing',
+    title: 'US Department of Energy guide to sill flashing',
+    detail: 'This example covers window and door sills. Request a separate movement joint detail showing the design movement and the connection to the membrane.'
+  }
 };
 const assemblies = {
   'underground-waterproofing': {
@@ -369,8 +402,8 @@ const applicationSchema = {
           <h3 class="font-extrabold text-[#0E2A47]">Technical data and guides</h3>
           <ul class="mt-2 text-sm font-semibold text-[#0E2A47]">
             {reference && <li class="mb-2">
-              <a href={reference} class="inline-flex min-h-11 items-center underline underline-offset-4">Third-party technical reference</a>
-              <p class="font-normal leading-relaxed text-slate-600">Reference for system principles. Check the proposed product data and project specification before selecting a system.</p>
+              <a href={reference.href} class="inline-flex min-h-11 items-center underline underline-offset-4" data-system-source><span class="min-w-0">{reference.title}</span></a>
+              <p class="font-normal leading-relaxed text-slate-600">{reference.detail}</p>
             </li>}
             {app.recommended.length > 0 && <li><a href={`${base}technical/`} class="inline-flex min-h-11 items-center underline underline-offset-4">Browse technical data</a></li>}
             {'resource' in selection && selection.resource && <li><a href={`${base}${selection.resource[1].slice(1)}`} class="inline-flex min-h-11 items-center underline underline-offset-4">{selection.resource[0]}</a></li>}

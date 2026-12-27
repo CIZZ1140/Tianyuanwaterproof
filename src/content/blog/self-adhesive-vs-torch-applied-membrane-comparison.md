@@ -43,7 +43,7 @@ Start with the site rules. If open flames are prohibited, ask for a system that 
 | Concrete or existing roof | Confirm the surface condition, preparation and any adhesion test required for that substrate. |
 | Timber, insulation or concealed cavities | Ask for the approved layer sequence and a detail showing where flame-free work is required. |
 | Exposed roof | Confirm which surface is approved for sunlight and what protection the system needs. |
-| Confined space | Check entry procedures, air hazards, ventilation and rescue arrangements even when no flame is used. |
+| Confined space | Ask whether the work can be done from outside. If entry is necessary, ask how the site team will assess air hazards and arrange a rescue, even when the work uses no flame. |
 
 <figure class="detail-illustration" style="max-width:40rem;margin-inline:auto">
 <a href="https://img.tyuanwaterproof.com/blog/self-adhesive-installation.webp" target="_blank" rel="noopener noreferrer">
@@ -56,9 +56,9 @@ Start with the site rules. If open flames are prohibited, ask for a system that 
 
 Ask both bidders to price the same finished area, including laps, upstands and penetrations. List primer, labour, equipment, fire precautions and inspections separately.
 
-For example, if one price includes the cap sheet and the other covers only the base sheet, request the missing layer before comparing cost per finished square metre. Use the calculator below for the roll material portion only.
+For example, if one price includes the cap sheet and the other covers only the base sheet, request the missing layer before comparing cost per finished square metre. Compare roll prices separately, then check which installation costs each quotation includes.
 
-[Compare two roll prices](/blog/2026-bitumen-membrane-market-price-index/#quote-comparison) · [Self-adhesive membrane specifications](/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/)
+[Compare two roll prices](/blog/2026-bitumen-membrane-market-price-index/#quote-comparison) · [Check installation costs in two quotations](/applications/roof-waterproofing/#roof-quote-scope) · [Self-adhesive membrane specifications](/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/)
 
 <figure class="detail-illustration" style="max-width:40rem;margin-inline:auto">
 <a href="https://img.tyuanwaterproof.com/blog/self-adhesive-bonding-detail.webp" target="_blank" rel="noopener noreferrer">
@@ -71,7 +71,11 @@ For example, if one price includes the cap sheet and the other covers only the b
 
 ## Technical references
 
-[NFRC Safe2Torch](https://www.nfrc.co.uk/knowledge/campaigns/safe2torch.html) · [OSHA guidance on confined spaces](https://www.osha.gov/confined-spaces/)
+Use the guidance for your project location. Ask the site safety lead to confirm the applicable requirements before ordering.
+
+- [NFRC Safe2Torch](https://www.nfrc.co.uk/knowledge/campaigns/safe2torch.html) helps UK roofing teams identify details that need a torch-free specification.
+- [UK HSE guidance on confined spaces](https://www.hse.gov.uk/confinedspace/introduction.htm) covers avoiding entry, assessing hazards and planning for emergencies.
+- [US OSHA guidance on confined spaces](https://www.osha.gov/confined-spaces/) links to US requirements for different sectors, including construction.
 
 ## Frequently Asked Questions
 
