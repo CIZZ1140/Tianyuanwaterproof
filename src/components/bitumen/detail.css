@@ -148,8 +148,6 @@
 }
 #coating-detail[data-roll] #specs .note {
   margin-bottom: 26px;
-  content-visibility: visible;
-  contain-intrinsic-size: none;
 }
 #coating-detail[data-roll] #limits {
   min-width: 580px;

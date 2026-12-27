@@ -36,9 +36,6 @@
   line-height: 1.17;
   text-wrap: balance;
 }
-.roll-hub p {
-  content-visibility: visible;
-}
 .roll-hub h1 {
   font-size: clamp(36px, 3.4vw, 54px);
   letter-spacing: -0.037em;

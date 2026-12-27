@@ -20,17 +20,6 @@
     section#technical-downloads, section#technical-specifications, section#quick-specifications,
     section#installation-guide, section#packaging
   ) { scroll-margin-top: 6rem; }
-  
-  /* Optimize LCP Element rendering */
-  p {
-    content-visibility: auto;
-    contain-intrinsic-size: 1px 24px;
-  }
-  /* Keep text measurable before filtering, printing or jumping to a section. */
-  [data-catalog] p, p[data-product-summary], [data-tech-center] p, [data-site-checklist] p {
-    content-visibility: visible;
-    contain-intrinsic-size: none;
-  }
 }
 
 /* Wide tables create nested scroll containers that can clip the first heading's scroll margin. */
