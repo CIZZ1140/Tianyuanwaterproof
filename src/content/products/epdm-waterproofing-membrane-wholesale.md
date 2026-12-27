@@ -34,7 +34,7 @@ spec_table:
   - label: "Reinforcement Options"
     value: "Non-reinforced standard; polyester scrim on request"
   - label: "Typical Applications"
-    value: "Roofing, bridge decks, ponds & reservoirs"
+    value: "Roofing, bridge decks and project-specific liners"
   - label: "Standard Roll Size"
     value: "20m × 1.5m (at 1.5mm)"
 
@@ -53,8 +53,8 @@ applications:
     text: "Large-area cold-applied roofing on commercial and industrial buildings, including retrofit over existing decks where open flame is not permitted."
   - title: "Bridge Decks & Infrastructure"
     text: "Absorbs deck movement and thermal expansion on bridges, viaducts, and parking structures where rigid membranes crack."
-  - title: "Ponds, Reservoirs & Aquaculture"
-    text: "Chemically inert sheet with no plasticizer migration — safe for potable water storage, fish ponds, and aquaculture raceways."
+  - title: "Pond and Reservoir Liners"
+    text: "Specify the water use before choosing a liner. Check the sheet and all joint materials for that use."
   - title: "Tunnels & Underground Structures"
     text: "Flexible liner for tunnels and underground structures subject to settlement and hydrostatic pressure. See our tunnel membrane selection guide."
   - title: "Inverted & Green Roofs"
@@ -115,7 +115,7 @@ configurations:
     reinforcement: "None (standard)"
     thickness: "1.2mm"
     surface: "Standard Black"
-    use: "General waterproofing, pond liners, light-duty roofing"
+    use: "General waterproofing and light-duty roofing"
   - code: "TY-EPDM-VL-1.5"
     reinforcement: "None (standard)"
     thickness: "1.5mm"
@@ -125,7 +125,7 @@ configurations:
     reinforcement: "None (standard)"
     thickness: "2.0mm"
     surface: "Standard Black"
-    use: "Heavy-duty roofing, reservoirs, high-traffic assemblies"
+    use: "Heavy-duty roofing and protected assemblies"
   - code: "TY-EPDM-NV-1.5"
     reinforcement: "None"
     thickness: "1.5mm"
@@ -194,7 +194,7 @@ faqs:
   - question: "How does EPDM compare to TPO for roofing?"
     answer: "The two use different polymer systems and, critically, different seaming methods. EPDM is a cured rubber sheet bonded with cold-applied contact adhesive or splicing tape — no heat source needed — which suits buildings where open flame or hot-air welding is restricted. TPO is a thermoplastic sheet fused by hot-air welding within a +400°C to +620°C window for monolithic seams and is often chosen where weldability and recyclability are specified. Compare the product-specific TDS, detailing method, exposure, and project requirements before selection."
   - question: "Is EPDM safe for fish ponds and potable water?"
-    answer: "Yes. EPDM contains no plasticizers or toxic additives that could migrate into water — plasticizer-free formulations are widely used for potable water reservoirs, fish ponds, and aquaculture. If potable water compliance is required, request the relevant food-contact or water-safety test documentation for the specific formulation before specification."
+    answer: "Check the exact grade first. For fish ponds, request evidence for aquatic use. For drinking water, verify the approval required at the project site for the sheet, seams and repairs. A roofing data sheet alone cannot establish either use."
   - question: "How long does an EPDM membrane last?"
     answer: "Industry field experience for vulcanized EPDM in roofing is typically 30–50 years, with factory warranties commonly covering 10–20 years depending on thickness and system. Actual service life depends on formulation, sheet thickness, UV exposure, detailing quality, and maintenance. The saturated backbone chemistry gives EPDM one of the longest documented service records among single-ply membranes."
   - question: "How are EPDM lap seams made, and how strong are they?"
@@ -248,7 +248,11 @@ Every membrane system is only as strong as its seam — and seam construction is
 
 ### EPDM in Water Infrastructure
 
-The same chemistry that resists UV aging makes EPDM a preferred specification for water contact: no plasticizer to migrate, no phthalate to leach, no vulcanization by-product to release. Potable water reservoirs, fish ponds, aquaculture raceways, and decorative water features rely on this inertness, and EPDM liners flex with settlement and seasonal water levels where rigid liners crack. For tunnels and underground structures subject to hydrostatic pressure, see our [tunnel waterproofing membrane selection guide](/blog/tunnel-waterproofing-membrane-selection/) — and if the project calls for a welded thermoplastic sheet instead of a bonded rubber one, compare [PVC waterproofing membrane](/products/pvc-waterproofing-membrane-manufacturer/) before specifying.
+A fish pond and a drinking water tank need separate checks. Send the water use, country of installation and proposed seam system with your enquiry. Ask which product code and installation conditions the supporting documents cover.
+
+For a Canadian example, see [Health Canada’s guidance on materials in contact with drinking water](https://www.canada.ca/en/health-canada/services/environmental-workplace-health/water-quality/drinking-water/products-materials-that-come-into-contact-drinking-water.html). This page does not establish certification for the offered liner.
+
+For underground structures, see our [tunnel waterproofing membrane selection guide](/blog/tunnel-waterproofing-membrane-selection/). For a welded sheet, compare [PVC waterproofing membrane](/products/pvc-waterproofing-membrane-manufacturer/).
 
 ### Engineered for the Most Demanding Environments
 

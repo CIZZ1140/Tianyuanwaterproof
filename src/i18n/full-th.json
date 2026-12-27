@@ -7619,5 +7619,19 @@
   "The view separates the two membrane plies, primer, screed and concrete deck.": "มุมมองนี้แยกแผ่นกันซึมทั้งสองชั้น ชั้นรองพื้น ชั้นปูนปรับระดับ และพื้นคอนกรีตออกจากกัน",
   "This illustration shows a typical two-ply system. Thicknesses, gaps and slopes are exaggerated. Insulation and vapor control are omitted. Check the product documents and project drawings before specifying the assembly.": "ภาพนี้แสดงระบบกันซึมสองชั้นที่ใช้กันทั่วไป โดยขยายความหนา ระยะห่าง และความลาดเอียงให้เห็นชัด ไม่ได้แสดงฉนวนกันความร้อนและระบบควบคุมไอน้ำ โปรดตรวจเอกสารผลิตภัณฑ์และแบบโครงการก่อนกำหนดรายละเอียดระบบ",
   "Two-ply bitumen roof with a parapet, drain, pipe and raised equipment curb": "หลังคาที่ใช้แผ่นบิทูเมนสองชั้น มีผนังกันตก ช่องระบายน้ำ ท่อ และฐานยกสำหรับอุปกรณ์",
-  "Upper cap sheet": "แผ่นผิวบนที่อยู่ด้านบน"
+  "Upper cap sheet": "แผ่นผิวบนที่อยู่ด้านบน",
+  ". For a welded sheet, compare": "หากต้องการแผ่นชนิดเชื่อม ให้เปรียบเทียบกับ",
+  ". This page does not establish certification for the offered liner.": "ข้อมูลในหน้านี้ไม่ได้ยืนยันว่าแผ่นบุที่เสนอขายได้รับการรับรอง",
+  "A fish pond and a drinking water tank need separate checks. Send the water use, country of installation and proposed seam system with your enquiry. Ask which product code and installation conditions the supporting documents cover.": "บ่อปลาและถังเก็บน้ำดื่มต้องตรวจสอบแยกกัน เมื่อสอบถามราคา ให้ระบุการใช้น้ำ ประเทศที่ติดตั้ง และระบบรอยต่อที่เสนอ พร้อมสอบถามว่าเอกสารครอบคลุมรหัสสินค้าและเงื่อนไขการติดตั้งใดบ้าง",
+  "Check the exact grade first. For fish ponds, request evidence for aquatic use. For drinking water, verify the approval required at the project site for the sheet, seams and repairs. A roofing data sheet alone cannot establish either use.": "ตรวจสอบรุ่นที่แน่นอนก่อน สำหรับบ่อปลา ให้ขอหลักฐานความเหมาะสมสำหรับการเพาะเลี้ยงสัตว์น้ำ สำหรับน้ำดื่ม ให้ตรวจสอบข้อกำหนดการรับรองในพื้นที่โครงการสำหรับแผ่นบุ รอยต่อ และวัสดุซ่อมแซม เอกสารข้อมูลแผ่นมุงหลังคาเพียงอย่างเดียวไม่ยืนยันความเหมาะสมสำหรับการใช้งานทั้งสองแบบ",
+  "For underground structures, see our": "สำหรับโครงสร้างใต้ดิน โปรดดู",
+  "General waterproofing and light-duty roofing": "งานกันซึมทั่วไปและหลังคาที่รับภาระน้อย",
+  "Heavy-duty roofing and protected assemblies": "หลังคาที่รับภาระสูงและระบบที่มีชั้นป้องกัน",
+  "Health Canada’s guidance on materials in contact with drinking water": "แนวทางของกระทรวงสาธารณสุขแคนาดาเกี่ยวกับวัสดุที่สัมผัสน้ำดื่ม",
+  "PE Film Core": "แกนฟิล์ม PE",
+  "Pond and Reservoir Liners": "แผ่นบุบ่อและอ่างเก็บน้ำ",
+  "Roofing, bridge decks and project-specific liners": "หลังคา พื้นสะพาน และแผ่นบุตามข้อกำหนดโครงการ",
+  "Specify the water use before choosing a liner. Check the sheet and all joint materials for that use.": "ระบุวัตถุประสงค์การใช้น้ำก่อนเลือกแผ่นบุ ตรวจสอบว่าแผ่นบุและวัสดุรอยต่อทุกชนิดเหมาะกับการใช้งานนั้น",
+  "Suitability for drinking water has to be verified for the exact system. Request documentation for the sheet, bonding material and sealed joints under the rules of the destination market. If those documents are unavailable, leave this use unapproved.": "ต้องตรวจสอบความเหมาะสมสำหรับน้ำดื่มของระบบที่เสนอโดยเฉพาะ ขอเอกสารสำหรับแผ่นกันซึม วัสดุยึดติด และรอยต่อที่ปิดผนึกตามข้อกำหนดของตลาดปลายทาง หากไม่มีเอกสารดังกล่าว อย่าอนุมัติการใช้งานนี้",
+  "For a Canadian example, see": "สำหรับตัวอย่างในแคนาดา โปรดดู"
 }

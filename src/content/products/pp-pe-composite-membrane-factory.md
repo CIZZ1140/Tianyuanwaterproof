@@ -14,7 +14,7 @@ hero_description: "TY-SHIELD™ PP/PE (Polyethylene Polypropylene) composite wat
 hero_tags:
   - "Damp-Substrate Bond"
   - "Tile Ready"
-  - "Non-Toxic"
+  - "PE Film Core"
   - "Multi-Layer"
 
 spec_table:
@@ -36,8 +36,8 @@ quick_facts:
     text: "Features a high-strength 5-layer structure: PP fabric on both surfaces, a dense PE core film, and EVA adhesive layers. This provides the perfect balance of strength and watertightness."
   - title: "Mechanical Keying for Finishes"
     text: "The porous PP non-woven surface provides an ideal interface for cement-based tile adhesives and screeds. Tiles can be applied directly over the membrane without additional primers."
-  - title: "Environmentally Inert & Safe"
-    text: "Manufactured without plasticizers or volatile organic compounds (VOCs). Our PP/PE composite is odorless and non-toxic, making it suitable for potable water reservoirs."
+  - title: "Water Contact Requirements"
+    text: "A wet room and a drinking water tank have different requirements. Tell us what the finished surface will touch and where the project is located."
 
 technical_data:
   - label: "Tensile Strength"
@@ -82,7 +82,7 @@ faqs:
   - question: "Can I install tiles directly over this membrane?"
     answer: "Yes, the non-woven surface provides excellent mechanical keying for cement-based tile adhesives, making it ideal for bathrooms."
   - question: "Is it safe for drinking water?"
-    answer: "Yes. Our PP/PE membrane contains no VOCs or toxic additives, making it safe for potable water reservoirs and ponds."
+    answer: "Suitability for drinking water has to be verified for the exact system. Request documentation for the sheet, bonding material and sealed joints under the rules of the destination market. If those documents are unavailable, leave this use unapproved."
   - question: "What weight should I choose?"
     answer: "200-300g is suitable for bathrooms; 800-1000g is specified for tunnels and heavy-duty infrastructure."
 
