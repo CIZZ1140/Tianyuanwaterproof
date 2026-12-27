@@ -1,10 +1,9 @@
 ---
-title: "3mm vs 4mm vs 5mm SBS Waterproofing Membrane: Thickness Selection Guide"
-seoTitle: "3mm vs 4mm vs 5mm SBS Membrane: Thickness Guide"
-description: "3mm, 4mm or 5mm SBS membrane — which thickness do you need? Thickness sets puncture resistance and container loading; grade sets cold-weather performance."
+title: "3 mm vs 4 mm vs 5 mm SBS Membranes"
+description: "Check SBS thickness by layer and compare roll area, weight and cost with a worked two-layer example."
 category: "product-guides"
 publishDate: 2026-08-04
-updatedDate: 2026-08-04
+updatedDate: 2026-12-27
 coverImage: "https://img.tyuanwaterproof.com/blog/sbs-thickness-measurement-cover.webp"
 coverAlt: "Quality control: dial thickness gauge measuring SBS waterproofing membrane thickness at the roll edge"
 author: "Tianyuan Waterproof Technical Team"
@@ -17,20 +16,20 @@ tags:
   - "Roofing"
 faqs:
   - question: "What thickness of SBS membrane should I use for a flat roof?"
-    answer: "For a single-layer exposed flat roof system, 4mm is the most common specification, offering the best balance of puncture resistance and installation reliability. For two-layer systems, a 3mm base sheet combined with a 4mm granulated cap sheet is the standard arrangement. 5mm is reserved for heavy-duty or high-traffic areas and project specifications that explicitly require it. Confirm the minimum thickness with the project specification before ordering."
+    answer: "Use the thickness shown for each layer in the approved roof assembly. Confirm the surface finish, exposure and attachment method for the top sheet."
   - question: "Can 3mm SBS membrane be used as a single layer?"
-    answer: "Generally not recommended. 3mm SBS membrane is designed as a base sheet in two-layer systems, where a cap sheet protects it. Used as a single exposed layer, 3mm offers limited puncture resistance and durability compared with 4mm, and many project specifications require a minimum 4mm for single-ply exposed roofing. If a single layer is required, specify at least 4mm."
+    answer: "Only if the approved design explicitly allows that sheet in a single-layer system. A 3 mm base sheet listing alone cannot establish suitability."
   - question: "What is the difference between 3mm and 4mm SBS membrane?"
-    answer: "The core difference is material content and the properties that follow from it: 3mm has a soluble content of about 2,100 g/m² versus 2,900 g/m² for 4mm, giving 4mm higher puncture resistance and long-term durability. A 20FT container loads approximately 4,000-5,000 m² of 3mm membrane versus 3,000-4,000 m² of 4mm, so 3mm is cheaper per m² and per container. Low-temperature and heat performance are identical when the grade (Type I or II) is the same."
+    answer: "The nominal thickness differs by 1 mm. Compare the carrier, finish, grade, measured performance and packed weight for the two rolls."
   - question: "Does a thicker SBS membrane perform better in cold weather?"
-    answer: "No. Low-temperature flexibility is determined by the performance grade, not the thickness: Type I is rated at -20°C and Type II at -25°C regardless of whether the membrane is 3mm, 4mm or 5mm. Thickness affects puncture resistance, durability and system design, not cold-weather performance. For cold climates, choose Type II and confirm the grade on the TDS rather than assuming a thicker membrane is more cold-resistant."
+    answer: "Check the low-temperature flexibility test for the exact sheet. You cannot infer the result from nominal thickness."
   - question: "How does thickness affect SBS membrane price and container loading?"
-    answer: "Thickness directly changes loading efficiency and unit cost. As a reference, a 20FT container holds approximately 4,000-5,000 m² of 3mm, 3,000-4,000 m² of 4mm, and 2,500-3,500 m² of 5mm membrane, so thicker specifications carry higher freight cost per m². 3mm is the economical choice for two-layer base sheets; 4mm is the single-layer standard; 5mm adds cost only where the specification demands it. See our SBS price guide for the full cost factor breakdown."
+    answer: "Ask for a price per roll, its dimensions and the gross weight of a loaded pallet. Check both payload and available space before comparing the delivered cost per square metre."
 ---
 
-## Quick Answer: Which Thickness Do You Actually Need?
+<h2 id="quick-answer-which-thickness-do-you-actually-need">Which SBS thickness belongs on the order?</h2>
 
-**4mm is the most common specification for single-layer SBS membrane systems, but the right thickness depends on the system design — not on climate.** Low-temperature flexibility is set by the performance grade (Type I -20°C / Type II -25°C), not by thickness. Thickness controls puncture resistance, durability, system layers and container loading efficiency. Choose 3mm for two-layer base sheets, 4mm for single-layer exposed roofing, and 5mm only where the project specification demands it.
+Specify 3 mm, 4 mm or 5 mm for each layer as shown in the approved design. A 4 mm roll might be the top sheet of a two-layer roof. Its thickness alone tells you neither how many layers to buy nor how much roof they will cover.
 
 <figure class="detail-illustration">
 <a href="https://img.tyuanwaterproof.com/blog/sbs-thickness-schematic.svg" target="_blank" rel="noopener noreferrer">
@@ -39,87 +38,64 @@ faqs:
 </a>
 </figure>
 
-## The Most Common Mistake: Thickness vs. Performance Grade
+The drawing shows three rolls of equal width with polyester reinforcement. Read the width, length and finish from the quotation for each roll.
 
-Many B2B buyers assume a thicker membrane is automatically better in cold weather. It is not. The two specifications answer different questions:
+<h2 id="the-most-common-mistake-thickness-vs-performance-grade">Does a thicker sheet have a higher grade?</h2>
 
-| What Thickness Controls | What the Grade (Type I / II) Controls |
+Check the [performance grade](/blog/sbs-membrane-type-i-vs-type-ii-guide/) and [carrier](/blog/py-g-pyg-sbs-membrane-reinforcement-guide/) separately. For cold flexibility, puncture resistance or exposure, request the relevant test result and assembly details.
+
+<h2 id="3mm-vs-4mm-vs-5mm-at-a-glance">What changes between 3 mm, 4 mm and 5 mm?</h2>
+
+[The 2023 Ningxia catalogue, section 2.5 (PDF in Chinese)](https://jst.nx.gov.cn/zzb/gzwj_72355/202310/P020231026535396195063.pdf#page=55) gives these historical minimum soluble contents for GB 18242-2008.
+
+| Nominal thickness | Soluble content |
 | :--- | :--- |
-| Puncture resistance | Low-temperature flexibility (-20°C / -25°C) |
-| Long-term durability | Heat resistance (90°C / 105°C) |
-| Number of system layers | Tensile strength and elongation |
-| Container loading (m² per 20FT) | — |
+| 3 mm | 2100 g/m² |
+| 4 mm | 2900 g/m² |
+| 5 mm | 3500 g/m² |
 
-A 3mm Type II membrane and a 4mm Type II membrane have the **same** -25°C rating. If your project is in a cold climate, the Type II grade is the specification that matters — the thickness decision is about system design and budget.
+Soluble content measures the material extracted during a test. To calculate shipping weight, ask for the packed weight. For current orders, verify the applicable requirements under [GB/T 18242-2025](https://std.samr.gov.cn/gb/search/gbDetailed?id=42BA7D06A4E7E936E06397BE0A0ACDC9) or the standard named in the contract.
 
-## 3mm vs 4mm vs 5mm at a Glance
+<h2 id="thickness-in-system-context">Worked example for a two-layer roof</h2>
 
-| Property | 3mm | 4mm | 5mm |
-| :--- | :--- | :--- | :--- |
-| **Soluble Content** | ≥ 2,100 g/m² | ≥ 2,900 g/m² | ≥ 3,500 g/m² |
-| **Typical Role** | Base sheet in two-layer systems | Single-layer exposed roofing; cap sheet | Heavy-duty / spec-required projects |
-| **Puncture Resistance** | Standard | Higher | Highest |
-| **20FT Container Loading (ref.)** | ~4,000-5,000 m² | ~3,000-4,000 m² | ~2,500-3,500 m² |
-| **Cost per m²** | Lowest | Standard | Highest |
-| **Cold-Weather Rating** | Type I / II (grade-based) | Type I / II (grade-based) | Type I / II (grade-based) |
+Suppose a design calls for a 3 mm base sheet and a 4 mm cap sheet over 200 m². Each roll is 1 m × 10 m. Before overlaps, cuts and details, each layer takes 20 rolls. That gives 40 rolls and 400 m² of sheet for 200 m² of roof.
 
-*Loading figures are references — final quantities depend on reinforcement, surface finish, pallet configuration and destination-port weight limits.*
+If the supplier quotes by square metre of sheet, apply each price to its own layer. Use the layout to add overlaps, upstands and waste before placing the order.
 
-## Thickness in System Context
+<h2 id="selection-logic-in-three-questions">Three questions before accepting a change</h2>
 
-Thickness only makes sense in the context of the waterproofing system:
+1. Which layer would the proposed thickness replace?
+2. Does the approved assembly allow that carrier, finish and fixing method?
+3. Do the roll dimensions or the packed weight change?
 
-- **Two-layer systems (the most common for roofing and underground work).** A 3mm base sheet is installed first, followed by a 4mm granulated cap sheet. The industry-standard hybrid approach documented by the Asphalt Roofing Manufacturers Association (ARMA) follows this base-sheet + cap-sheet logic, and SBS is the preferred base-sheet chemistry because its elastomeric modification bonds well to the substrate.
-- **Single-layer exposed systems.** 4mm is the standard minimum for exposed flat roofs — it provides adequate puncture resistance and service life without the cost of 5mm.
-- **Heavy-duty and special specifications.** 5mm appears in tenders for high-traffic decks, heavy protection requirements, or regional specifications that call it out explicitly. Use it only when specified — the cost per m² and the reduced container loading rarely justify it otherwise.
+<h2 id="thickness-and-your-procurement-cost">Compare delivered quantities</h2>
 
-## Selection Logic in Three Questions
+For example, if a packed pallet weighs 1800 kg and holds 36 rolls, its average packed weight is 50 kg per roll. Use the [pallet estimate](/blog/how-many-rolls-of-sbs-membrane-fit-in-a-container/#pallet-estimate) for a preliminary load and the [roll price comparison](/blog/2026-bitumen-membrane-market-price-index/#quote-comparison) for offers on the same basis.
 
-| Question | If Yes | If No |
-| :--- | :--- | :--- |
-| Is the membrane part of a two-layer system? | **3mm base sheet** + 4mm cap | Go to next question |
-| Is it a single exposed layer? | **4mm** | Go to next question |
-| Does the tender specify 5mm or heavy-duty loading? | **5mm** | Confirm minimum thickness with the project spec |
+<h2 id="what-to-include-when-requesting-a-quotation">Request a separate line for each layer</h2>
 
-## Thickness and Your Procurement Cost
+List the [membrane material](/blog/sbs-vs-app-modified-bitumen-membranes/), thickness, roll size, carrier, grade, finish and number of rolls. Check the [SBS roll specifications](/products/sbs-bitumen-waterproofing-membrane-manufacturer/#specs).
 
-Thickness is one of the largest levers on landed cost:
-
-1. **Loading efficiency.** 3mm loads ~25% more m² per container than 4mm — the freight cost per m² rises with thickness.
-2. **Unit price.** The higher soluble content of 4mm and 5mm means more raw material per m², and a correspondingly higher unit price.
-3. **System-level math.** A 3mm + 4mm two-layer system costs more than a 4mm single layer — compare total system cost, not per-roll price.
-
-For the full breakdown of price factors, MOQ and container loading, see our [SBS Waterproofing Membrane Price Factors & B2B Procurement Guide](/blog/2026-global-sbs-membrane-market-analysis/).
-
-## What to Include When Requesting a Quotation
-
-When asking for pricing, specify all four parameters together — missing one changes the product:
-
-1. **Thickness** (3mm / 4mm / 5mm)
-2. **Performance grade** (Type I / Type II)
-3. **Reinforcement** (polyester PY / fiberglass G / composite PYG)
-4. **Surface finish** (PE film / sand / mineral granules / aluminum foil)
+Use the [document checklist](/blog/how-to-read-sbs-membrane-tds/#checklist-what-to-send-your-supplier) to request a matching test report. Keep the same configuration when comparing [SBS price factors](/blog/2026-global-sbs-membrane-market-analysis/).
 
 ## Frequently Asked Questions
 
 ### What thickness of SBS membrane should I use for a flat roof?
 
-For a single-layer exposed flat roof system, 4mm is the most common specification, offering the best balance of puncture resistance and installation reliability. For two-layer systems, a 3mm base sheet combined with a 4mm granulated cap sheet is the standard arrangement. 5mm is reserved for heavy-duty or high-traffic areas and project specifications that explicitly require it. Confirm the minimum thickness with the project specification before ordering.
+Use the thickness shown for each layer in the approved roof assembly. Confirm the surface finish, exposure and attachment method for the top sheet.
 
 ### Can 3mm SBS membrane be used as a single layer?
 
-Generally not recommended. 3mm SBS membrane is designed as a base sheet in two-layer systems, where a cap sheet protects it. Used as a single exposed layer, 3mm offers limited puncture resistance and durability compared with 4mm, and many project specifications require a minimum 4mm for single-ply exposed roofing. If a single layer is required, specify at least 4mm.
+Only if the approved design explicitly allows that sheet in a single-layer system. A 3 mm base sheet listing alone cannot establish suitability.
 
 ### What is the difference between 3mm and 4mm SBS membrane?
 
-The core difference is material content and the properties that follow from it: 3mm has a soluble content of about 2,100 g/m² versus 2,900 g/m² for 4mm, giving 4mm higher puncture resistance and long-term durability. A 20FT container loads approximately 4,000-5,000 m² of 3mm membrane versus 3,000-4,000 m² of 4mm, so 3mm is cheaper per m² and per container. Low-temperature and heat performance are identical when the grade (Type I or II) is the same.
+The nominal thickness differs by 1 mm. Compare the carrier, finish, grade, measured performance and packed weight for the two rolls.
 
 ### Does a thicker SBS membrane perform better in cold weather?
 
-No. Low-temperature flexibility is determined by the performance grade, not the thickness: Type I is rated at -20°C and Type II at -25°C regardless of whether the membrane is 3mm, 4mm or 5mm. Thickness affects puncture resistance, durability and system design, not cold-weather performance. For cold climates, choose Type II and confirm the grade on the TDS rather than assuming a thicker membrane is more cold-resistant.
+Check the low-temperature flexibility test for the exact sheet. You cannot infer the result from nominal thickness.
 
 ### How does thickness affect SBS membrane price and container loading?
 
-Thickness directly changes loading efficiency and unit cost. As a reference, a 20FT container holds approximately 4,000-5,000 m² of 3mm, 3,000-4,000 m² of 4mm, and 2,500-3,500 m² of 5mm membrane, so thicker specifications carry higher freight cost per m². 3mm is the economical choice for two-layer base sheets; 4mm is the single-layer standard; 5mm adds cost only where the specification demands it. See our SBS price guide for the full cost factor breakdown.
-
-For the climate-based material decision, see our [SBS vs APP Modified Bitumen Membranes](/blog/sbs-vs-app-modified-bitumen-membranes/) guide. For full specifications, reinforcement and surface options, see our [SBS Waterproofing Membrane product page](/products/sbs-bitumen-waterproofing-membrane-manufacturer/).
+Ask for a price per roll, its dimensions and the gross weight of a loaded pallet. Check both payload and available space before comparing the delivered cost per square metre.

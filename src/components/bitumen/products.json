@@ -612,8 +612,8 @@
     ],
     "note": "Ask separately about foil finishes. The selector reflects the listed configurations. Changing carrier clears incompatible finishes.",
     "value": "Catalogue heat test · 2 hours",
-    "scope": "GB 18243 catalogue reference",
-    "disclaimer": "The example is 4 mm PY with a mineral finish, Type II. Type I values are included for comparison. For other constructions, confirm the applicable standard and request the exact TDS.",
+    "scope": "Former standard · GB 18243-2008",
+    "disclaimer": "The main example is 4 mm PY Type II with a mineral finish. Type I values are shown for comparison. For GB/T 18242-2025, request the data sheet and test report for the exact APP roll.",
     "packing": "Ask about upright pallet packing, branded roll film, mineral colours and pallet marks.",
     "packTable": [
       [

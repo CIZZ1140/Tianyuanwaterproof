@@ -21,7 +21,7 @@ const lastModified = new Map([
   ['/categories/waterproof-tapes/', '2026-12-27'],
   ['/categories/bitumen-membranes/', '2026-12-20'],
   ['/products/sbs-bitumen-waterproofing-membrane-manufacturer/', '2026-12-19'],
-  ['/products/app-modified-bitumen-waterproofing-membrane-manufacturer/', '2026-12-19'],
+  ['/products/app-modified-bitumen-waterproofing-membrane-manufacturer/', '2026-12-27'],
   ['/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/', '2026-12-19'],
   ['/products/asphalt-roofing-felt-manufacturer/', '2026-12-19'],
   ['/', '2026-12-27'],
