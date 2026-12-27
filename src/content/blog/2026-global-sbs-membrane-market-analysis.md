@@ -1,12 +1,12 @@
 ---
-title: "SBS Waterproofing Membrane Price Factors & B2B Procurement Guide"
-seoTitle: "SBS Waterproofing Membrane Price Factors for B2B"
-description: "What drives the price of SBS waterproofing membrane? A B2B guide to specification-based pricing, quotation comparison, MOQ and container loading."
+title: "SBS Waterproofing Membrane Price Factors and Minimum Orders"
+seoTitle: "SBS Membrane Price Factors and MOQ Calculator"
+description: "Compare SBS membrane specifications, check the minimum order and round up to full packs. Calculate rolls and extra area, then save a blank quotation checklist."
 category: "industry-insights"
 publishDate: 2026-07-12
-updatedDate: 2026-08-04
+updatedDate: 2026-12-27
 coverImage: "https://img.tyuanwaterproof.com/factory-main.webp"
-coverAlt: "Large-scale infrastructure project showcasing SBS modified bitumen waterproofing membrane application"
+coverAlt: "Tianyuan factory building and yard"
 author: "Tianyuan Waterproof Technical Team"
 draft: false
 tags:
@@ -17,127 +17,80 @@ tags:
   - "Supplier Selection"
 faqs:
   - question: "Why do SBS membrane prices vary between suppliers?"
-    answer: "The price difference is driven by specification — thickness (3mm, 4mm or 5mm), reinforcement (polyester, fiberglass or composite), surface finish (PE film, sand, granules or foil), performance grade (Type I or II) and container loading efficiency — not by the supplier’s brand. Bitumen feedstock costs, linked to crude oil, set the market baseline, but two quotations only become comparable when they cover identical specifications and trade terms."
+    answer: "Suppliers may price different thicknesses, carriers, surface finishes or performance requirements. Ask for the same product specification and compare the full order cost after minimums, packing and delivery charges."
   - question: "What documents should I request from an SBS membrane supplier?"
-    answer: "Request the TDS (technical data sheet), MSDS/SDS, certificate of analysis, batch test report and packing list before ordering. For export projects, confirm the membrane is tested to the standard relevant to your region — GB/T 18242, ASTM or EN — and ask for the corresponding test evidence rather than a generic claim."
+    answer: "Request the product data sheet, matching test report and draft packing list. Ask which safety documents and batch records are available for your product and destination."
   - question: "How should I compare quotations from different SBS suppliers?"
-    answer: "Ask every supplier to quote on the same specification and trade terms: identical thickness, reinforcement, surface finish and grade, the same FOB or CIF basis, the same MOQ and payment terms, and the same delivery lead time. Verify that the quoted specification matches the TDS before comparing unit prices. A lower price on a different specification is not a lower price."
+    answer: "Check the currency, delivery terms, roll area and price per square metre. Calculate the number of rolls each supplier will actually sell, including the minimum per specification and any full-pack rule."
   - question: "What is the typical MOQ and container loading for SBS membrane?"
-    answer: "The typical MOQ is one 20FT container per specification, with mixed-container loading available. As a reference, a 20FT container holds approximately 4,000-5,000 m² of 3mm membrane, 3,000-4,000 m² of 4mm, and 2,500-3,500 m² of 5mm. Actual loading depends on roll weight, reinforcement, surface finish and destination-port weight limits — request a loading plan with your quotation."
+    answer: "Ask for the minimum in rolls for each specification and whether you can mix finishes. A container count requires the gross weights, pallet layout and cargo allowance for the shipment."
   - question: "How can I verify SBS membrane quality before ordering?"
-    answer: "Ask the supplier for the batch test report covering soluble content, tensile strength, elongation, low-temperature flexibility and watertightness, and compare it against the TDS. Request free A4 samples for physical evaluation, and arrange third-party inspection before shipment if the order size justifies it."
+    answer: "Match a labelled sample to the quoted product code and test report. Agree on acceptance criteria, batch identification and any pre-shipment inspection before confirming the order."
 ---
 
-## Quick Answer: What Determines the Price of SBS Waterproofing Membrane?
+<h2 id="quick-answer-what-determines-the-price-of-sbs-waterproofing-membrane">What changes the price of SBS waterproofing membrane?</h2>
 
-The price of SBS membrane is determined by **specification — thickness, reinforcement, surface finish, performance grade, and container loading efficiency — not by the material type alone**. Bitumen feedstock costs (driven by crude oil) set the market baseline, but the specification you choose moves the price more than any single external factor. Compare quotations only on identical specifications, and always request TDS, MSDS and batch test reports to verify what you are actually paying for.
+Ask for the price per square metre of a specific roll and the total cost of the quantity you can actually buy. The same unit price can lead to different invoices when suppliers apply a minimum order quantity (MOQ) to each finish.
 
-<div style="background:#f8fafc; border:2px solid #3b82f6; border-radius:16px; padding:24px; margin:32px 0; font-family:sans-serif; text-align:center;">
-  <h3 style="margin-top:0; color:#1e3a8a;">🌍 Select Your Region for a Tailored Proposal</h3>
-  <p style="font-size:14px; color:#64748b; margin-bottom:24px;">Get an expert material recommendation based on your local climate and budget.</p>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px;">
-    <button onclick="document.getElementById('rec-cold').style.display='block';document.getElementById('rec-hot').style.display='none';document.getElementById('rec-sea').style.display='none';" style="background:white; border:1px solid #e2e8f0; border-radius:12px; padding:16px; cursor:pointer;">
-      <span style="font-size:24px; display:block; margin-bottom:8px;">❄️</span>
-      <span style="font-size:12px; font-weight:700; color:#0f172a;">Cold Regions<br>(Russia / Canada)</span>
-    </button>
-    <button onclick="document.getElementById('rec-hot').style.display='block';document.getElementById('rec-cold').style.display='none';document.getElementById('rec-sea').style.display='none';" style="background:white; border:1px solid #e2e8f0; border-radius:12px; padding:16px; cursor:pointer;">
-      <span style="font-size:24px; display:block; margin-bottom:8px;">☀️</span>
-      <span style="font-size:12px; font-weight:700; color:#0f172a;">Desert Climate<br>(Middle East)</span>
-    </button>
-    <button onclick="document.getElementById('rec-sea').style.display='block';document.getElementById('rec-cold').style.display='none';document.getElementById('rec-hot').style.display='none';" style="background:white; border:1px solid #e2e8f0; border-radius:12px; padding:16px; cursor:pointer;">
-      <span style="font-size:24px; display:block; margin-bottom:8px;">🌴</span>
-      <span style="font-size:12px; font-weight:700; color:#0f172a;">SE Asia / Tropical<br>(Affordable)</span>
-    </button>
-  </div>
-  <div id="rec-cold" style="display:none; margin-top:20px; padding:16px; background:#eff6ff; border-radius:12px; border-left:4px solid #3b82f6; text-align:left; font-size:14px; line-height:1.6; color:#1e40af;">
-    <strong>Best Choice: SBS Modified Bitumen (-20°C Type I / -25°C Type II).</strong> High elasticity prevents cracking in freezing winters. <br><a href="/products/sbs-bitumen-waterproofing-membrane-manufacturer/" style="color:#2563eb; font-weight:bold; text-decoration:none;">View SBS Specs →</a>
-  </div>
-  <div id="rec-hot" style="display:none; margin-top:20px; padding:16px; background:#fff7ed; border-radius:12px; border-left:4px solid #f59e0b; text-align:left; font-size:14px; line-height:1.6; color:#9a3412;">
-    <strong>Best Choice: APP Modified Bitumen (130°C Type II).</strong> Plastic-modified bitumen won't soften under extreme desert sun. <br><a href="/products/app-modified-bitumen-waterproofing-membrane-manufacturer/" style="color:#d97706; font-weight:bold; text-decoration:none;">View APP Specs →</a>
-  </div>
-  <div id="rec-sea" style="display:none; margin-top:20px; padding:16px; background:#f0fdf4; border-radius:12px; border-left:4px solid #22c55e; text-align:left; font-size:14px; line-height:1.6; color:#166534;">
-    <strong>Smart Choice: Mineral APP or Self-Adhesive.</strong> Durable and cost-effective. Mineral granules protect against UV, while self-adhesive supports fast rainy-season application. <br><a href="/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/" style="color:#16a34a; font-weight:bold; text-decoration:none;">View Self-Adhesive Specs →</a>
-  </div>
-</div>
+Suppose you need 100 rolls in one colour and 40 in another. A combined minimum of 100 lets you buy 140 rolls. A minimum of 100 per colour raises the order to 200 rolls. At the same unit price, you pay for 60 extra rolls. This example assumes loose rolls are available.
 
----
+<h2 id="1-six-specification-factors-that-move-the-price">Six details to put on every price request</h2>
 
-## 1. Six Specification Factors That Move the Price
+1. **Thickness and layers.** List each layer separately. Use the [thickness comparison](/blog/3mm-vs-4mm-sbs-waterproofing-membrane/) to check how many square metres each layer adds.
+2. **Reinforcement.** Ask for the [carrier designation](/blog/py-g-pyg-sbs-membrane-reinforcement-guide/) and mass per square metre. Record the finished roll weight separately.
+3. **Surfaces.** Identify the upper and lower finishes, colour and any protective layer in the approved assembly.
+4. **Performance.** Give the standard, edition, [grade](/blog/sbs-membrane-type-i-vs-type-ii-guide/) and test requirements from the project.
+5. **Roll size.** Confirm the width and length. Deduct laps and cuts when estimating the area a roll will cover on site.
+6. **Order rules.** Ask which sizes or colours can share a minimum, how many rolls make a pack and whether split packs are available.
 
-B2B buyers often assume the brand or the country of origin drives the price. In practice, six specification decisions move the number far more:
+<h2 id="2-how-to-compare-quotations-fairly">Compare the cost of the order</h2>
 
-| Factor | Options | How It Affects Price |
-| :--- | :--- | :--- |
-| **Thickness** | 3mm / 4mm / 5mm | Thicker membrane = more bitumen and reinforcement per m². A 5mm roll costs significantly more per m² than 3mm, and fits less per container |
-| **Reinforcement** | Polyester (PY) / Fiberglass (G) / Composite (PYG) | Polyester and composite carriers cost more than fiberglass but deliver higher tensile strength and elongation for demanding substrates |
-| **Surface Finish** | PE film / Fine sand / Mineral granules / Aluminum foil | Mineral granules (slate chips) and foil add raw material and processing cost; PE film is the economical standard for covered systems |
-| **Performance Grade** | Type I / Type II | Type II adds low-temperature flexibility (-25°C vs -20°C), heat resistance (105°C vs 90°C) and higher tensile values — the premium is justified where the project demands it |
-| **Roll Dimensions** | 1m × 10m standard, customizable | Custom roll lengths change packaging cost and installation waste |
-| **Container Loading** | 3mm ≈ 4,000-5,000 m² / 4mm ≈ 3,000-4,000 m² / 5mm ≈ 2,500-3,500 m² per 20FT | Loading efficiency directly affects freight cost per m² — one of the largest hidden cost differences between quotations |
+Start with the [whole-roll price comparison](/blog/2026-bitumen-membrane-market-price-index/#quote-comparison). Apply the minimum and packing rules for each line. Multiply the resulting order quantity by the quoted roll price. Check for separate packaging, freight and destination charges.
 
-**The crude oil baseline.** Bitumen is a byproduct of oil refining, so raw bitumen is the largest single cost component of any modified bitumen membrane, and crude oil price swings periodically move every supplier's quotations. This baseline affects all suppliers equally — which is exactly why you should compare specifications, not try to time the oil market.
+Use the same currency, delivery rule, named place or port and edition. Ask which costs are included and where the risk transfers. The [ICC guide to delivery and risk](https://academy.iccwbo.org/incoterms/article/incoterms-2020-c-or-d-rules/) explains why a freight price alone cannot answer that question.
 
-## 2. How to Compare Quotations Fairly
+<h2 id="3-documents-every-serious-supplier-should-provide">Match the price to the documents</h2>
 
-A lower price on a different specification is not a lower price. To compare quotations meaningfully:
+Compare the quoted roll code with the [SBS product specifications](/products/sbs-bitumen-waterproofing-membrane-manufacturer/#specs) and the supplier’s technical data sheet. Use the [document checklist](/blog/how-to-read-sbs-membrane-tds/#checklist-what-to-send-your-supplier) to record any differences in test methods or limits.
 
-1. **Fix the specification first.** Send every supplier the same thickness, reinforcement, surface and grade — ideally referencing the standard (e.g., GB/T 18242, Type II, PY, 4mm).
-2. **Align the trade terms.** Compare like for like: FOB vs CIF, the same MOQ, the same payment terms (e.g., T/T 30% advance, 70% against B/L copy), and the same delivery lead time.
-3. **Verify the TDS matches the quote.** A quoted "4mm polyester" that is actually a lighter reinforcement is a different product at a different price.
-4. **Factor in loading.** Ask for the container loading plan (m² per 20FT/40FT) — it converts the unit price into the true landed cost per m².
-5. **Request samples.** Sample availability and courier terms vary by supplier and product; request samples or batch test reports when they are relevant to the specification.
+Request a draft packing list before booking. Use the [pallet estimate](/blog/how-many-rolls-of-sbs-membrane-fit-in-a-container/#pallet-estimate) to check weight and space against a confirmed loading plan.
 
-## 3. Documents Every Serious Supplier Should Provide
+<h2 id="4-regional-market-context">What should change for the project location?</h2>
 
-Before you commit to a quotation, the supplier should be able to provide:
+<h3 id="rec-cold">Cold conditions</h3>
 
-| Document | What It Proves |
-| :--- | :--- |
-| **TDS (Technical Data Sheet)** | The performance values: soluble content, tensile strength, elongation, low-temperature flexibility, heat resistance, watertightness |
-| **MSDS / SDS** | Handling, storage and transport safety data |
-| **Certificate of Analysis (COA)** | Batch-specific test results for the actual shipment |
-| **Batch test report** | Third-party or factory-laboratory evidence matching the TDS values |
-| **Packing list** | Roll count, m², gross/net weight, pallet configuration |
+Ask for the specified low-temperature flexibility test and the installation temperature range. The test result and the site limits answer different questions.
 
-For export projects, confirm the test standard relevant to your region — GB/T 18242, ASTM, or EN — and ask for evidence against that standard, not a generic compliance claim.
+<h3 id="rec-hot">Heat and sun exposure</h3>
 
-## 4. Regional Market Context
+Check the specified heat resistance and how the finished roof will be protected. Compare [SBS and APP](/blog/sbs-vs-app-modified-bitumen-membranes/) against the same project requirements. If the designer permits a substitution, check the [APP specifications](/products/app-modified-bitumen-waterproofing-membrane-manufacturer/#specs) before pricing it.
 
-Global demand for SBS membranes continues to be driven by infrastructure programs: rapid urbanization in South and Southeast Asia, high-temperature resilience requirements in the Middle East, and retrofitting and green-building compliance in North America and Europe. See our [Tunnel Waterproofing Solutions](/applications/tunnel-waterproofing/) for project context. But for procurement decisions, regional trends matter less than the specification audit above — a correctly specified membrane beats a trending one every time.
+<h3 id="rec-sea">Humid or rainy sites</h3>
 
-## 5. Selecting a China-Based Manufacturer: The 3-D Check
+Ask what substrate condition, primer and weather window the system requires. If the site restricts hot work, check the proposed [self-adhesive alternative](/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/) against the design. For underground work, review the [tunnel system requirements](/blog/tunnel-waterproofing-membrane-selection/).
 
-China remains the global hub for waterproofing production, but the quality gap between suppliers is widening. When evaluating a manufacturer like [Tianyuan Waterproof](/about/), use these three checks:
+<h2 id="5-selecting-a-china-based-manufacturer-the-3-d-check">Before placing a factory order</h2>
 
-1. **Technical Density (the gram weight).** Do not just ask for "polyester." Ask for the reinforcement gram weight per square meter (g/m²). A 180g/m² reinforcement offers significantly better puncture resistance than a lighter alternative — and the difference shows up in the batch test report.
-2. **Verification of flexibility.** Request the -20°C / -25°C bend test result from the batch report, or a video of the test. High-quality SBS membranes show no cracking when bent around a 25mm mandrel at sub-zero temperatures.
-3. **Audit the export compliance.** Confirm the factory can provide documentation for your region — ASTM for the Americas, EN for Europe, or GB/T 18242 for international engineering.
+Confirm the manufacturing site, product code and sample approval process. Check the [scope of the factory documents](/about/#certifications). Agree how the factory will identify each batch and which records will accompany the shipment.
 
 ## Frequently Asked Questions
 
 ### Why do SBS membrane prices vary between suppliers?
 
-The price difference is driven by specification — thickness (3mm, 4mm or 5mm), reinforcement (polyester, fiberglass or composite), surface finish (PE film, sand, granules or foil), performance grade (Type I or II) and container loading efficiency — not by the supplier's brand. Bitumen feedstock costs, linked to crude oil, set the market baseline, but two quotations only become comparable when they cover identical specifications and trade terms.
+Suppliers may price different thicknesses, carriers, surface finishes or performance requirements. Ask for the same product specification and compare the full order cost after minimums, packing and delivery charges.
 
 ### What documents should I request from an SBS membrane supplier?
 
-Request the TDS (technical data sheet), MSDS/SDS, certificate of analysis, batch test report and packing list before ordering. For export projects, confirm the membrane is tested to the standard relevant to your region — GB/T 18242, ASTM or EN — and ask for the corresponding test evidence rather than a generic claim.
+Request the product data sheet, matching test report and draft packing list. Ask which safety documents and batch records are available for your product and destination.
 
 ### How should I compare quotations from different SBS suppliers?
 
-Ask every supplier to quote on the same specification and trade terms: identical thickness, reinforcement, surface finish and grade, the same FOB or CIF basis, the same MOQ and payment terms, and the same delivery lead time. Verify that the quoted specification matches the TDS before comparing unit prices. A lower price on a different specification is not a lower price.
+Check the currency, delivery terms, roll area and price per square metre. Calculate the number of rolls each supplier will actually sell, including the minimum per specification and any full-pack rule.
 
 ### What is the typical MOQ and container loading for SBS membrane?
 
-The typical MOQ is one 20FT container per specification, with mixed-container loading available. As a reference, a 20FT container holds approximately 4,000-5,000 m² of 3mm membrane, 3,000-4,000 m² of 4mm, and 2,500-3,500 m² of 5mm. Actual loading depends on roll weight, reinforcement, surface finish and destination-port weight limits — request a loading plan with your quotation.
+Ask for the minimum in rolls for each specification and whether you can mix finishes. A container count requires the gross weights, pallet layout and cargo allowance for the shipment.
 
 ### How can I verify SBS membrane quality before ordering?
 
-Ask the supplier for the batch test report covering soluble content, tensile strength, elongation, low-temperature flexibility and watertightness, and compare it against the TDS. Request free A4 samples for physical evaluation, and arrange third-party inspection before shipment if the order size justifies it.
-
-For the climate-based material decision behind the price, see our [SBS vs APP Modified Bitumen Membranes](/blog/sbs-vs-app-modified-bitumen-membranes/) guide. For application-specific selection, see the [Tunnel Waterproofing Membrane Selection Guide](/blog/tunnel-waterproofing-membrane-selection/).
-
----
-
-**Need a Technical Consultation or Factory Quote?**  
-[Contact Tianyuan Waterproof’s Export Team →](/contact/)
+Match a labelled sample to the quoted product code and test report. Agree on acceptance criteria, batch identification and any pre-shipment inspection before confirming the order.

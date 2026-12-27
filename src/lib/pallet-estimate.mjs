@@ -1,17 +1,15 @@
 // Keep kg and m² in hundredths through all the arithmetic. With these bounds
 // even 9999 positions × 9999 rolls × 99999 hundredths stays a safe integer.
-const digits = /[٠-٩۰-۹๐-๙]/g;
+import { normalizeDigits, readHundredths } from './decimal-input.mjs';
 
 export function readPalletField(key, raw) {
-  const value = String(raw).trim().replace(digits, d => String(d.charCodeAt(0) % 16));
   if (key === 'positions' || key === 'perPallet') {
+    const value = normalizeDigits(raw);
     return /^[0-9]{1,4}$/.test(value) && Number(value) > 0 ? Number(value) : null;
   }
   if (!['gross', 'limit', 'loose', 'area'].includes(key)) return null;
-  // Reject ambiguous thousands groups such as 1,850 in every locale.
-  if (!/^[0-9]{1,6}(?:[.,٫][0-9]{1,2})?$/.test(value)) return null;
-  const [whole, cents = ''] = value.split(/[.,٫]/);
-  const n = Number(whole) * 100 + Number(cents.padEnd(2, '0'));
+  const n = readHundredths(raw);
+  if (n === null) return null;
   if (key === 'area' && n > 99999) return null;
   return n > 0 || key === 'loose' ? n : null;
 }

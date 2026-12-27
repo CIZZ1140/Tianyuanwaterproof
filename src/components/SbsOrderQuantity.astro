@@ -1,0 +1,137 @@
+---
+import { getCatalog } from '../lib/catalog';
+
+const item = (await getCatalog()).find(row => row.slug === 'sbs-bitumen-waterproofing-membrane-manufacturer');
+if (!item) throw new Error('SBS membrane unavailable for quotation');
+const params = new URLSearchParams({
+  category: item.categoryLabel,
+  product: item.data.displayName || item.data.title,
+  item: item.slug,
+  intent: 'quote',
+  source: '/blog/2026-global-sbs-membrane-market-analysis/',
+});
+const inputs = [
+  ['area', 'Gross area required (m²)', '1230'],
+  ['perRoll', 'Area per roll (m²)', '10'],
+  ['minimum', 'Minimum order in rolls', '100'],
+  ['pack', 'Rolls per full pack', '20'],
+];
+const outputs = [
+  ['required', 'Rolls needed for the area'],
+  ['order', 'Rolls to order in full packs'],
+  ['purchased', 'Area ordered (m²)'],
+  ['extra', 'Area above your requirement (m²)'],
+];
+const request = [
+  'Project, destination and intended use',
+  'Product code, layer, thickness and reinforcement',
+  'Upper and lower surfaces, roll width and length',
+  'Required standard, edition, test method and supporting reports',
+  'Gross area, minimum order, rolls per pack and loose roll options',
+  'Currency, price per roll, delivery terms and named place or port',
+  'Packing, total weight, lead time, payment terms and quote expiry',
+];
+---
+<section id="sbs-order-quantity" aria-labelledby="order-title" class="mt-10 scroll-mt-28">
+  <h2 id="order-title" class="text-2xl font-black leading-tight text-navy sm:text-3xl">Calculate the minimum roll order</h2>
+  <p class="mt-4 leading-7 text-slate-700">Use one specification at a time. Include laps, cuts and all layers of that specification in the gross area. If the supplier allows loose rolls, enter 1 roll per pack.</p>
+  <div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-6">
+    <h3 class="font-extrabold text-navy">Example quantities only</h3>
+    <p class="mt-2 text-sm leading-6 text-slate-700">For 1230 m² at 10 m² per roll, you need 123 rolls. Suppose the minimum is 100 rolls and the supplier sells only full packs of 20. Order 140 rolls for 1400 m², leaving 170 m² above your requirement.</p>
+    <div data-order-tool hidden class="mt-5">
+      <p id="order-format" class="text-sm leading-6 text-slate-700">Enter positive values up to 6 digits before the decimal point. Use whole rolls and up to 2 decimal places for areas. Omit thousands separators.</p>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        {inputs.map(([key, label, value], i) => (
+          <label class="flex min-w-0 flex-col justify-end gap-2 text-sm font-bold text-navy">
+            <span>{label}</span>
+            <input class="min-h-12 w-full rounded-lg border border-slate-400 bg-white px-3 text-base font-normal tabular-nums focus-visible:outline-brand"
+              type="text" inputmode={i < 2 ? 'decimal' : 'numeric'} autocomplete="off"
+              dir="ltr" value={value} data-order-field={key} aria-describedby="order-format" />
+          </label>
+        ))}
+      </div>
+      <div role="status" aria-live="polite" aria-atomic="true" class="mt-5">
+        <p id="order-error" hidden class="font-bold text-red-800">Check the highlighted fields. Enter positive areas and whole roll counts.</p>
+        <dl class="grid gap-3 sm:grid-cols-2" data-order-results>
+          {outputs.map(([key, label], i) => (
+            <div class:list={['min-w-0 rounded-xl p-4', i === 1 ? 'bg-navy text-white' : 'bg-white text-navy']}>
+              <dt class="text-sm font-bold">{label}</dt>
+              <dd class="mt-1 break-words text-xl font-extrabold tabular-nums"><bdi dir="ltr" data-order-result={key}></bdi></dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <button data-order-reset type="button" class="mt-4 min-h-11 rounded-lg border border-slate-400 bg-white px-4 py-2 text-sm font-bold text-navy focus-visible:outline-brand">Reset example</button>
+    </div>
+    <p class="mt-4 text-sm leading-6 text-slate-700">Divide gross area by roll area and round up. Take the larger of that count and the minimum order, then round up to a full pack. Confirm the actual packing rule with the supplier.</p>
+  </div>
+</section>
+<section id="sbs-rfq" aria-labelledby="request-title" class="mt-10 scroll-mt-28">
+  <h2 id="request-title" class="text-2xl font-black leading-tight text-navy sm:text-3xl">SBS membrane quotation request</h2>
+  <p class="mt-4 leading-7 text-slate-700">Ask for a separate line for each specification. The blank checklist leaves out the calculator values.</p>
+  <ol class="mt-4 list-decimal space-y-2 ps-6 text-slate-700">
+    {request.map(line => <li>{line}</li>)}
+  </ol>
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button type="button" hidden data-save-request class="min-h-12 rounded-xl border border-slate-400 px-4 py-3 text-sm font-bold text-navy hover:bg-slate-50 focus-visible:outline-brand">Save blank checklist (.txt)</button>
+    <a href={'/contact/?' + params.toString() + '#contact-form'} class="inline-flex min-h-12 items-center rounded-xl bg-brand px-4 py-3 text-sm font-bold text-white hover:bg-navy focus-visible:outline-brand">Request an SBS quote</a>
+  </div>
+</section>
+<style>
+  [data-order-tool] [hidden] { display: none; }
+  [data-order-field][aria-invalid="true"] { border: 2px solid #b91c1c; }
+  #sbs-order-quantity, #sbs-rfq { overflow-wrap: anywhere; }
+</style>
+<script>
+  import { orderQuantity, readOrderField } from '../lib/order-quantity.mjs';
+
+  const tool = document.querySelector<HTMLElement>('[data-order-tool]');
+  if (tool) {
+    const fields = Array.from(tool.querySelectorAll<HTMLInputElement>('[data-order-field]'));
+    const results = tool.querySelector<HTMLElement>('[data-order-results]')!;
+    const error = tool.querySelector<HTMLElement>('#order-error')!;
+    const format = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 2 });
+    function update() {
+      const values: Record<string, string> = {};
+      for (const input of fields) {
+        const key = input.dataset.orderField!;
+        values[key] = input.value;
+        const invalid = readOrderField(key, input.value) === null;
+        input.setAttribute('aria-invalid', String(invalid));
+        input.setAttribute('aria-describedby', invalid ? 'order-error order-format' : 'order-format');
+      }
+      const totals = orderQuantity(values);
+      results.hidden = !totals;
+      error.hidden = !!totals;
+      for (const el of results.querySelectorAll<HTMLElement>('[data-order-result]')) {
+        const key = el.dataset.orderResult as keyof NonNullable<typeof totals>;
+        el.textContent = totals ? format.format(totals[key]) : '';
+      }
+    }
+    tool.addEventListener('input', update);
+    window.addEventListener('pageshow', update);
+    tool.querySelector('[data-order-reset]')!.addEventListener('click', () => {
+      for (const input of fields) input.value = input.defaultValue;
+      update();
+      fields[0].focus();
+    });
+    update();
+    tool.hidden = false;
+  }
+
+  const request = document.querySelector<HTMLElement>('#sbs-rfq');
+  const save = request?.querySelector<HTMLButtonElement>('[data-save-request]');
+  if (request && save) {
+    save.addEventListener('click', () => {
+      const lines = [request.querySelector('h2')!.innerText];
+      for (const item of request.querySelectorAll('li')) lines.push('', item.innerText, '______________________________');
+      const href = URL.createObjectURL(new Blob(['\uFEFF', lines.join('\r\n')], { type: 'text/plain;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = 'SBS-RFQ-' + document.documentElement.lang + '.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(href), 10000);
+    });
+    save.hidden = false;
+  }
+</script>

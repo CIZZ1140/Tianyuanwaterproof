@@ -7,6 +7,7 @@ import Hero from "../../components/pu-guide/Hero.astro";
 import Guide from '../../components/pu-guide/Guide.astro';
 import PalletEstimate from '../../components/PalletEstimate.astro';
 import SbsDocumentCheck from '../../components/SbsDocumentCheck.astro';
+import SbsOrderQuantity from '../../components/SbsOrderQuantity.astro';
 import QuoteGuide from '../../components/QuoteGuide.astro';
 import Layout from '../../layouts/Layout.astro';
 import CTA from '../../components/CTA.astro';
@@ -22,6 +23,7 @@ export async function getStaticPaths() {
 const slug = Astro.params.slug;
 const isFreight = slug === 'how-many-rolls-of-sbs-membrane-fit-in-a-container';
 const isSbsTds = slug === 'how-to-read-sbs-membrane-tds';
+const isOrder = slug === '2026-global-sbs-membrane-market-analysis';
 const isQuote = slug === '2026-bitumen-membrane-market-price-index';
 const isWalkway = slug === 'tpo-walkway-pad-selection-guide';
 const sbsComparison = slug === 'sbs-membrane-type-i-vs-type-ii-guide' ? 'grade'
@@ -202,6 +204,12 @@ const faqJsonLd = validArticle?.data.faqs?.length
                       <ArrowRight size={16} class="rotate-90" aria-hidden="true" />
                     </a>
                   )}
+                  {isOrder && (
+                    <div class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm font-bold text-brand underline underline-offset-4">
+                      <a href="#sbs-order-quantity" class="inline-flex min-h-11 items-center">Calculate the minimum roll order</a>
+                      <a href="#sbs-rfq" class="inline-flex min-h-11 items-center">SBS membrane quotation request</a>
+                    </div>
+                  )}
                   {isQuote && (
                     <a href="#quote-comparison" class="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4">
                       Compare two quotes
@@ -251,6 +259,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
                   {isQuote && <QuoteGuide faqs={validArticle.data.faqs ?? []} />}
                   {isFreight && <PalletEstimate />}
                   {isSbsTds && <SbsDocumentCheck />}
+                  {isOrder && <SbsOrderQuantity />}
 
                   {relatedProducts.length > 0 && (
                     <section data-article-products="footer" class="mt-12 border-t border-slate-200 pt-8">
