@@ -136,7 +136,7 @@
   inset: 0;
   object-fit: cover;
 }
-.roll-hub .case span {
+.roll-hub .case > span {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -148,7 +148,13 @@
   font-size: 14px;
   font-weight: 600;
 }
+.roll-hub .case > span > svg {
+  flex-shrink: 0;
+}
 .roll-hub .case i {
+  display: inline-block;
+  margin-inline: 0.32em;
+  vertical-align: middle;
   width: 1px;
   height: 15px;
   background: #ffffff85;
@@ -372,7 +378,7 @@
   .roll-hub .hero {
     gap: 3%;
   }
-  .roll-hub .case span {
+  .roll-hub .case > span {
     padding-inline: 14px;
     gap: 7px;
   }
@@ -430,7 +436,7 @@
   .roll-hub .case {
     min-height: 165px;
   }
-  .roll-hub .case span {
+  .roll-hub .case > span {
     font-size: 12px;
     gap: 6px;
     padding: 48px 12px 12px;

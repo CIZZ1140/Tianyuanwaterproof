@@ -221,7 +221,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
                       {relatedProducts.map(product => (
                         <li>
                           <a href={`/products/${product.slug}/`} class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-blue-200 px-3 py-2 text-sm font-bold text-brand hover:bg-blue-50">
-                            {product.data.displayName || product.data.title} <ArrowRight size={15} aria-hidden="true" />
+                            <span class="min-w-0">{product.data.displayName || product.data.title}</span> <ArrowRight size={15} class="shrink-0" aria-hidden="true" />
                           </a>
                         </li>
                       ))}
@@ -268,7 +268,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
                         {relatedProducts.map(product => (
                           <li>
                             <a href={`/products/${product.slug}/`} class="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-bold text-brand hover:border-brand hover:bg-white">
-                              {product.data.displayName || product.data.title} <ArrowRight size={16} class="shrink-0" aria-hidden="true" />
+                              <span class="min-w-0">{product.data.displayName || product.data.title}</span> <ArrowRight size={16} class="shrink-0" aria-hidden="true" />
                             </a>
                           </li>
                         ))}

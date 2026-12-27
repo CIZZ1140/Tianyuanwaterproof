@@ -114,7 +114,7 @@ const mailUrl='mailto:'+site.email
 <div>
 <div class="tablebox" tabindex="0">
 <table id="limits"><thead><tr><th>Property</th><th>Scope</th><th>Unit</th><th>Reference</th></tr></thead><tbody>{rows.map(([name,scope,u,val],index)=><tr data-designation={felt && index===4 ? "true":undefined}><td>
-<button class="metric">{name} <CircleHelp aria-hidden="true" /></button><small class="compact">{scope}</small></td><td>{scope}</td><td>{u}</td><td><span data-grades={felt && val.startsWith("Min ") && val.includes("/") ? val.slice(4) : undefined}>{val}</span><small class="compact">{u}</small></td></tr>)}</tbody></table></div>
+<button class="metric"><span>{name}</span> <CircleHelp aria-hidden="true" /></button><small class="compact">{scope}</small></td><td>{scope}</td><td>{u}</td><td><span data-grades={felt && val.startsWith("Min ") && val.includes("/") ? val.slice(4) : undefined}>{val}</span><small class="compact">{u}</small></td></tr>)}</tbody></table></div>
 <p class="hint more">Select a property for its definition. Highlighting identifies matching reference rows only. It does not certify your roll or replace a batch test.</p></div>
 <aside class="picker">
 <div class="eyebrow">Document request</div>
@@ -184,7 +184,7 @@ const mailUrl='mailto:'+site.email
 <div class="faqgroup">
 <h3>{t}</h3>
 <div>{ids.map(i=>
-<details><summary>{qa[i].question}</summary>
+<details><summary><span>{qa[i].question}</span></summary>
 <p>{qa[i].answer}</p></details>)}</div></div>)}<div class="row support"><b>Still have questions?</b>
 <button class="textbtn" data-ask="Project advice">Contact Our Team <ArrowRight aria-hidden="true" /></button></div></div></section>
 <section id="related" class="tint">

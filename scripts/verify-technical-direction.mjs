@@ -30,8 +30,27 @@ export function verifyArabicLabels(doc, path) {
   ].join('|'), 'gu');
   const skip = new Set(['head','script','style','code','pre','svg','textarea','option','noscript']);
   const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
+  const hasClass = (el, name) => (el && attr(el, 'class') || '').split(/\s+/).includes(name);
+  const inside = (node, test) => {
+    for (let p = node.parentNode; p; p = p.parentNode) {
+      if (test(p)) return true;
+    }
+    return false;
+  };
   function visit(node) {
     if (skip.has(node.tagName) || attr(node,'translate') === 'no' || attr(node,'dir') === 'ltr') return;
+    // These controls use flex layout. Text and its LTR isolates must share
+    // one inline formatting context instead of becoming separate flex items.
+    if ((node.childNodes || []).some(child => child.tagName === 'bdi') &&
+        ((node.tagName === 'summary' && (hasClass(node, 'flex') || inside(node, el => hasClass(el, 'faqgroup')))) ||
+         (node.tagName === 'button' && hasClass(node, 'metric')) ||
+         (node.tagName === 'a' && (hasClass(node, 'flex') || hasClass(node, 'inline-flex')) &&
+           inside(node, el => attr(el, 'data-article-products') !== undefined)) ||
+         (node.tagName === 'span' && hasClass(node.parentNode, 'case')))) {
+      const parts = node.childNodes.filter(child =>
+        child.tagName === 'bdi' || (child.nodeName === '#text' && child.value.trim()));
+      assert(parts.length < 2, 'Arabic flex label split into separate items at ' + path);
+    }
     let text = '', isolates = [];
     function check() {
       for (const hit of text.matchAll(label)) {
