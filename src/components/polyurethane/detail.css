@@ -98,6 +98,13 @@
   align-items: center;
   padding: 9px 0 38px;
 }
+/* Let these grid items shrink below an earlier layout width or the
+   intrinsic placeholder width of a lazy image when it cannot load. */
+#coating-detail .hero > *,
+#coating-detail .scene > *,
+#coating-detail .rel > * {
+  min-width: 0;
+}
 #coating-detail .stage {
   height: clamp(365px, 31vw, 445px);
   position: relative;
