@@ -49,7 +49,7 @@ const mailUrl='mailto:'+site.email
 <div class="hero">
 <div class="gallery">
 <div class="stage">
-<img id="mainpic" fetchpriority="high" class="pack" src={pic(0)} alt={images[0]}><small id="count">01 / 0{images.length}</small>
+<img id="mainpic" fetchpriority="high" class="pack" {...cardImage(pic(0))} alt={images[0]}><small id="count">01 / 0{images.length}</small>
 <button id="zoom" aria-label="Enlarge image"><ZoomIn aria-hidden="true" /></button></div>
 <div class="thumbs" style={{gridTemplateColumns:"repeat("+images.length+",1fr)"}}>{images.map((v,i)=>
 <button title={v} aria-pressed={!i}>

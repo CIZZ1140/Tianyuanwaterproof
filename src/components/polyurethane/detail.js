@@ -39,7 +39,13 @@ if (root) {
     (b, i, a) =>
       (b.onclick = () => {
         a.forEach((x) => x.setAttribute("aria-pressed", x === b));
-        main.src = b.querySelector("img").src;
+        const preview = b.querySelector("img");
+        // The preview's attributes describe the original. Its rendered size and
+        // currentSrc may describe a much smaller thumbnail.
+        for (const name of ["width", "height"]) {
+          main.setAttribute(name, preview.getAttribute(name));
+        }
+        main.src = preview.src;
         main.alt = b.title;
         if (roll) setTechnicalText($("#caption"), b.title);
         else main.classList.toggle("pack", !i);

@@ -503,6 +503,8 @@ function verifyGallery(doc, path) {
     assert.equal(Number(get(img, 'height')), entry.height);
     if (i === 0) {
       assert.equal(src, get(hero, 'src'), 'First preview must share the main image on ' + path);
+      assert.equal(Number(get(hero, 'width')), entry.width, 'Incorrect gallery width on ' + path);
+      assert.equal(Number(get(hero, 'height')), entry.height, 'Incorrect gallery height on ' + path);
       assert(!get(img, 'srcset'), 'Unexpected duplicate main image request on ' + path);
     } else {
       const urls = get(img, 'srcset')?.split(',').map(x => x.trim().split(/\s+/)[0]);
@@ -513,7 +515,7 @@ function verifyGallery(doc, path) {
 async function verifyImages(doc, path) {
   verifyGallery(doc, path);
   const main = nodes(doc, n => n.tagName === 'main')[0];
-  for (const img of nodes(main, n => n.tagName === 'img' && get(n, 'src') && get(n, 'id') !== 'mainpic')) {
+  for (const img of nodes(main, n => n.tagName === 'img' && get(n, 'src'))) {
     assert(Number(get(img, 'width')) > 0 && Number(get(img, 'height')) > 0,
       'Missing image dimensions on ' + path + ' ' + get(img, 'src'));
   }
