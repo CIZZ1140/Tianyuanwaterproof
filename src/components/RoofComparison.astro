@@ -1,0 +1,163 @@
+---
+const items = [
+  'Removal, disposal and repairs to the deck',
+  'Vapour control, insulation and cover boards',
+  'Field sheets, laps, cutting waste and spare rolls',
+  'Primers, adhesives, fasteners and plates',
+  'Drains, upstands, edges and penetrations',
+  'Delivery, lifting, access and site protection',
+  'Installation labour, seam checks and inspection',
+  'Handover documents and warranty fees',
+];
+const offers = ['Quote A', 'Quote B'];
+---
+<section class="roof-compare container-wrap py-10 md:py-14" aria-labelledby="flat-roof-comparison">
+  <h2 id="flat-roof-comparison" class="scroll-mt-28 text-3xl font-black text-navy">Flat roof comparison</h2>
+  <div class="mt-6 grid gap-7 md:grid-cols-2 md:gap-10">
+    <section aria-labelledby="sbs-vs-pvc">
+      <h3 id="sbs-vs-pvc" class="scroll-mt-28 text-xl font-extrabold text-navy">SBS or PVC for a flat roof?</h3>
+      <p>Start with the existing layers. For a concrete roof with a specified two-ply bitumen build-up, ask for the SBS base sheet, cap sheet and bonding method. For a single-ply PVC proposal, ask how the sheet attaches to the roof, how seams are welded and whether a separation layer is required.</p>
+      <p>Compare both assemblies on the same deck and insulation. If the project requires wind or fire evidence, check that it covers the proposed layers and attachment.</p>
+      <a href="/blog/tpo-roofing-membrane-types-procurement-guide/">Check single-ply attachment and accessories</a>
+    </section>
+    <section aria-labelledby="sbs-vs-tpo-cold">
+      <h3 id="sbs-vs-tpo-cold" class="scroll-mt-28 text-xl font-extrabold text-navy">SBS or TPO in cold climates?</h3>
+      <p>Ask for the named sheet, test method and result. Low-temperature flexibility for polyester-reinforced SBS and the brittleness point for TPO measure different properties. A lower number alone cannot tell you which roof will perform better.</p>
+      <p>Request the service limits for the proposed system and separate installation limits for the sheet, primer and adhesive. Check both against the project conditions and work schedule.</p>
+      <a href="/blog/how-to-read-sbs-membrane-tds/">Check a membrane data sheet</a>
+    </section>
+  </div>
+  <aside class="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 sm:p-6">
+    <h3 class="text-base font-extrabold text-navy">Examples of sheet tests</h3>
+    <ul class="mt-2 grid gap-x-6 sm:grid-cols-3">
+      <li><a dir="ltr" href="https://store.astm.org/d6164_d6164m-26.html">ASTM D6164/D6164M-26</a><span class="block">SBS on polyester · Low-temperature flexibility</span></li>
+      <li><a dir="ltr" href="https://store.astm.org/d6878_d6878m-21.html">ASTM D6878/D6878M-21</a><span class="block">TPO · Brittleness point</span></li>
+      <li><a dir="ltr" href="https://store.astm.org/d4434_d4434m-21.html">ASTM D4434/D4434M-21</a><span class="block">PVC · Low-temperature bend</span></li>
+    </ul>
+    <p>Use the edition specified for your project. These references describe tests. Request evidence for the actual product and roof assembly.</p>
+  </aside>
+</section>
+
+<section class="roof-compare border-t border-slate-200 bg-slate-50 py-10 md:py-14" aria-labelledby="installed-cost">
+  <div class="container-wrap grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-10">
+    <div>
+      <h2 id="installed-cost" class="scroll-mt-28 text-3xl font-black text-navy">Which commercial roof costs less to install?</h2>
+      <p>Compare the total installed cost for the same finished roof area. Add any required work each offer leaves out, then divide each adjusted total by that area. Keep currency, taxes and delivery terms consistent.</p>
+      <div class="mt-5 rounded-xl border-s-4 border-orange-500 bg-orange-50 p-5">
+        <h3 class="font-extrabold text-navy">Two-ply SBS versus single-ply TPO</h3>
+        <p>On a 600 m² roof, two full layers of SBS modified bitumen represent 1200 m² of sheet. One layer of TPO represents 600 m². This example excludes laps, waste and upstands. Sheet area alone cannot determine the lower installed price.</p>
+      </div>
+      <p>For long-term value, compare maintenance, expected repairs and warranty exclusions over the same period. Record the assumptions behind each estimate.</p>
+      <a href="/blog/2026-bitumen-membrane-market-price-index/#quote-comparison">Compare roll prices per m²</a>
+      <h3 class="mt-6 font-extrabold text-navy">Canadian Roofing Contractors Association</h3>
+      <ul class="mt-1">
+        <li><a href="https://roofingcanada.com/docs/canadian-roofing-reference-manual/chapter-5-modified-bituminous-membranes/5-1-material-quantity/">Modified bitumen quantities</a></li>
+        <li><a href="https://roofingcanada.com/docs/canadian-roofing-reference-manual/chapter-7-single-ply-roofing-membranes/7-1-thermoplastics/7-1-3-membrane-installation/">Single-ply installation methods</a></li>
+      </ul>
+    </div>
+    <section id="roof-quote-scope" data-quote-tool class="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6" aria-labelledby="roof-scope-title">
+      <h3 id="roof-scope-title" class="text-xl font-extrabold text-navy">Compare two roofing quotes</h3>
+      <p>Check what each base price covers. Ask for a breakdown if only part of a line is included.</p>
+      <p hidden data-roof-ui class="text-sm">Mark each item for both offers. Your selections stay in this tab. Download a copy before leaving.</p>
+      <ol class="mt-4 divide-y divide-slate-200">
+        {items.map((item, i) => (
+          <li class="scope-line py-3">
+            <span id={'roof-line-' + i} data-roof-line class="font-semibold text-navy">{item}</span>
+            {offers.map((offer, j) => (
+              <label hidden data-roof-ui>
+                <span id={'roof-offer-' + i + '-' + j} class="block text-sm font-medium text-slate-700">{offer}</span>
+                <select autocomplete="off" aria-labelledby={'roof-line-' + i + ' roof-offer-' + i + '-' + j} class="mt-1 min-h-12 w-full min-w-0 rounded-lg border border-slate-400 bg-white px-2 text-base text-navy">
+                  <option value="open">To confirm</option>
+                  <option value="base">Included</option>
+                  <option value="extra">Priced separately</option>
+                  <option value="out">Excluded</option>
+                </select>
+              </label>
+            ))}
+          </li>
+        ))}
+      </ol>
+      <div hidden data-roof-ui>
+        <div role="status" aria-live="polite" aria-atomic="true" class="mt-3 rounded-xl bg-slate-100 p-4 text-sm text-navy">
+          <dl class="grid gap-2">
+            <div class="flex justify-between gap-3"><dt>Items to clarify in either offer</dt><dd data-roof-open class="font-bold"></dd></div>
+            <div class="flex justify-between gap-3"><dt>Items outside either base price</dt><dd data-roof-extra class="font-bold"></dd></div>
+          </dl>
+          <p data-roof-note>For each separate or excluded item, identify who will pay and add the cost only once.</p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button type="button" data-roof-save class="min-h-12 rounded-lg bg-navy px-4 py-2 text-sm font-bold text-white">Download checklist (.txt)</button>
+          <button type="button" data-roof-reset class="min-h-12 rounded-lg border border-slate-400 bg-white px-4 py-2 text-sm font-bold text-navy">Start over</button>
+        </div>
+      </div>
+      <a class="mt-2" href="#inquiry">Discuss your project</a>
+    </section>
+  </div>
+</section>
+<style>
+  .roof-compare { overflow-wrap: anywhere; }
+  .roof-compare :is(h2,h3) { text-wrap: balance; }
+  /* The desktop quick-contact buttons sit on the physical right in every language. */
+  @media (width > 1100px) {
+    .roof-compare.container-wrap, .roof-compare .container-wrap {
+      padding-right: clamp(2rem, calc(46rem - 50vw), 6rem);
+    }
+  }
+  .roof-compare p { margin-top: .75rem; line-height: 1.75; color: #334155; }
+  .roof-compare a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #005d6a; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .roof-compare :is(a,button,select):focus-visible { outline: 3px solid #b45309; outline-offset: 3px; }
+  .scope-line { display: grid; gap: .5rem; align-items: center; grid-template-columns: minmax(0,1fr); }
+  @media(min-width: 31rem) {
+    .scope-line { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .scope-line > span { grid-column: 1 / -1; }
+  }
+  @media(min-width: 48rem) and (max-width: 63.99rem), (min-width: 75rem) {
+    .scope-line { grid-template-columns: minmax(0,1fr) repeat(2,12.25rem); gap: .75rem; }
+    .scope-line:has(label:not([hidden])) > span { grid-column: auto; }
+  }
+</style>
+<script>
+  const scope = document.getElementById('roof-quote-scope');
+  if (scope) {
+    const rows = Array.from(scope.querySelectorAll('li'), li => ({
+      label: li.querySelector('[data-roof-line]')!.textContent!,
+      fields: Array.from(li.querySelectorAll('select')),
+    }));
+    const num = new Intl.NumberFormat(document.documentElement.lang);
+    const open = scope.querySelector('[data-roof-open]')!;
+    const extra = scope.querySelector('[data-roof-extra]')!;
+    const note = scope.querySelector<HTMLElement>('[data-roof-note]')!;
+    const update = () => {
+      const count = rows.filter(row => row.fields.some(f => f.value === 'extra' || f.value === 'out')).length;
+      open.textContent = num.format(rows.filter(row => row.fields.some(f => f.value === 'open')).length);
+      extra.textContent = num.format(count);
+      note.hidden = !count;
+    };
+    scope.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    scope.querySelector('[data-roof-reset]')!.addEventListener('click', () => {
+      for (const { fields } of rows) for (const field of fields) field.value = 'open';
+      update();
+      rows[0].fields[0].focus();
+    });
+    scope.querySelector('[data-roof-save]')!.addEventListener('click', () => {
+      update();
+      const content = [scope.querySelector('h3')!.textContent!, location.origin + location.pathname + '#roof-quote-scope'];
+      for (const { label, fields } of rows) {
+        content.push('', label);
+        for (const f of fields) {
+          content.push(f.labels![0].querySelector('span')!.textContent + ' — ' + f.selectedOptions[0].textContent);
+        }
+      }
+      content.push('', scope.querySelector<HTMLElement>('[role="status"]')!.innerText);
+      const url = URL.createObjectURL(new Blob(['\uFEFF', content.join('\r\n')], { type: 'text/plain;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Roof-quotes-' + document.documentElement.lang + '.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    });
+    update();
+    scope.querySelectorAll<HTMLElement>('[data-roof-ui]').forEach(el => el.hidden = false);
+  }
+</script>

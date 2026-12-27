@@ -3,6 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import { ArrowRight, ArrowUpRight, Check, ChevronRight } from 'lucide-astro';
 import { applications as cards } from '@/data/site';
 import CTA from '@/components/CTA.astro';
+import RoofComparison from '@/components/RoofComparison.astro';
 import { applications } from '@/data/applications';
 export function getStaticPaths() { return applications.map((app) => ({ params: { slug: app.slug }, props: { app } })); }
 const { app } = Astro.props;
@@ -81,6 +82,10 @@ const selection = {
 if (!selection) throw new Error(`Missing system selection for application: ${app.slug}`);
 
 const isRoof = app.slug === 'roof-waterproofing';
+const pageTitle = isRoof ? 'Roof Waterproofing | Compare SBS, PVC and TPO Systems' : `${app.title} | Waterproofing Solutions`;
+const description = isRoof
+  ? 'Compare SBS, PVC and TPO for flat roofs. Check low-temperature tests, calculate installed cost per m² and review two roofing quotes side by side.'
+  : app.description;
 const roofSystems = [
   { condition: 'New concrete flat roof', products: ['SBS bitumen', 'APP bitumen'], urls: ['sbs-bitumen-waterproofing-membrane-manufacturer', 'app-modified-bitumen-waterproofing-membrane-manufacturer'], check: 'Confirm substrate moisture, drainage falls and whether the membrane will be exposed or protected.' },
   { condition: 'Existing roof renovation', products: ['Self-adhesive bitumen'], urls: ['self-adhesive-bitumen-waterproofing-membrane-wholesale'], check: 'Survey the existing assembly for moisture, adhesion and trapped water. Confirm whether removal is required and whether the proposed system permits an overlay.' },
@@ -98,9 +103,9 @@ const roofDetails = [
   ['Pipe penetration', 'Use a compatible collar or flashing and confirm the upper termination.']
 ];
 const references: Record<string, string> = {
-  'roof-waterproofing': 'https://www.holcimelevate.com/content/dam/elevateamericas/migrated-document/us/en/16/166964.pdf',
+  'roof-waterproofing': 'https://www.elevatecommercialbp.com/content/dam/elevateamericas/migrated-document/us/en/16/166964.pdf',
   'underground-waterproofing': 'https://gcpat.uk/en-gb/waterproofing-documents',
-  'industrial-building': 'https://www.holcimelevate.com/content/dam/elevateamericas/migrated-document/us/en/74/749886.pdf',
+  'industrial-building': 'https://www.elevatecommercialbp.com/content/dam/elevateamericas/migrated-document/us/en/74/749886.pdf',
   'tunnel-waterproofing': 'https://www.sika.com/en/construction/waterproofing-systems/tunnel.html',
   'bridge-infrastructure': 'https://www.sika.com/en/construction/waterproofing-systems/bridge-deck.html',
   'bathroom-waterproofing': 'https://www.schluter.com/schluter-us/en_US/article-water-management-tiled-showers'
@@ -147,7 +152,12 @@ const assembly = isRoof ? undefined : assemblies[app.slug as keyof typeof assemb
 const reference = references[app.slug];
 const sections = [
   { id: 'system-selection', label: 'System selection' },
-  ...(isRoof ? [{ id: 'roof-build-up', label: 'Roof build-up' }] : [{ id: 'application-build-up', label: 'System build-up' }]),
+  ...(isRoof ? [
+    { id: 'flat-roof-comparison', label: 'Flat roof comparison' },
+    { id: 'installed-cost', label: 'Installed costs' },
+    { id: 'roof-quote-scope', label: 'Compare two roofing quotes' },
+    { id: 'roof-build-up', label: 'Roof build-up' },
+  ] : [{ id: 'application-build-up', label: 'System build-up' }]),
   { id: 'technical-resources', label: 'Products and resources' },
   { id: 'inquiry', label: 'Request a Quote' }
 ];
@@ -165,8 +175,8 @@ const applicationSchema = {
       '@type': 'WebPage',
       '@id': `${appUrl}#webpage`,
       url: appUrl,
-      name: `${app.title} | Waterproofing Solutions`,
-      description: app.description,
+      name: pageTitle,
+      description,
       isPartOf: { '@id': 'https://www.tyuanwaterproof.com/#website' }
     },
     {
@@ -191,7 +201,7 @@ const applicationSchema = {
   ]
 };
 ---
-<Layout title={`${app.title} | Waterproofing Solutions`} description={app.description} ogImage={image} ogType="website">
+<Layout title={pageTitle} description={description} readerActions={isRoof} ogImage={image} ogType="website">
   <script type="application/ld+json" is:inline set:html={JSON.stringify(applicationSchema)} />
   <section class="bg-[#0E2A47] text-white">
     <div class="container-wrap grid items-center gap-6 py-8 md:grid-cols-[1fr_1fr] md:gap-12 md:py-12">
@@ -225,27 +235,31 @@ const applicationSchema = {
       <section id="system-selection" class="scroll-mt-28" aria-labelledby="system-title">
         <h2 id="system-title" class="text-3xl font-black text-[#0E2A47]">Choose by project condition</h2>
         {isRoof ? (
-          <table class="mt-6 w-full table-fixed border-collapse text-start text-sm">
+          <table role="table" class="roof-systems mt-6 w-full table-fixed border-collapse text-start text-sm">
             <caption class="sr-only">Roof waterproofing system comparison</caption>
-            <thead class="bg-[#0E2A47] text-white">
-              <tr>
-                <th scope="col" class="w-[27%] p-2 text-start sm:p-4">Project condition</th>
-                <th scope="col" class="w-[29%] p-2 text-start sm:p-4">Material options</th>
-                <th scope="col" class="p-2 text-start sm:p-4">What to confirm</th>
+            <thead role="rowgroup" class="bg-[#0E2A47] text-white">
+              <tr role="row">
+                <th role="columnheader" scope="col" class="w-[27%] p-2 text-start sm:p-4">Project condition</th>
+                <th role="columnheader" scope="col" class="w-[29%] p-2 text-start sm:p-4">Material options</th>
+                <th role="columnheader" scope="col" class="p-2 text-start sm:p-4">What to confirm</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200 border border-slate-200 bg-white">
+            <tbody role="rowgroup" class="divide-y divide-slate-200 border border-slate-200 bg-white">
               {roofSystems.map(({ condition, products, urls, check }) => (
-                <tr class="align-top">
-                  <th scope="row" class="break-words p-2 text-start font-bold text-[#0E2A47] sm:p-4">{condition}</th>
-                  <td class="p-2 sm:p-4">
+                <tr role="row" class="align-top">
+                  <th role="rowheader" scope="row" class="break-words p-2 text-start font-bold text-[#0E2A47] sm:p-4">{condition}</th>
+                  <td role="cell" class="p-2 sm:p-4">
+                    <span aria-hidden="true" class="font-bold text-slate-600 sm:hidden">Material options</span>
                     <ul class="space-y-2">
                       {products.map((product, index) => (
                         <li><a class="break-words font-semibold text-[#0E2A47] underline underline-offset-4" href={`${base}products/${urls[index]}/`}>{product}</a></li>
                       ))}
                     </ul>
                   </td>
-                  <td class="break-words p-2 leading-relaxed text-slate-700 sm:p-4">{check}</td>
+                  <td role="cell" class="break-words p-2 leading-relaxed text-slate-700 sm:p-4">
+                    <span aria-hidden="true" class="block font-bold text-slate-600 sm:hidden">What to confirm</span>
+                    {check}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -278,6 +292,7 @@ const applicationSchema = {
     </div>
   </section>
 
+  {isRoof && <RoofComparison />}
   {isRoof && (
     <section id="roof-build-up" class="scroll-mt-28 border-y border-slate-200 bg-white py-10 md:py-16" aria-labelledby="roof-build-up-title">
       <div class="container-wrap">
@@ -394,3 +409,16 @@ const applicationSchema = {
     </div>
   </nav>
 </Layout>
+
+<style>
+  @media (width < 40rem) {
+    .roof-systems, .roof-systems :is(tbody,tr,th,td) { display: block; }
+    .roof-systems thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    .roof-systems th[scope="row"] { background: #0e2a47; color: white; padding: .875rem 1rem; font-size: 1rem; }
+    .roof-systems td { padding: .875rem 1rem; }
+    .roof-systems td + td { padding-top: 0; }
+    .roof-systems ul { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+    .roof-systems li { margin: 0; }
+    .roof-systems a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+  }
+</style>

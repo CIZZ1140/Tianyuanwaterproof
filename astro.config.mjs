@@ -10,6 +10,8 @@ import fullPageLocalization from './src/i18n/localize-html.mjs';
 const lastModified = new Map([
   ['/privacy-policy/', '2026-12-27'],
   ['/contact/', '2026-12-27'],
+  ['/about/', '2026-12-27'],
+  ['/applications/roof-waterproofing/', '2026-12-27'],
   ['/technical/', '2026-12-27'],
   ['/technical/faq/', '2026-12-27'],
   ['/technical/installation-guide/', '2026-12-27'],
