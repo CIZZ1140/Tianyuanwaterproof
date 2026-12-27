@@ -163,6 +163,7 @@ const mainImageSrcset = productImageSet(initialImage);
 
 const heroTags = data.hero_tags || [];
 const heroDesc = normalizeString(coatingLayout ? data.coating_details?.intro : data.hero_description, data.hero_description || `Industrial grade ${title} for global B2B supply.`);
+const productDescription = isMetalRoof ? metal.desc : data.meta_description || heroDesc;
 const installationSummary = normalizeString(data.installation_summary, "Refer to the applicable product TDS for substrate preparation, application conditions and detailing requirements.");
 
 const specTable = normalizeRows(data.spec_table || []);
@@ -276,7 +277,7 @@ const productJsonLd = {
   url: canonicalUrl,
   name: isMetalRoof ? metal.heading : roll?.heading || (isSingleCoating ? data.title : title),
   image: [...new Set([mainImage, ...photos].filter(Boolean).map(url => new URL(url, site.url).href))],
-  description: isMetalRoof ? metal.desc : data.meta_description || heroDesc,
+  description: productDescription,
   brand: { "@type": "Brand", name: site.brand },
   manufacturer: organizationReference,
   material: productMaterials[entry.slug],
@@ -297,7 +298,7 @@ const breadcrumbLd = {
 };
 ---
 
-<Layout title={seoTitle} description={isMetalRoof ? metal.desc : data.meta_description || heroDesc} ogImage={mainImage} ogType="product" readerActions={!roll && !isSingleCoating}>
+<Layout title={seoTitle} description={productDescription} ogImage={mainImage} ogType="product" readerActions={!roll && !isSingleCoating}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(productJsonLd)} />
   {faqs.length > 0 && (
     <script type="application/ld+json" is:inline set:html={JSON.stringify({

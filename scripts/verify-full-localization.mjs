@@ -114,6 +114,18 @@ function verifyPageIdentity(doc, path, here) {
 
   const data = nodes(doc, n => n.tagName === 'script' && get(n, 'type') === 'application/ld+json')
     .flatMap(n => { const value = JSON.parse(content(n)); return value['@graph'] ?? value; });
+  // Product pages use a single description for search, social sharing and JSON-LD.
+  if (/^\/products\/[^/]+\/$/.test(path)) {
+    const products = data.filter(item => item['@type'] === 'Product');
+    assert.equal(products.length, 1, 'Product schema count on ' + here);
+    const description = products[0].description;
+    assert(typeof description === 'string' && description.trim(), 'Empty product description on ' + here);
+    const meta = nodes(doc, n => n.tagName === 'meta');
+    for (const [attribute, field] of [['name', 'description'], ['property', 'og:description'], ['name', 'twitter:description']]) {
+      const values = meta.filter(n => get(n, attribute) === field).map(n => get(n, 'content'));
+      assert.deepEqual(values, [description], 'Product description mismatch for ' + field + ' on ' + here);
+    }
+  }
   if (path === '/' || path === '/contact/') {
     const profiles = data.filter(x => x['@type'] === 'Organization');
     assert.equal(profiles.length, 1, 'Missing company profile on ' + here);

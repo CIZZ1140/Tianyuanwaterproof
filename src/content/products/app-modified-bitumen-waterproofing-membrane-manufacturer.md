@@ -5,7 +5,7 @@ catalog_summary: "Reinforced torch-applied rolls for hot-climate roofs. Check th
 category: "bitumen-membranes"
 featured: true
 order: 95
-meta_description: "130°C heat-resistant APP modified bitumen membrane for Middle East and tropical roofs. PY, G or PYG reinforcement, 3-5mm, factory supply with OEM support."
+meta_description: "Compare 3, 4 and 5 mm APP modified bitumen roofing membranes. Check reinforcement, finish and the two-hour heat test for Type I and Type II rolls."
 product_category: "Bitumen Membranes"
 main_image: "https://img.tyuanwaterproof.com/products/app-membrane-branded-roll.webp"
 image: "https://img.tyuanwaterproof.com/products/app-membrane-branded-roll.webp"

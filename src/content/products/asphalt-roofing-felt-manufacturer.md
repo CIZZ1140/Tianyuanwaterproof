@@ -6,7 +6,7 @@ category: "bitumen-membranes"
 featured: true
 order: 80
 product_category: "Roofing Underlayment"
-meta_description: "Asphalt roofing felt for shingle underlayment and BUR. 1m x 20m rolls, 0.5/0.8mm, Type I (15#) and Type II (30#) to ASTM D226. MOQ, OEM and free samples."
+meta_description: "Compare No. 15 and No. 30 asphalt roofing felt for shingle underlayment. Confirm thickness, roll weight and packing for your quote or sample request."
 main_image: "https://img.tyuanwaterproof.com/products/asphalt-felt-main.webp"
 image_width: 1254
 image_height: 1254

@@ -5,7 +5,7 @@ catalog_summary: "Peel-and-stick rolls for projects that restrict open flames."
 category: "bitumen-membranes"
 featured: true
 order: 95
-meta_description: "Self-adhesive peel-and-stick bituminous membrane to GB 23441-2009. Torch-free, self-healing, bonds to concrete and metal. 1.2-4.0mm, OEM branding."
+meta_description: "Compare 1.2–4 mm self-adhesive bitumen waterproofing membranes with one or two adhesive faces. Check the substrate and primer before requesting a quote."
 product_category: "Bitumen Membranes"
 image: "https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp"
 main_image: "https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp"
