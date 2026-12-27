@@ -16,6 +16,7 @@ import Layout from "../../layouts/Layout.astro";
 import CTA from "../../components/CTA.astro";
 import CoatingProductDetails from "../../components/CoatingProductDetails.astro";
 import ProductTechnicalSpecifications from "../../components/ProductTechnicalSpecifications.astro";
+import GeotextileGrades from "../../components/GeotextileGrades.astro";
 import { productImage, productImageSet, thumbnail } from "../../utils/productImages";
 import RelatedProductImage from "../../components/RelatedProductImage.astro";
 import {
@@ -189,6 +190,11 @@ const packaging = normalizeCards(data.packaging || data.packaging_oem || data.oe
 const loadingData = normalizeRows(data.loading_data || []);
 const downloads = (data.downloads || []).filter((d: any) => d.title);
 const configurations = Array.isArray(data.configurations) ? data.configurations : [];
+const isGeotextile = entry.slug === "geotextile-fabric-manufacturer";
+const geotextileWidth = isGeotextile ? getSpecValue(specTable, ["roll width"]) : "";
+if (isGeotextile && (!geotextileWidth || !data.technical_scope?.trim() || !downloads.length)) {
+  throw new Error("Missing geotextile roll width, quotation scope or document request.");
+}
 const isWalkwayPad = entry.slug === "tpo-walkway-pad-manufacturer";
 const isTpo = isWalkwayPad || entry.slug === "tpo-waterproofing-membrane-manufacturer";
 const isPvc = entry.slug === "pvc-waterproofing-membrane-manufacturer";
@@ -400,6 +406,12 @@ const breadcrumbLd = {
                 <a href="#packaging" class="underline underline-offset-4">Packaging &amp; OEM</a>
                 <a href="#sbs-ordering" class="underline underline-offset-4">Ordering information</a>
               </div>
+            ) : isGeotextile ? (
+              <div data-geotextile-width class="mt-5 border-y border-slate-200 pt-4 pb-2 text-sm">
+                <p class="font-bold text-slate-950">Roll Width</p>
+                <p class="mt-1 leading-6 text-slate-700">{geotextileWidth}</p>
+                <a class="inline-flex min-h-11 items-center font-bold text-blue-700 underline underline-offset-4" href="#technical-specifications">Compare reference grades</a>
+              </div>
             ) : !coatingLayout && heroSpecCards.length > 0 && (
               <div class="mt-8 grid gap-4 sm:grid-cols-3">
                 {heroSpecCards.map((item) => {
@@ -416,7 +428,7 @@ const breadcrumbLd = {
               </div>
             )}
 
-            <div class:list={[isSbs ? "mt-6" : "mt-10", "flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap"]}>
+            <div class:list={[isGeotextile ? "mt-4" : isSbs ? "mt-6" : "mt-10", "flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap"]}>
               <a href={contactHref("quote")} class="inline-flex w-full items-center justify-center rounded-xl bg-blue-700 px-10 py-3.5 text-sm font-black text-white shadow-xl shadow-blue-700/20 transition hover:bg-blue-800 sm:w-auto">Get Factory Quote</a>
               <a href={productWhatsappHref} target="_blank" rel="noopener" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-emerald-100 bg-emerald-50 px-8 py-3.5 text-sm font-black text-emerald-700 transition hover:bg-emerald-100 sm:w-auto"><MessageCircle class="h-4 w-4" /> Chat on WhatsApp</a>
               <a href={contactHref("tds")} class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-blue-100 bg-blue-50 px-8 py-3.5 text-sm font-black text-blue-800 transition hover:bg-blue-100 sm:w-auto"><FileText class="h-4 w-4" /> Request TDS</a>
@@ -571,7 +583,9 @@ const breadcrumbLd = {
         </section>
       )}
 
-      <ProductTechnicalSpecifications {...technicalProps} />
+      {isGeotextile ? (
+        <GeotextileGrades rows={technicalData} note={data.technical_scope} title={title} />
+      ) : <ProductTechnicalSpecifications {...technicalProps} />}
 
       {applicationGuide.length > 0 ? (
         <section id="installation-guide" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">

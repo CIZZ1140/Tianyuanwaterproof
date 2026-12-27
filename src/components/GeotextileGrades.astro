@@ -1,0 +1,102 @@
+---
+interface Props {
+  rows: {label:string; unit:string; standard:string; requirement:string; value:string}[];
+  note: string;
+  title: string;
+}
+const { rows, note, title } = Astro.props;
+
+// The three series in the catalogue refer to the same grades, in the same order.
+// Do not publish a shifted row if someone edits one of the slash-separated lists.
+const layout = [
+  ['Mass per unit area — reference grades', 'g/m²'],
+  ['Wide-width tensile strength, MD/CD', 'kN/m'],
+  ['Thickness at stated pressure', 'mm'],
+  ['Static puncture strength', 'kN'],
+  ['Equivalent opening size', 'mm'],
+  ['Vertical permeability', 'cm/s'],
+];
+if (rows.length !== layout.length || layout.some(([label, unit], i) =>
+  rows[i]?.label !== label || rows[i]?.unit !== unit) ||
+  rows[0].standard !== 'GB/T 17638-2017') {
+  throw new Error('Check geotextile row names, units and reference standard.');
+}
+const [mass, strength, thickness] = rows;
+const split = (text: string) => text.split('/').map(s => s.trim());
+const [grades, limits, gauges] = [mass, strength, thickness].map(row => split(row.requirement));
+const increases = (values: string[]) => values.every((value, i) =>
+  /^\d+(?:\.\d+)?$/.test(value) && Number(value) > (i ? Number(values[i-1]) : 0));
+if (grades.length !== 4 || limits.length !== grades.length || gauges.length !== grades.length ||
+    !increases(grades) || !increases(gauges) || !limits.every(v => v.startsWith('≥')) ||
+    !increases(limits.map(v => v.slice(1)))) {
+  throw new Error('Check geotextile grade order, tensile targets and thicknesses.');
+}
+---
+<section id="technical-specifications" data-geotextile-grades class="rounded-3xl border border-slate-200 bg-white p-4 sm:p-10 shadow-sm">
+  <h2 class="text-xl font-black text-slate-950 sm:text-2xl">Technical specifications</h2>
+  <p id="grade-note" class="mt-3 text-sm leading-6 text-slate-700">{note}</p>
+
+  <div class="grade-table mt-5 rounded-xl border border-blue-100">
+    <table aria-describedby="grade-note grade-measurements">
+      <caption class="sr-only">Technical specifications of {title}</caption>
+      <thead>
+        <tr>
+          <th scope="col"><span>Mass</span><bdi dir="ltr">{mass.unit}</bdi></th>
+          <th scope="col"><span>Strength</span><bdi dir="ltr">{strength.unit}</bdi></th>
+          <th scope="col"><span>Thickness</span><bdi dir="ltr">{thickness.unit}</bdi></th>
+        </tr>
+      </thead>
+      <tbody>
+        {grades.map((grade, i) => (
+          <tr>
+            <th scope="row"><bdi dir="ltr">{grade}</bdi></th>
+            <td><bdi dir="ltr">{limits[i]}</bdi></td>
+            <td><bdi dir="ltr">{gauges[i]}</bdi></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <dl id="grade-measurements" class="mt-4 grid gap-2 text-sm leading-6 text-slate-700">
+    {[mass, strength, thickness].map(row => (
+      <div class="flex flex-wrap items-baseline gap-x-3">
+        <dt class="font-bold text-blue-900"><bdi dir="ltr">{row.unit}</bdi></dt>
+        <dd>{row.label}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="mt-3 text-sm leading-6 text-slate-700">Confirm the tensile test method and the pressure used to measure thickness before comparing offers.</p>
+  <p class="mt-3 text-sm font-semibold text-slate-700">
+    <span>Reference Standard</span>{' '}
+    <a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=0772B3BEB9464C89DCDBD13B5BDD06C9" class="text-blue-700 underline underline-offset-4"><bdi dir="ltr">{mass.standard}</bdi></a>
+  </p>
+
+  <h3 class="mt-7 text-base font-black text-slate-950">Checks for your application</h3>
+  <dl class="mt-3 grid gap-3 lg:grid-cols-3">
+    {rows.slice(3).map(row => (
+      <div class="min-w-0 rounded-xl bg-slate-50 p-4 text-sm leading-6">
+        <dt class="font-bold text-slate-950"><span>{row.label}</span> · <bdi dir="ltr">{row.unit}</bdi></dt>
+        <dd class="mt-2 text-slate-700">{row.requirement}</dd>
+        <dd class="mt-1 text-slate-700">{row.standard}</dd>
+        <dd class="mt-1 text-slate-700">{row.value}</dd>
+      </div>
+    ))}
+  </dl>
+  <a href="#technical-downloads" class="mt-4 inline-flex min-h-11 items-center font-bold text-blue-700 underline underline-offset-4">Request grade-specific data</a>
+</section>
+<style>
+  section { overflow-wrap: anywhere; }
+  table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+  th, td { padding: .7rem .2rem; text-align: center; font-size: 1rem; color: #142d4d; }
+  thead th { color: #183a65; background: #eff6ff; font-size: clamp(.75rem, 3.3vw, .9375rem); }
+  thead th:first-child { border-start-start-radius: .7rem; }
+  thead th:last-child { border-start-end-radius: .7rem; }
+  thead bdi { display: block; font-size: .85rem; color: #475569; font-weight: 500; }
+  tbody :is(th,td) { border-top: 1px solid #dbe6f2; }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  bdi { white-space: nowrap; }
+  @media (min-width: 640px) {
+    th, td { padding: .85rem .75rem; }
+  }
+</style>

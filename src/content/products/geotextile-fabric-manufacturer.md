@@ -14,7 +14,7 @@ hero_tags:
   - "Filtration & Separation"
   - "Geomembrane Cushioning"
   - "Project Roll Sizes"
-technical_scope: "Staple-fiber procurement reference: values are enquiry targets for the selected grade, with final figures agreed in the offered technical schedule."
+technical_scope: "These targets are for quoting staple-fiber geotextiles. They are not batch test results. Confirm the final values in the technical data sheet for the offered grade."
 spec_table:
   - label: "Product Construction"
     value: "Needle-punched nonwoven geotextile; staple-fiber grade is the reference configuration on this page"
@@ -23,7 +23,7 @@ spec_table:
   - label: "Mass per Unit Area"
     value: "100–800 g/m² available by grade; 200, 300, 400 and 500 g/m² are common RFQ starting points"
   - label: "Roll Width"
-    value: "Commonly quoted around 2–6 m; confirm exact roll dimensions"
+    value: "About 2–6 m wide. Confirm both width and roll length when requesting a quote."
   - label: "Reference Standard"
     value: "GB/T 17638-2017 for staple-fiber needle-punched nonwoven geotextile; specify an alternative project standard in the RFQ"
   - label: "Primary Functions"
@@ -152,4 +152,4 @@ For a drainage filter, provide the soil gradation and required hydraulic perform
 
 ## Build a Complete RFQ
 
-Send the required polymer, nominal mass or strength class, tensile and puncture targets, opening-size and permeability requirements, roll dimensions, project quantity and destination. State the governing standard and test methods. The values above are **reference indices for quotation**; the offered grade's technical data and any required test documents establish the final specification.
+Specify the polymer, nominal mass or strength class, tensile and puncture targets, opening size, permeability, roll dimensions, quantity and destination. Include the required standard and test methods. Use the grade table for pricing and request the technical data sheet for the exact grade offered.
