@@ -4,6 +4,7 @@ import { ChevronRight, ZoomIn, PaintBucket, Layers, Droplets, ArrowRight, Messag
 import questions from './questions.json';
 import FormAjax from '../FormAjax.astro';
 import Turnstile from '../Turnstile.astro';
+import QuoteFields from '../QuoteFields.astro';
 import {site} from '../../data/site';
 import { cardImage, galleryPreview } from '../../utils/productImages';
 import RelatedProductImage from '../RelatedProductImage.astro';
@@ -493,21 +494,7 @@ const related = [
 </label>
 <label>WhatsApp / Phone<input name="Phone" type="tel" autocomplete="tel">
 </label>
-<label class="extra">
-<span>
-</span>
-<input>
-</label>
-<label class="extra">
-<span>
-</span>
-<input>
-</label>
-<label class="extra">
-<span>
-</span>
-<input>
-</label>
+<QuoteFields />
 <label class="wide">Message *<textarea id="msg" minlength="1" name="Message" required>
 </textarea>
 </label>

@@ -24,6 +24,19 @@ function inspectInquiry(doc, path, locale, here) {
   for (const form of nodes(doc, n => n.tagName === 'form' && get(n, 'data-ajax') !== undefined)) {
     const language = nodes(form, n => n.tagName === 'input' && get(n, 'name') === 'Language');
     assert.deepEqual(language.map(n => get(n, 'value')), [locale], 'One language field per form on ' + here);
+    if (get(form, 'id') === 'request') {
+      const labels = nodes(form, n => n.tagName === 'label' && get(n, 'class')?.split(/\s+/).includes('extra'));
+      const defaults = [['Quantity', 'qty'], ['Destination port', 'port'], ['Application', 'use']];
+      assert.equal(labels.length, defaults.length, 'Factory quote fields on ' + here);
+      defaults.forEach(([name, key], i) => {
+        const target = nodes(doc, n => get(n, 'data-key') === key)[0];
+        const inputs = nodes(labels[i], n => n.tagName === 'input');
+        assert(target && content(target).trim(), 'Missing translated label for ' + key + ' on ' + here);
+        assert.equal(content(labels[i]).trim(), content(target).trim(), 'Static quote label on ' + here);
+        assert.deepEqual(inputs.map(n => get(n, 'name')), [name], 'Static quote field on ' + here);
+        assert.equal(get(inputs[0], 'disabled'), undefined, 'Disabled quote field on ' + here);
+      });
+    }
     const quick = nodes(form, n => get(n, 'id') === 'interested-product')[0];
     const slug = path.match(/^\/products\/([^/]+)\/$/)?.[1];
     if (!quick || !slug) continue;

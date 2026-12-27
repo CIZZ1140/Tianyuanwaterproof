@@ -2,6 +2,7 @@
 import { ChevronRight, ZoomIn, Layers, ArrowRight, MessageCircle, PackageOpen, FileText, Factory, Tags, Package, ArrowUpRight, CircleHelp, ClipboardCheck, ArrowDown, Play, Mail, ClipboardList, ArrowUp, Box, Ruler, Flame, RotateCcw, MapPin, Thermometer, Snowflake, Hand, Copy, Calculator } from "lucide-astro";
 import FormAjax from '../FormAjax.astro';
 import Turnstile from '../Turnstile.astro';
+import QuoteFields from '../QuoteFields.astro';
 import {site} from '../../data/site';
 import { cardImage, galleryPreview } from '../../utils/productImages';
 import RelatedProductImage from '../RelatedProductImage.astro';
@@ -242,21 +243,7 @@ const mailUrl='mailto:'+site.email
 </label>
 <label>WhatsApp / Phone<input name="Phone" type="tel" autocomplete="tel">
 </label>
-<label class="extra">
-<span>
-</span>
-<input>
-</label>
-<label class="extra">
-<span>
-</span>
-<input>
-</label>
-<label class="extra">
-<span>
-</span>
-<input>
-</label>
+<QuoteFields />
 <label class="wide">Message *<textarea id="msg" minlength="1" name="Message" required>
 </textarea>
 </label>
