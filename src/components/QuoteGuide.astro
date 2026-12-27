@@ -1,4 +1,6 @@
 ---
+import QuoteAmount from './QuoteAmount.astro';
+
 interface Props {
   faqs: { question: string; answer: string }[];
 }
@@ -22,10 +24,7 @@ const rows = [
   <div hidden data-quote-tool class="mt-5">
     <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:p-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
-        <label class="block min-w-0 flex-1 basis-52 font-bold text-navy">
-          <span>Gross area required (m²)</span>
-          <input data-quantity="area" type="text" dir="ltr" value="800" inputmode="decimal" autocomplete="off" aria-describedby="quote-format" />
-        </label>
+        <QuoteAmount field="area" id="quote-area" label="Gross area required (m²)" value="800" class="flex-1 basis-52" />
         <button type="button" data-reset-quotes class="min-h-11 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-navy hover:border-brand focus-visible:outline-brand">
           Reset example
         </button>
@@ -34,7 +33,7 @@ const rows = [
         Use a decimal point or comma and up to 4 decimal places. Omit thousands separators. The calculator runs in your browser.
       </p>
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
-        {quotes.map(quote => (
+        {quotes.map((quote, index) => (
           <fieldset class="min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
             <legend class="rounded-md bg-navy px-3 py-1 text-sm font-bold text-white">{quote.name}</legend>
             <div class="grid grid-cols-2 gap-3 text-sm font-bold text-navy">
@@ -43,10 +42,8 @@ const rows = [
                 { key: 'length', label: 'Length (m)', value: quote.length },
                 { key: 'price', label: 'Price per roll', value: '' },
               ].map(field => (
-                <label class:list={['flex min-w-0 flex-col justify-between', field.key === 'price' && 'col-span-2']}>
-                  <span>{field.label}</span>
-                  <input data-quantity={field.key} type="text" dir="ltr" value={field.value} inputmode="decimal" autocomplete="off" aria-describedby="quote-format" />
-                </label>
+                <QuoteAmount field={field.key} id={'quote-' + index + '-' + field.key}
+                  label={field.label} value={field.value} class={field.key === 'price' ? 'col-span-2' : ''} />
               ))}
             </div>
           </fieldset>
@@ -118,26 +115,14 @@ const rows = [
 
 <style>
   #quote-comparison { overflow-wrap: anywhere; }
-  input {
-    width: 100%;
-    min-height: 2.75rem;
-    margin-top: .375rem;
-    padding: .5rem .625rem;
-    color: #102033;
-    background: white;
-    border: 1px solid #64748b;
-    border-radius: .5rem;
-    font-size: 1rem;
-    font-variant-numeric: tabular-nums;
-    scroll-margin-block: 8rem;
-  }
-  input:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
-  input[aria-invalid="true"] { border: 2px solid #b91c1c; }
+  /* Keep both directions of tab navigation clear of the sticky header. */
+  :global(html:has([data-quote-tool]:focus-within)) { scroll-padding-top: 6rem; }
+  [data-quote-tool] :global(button) { scroll-margin-block: 8rem; }
   th, td { padding: clamp(.375rem, 1.5vw, 1rem); }
 </style>
 
 <script>
-  import { compareRoll, readQuantity } from '../lib/quote-comparison.mjs';
+  import { compareRoll, quantityChoices, readQuantity } from '../lib/quote-comparison.mjs';
 
   const tool = document.querySelector<HTMLElement>('[data-quote-tool]');
   if (tool) {
@@ -152,14 +137,37 @@ const rows = [
     const areaFormat = format(8);
     const small = new Intl.NumberFormat(document.documentElement.lang, { maximumSignificantDigits: 4 });
 
+    const fields = Array.from(inputs, input => {
+      const group = input.closest('[data-quote-amount]')!;
+      const choice = group.querySelector<HTMLElement>('[data-number-choice]')!;
+      const prompt = choice.querySelector('p')!.id;
+      const options = Array.from(choice.querySelectorAll<HTMLButtonElement>('button'), button => {
+        const key = button.dataset.useNumber === 'whole' ? 'whole' as const : 'decimal' as const;
+        button.addEventListener('click', () => {
+          const values = quantityChoices(input.value);
+          if (values) input.value = values[key];
+          update();
+          input.focus();
+        });
+        return { key, caption: button.querySelector('bdi')! };
+      });
+      return { input, choice, prompt, options };
+    });
+
     function update() {
       let invalid = false;
-      for (const input of inputs) {
+      for (const { input, choice, prompt, options } of fields) {
         const missing = input.value.trim() === '';
+        const values = quantityChoices(input.value);
         const bad = missing ? input.dataset.quantity !== 'price' : readQuantity(input.value) === null;
+        for (const { key, caption } of options) {
+          const text = values ? values[key] : '';
+          if (caption.textContent !== text) caption.textContent = text;
+        }
+        choice.hidden = !values;
         input.setAttribute('aria-invalid', String(bad));
-        input.setAttribute('aria-describedby', bad ? 'quote-error' : 'quote-format');
-        invalid ||= bad;
+        input.setAttribute('aria-describedby', values ? prompt : bad ? 'quote-error' : 'quote-format');
+        invalid ||= bad && !values;
       }
       error.hidden = !invalid;
       groups.forEach((group, index) => {
@@ -175,6 +183,7 @@ const rows = [
     }
 
     tool.addEventListener('input', update);
+    window.addEventListener('pageshow', update);
     tool.querySelector('[data-reset-quotes]')!.addEventListener('click', () => {
       for (const input of inputs) input.value = input.defaultValue;
       update();

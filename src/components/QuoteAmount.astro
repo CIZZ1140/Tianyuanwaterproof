@@ -1,0 +1,59 @@
+---
+interface Props {
+  field: string;
+  label: string;
+  id: string;
+  value: string;
+  class?: string;
+}
+const { field, label, id, value, class: layout } = Astro.props;
+---
+<div class:list={['min-w-0 font-bold text-navy', layout]} data-quote-amount>
+  <label class="flex flex-col justify-between">
+    <span id={id + '-label'}>{label}</span>
+    <input data-quantity={field} type="text" dir="ltr" value={value} inputmode="decimal" autocomplete="off" aria-describedby="quote-format" />
+  </label>
+  <div hidden data-number-choice class="mt-2 text-sm leading-5" role="group" aria-labelledby={id + '-label ' + id + '-prompt'}>
+    <p id={id + '-prompt'} class="text-amber-950" role="status">Which value did you mean?</p>
+    <div class="mt-2 flex flex-wrap gap-2">
+      <button type="button" data-use-number="whole">
+        <span>Whole number</span>
+        <bdi dir="ltr"></bdi>
+      </button>
+      <button type="button" data-use-number="decimal">
+        <span>Decimal</span>
+        <bdi dir="ltr"></bdi>
+      </button>
+    </div>
+  </div>
+</div>
+<style>
+  input {
+    width: 100%;
+    min-height: 2.75rem;
+    margin-top: .375rem;
+    padding: .5rem .625rem;
+    color: #102033;
+    background: white;
+    border: 1px solid #64748b;
+    border-radius: .5rem;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    scroll-margin-block: 8rem;
+  }
+  input:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+  input[aria-invalid="true"] { border: 2px solid #b91c1c; }
+  button {
+    min-height: 2.75rem;
+    min-width: 0;
+    flex: 1 1 8rem;
+    padding: .375rem;
+    background: #fff;
+    border: 1px solid #0369a1;
+    border-radius: .5rem;
+    color: #0c4a6e;
+  }
+  button:hover { background: #e0f2fe; }
+  button:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+  bdi { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; }
+</style>

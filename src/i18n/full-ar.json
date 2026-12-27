@@ -7773,5 +7773,8 @@
   "The table lists JL1 reference limits. Request a dated report for the exact thickness, construction and batch. Reinforced sheets and JF1 require separate checks.": "يعرض الجدول الحدود المرجعية لفئة JL1. اطلب تقريرًا مؤرخًا يطابق السماكة والتركيب والدفعة المحددة. تتطلب الأغشية المسلحة وفئة JF1 تحققًا منفصلًا.",
   "Compare 1.2–4 mm self-adhesive bitumen waterproofing membranes with one or two adhesive faces. Check the substrate and primer before requesting a quote.": "قارن بين أغشية العزل البيتومينية ذاتية اللصق بسماكة من 1.2 إلى 4 mm وبوجه لاصق واحد أو وجهين. تحقّق من السطح وطبقة الأساس قبل طلب عرض سعر.",
   "Compare 3, 4 and 5 mm APP modified bitumen roofing membranes. Check reinforcement, finish and the two-hour heat test for Type I and Type II rolls.": "قارن أغشية الأسطح من البيتومين المعدّل بمادة APP بسماكات 3 و4 و5 mm. راجع التسليح والتشطيب واختبار مقاومة الحرارة لمدة ساعتين للنوعين I وII.",
-  "Compare No. 15 and No. 30 asphalt roofing felt for shingle underlayment. Confirm thickness, roll weight and packing for your quote or sample request.": "قارن بين لباد التسقيف الأسفلتي رقم 15 ورقم 30 المستخدم تحت ألواح القرميد الأسفلتي. حدّد السماكة ووزن اللفة والتغليف عند طلب عرض سعر أو عينة."
+  "Compare No. 15 and No. 30 asphalt roofing felt for shingle underlayment. Confirm thickness, roll weight and packing for your quote or sample request.": "قارن بين لباد التسقيف الأسفلتي رقم 15 ورقم 30 المستخدم تحت ألواح القرميد الأسفلتي. حدّد السماكة ووزن اللفة والتغليف عند طلب عرض سعر أو عينة.",
+  "Which value did you mean?": "ما القيمة التي تقصدها؟",
+  "Whole number": "عدد صحيح",
+  "Decimal": "عدد عشري"
 }
