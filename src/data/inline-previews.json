@@ -104,5 +104,160 @@
         "bytes": 30200
       }
     }
+  },
+  "/certs/iso-9001-2015-en.webp": {
+    "width": 1546,
+    "height": 2000,
+    "sha256": "8ce21a6dfa226b855f9dc05476fc9f214a00f612205e32f35753c78ca8dd6b41",
+    "variants": {
+      "200": {
+        "src": "/images/product-responsive/7811aaf043a488bf-200.webp",
+        "width": 200,
+        "height": 259,
+        "bytes": 9930
+      },
+      "320": {
+        "src": "/images/product-responsive/14524449d0feb0a9-320.webp",
+        "width": 320,
+        "height": 414,
+        "bytes": 20726
+      },
+      "480": {
+        "src": "/images/product-responsive/3ce02c58b46615cc-480.webp",
+        "width": 480,
+        "height": 621,
+        "bytes": 38736
+      },
+      "640": {
+        "src": "/images/product-responsive/0bd9057ef7979050-640.webp",
+        "width": 640,
+        "height": 828,
+        "bytes": 60080
+      }
+    }
+  },
+  "/certs/iso-14001-2015.webp": {
+    "width": 1572,
+    "height": 2000,
+    "sha256": "373d59a376e56d85675b2463d470f999cb1b46f8938afeb0468be02dbdd978a2",
+    "variants": {
+      "200": {
+        "src": "/images/product-responsive/9ae40d1437774934-200.webp",
+        "width": 200,
+        "height": 254,
+        "bytes": 9758
+      },
+      "320": {
+        "src": "/images/product-responsive/c9594f6ec534718a-320.webp",
+        "width": 320,
+        "height": 407,
+        "bytes": 21126
+      },
+      "480": {
+        "src": "/images/product-responsive/8af4c36a282e7a0a-480.webp",
+        "width": 480,
+        "height": 611,
+        "bytes": 39170
+      },
+      "640": {
+        "src": "/images/product-responsive/aa63456ecae6be15-640.webp",
+        "width": 640,
+        "height": 814,
+        "bytes": 61154
+      }
+    }
+  },
+  "/certs/iso-45001-2018.webp": {
+    "width": 1579,
+    "height": 2000,
+    "sha256": "0fd6a11603f732db4c0a68e5b372563872b98559410682249d2d1a05c4af45d2",
+    "variants": {
+      "200": {
+        "src": "/images/product-responsive/7a2a9f52117eb762-200.webp",
+        "width": 200,
+        "height": 253,
+        "bytes": 9846
+      },
+      "320": {
+        "src": "/images/product-responsive/af17dcfe011275fd-320.webp",
+        "width": 320,
+        "height": 405,
+        "bytes": 21398
+      },
+      "480": {
+        "src": "/images/product-responsive/c71650b2b25c2ed3-480.webp",
+        "width": 480,
+        "height": 608,
+        "bytes": 40938
+      },
+      "640": {
+        "src": "/images/product-responsive/687a6aa07dae5f52-640.webp",
+        "width": 640,
+        "height": 811,
+        "bytes": 61960
+      }
+    }
+  },
+  "/certs/ce-rohs-membrane.webp": {
+    "width": 1000,
+    "height": 1414,
+    "sha256": "d16d48c76842d2ac671c7bd831345585f6d728439b03c141c3f8756bc7d5d83a",
+    "variants": {
+      "200": {
+        "src": "/images/product-responsive/61329ebf7332d766-200.webp",
+        "width": 200,
+        "height": 283,
+        "bytes": 11452
+      },
+      "320": {
+        "src": "/images/product-responsive/f9f89745c5660065-320.webp",
+        "width": 320,
+        "height": 452,
+        "bytes": 25052
+      },
+      "480": {
+        "src": "/images/product-responsive/c3defc4bc358b668-480.webp",
+        "width": 480,
+        "height": 679,
+        "bytes": 50136
+      },
+      "640": {
+        "src": "/images/product-responsive/86d7d0adf05a3e9f-640.webp",
+        "width": 640,
+        "height": 905,
+        "bytes": 73794
+      }
+    }
+  },
+  "/certs/ce-rohs-coating.webp": {
+    "width": 1000,
+    "height": 1414,
+    "sha256": "d75020510fd7c0ad1118e67ac7390f25517febe5fb4ce4da34b76ea2f3764a71",
+    "variants": {
+      "200": {
+        "src": "/images/product-responsive/78e31d323c96dd67-200.webp",
+        "width": 200,
+        "height": 283,
+        "bytes": 11582
+      },
+      "320": {
+        "src": "/images/product-responsive/3f80d36c50c1a6c3-320.webp",
+        "width": 320,
+        "height": 452,
+        "bytes": 25386
+      },
+      "480": {
+        "src": "/images/product-responsive/560f4bc23061640e-480.webp",
+        "width": 480,
+        "height": 679,
+        "bytes": 50146
+      },
+      "640": {
+        "src": "/images/product-responsive/88164d322f2e77d2-640.webp",
+        "width": 640,
+        "height": 905,
+        "bytes": 73708
+      }
+    }
   }
 }

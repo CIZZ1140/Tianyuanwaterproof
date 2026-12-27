@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import { inquiryCategories, site } from '@/data/site';
 import { organization } from '@/lib/organization';
 import { getCollection } from 'astro:content';
-import { ChevronDown, MessageCircle, Mail, MapPin, Store, ArrowRight, CheckCircle2 } from 'lucide-astro';
+import { ChevronDown, MessageCircle, Mail, MapPin, Store, ArrowRight, FileCheck2, ArrowUpRight } from 'lucide-astro';
 import Turnstile from '@/components/Turnstile.astro';
 import FormAjax from '@/components/FormAjax.astro';
 import EmailLink from '@/components/EmailLink.astro';
@@ -348,21 +348,16 @@ const contactPageSchema = {
 
             <Turnstile />
 
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mb-6 mt-10 rounded-2xl border border-dashed border-[#D1C7B7] bg-[#F8F9FA] px-6 py-4">
-              <div class="flex items-center gap-2 text-xs font-bold text-[#4A453E]">
-                <CheckCircle2 size={14} class="text-[#0E7490]" />
-                ISO 9001
-              </div>
-              <div class="flex items-center gap-2 text-xs font-bold text-[#4A453E]">
-                <CheckCircle2 size={14} class="text-[#0E7490]" />
-                CE Certified
-              </div>
-              <div class="flex items-center gap-2 text-xs font-bold text-[#4A453E]">
-                <CheckCircle2 size={14} class="text-[#0E7490]" />
-                50+ Countries
+            <div class="mb-6 mt-8 flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+              <FileCheck2 size={20} class="mt-0.5 shrink-0 text-[#0E7490]" aria-hidden="true" />
+              <div class="min-w-0 text-sm leading-6 text-slate-700">
+                <p>Need a test report? Include the product model, destination and test method in your inquiry.</p>
+                <a href="/about/#certifications" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1 font-bold text-brand hover:underline">
+                  Check document scope <ArrowUpRight size={14} aria-hidden="true" class="shrink-0" />
+                  <span class="sr-only">Opens in a new tab</span>
+                </a>
               </div>
             </div>
-
             <div class="space-y-4">
               <button type="submit" class="inline-flex w-full items-center justify-center rounded-xl bg-[#1E4F9A] px-10 py-4 text-base font-bold text-white shadow-lg transition hover:bg-[#163D79] hover:-translate-y-0.5 group">
                 Submit Inquiry

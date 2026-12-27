@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import CompanyDocuments from '../components/CompanyDocuments.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { cardImage } from '../utils/productImages';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -214,64 +215,16 @@ const websiteJsonLd = {
 
   <section class="bg-white border-y border-slate-100 py-12" aria-labelledby="cert-title">
     <div class="container mx-auto">
-      <div class="flex items-end justify-between mb-8">
-        <div>
-          <span class="inline-block rounded-full border border-brand/20 bg-brand/5 px-3 py-0.5 text-[10px] font-bold text-brand uppercase tracking-[0.12em] mb-2">Certificates &amp; Documentation</span>
-          <h3 class="text-xl font-black text-navy uppercase tracking-tight" id="cert-title">International Certifications</h3>
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <h2 class="text-2xl font-black text-navy tracking-tight" id="cert-title">Management systems and sample documents</h2>
+          <p class="mt-3 text-sm leading-6 text-slate-600">The ISO certificates cover management systems for membrane production and sales. The RoHS documents apply only to the samples tested.</p>
         </div>
-        <a href="/about/#certifications" class="shrink-0 text-sm font-bold text-brand hover:underline whitespace-nowrap">View All →</a>
+        <a href="/about/#certifications" class="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand hover:underline">Check document scope <span aria-hidden="true" class="rtl:rotate-180">→</span></a>
       </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-        <div class="group rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-          <div class="bg-[#F8F9FA] p-3">
-            <img src="https://img.tyuanwaterproof.com/certs/ce-membrane-cert.webp" alt="CE RoHS Membrane" width="300" height="424" loading="lazy" decoding="async" class="w-full object-contain aspect-[3/4] group-hover:scale-105 transition-transform duration-300" />
-          </div>
-          <div class="px-3 py-2.5 text-center border-t border-slate-50">
-            <p class="text-xs font-extrabold text-navy">CE RoHS</p>
-            <p class="text-[10px] text-slate-600">Membrane</p>
-          </div>
-        </div>
-        <div class="group rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-          <div class="bg-[#F8F9FA] p-3">
-            <img src="https://img.tyuanwaterproof.com/certs/ce-rohs-coating.webp" alt="CE RoHS Coating" width="300" height="424" loading="lazy" decoding="async" class="w-full object-contain aspect-[3/4] group-hover:scale-105 transition-transform duration-300" />
-          </div>
-          <div class="px-3 py-2.5 text-center border-t border-slate-50">
-            <p class="text-xs font-extrabold text-navy">CE RoHS</p>
-            <p class="text-[10px] text-slate-600">Coating</p>
-          </div>
-        </div>
-        <div class="group rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-          <div class="bg-[#F8F9FA] p-3">
-            <img src="https://img.tyuanwaterproof.com/certs/iso-9001-2015-en.webp?v=5" alt="ISO 9001:2015" width="1546" height="2000" loading="lazy" decoding="async" class="w-full object-contain aspect-[3/4] group-hover:scale-105 transition-transform duration-300" />
-          </div>
-          <div class="px-3 py-2.5 text-center border-t border-slate-50">
-            <p class="text-xs font-extrabold text-navy">ISO 9001:2015</p>
-            <p class="text-[10px] text-slate-600">Quality Management</p>
-          </div>
-        </div>
-        <div class="group rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-          <div class="bg-[#F8F9FA] p-3">
-            <img src="https://img.tyuanwaterproof.com/certs/iso-14001-2015.webp?v=4" alt="ISO 14001:2015" width="1572" height="2000" loading="lazy" decoding="async" class="w-full object-contain aspect-[3/4] group-hover:scale-105 transition-transform duration-300" />
-          </div>
-          <div class="px-3 py-2.5 text-center border-t border-slate-50">
-            <p class="text-xs font-extrabold text-navy">ISO 14001:2015</p>
-            <p class="text-[10px] text-slate-600">Environmental</p>
-          </div>
-        </div>
-        <div class="group rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-          <div class="bg-[#F8F9FA] p-3">
-            <img src="https://img.tyuanwaterproof.com/certs/iso-45001-2018.webp?v=4" alt="ISO 45001:2018" width="1579" height="2000" loading="lazy" decoding="async" class="w-full object-contain aspect-[3/4] group-hover:scale-105 transition-transform duration-300" />
-          </div>
-          <div class="px-3 py-2.5 text-center border-t border-slate-50">
-            <p class="text-xs font-extrabold text-navy">ISO 45001:2018</p>
-            <p class="text-[10px] text-slate-600">Health &amp; Safety</p>
-          </div>
-        </div>
-      </div>
+      <CompanyDocuments />
     </div>
   </section>
-
   <section class="bg-slate-50 py-12" aria-labelledby="feat-title">
     <div class="container mx-auto">
       <SectionHeader title="Featured Products" href="/products/" linkLabel="View All Products" id="feat-title" />

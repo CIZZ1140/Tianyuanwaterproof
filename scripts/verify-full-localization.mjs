@@ -7,6 +7,7 @@ import { localizedPaths, translationLocales, languages, languagePath, languageAl
 import { outputFile, extractStrings } from '../src/i18n/localize-html.mjs';
 import { technicalUnits as units } from './localization-values.mjs';
 import { resolveInquiry } from '../src/lib/inquiry-context.mjs';
+import { companyDocuments } from '../src/data/company-documents.mjs';
 import { testTechnicalLabels, verifyArabicLabels } from './verify-technical-direction.mjs';
 
 const get=(node,name)=>node.attrs?.find(item=>item.name===name)?.value;
@@ -312,11 +313,49 @@ function collectFragments(doc, here, origin) {
   }
 }
 
+const documentCopies = new Map(companyDocuments.map(item => [item.src, item.local]));
+function verifyCompanyDocuments(doc, path, locale, here) {
+  if (!['/', '/about/', '/contact/'].includes(path)) return;
+  const main = nodes(doc, n => n.tagName === 'main')[0];
+  const links = nodes(main, n => n.tagName === 'a');
+  assert(!/\bCE Certified\b/i.test(content(main)), 'Unscoped product claim on ' + here);
+  if (path !== '/about/') {
+    const target = languagePath('/about/', locale) + '#certifications';
+    const link = links.find(n => get(n, 'href') === target);
+    assert(link && content(link).trim(), 'Missing supplier document scope on ' + here);
+    if (path === '/contact/') {
+      assert.equal(get(link, 'target'), '_blank', 'Do not discard a draft inquiry on ' + here);
+      return;
+    }
+  }
+  const scans = links.filter(n => get(n, 'data-company-document') !== undefined);
+  assert.equal(scans.length, companyDocuments.length, 'Missing public scans on ' + here);
+  for (const item of companyDocuments) {
+    const link = scans.find(n => get(n, 'href') === item.src);
+    assert(link && content(link).includes(item.title), 'Mislabeled scan on ' + here);
+    assert.equal(get(link, 'target'), '_blank');
+    assert(get(link, 'rel')?.split(/\s+/).includes('noopener'));
+    const img = nodes(link, n => n.tagName === 'img')[0];
+    assert(img && get(img, 'alt')?.trim() && get(img, 'srcset') && get(img, 'sizes')?.startsWith('auto,'));
+    assert.equal(get(img, 'src'), item.src, 'Incorrect document fallback on ' + here);
+    assert.equal(get(img, 'loading'), 'lazy');
+    const original = previewManifest[item.local];
+    assert.equal(Number(get(img, 'width')), original.width);
+    assert.equal(Number(get(img, 'height')), original.height);
+  }
+  if (path === '/about/') {
+    const records = nodes(main, n => get(n, 'data-sample-record') !== undefined);
+    const ids = records.map(li => nodes(li, n => n.tagName === 'bdi' && get(n, 'translate') === 'no' && get(n, 'dir') === 'ltr').map(content));
+    assert.deepEqual(ids, companyDocuments.filter(d => d.report).map(d => [d.certificate, d.report]),
+      'Sample certificate and test report must stay paired on ' + here);
+  }
+}
 function verifyNavigation(doc, path, locale) {
   const origin = 'https://www.tyuanwaterproof.com';
   const here = languagePath(path, locale);
   collectFragments(doc, here, origin);
   verifyPageIdentity(doc, path, here);
+  verifyCompanyDocuments(doc, path, locale, here);
   verifyApplicationGuide(doc, here);
   if (path === '/products/tpo-walkway-pad-manufacturer/') {
     const chart = nodes(doc, n => n.tagName === 'table' && get(n, 'class')?.split(' ').includes('walkway-sizes'))[0];
@@ -439,7 +478,7 @@ async function verifyImages(doc, path) {
     if (!srcset?.includes('/images/product-responsive/')) continue;
     assert(src && get(img, 'sizes') && Number(get(img, 'width')) > 0 && Number(get(img, 'height')) > 0,
       'Missing responsive image fallback, dimensions or sizes on ' + path);
-    const original = imageVariants.get(src)?.original ?? src;
+    const original = imageVariants.get(src)?.original ?? documentCopies.get(src) ?? src;
     const widths = new Set();
     for (const candidate of srcset.split(',')) {
       const [url, descriptor] = candidate.trim().split(/\s+/);

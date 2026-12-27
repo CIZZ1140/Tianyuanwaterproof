@@ -1,0 +1,63 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+import { companyDocuments } from '../data/company-documents.mjs';
+import { previewImage } from '../utils/productImages';
+
+interface Props { expanded?: boolean }
+const { expanded = false } = Astro.props;
+const sizes = expanded
+  ? 'auto, (min-width: 1024px) 176px, (min-width: 640px) 42vw, 46vw'
+  : 'auto, (min-width: 1280px) 210px, (min-width: 1024px) 18vw, (min-width: 640px) 29vw, 44vw';
+const scans = companyDocuments.map(doc => ({
+  ...doc,
+  image: { ...previewImage(doc.local, sizes), src: doc.src },
+}));
+const angles = [
+  'lg:-rotate-[6deg]',
+  'lg:-rotate-[3deg] lg:z-10',
+  'lg:z-20',
+  'lg:rotate-[3deg] lg:z-10',
+  'lg:rotate-[6deg]',
+];
+---
+<div class:list={[
+  'grid grid-cols-2',
+  expanded ? 'gap-5 sm:gap-6 lg:mx-auto lg:max-w-[1114px] lg:grid-cols-5 lg:items-start lg:gap-3 lg:py-4 xl:gap-4' : 'gap-4 sm:grid-cols-3 lg:grid-cols-5',
+]}>
+  {scans.map((doc, i) => (
+    <a
+      href={doc.src}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-company-document
+      class:list={[
+        'group relative w-full min-w-0 rounded-2xl border border-slate-200 bg-white text-center transition-shadow focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand',
+        expanded
+          ? 'shadow-lg lg:max-w-[210px] lg:transition-transform lg:hover:z-30 lg:hover:rotate-0 lg:focus-visible:z-40 lg:focus-visible:rotate-0 lg:motion-safe:hover:scale-105'
+          : 'shadow-sm hover:shadow-md',
+        expanded && angles[i],
+        i === 4 && (expanded
+          ? 'col-span-2 mx-auto max-w-[280px] lg:col-span-1'
+          : 'col-span-2 mx-auto max-w-[calc(50%-0.5rem)] sm:col-span-1 sm:max-w-none'),
+      ]}
+    >
+      <div class="rounded-t-2xl border-b border-slate-100 bg-[#F8F9FA] p-2 sm:p-4">
+        <img
+          {...doc.image}
+          alt={doc.alt}
+          loading="lazy"
+          decoding="async"
+          class="min-h-0 w-full object-contain rounded-lg text-[13px] leading-[1.35] [overflow-wrap:anywhere]"
+        />
+      </div>
+      <div class="p-2.5 sm:p-3 [overflow-wrap:anywhere]">
+        <p class="text-sm font-extrabold text-navy"><bdi dir="ltr" translate="no">{doc.title}</bdi></p>
+        <p class="mt-1 text-xs leading-5 text-slate-600">{doc.label}</p>
+        <span class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-brand group-hover:underline group-focus-visible:underline">
+          Open scan <ArrowUpRight size={14} aria-hidden="true" class="shrink-0" />
+          <span class="sr-only">Opens in a new tab</span>
+        </span>
+      </div>
+    </a>
+  ))}
+</div>

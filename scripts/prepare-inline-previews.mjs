@@ -5,12 +5,14 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { imageMetadata } from 'astro/assets/utils';
 import optimizer from 'astro/assets/services/sharp';
+import { companyDocuments } from '../src/data/company-documents.mjs';
 
 const originals = [
   '/images/two-component-pu-packaging-v1.webp',
   '/images/two-component-pu-reference1-v4.webp',
   '/images/two-component-pu-reference3-v4.webp',
   '/images/two-component-pu-reference9-v4.webp',
+  ...companyDocuments.map(doc => doc.local),
 ];
 const dir = '/images/product-responsive';
 await mkdir(join('public', dir), { recursive: true });
@@ -20,7 +22,8 @@ for (const src of originals) {
   const bytes = await readFile(join('public', src));
   const { width, height } = await imageMetadata(bytes, src);
   const variants = {};
-  const sizes = src.includes('packaging') ? [160, 320, 480, 640] : [160, 320, 480];
+  const sizes = src.startsWith('/certs/') ? [200, 320, 480, 640]
+    : src.includes('packaging') ? [160, 320, 480, 640] : [160, 320, 480];
   for (const size of sizes) {
     const { data } = await optimizer.transform(bytes,
       { src, width: size, format: 'webp', quality: 80, fit: 'contain' },
