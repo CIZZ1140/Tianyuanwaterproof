@@ -517,7 +517,7 @@ const breadcrumbLd = {
       )}
 
       {hasBody && (
-        <section class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-12 shadow-sm" data-sbs-buying={isSbs || undefined} data-tpo-overview={isTpo || undefined} data-pvc-overview={isPvc || undefined}>
+        <section class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-12 shadow-sm" data-product-reading={(!isSbs && !isPvc && !isTpo) || undefined} data-sbs-buying={isSbs || undefined} data-tpo-overview={isTpo || undefined} data-pvc-overview={isPvc || undefined}>
           <h2 class="text-xl font-black text-slate-950 sm:text-2xl mb-10 tracking-tight">{isSbs ? "SBS Membrane Pricing & Bulk Orders" : isPvc ? "How to specify PVC waterproofing membrane" : "Product overview"}</h2>
           <div class="product-editorial-content prose prose-slate max-w-none overflow-x-auto prose-headings:font-black prose-headings:text-slate-950 prose-p:text-slate-600 prose-p:leading-8 prose-img:rounded-3xl prose-img:shadow-xl prose-table:rounded-xl prose-table:overflow-hidden prose-table:border prose-table:border-slate-100 prose-th:bg-slate-50 prose-th:font-black prose-hr:my-12 prose-hr:border-slate-100">
             <Content />
@@ -927,6 +927,70 @@ const breadcrumbLd = {
       .walkway-sizes :is(th,td) { text-align: start; }
       .walkway-sizes td { text-wrap: balance; }
       .walkway-sizes td:first-child { white-space: nowrap; }
+      /* Only the standard product overview uses the shared Markdown layout. */
+      [data-product-reading] > h2 { margin-bottom: 1.25rem; }
+      html:has([data-product-reading] a:focus-visible) { scroll-padding-block: 7rem; }
+      [data-product-reading] .product-editorial-content {
+        overflow: visible;
+        color: #334155;
+        line-height: 1.75;
+        overflow-wrap: anywhere;
+      }
+      [data-product-reading] .product-editorial-content > :where(p, ol, ul) {
+        max-width: 78ch;
+        margin-block: .75rem;
+      }
+      [data-product-reading] .product-editorial-content > :is(h2, h3, h4) {
+        margin-block: 1.65rem .625rem;
+        max-width: 64ch;
+        color: #0c3158;
+        font-size: 1.125rem;
+        font-weight: 750;
+        line-height: 1.45;
+        text-wrap: pretty;
+      }
+      [data-product-reading] .product-editorial-content > h2 { font-size: 1.25rem; }
+      [data-product-reading] .product-editorial-content > :first-child { margin-block-start: 0; }
+      [data-product-reading] .product-editorial-content > :last-child { margin-block-end: 0; }
+      [data-product-reading] .product-editorial-content > :is(ol, ul) {
+        padding-inline-start: 1.85rem;
+        list-style: disc outside;
+      }
+      [data-product-reading] .product-editorial-content > ol { list-style-type: decimal; }
+      [data-product-reading] .product-editorial-content li { padding-inline-start: .3rem; }
+      [data-product-reading] .product-editorial-content li + li { margin-top: .65rem; }
+      [data-product-reading] .product-editorial-content li::marker { color: #1848a0; font-weight: 700; }
+      [data-product-reading] .product-editorial-content a {
+        color: #1643a0;
+        font-weight: 650;
+        text-decoration: underline;
+        text-underline-offset: .2em;
+        text-decoration-thickness: .08em;
+        scroll-margin-block: 1rem;
+      }
+      [data-product-reading] .product-editorial-content a:hover { color: #0d2d77; }
+      [data-product-reading] .product-editorial-content a:focus-visible {
+        outline: 2px solid #1848a0;
+        outline-offset: 2px;
+        border-radius: .15rem;
+      }
+      [data-epdm-grades] {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+        gap: 1rem;
+        margin-block: 1.25rem;
+      }
+      [data-epdm-grades] section {
+        border: 1px solid #d1dfed;
+        border-radius: 1rem;
+        background: #f5f9fe;
+        padding: clamp(1rem, 2vw, 1.5rem);
+      }
+      [data-epdm-grades] section + section { background: #f1f9f8; border-color: #c6e5e1; }
+      [data-epdm-grades] h4 { color: #143a72; font-size: 1.125rem; font-weight: 750; margin-bottom: .625rem; }
+      [data-epdm-grades] section + section h4 { color: #115c55; }
+      [data-epdm-grades] p { font-size: .9375rem; line-height: 1.65; }
+      [data-epdm-grades] p + p { padding-block-start: .6rem; margin-block-start: .6rem; border-top: 1px solid #d5e2ea; }
       [data-tpo-overview] .product-editorial-content { line-height: 1.8; color: #334155; }
       [data-tpo-overview] .product-editorial-content :is(h2,h3) { font-size: 1.12rem; line-height: 1.45; font-weight: 750; margin: 1.35rem 0 .5rem; }
       [data-tpo-overview] .product-editorial-content > :first-child { margin-top: 0; }
