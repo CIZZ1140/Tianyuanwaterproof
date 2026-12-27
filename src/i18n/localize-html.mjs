@@ -76,6 +76,13 @@ const nodeText = node => node.nodeName === '#text' ? node.value : (node.childNod
 function prepareComparisons(document) {
   const children = (node, tag) => node?.childNodes?.filter(n => n.tagName === tag) || [];
   walk(document, container => {
+    // Markdown creates direct children here. Calculators and the dedicated
+    // SBS and walkway tables already have separate mobile layouts.
+    if (attr(container, 'data-article-content') !== undefined &&
+        attr(container, 'data-sbs-comparison') === undefined &&
+        attr(container, 'data-walkway') === undefined && children(container, 'table').length) {
+      set(container, 'data-comparison', 'article');
+    }
     const kind = attr(container, 'data-comparison');
     if (!kind) return;
     let heading;
