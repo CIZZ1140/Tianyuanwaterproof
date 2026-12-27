@@ -472,6 +472,45 @@ function verifyNavigation(doc, path, locale) {
 }
 const numbers=value=>(value.match(/\d+(?:[.,]\d+)*/g)||[]).sort();
 const layoutClasses=doc=>nodes(doc,n=>get(n,'class')&&!get(n,'aria-current')&&n.tagName!=='a'&&!['ml-auto shrink-0','lucide lucide-check ml-auto shrink-0'].includes(get(n,'class'))).map(n=>get(n,'class'));
+// In a tunnel, the invert is the floor. Full-round describes membrane coverage.
+// Check each context separately so a correct caption cannot hide a mistranslated detail.
+const tunnelTerms = {
+  es: ['fondo del túnel', 'todo el perímetro', 'carga hidráulica', 'documentación técnica', 'clase de producto'],
+  fr: ['radier', 'tout le pourtour', 'charge hydraulique', 'dossier technique', 'classe de produit'],
+  'pt-br': ['base do túnel', 'todo o perímetro', 'carga hidráulica', 'documentação técnica', 'classe de produto'],
+  vi: ['đáy hầm', 'toàn bộ chu vi', 'cột nước', 'hồ sơ kỹ thuật', 'cấp sản phẩm'],
+  th: ['ท้องอุโมงค์', 'เต็มรอบอุโมงค์', 'คอลัมน์น้ำ', 'เอกสารทางเทคนิค', 'เกรดผลิตภัณฑ์'],
+  ar: ['قاع النفق', 'كامل محيط النفق', 'عمود المياه', 'الملف الفني', 'فئة المنتج'],
+};
+function verifyProjectTerms(doc, path, locale) {
+  const tunnel = path === '/applications/tunnel-waterproofing/';
+  const guide = path === '/blog/tunnel-waterproofing-membrane-selection/';
+  if (!tunnel && !guide && path !== '/applications/bridge-infrastructure/') return;
+  const [floor, perimeter, head, file, grade] = tunnelTerms[locale];
+  const main = nodes(doc, n => n.tagName === 'main')[0];
+  const hasTerms = (root, ...terms) => {
+    const text = content(root).normalize('NFC').replace(/\s+/g, ' ');
+    for (const term of terms) assert(text.includes(term), 'Project terminology ' + locale + path + ' needs ' + term);
+  };
+  if (guide) {
+    hasTerms(main, floor, head);
+    return;
+  }
+  const section = id => nodes(main, n => get(n, 'id') === id)[0];
+  const heading = nodes(section('technical-resources'), n => n.tagName === 'h3')[0];
+  hasTerms(heading, file, grade);
+  if (tunnel) {
+    const options = nodes(section('system-selection'), n => n.tagName === 'dd');
+    // The label and the description can both mention the perimeter.
+    // Check the explanatory copy independently of the bold label.
+    const explanations = options.map(n => content({ childNodes: n.childNodes.filter(c => c.tagName !== 'strong') }));
+    assert(explanations.some(text => text.includes(perimeter)), 'Project terminology ' + locale + path + ' needs ' + perimeter);
+    hasTerms(section('project-details'), floor);
+    const instructions = nodes(section('application-build-up'), n => n.tagName === 'p');
+    assert(instructions.some(n => content(n).includes(floor)), 'Project terminology ' + locale + path + ' needs ' + floor);
+  }
+}
+
 const dictionaryReport=[];
 const output=process.argv[2] || 'dist';
 const imageVariants = new Map();
@@ -597,6 +636,7 @@ for(const path of localizedPaths) {
   for(const locale of translationLocales) {
     const doc=parse(await readFile(outputFile(output,`/${locale}${path}`),'utf8'));
     verifyNavigation(doc, path, locale);
+    verifyProjectTerms(doc, path, locale);
     assert.deepEqual(verifyInstallationSteps(doc, locale + path), guideLengths, 'Installation guide mismatch on ' + locale + path);
     assert.equal(get(nodes(doc,n=>n.tagName==='html')[0],'lang'),locale);
     if(locale==='ar') {
