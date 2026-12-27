@@ -33,7 +33,7 @@ const stable = /^(?:Tianyuan Waterproof|Weifang Tianyuan Waterproof Material Co\
 export function needsTranslation(value) {
   return /[A-Za-z]{2}/.test(value) && !stable.test(value) && !/^https?:|^[\w.+-]+@|^\+?[\d\s()-]+$/.test(value) && !/^(?:mm|cm|kg|g|m²|m2|MPa|N\/mm|kPa|°C|ft|lb|pcs|kg\/m²)$/i.test(value);
 }
-const visibleAttributes = new Set(['alt', 'data-alt', 'aria-label', 'title', 'placeholder', 'data-tooltip', 'data-category-label']);
+const visibleAttributes = new Set(['alt', 'data-alt', 'aria-label', 'title', 'placeholder', 'data-tooltip', 'data-category-label', 'data-column-label']);
 const schemaTextKeys = new Set(['name', 'description', 'text', 'headline', 'alternativeHeadline', 'material', 'category']);
 
 function schemaStrings(value, visit, key = '') {
@@ -70,10 +70,52 @@ export function mapStrings(document, translate) {
   visit(document);
 }
 export const outputFile = (directory, path) => join(directory, path.replace(/^\//,''), 'index.html');
+const nodeText = node => node.nodeName === '#text' ? node.value : (node.childNodes || []).map(nodeText).join('');
+// Protect short technical expressions after translation. The text itself
+// remains unchanged for copying, search and Arabic directional isolation.
+const specExpression = /(?:[≥≤<>±−-]\s*)?\d+(?:[.,]\d+)?(?:\s*[±–-]\s*\d+(?:[.,]\d+)?)?(?:\s*(?:°C|MPa|kPa|kN(?:\/m)?|N\/mm|mm|cm|kg|m[²³]?|%|min|h|s|g)(?![a-zA-Z]))?/gu;
+function keepSpecExpressions(document) {
+  // Only the leaves containing a measurement or row name are eligible.
+  function group(node) {
+    if (!node.childNodes?.length) return;
+    node.childNodes = node.childNodes.flatMap(child => {
+      if (child.nodeName !== '#text') {
+        group(child);
+        return [child];
+      }
+      const value = child.value;
+      let start = 0;
+      const parts = [];
+      for (const hit of value.matchAll(specExpression)) {
+        if (!/[\s±–-]/u.test(hit[0])) continue;
+        if (hit.index > start) parts.push({ ...text(value.slice(start, hit.index)), parentNode: node });
+        const span = {nodeName:'span', tagName:'span', namespaceURI:'http://www.w3.org/1999/xhtml', attrs:[], parentNode:node};
+        set(span, 'data-spec-expression', '');
+        setText(span, hit[0]);
+        parts.push(span);
+        start = hit.index + hit[0].length;
+      }
+      if (!parts.length) return [child];
+      if (start < value.length) parts.push({ ...text(value.slice(start)), parentNode: node });
+      return parts;
+    });
+  }
+  walk(document, node => {
+    if (node.tagName !== 'table' || !attr(node, 'data-spec-table')) return;
+    walk(node, cell => {
+      if (attr(cell, 'scope') === 'row' || hasClass(cell, 'value')) group(cell);
+    });
+  });
+}
+
 export async function extractStrings(directory) {
   const strings = new Set();
   for (const path of localizedPaths) {
     const document = parse(await readFile(outputFile(directory,path),'utf8'));
+    // Reassemble the original English translation key before checking the dictionary.
+    walk(document, node => {
+      if (node.childNodes?.some(c => attr(c, 'data-spec-expression') !== undefined)) setText(node, nodeText(node));
+    });
     mapStrings(document, value => { strings.add(value); return value; });
   }
   return [...strings].sort();
@@ -153,7 +195,6 @@ export async function localizePages(directory) {
   // Provide working links even before hydration. Resolve product names from the
   // actual localized headings, never from untrusted contact query parameters.
   const catalog = new Map();
-  const nodeText = node => node.nodeName === '#text' ? node.value : (node.childNodes || []).map(nodeText).join('');
   function prepareChat(document,path,locale) {
     let heading = '';
     walk(document,n=>{ if(n.tagName==='h1') heading=nodeText(n).trim(); });
@@ -179,6 +220,7 @@ export async function localizePages(directory) {
       if (node.tagName === 'form' && attr(node, 'data-ajax') !== undefined) setFormLanguage(node, 'en');
     });
     prepareChat(english,path,'en');
+    if (path.startsWith('/products/')) keepSpecExpressions(english);
     await writeFile(outputFile(directory,path),serialize(english),'utf8');
     for (const locale of translationLocales) {
       const document = parse(source);
@@ -218,6 +260,7 @@ export async function localizePages(directory) {
       configureLanguagePicker(document,path,locale);
       refinePvcChecklist(document,path,locale);
       if(locale==='ar')applyArabicDirection(document);
+      if (path.startsWith('/products/')) keepSpecExpressions(document);
       const destination=outputFile(directory,`/${locale}${path}`);
       await mkdir(dirname(destination),{recursive:true});
       await writeFile(destination,serialize(document),'utf8');

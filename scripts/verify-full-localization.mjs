@@ -415,6 +415,28 @@ function verifyContactActions(doc, locale, here) {
   assert.equal(get(bar, 'data-reader-actions') !== undefined, !dedicated.length, 'Contact layout on ' + here);
 }
 
+// A wrongly repeated heading can change how a buyer reads an otherwise correct number.
+function verifySpecTables(tables, route) {
+  for (const table of tables.filter(t => get(t, 'data-spec-table'))) {
+    const headers = nodes(table, n => get(n, 'scope') === 'col').map(n => content(n).trim());
+    assert(headers.length >= 2 && headers.every(Boolean), 'Missing technical column on ' + route);
+    const body = nodes(table, n => n.tagName === 'tbody')[0];
+    assert(body, 'Missing technical rows on ' + route);
+    for (const row of nodes(body, n => n.tagName === 'tr')) {
+      const cells = row.childNodes.filter(n => ['td', 'th'].includes(n.tagName));
+      assert.equal(cells.length, headers.length, 'Technical row width on ' + route);
+      assert.equal(get(cells[0], 'scope'), 'row', 'Missing property heading on ' + route);
+      for (const [i, cell] of cells.entries()) {
+        if (!i) continue;
+        const labels = nodes(cell, n => get(n, 'data-column-label') !== undefined);
+        assert.equal(labels.length, 1, 'Missing mobile heading on ' + route);
+        assert.equal(get(labels[0], 'data-column-label'), headers[i], 'Mismatched mobile heading on ' + route);
+        assert.equal(get(labels[0], 'aria-hidden'), 'true', 'Repeated accessible heading on ' + route);
+      }
+    }
+  }
+}
+
 function verifyNavigation(doc, path, locale) {
   const origin = 'https://www.tyuanwaterproof.com';
   const here = languagePath(path, locale);
@@ -631,6 +653,7 @@ for(const path of localizedPaths) {
   await verifyImages(english, path);
   const images=nodes(english,n=>n.tagName==='img'&&!get(n,'src')?.startsWith('/flags/')).map(n=>[get(n,'src'),get(n,'srcset'),get(n,'sizes'),get(n,'width'),get(n,'height')]);
   const tables=nodes(english,n=>n.tagName==='table');
+  verifySpecTables(tables, path);
   const ids=nodes(english,n=>get(n,'id')).map(n=>get(n,'id'));
   const classes=layoutClasses(english);
   for(const locale of translationLocales) {
@@ -650,6 +673,7 @@ for(const path of localizedPaths) {
     verifyGallery(doc, languagePath(path, locale));
     assert.deepEqual(nodes(doc,n=>n.tagName==='img'&&!get(n,'src')?.startsWith('/flags/')).map(n=>[get(n,'src'),get(n,'srcset'),get(n,'sizes'),get(n,'width'),get(n,'height')]),images,`Images ${locale}${path}`);
     const localizedTables=nodes(doc,n=>n.tagName==='table');
+    verifySpecTables(localizedTables, languagePath(path, locale));
     assert.equal(localizedTables.length,tables.length,`Tables ${locale}${path}`);
     tables.forEach((table,index)=>{
       assert.equal(nodes(localizedTables[index],n=>n.tagName==='tr').length,nodes(table,n=>n.tagName==='tr').length,`Rows ${locale}${path}`);

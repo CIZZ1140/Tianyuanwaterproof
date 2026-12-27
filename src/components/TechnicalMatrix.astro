@@ -1,0 +1,139 @@
+---
+type Column = { key: string; label: string; fallback?: string };
+
+interface Props {
+  kind: "primary" | "hybrid" | "standards";
+  caption: string;
+  columns: Column[];
+  rows: Record<string, string | undefined>[];
+}
+
+const { kind, caption, columns, rows } = Astro.props;
+const [first, ...fields] = columns;
+if (!first || !fields.length || new Set(columns.map(col => col.key)).size !== columns.length) {
+  throw new Error("Check the technical table columns for " + caption);
+}
+function badge(key: string, value: string) {
+  if (kind !== "standards") return "";
+  if (key === "gb" && (value === "FULL MATCH" || value === "GB/T 18242")) return "match";
+  if ((key === "astm" || key === "en") && value === "Equivalent") return "equivalent";
+  return "";
+}
+---
+<div class="matrix">
+  <!-- Keep the same caption, header and data cells in both layouts. Explicit
+       roles retain the native table relationships when rows switch to grids. -->
+  <table role="table" data-spec-table={kind} class:list={{ compact: fields.length === 1 }}>
+    <caption class="sr-only">{caption}</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        {columns.map(col => <th scope="col" role="columnheader">{col.label}</th>)}
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {rows.map(row => (
+        <tr role="row">
+          <th scope="row" role="rowheader">{row[first.key]}</th>
+          {fields.map(col => {
+            const value = row[col.key] || col.fallback || "";
+            return (
+              <td role="cell" class:list={{ result: col.key === "value" && col.label === "Result / Notes" }}>
+                <span aria-hidden="true" data-column-label={col.label}></span>
+                <span class:list={["value", badge(col.key, value)]}>{value}</span>
+              </td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .matrix {
+    container-type: inline-size;
+    border: 1px solid #dbe4ef;
+    border-radius: 1rem;
+    background: white;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    font-size: .875rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: normal;
+  }
+  th, td {
+    text-align: start;
+    padding: .875rem clamp(.7rem, 1.35vw, 1.5rem);
+    vertical-align: top;
+  }
+  th { color: #1e293b; font-weight: 700; }
+  td { color: #475569; font-weight: 500; }
+  .result { color: #0f172a; font-weight: 700; }
+  thead { background: #f1f5f9; }
+  tbody tr { border-top: 1px solid #e2e8f0; }
+  tbody tr:hover { background: #f8fbff; }
+  [data-column-label] { display: none; }
+  .matrix :global([data-spec-expression]) { white-space: nowrap; }
+  .match, .equivalent {
+    display: inline-block;
+    padding: .125rem .5rem;
+    font-size: .8125rem;
+    font-weight: 700;
+    border-radius: .5rem;
+  }
+  .match { background: #d1fae5; color: #065f46; }
+  .equivalent { background: #dbeafe; color: #1e40af; }
+
+  /* Glance down a property on small screens, across a row on wide screens. */
+  @container (max-width: 48rem) {
+    table:not(.compact), table:not(.compact) tbody { display: block; }
+    table:not(.compact) thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    table:not(.compact) tbody tr { display: block; padding-bottom: .5rem; }
+    tbody tr:first-child { border-top: 0; }
+    table:not(.compact) tbody th {
+      display: block;
+      padding: .75rem .875rem;
+      color: #15375e;
+      background: #eff6ff;
+      margin-bottom: .375rem;
+      overflow-wrap: anywhere;
+    }
+    table:not(.compact) td {
+      display: grid;
+      grid-template-columns: minmax(0, min(41%, 13rem)) minmax(0, 1fr);
+      gap: .625rem;
+      padding: .35rem .875rem;
+      overflow-wrap: anywhere;
+    }
+    table:not(.compact) [data-column-label] {
+      display: block;
+      color: #52647a;
+      font-size: .8125rem;
+      font-weight: 500;
+    }
+    [data-column-label]::before { content: attr(data-column-label); }
+    .value { justify-self: start; max-width: 100%; text-wrap: pretty; }
+    /* The Arabic localizer sets purely technical cells LTR. Keep the
+       column label on the right while preserving the value's direction. */
+    :global(html[dir="rtl"]) table:not(.compact) td[dir="ltr"] { direction: rtl; }
+    :global(html[dir="rtl"]) td[dir="ltr"] .value { direction: ltr; unicode-bidi: isolate; }
+    .compact { table-layout: fixed; }
+    .compact :is(th, td) { padding: .75rem .5625rem; overflow-wrap: anywhere; }
+    .compact tr > :first-child { width: 42%; }
+  }
+  @container (max-width: 18rem) {
+    table:not(.compact) td { padding-inline: .5rem; gap: .5rem; grid-template-columns: 35% minmax(0, 1fr); }
+    table:not(.compact) tbody th { padding-inline: .625rem; }
+  }
+</style>
