@@ -151,9 +151,7 @@ const itemListJson = JSON.stringify({
     @media (min-width: 1024px) and (min-height: 820px) {
       aside { position: sticky; top: 7rem; }
     }
-    @media (max-width: 1023px) {
-      :global(body:has(#catalog-search:focus, [data-filter-overlap]) > nav:has([data-floating-quote])) { visibility: hidden; }
-    }
+    :global(body:has(#catalog-search:focus, [data-filter-overlap]) > nav:has([data-floating-quote]):not(:focus-within)) { visibility: hidden; }
   </style>
   <script src="../../scripts/catalog.ts"></script>
 </Layout>

@@ -77,19 +77,28 @@ function enhanceCatalog(root: HTMLElement) {
   filter();
   controls.hidden = false;
 
-  // Do not cover the mobile selector while it passes the fixed contact buttons.
+  // Both the dropdown and the desktop category list can pass behind the bottom bar.
   const dock = document.querySelector('[data-floating-quote]')?.closest('nav');
   if (dock && 'IntersectionObserver' in window) {
+    const filters = controls.closest('aside') ?? controls;
     let observer: IntersectionObserver | undefined;
     function checkDock() {
       observer?.disconnect();
-      root.removeAttribute('data-filter-overlap');
-      if (!dock || matchMedia('(min-width: 1024px)').matches) return;
+      observer = undefined;
+      if (!dock || getComputedStyle(dock).flexDirection !== 'row') {
+        root.removeAttribute('data-filter-overlap');
+        return;
+      }
       const top = Math.max(0, Math.floor(dock.getBoundingClientRect().top) - 4);
-      observer = new IntersectionObserver(([entry]) => {
-        root.toggleAttribute('data-filter-overlap', entry.isIntersecting);
+      // Keep the new viewport clear before the first observer notification arrives.
+      const rect = filters.getBoundingClientRect();
+      root.toggleAttribute('data-filter-overlap', rect.bottom >= top && rect.top <= innerHeight);
+      observer = new IntersectionObserver((entries, active) => {
+        if (active !== observer || !entries.length) return;
+        // A resize and a scroll can enqueue opposite states for this one target.
+        root.toggleAttribute('data-filter-overlap', entries[entries.length - 1].isIntersecting);
       }, { rootMargin: '-' + top + 'px 0px 0px' });
-      observer.observe(controls);
+      observer.observe(filters);
     }
     checkDock();
     window.addEventListener('resize', checkDock);

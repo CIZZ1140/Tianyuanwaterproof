@@ -298,7 +298,7 @@ const breadcrumbLd = {
 };
 ---
 
-<Layout title={seoTitle} description={isMetalRoof ? metal.desc : data.meta_description || heroDesc} ogImage={mainImage} ogType="product" readerActions={!isMetalRoof && !roll && !isSingleCoating}>
+<Layout title={seoTitle} description={isMetalRoof ? metal.desc : data.meta_description || heroDesc} ogImage={mainImage} ogType="product" readerActions={!roll && !isSingleCoating}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(productJsonLd)} />
   {faqs.length > 0 && (
     <script type="application/ld+json" is:inline set:html={JSON.stringify({

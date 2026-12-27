@@ -628,6 +628,25 @@ body:has(.coatings) > nav[hidden] {
   background: var(--ink);
   color: white;
 }
+/* Keep the comparison shortcut clear of the contact and back-to-top buttons. */
+@media (1100px < width < 1360px) {
+  .coatings a.pu-backlink {
+    max-width: min(1080px, calc(100% - 128px));
+  }
+  body:has(.coatings) > nav.fixed {
+    right: 8px;
+    bottom: 14px;
+  }
+  body:has(.coatings) > nav.fixed > a,
+  .coatings .top {
+    width: 44px;
+    height: 44px;
+  }
+  .coatings .top {
+    right: 8px;
+    bottom: 176px;
+  }
+}
 .coatings dialog {
   margin: auto;
   padding: 24px;

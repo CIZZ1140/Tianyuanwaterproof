@@ -142,7 +142,7 @@ const faqJsonLd = validArticle?.data.faqs?.length
   : undefined;
 ---
 
-<Layout title={pageTitle} description={pageDescription} ogImage={validArticle?.data.coverImage} readerActions={!isPU}>
+<Layout title={pageTitle} description={pageDescription} ogImage={validArticle?.data.coverImage}>
   {articleJsonLd && (
     <script type="application/ld+json" is:inline set:html={JSON.stringify(articleJsonLd)} />
   )}

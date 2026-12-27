@@ -350,9 +350,32 @@ function verifyCompanyDocuments(doc, path, locale, here) {
       'Sample certificate and test report must stay paired on ' + here);
   }
 }
+function verifyContactActions(doc, locale, here) {
+  const quotes = nodes(doc, n => get(n, 'data-floating-quote') !== undefined);
+  assert.equal(quotes.length, 1, 'One floating quote action on ' + here);
+  const bar = quotes[0].parentNode;
+  assert.equal(bar.tagName, 'nav', 'Contact navigation on ' + here);
+  const links = nodes(bar, n => n.tagName === 'a');
+  assert.equal(links.length, 3, 'Mail, WhatsApp and quote actions on ' + here);
+  assert([bar, ...links].every(n => get(n, 'aria-label')?.trim()), 'Contact labels on ' + here);
+  assert.equal(get(quotes[0], 'href'), languagePath('/contact/', locale), 'Contact fallback on ' + here);
+  const footer = nodes(doc, n => get(n, 'role') === 'contentinfo')[0];
+  const mail = nodes(footer, n => get(n, 'data-user') && get(n, 'data-domain'))[0];
+  const wa = nodes(footer, n => get(n, 'href')?.startsWith('https://wa.me/'))[0];
+  assert(mail && wa, 'Footer contact details on ' + here);
+  const destinations = links.map(n => get(n, 'href').split('?')[0]);
+  assert(destinations.includes('mailto:' + get(mail, 'data-user') + '@' + get(mail, 'data-domain')), 'Email destination on ' + here);
+  assert(destinations.includes(get(wa, 'href').split('?')[0]), 'WhatsApp destination on ' + here);
+  // These pages manage their own comparisons or dedicated product actions.
+  const dedicated = nodes(doc, n => ['coating-detail', 'coatings'].includes(get(n, 'id')) ||
+    get(n, 'class')?.split(/\s+/).includes('roll-hub'));
+  assert.equal(get(bar, 'data-reader-actions') !== undefined, !dedicated.length, 'Contact layout on ' + here);
+}
+
 function verifyNavigation(doc, path, locale) {
   const origin = 'https://www.tyuanwaterproof.com';
   const here = languagePath(path, locale);
+  verifyContactActions(doc, locale, here);
   collectFragments(doc, here, origin);
   verifyPageIdentity(doc, path, here);
   verifyCompanyDocuments(doc, path, locale, here);

@@ -194,6 +194,7 @@ const categorySchema = {
 <Layout 
   title={categoryTitle} 
   description={categoryDescription}
+  readerActions={!coatings && !bitumen}
   preloadImage={coatings ? undefined : heroImage}
   ogImage={bitumen ? heroImage : undefined}
   ogType="website"
