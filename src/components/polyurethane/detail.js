@@ -1,3 +1,4 @@
+import { setTechnicalText } from "../../i18n/technical-direction.mjs";
 import { initRoll } from "../bitumen/selection.js";
 import { setupGuide } from "./guide.js";
 const root = document.querySelector("#coating-detail");
@@ -21,8 +22,8 @@ if (root) {
 
   function show(title, body = "", img = "") {
     $("#choices").replaceChildren();
-    modal.querySelector("h3").textContent = title;
-    modal.querySelector("p").textContent = body;
+    setTechnicalText(modal.querySelector("h3"), title);
+    setTechnicalText(modal.querySelector("p"), body);
     const pic = modal.querySelector("img");
     pic.hidden = !img;
     if (img) {
@@ -40,9 +41,9 @@ if (root) {
         a.forEach((x) => x.setAttribute("aria-pressed", x === b));
         main.src = b.querySelector("img").src;
         main.alt = b.title;
-        if (roll) $("#caption").textContent = b.title;
+        if (roll) setTechnicalText($("#caption"), b.title);
         else main.classList.toggle("pack", !i);
-        $("#count").textContent = "0" + (i + 1) + " / 0" + a.length;
+        setTechnicalText($("#count"), "0" + (i + 1) + " / 0" + a.length);
       }),
   );
   $("#zoom").onclick = () => show(main.alt, "", main.src);
@@ -74,7 +75,7 @@ if (root) {
       ? kind.selectedOptions[0].textContent
       : quote;
     const prompt = $("#oem .dark p").textContent;
-    $("#prompt").textContent = kind.selectedIndex ? "" : prompt;
+    setTechnicalText($("#prompt"), kind.selectedIndex ? "" : prompt);
     msg.placeholder = kind.selectedIndex
       ? kind.selectedOptions[0].textContent
       : prompt;
@@ -97,7 +98,7 @@ if (root) {
   function selectGrade(i) {
     grade.selectedIndex = i;
     const selected = i ? grade.selectedOptions[0].textContent : both;
-    all(".gradeText").forEach((el) => (el.textContent = selected));
+    all(".gradeText").forEach((el) => setTechnicalText(el, selected));
     all(".switch button").forEach((el, j) =>
       el.setAttribute("aria-pressed", i === j + 1),
     );
@@ -106,11 +107,11 @@ if (root) {
         c.classList.toggle("chosen", !!i && j === i + 1),
       ),
     );
-    $("#gradeFocus").textContent = [l.compare, l.elong, l.strong][i];
-    $("#reason").textContent = [l.choose, l.movement, l.check][i];
+    setTechnicalText($("#gradeFocus"), [l.compare, l.elong, l.strong][i]);
+    setTechnicalText($("#reason"), [l.choose, l.movement, l.check][i]);
     $("#clearGrade").hidden = !i;
     const draft = (i ? selected + " · " : "") + sample;
-    $("#example").textContent = draft;
+    setTechnicalText($("#example"), draft);
     if (autoExample && autoExample === msg.value) {
       msg.value = autoExample = draft;
     } else if (msg.value) $("#check").textContent = l.keep;
@@ -226,7 +227,7 @@ if (root) {
       modal,
       updateLinks,
       updateDraft(draft) {
-        $("#example").textContent = draft;
+        setTechnicalText($("#example"), draft);
         if (autoExample && autoExample === msg.value)
           msg.value = autoExample = draft;
         else if (msg.value) $("#check").textContent = l.keep;

@@ -7,6 +7,7 @@ import { localizedPaths, translationLocales, languages, languagePath, languageAl
 import { outputFile, extractStrings } from '../src/i18n/localize-html.mjs';
 import { technicalUnits as units } from './localization-values.mjs';
 import { resolveInquiry } from '../src/lib/inquiry-context.mjs';
+import { testTechnicalLabels, verifyArabicLabels } from './verify-technical-direction.mjs';
 
 const get=(node,name)=>node.attrs?.find(item=>item.name===name)?.value;
 function nodes(root,predicate) {
@@ -475,6 +476,7 @@ for(const locale of translationLocales) {
   }
   dictionaryReport.push({locale,strings:strings.length,numericParity:true});
 }
+testTechnicalLabels();
 const pages=[];
 for(const path of localizedPaths) {
   const english=parse(await readFile(outputFile(output,path),'utf8'));
@@ -488,7 +490,10 @@ for(const path of localizedPaths) {
     const doc=parse(await readFile(outputFile(output,`/${locale}${path}`),'utf8'));
     verifyNavigation(doc, path, locale);
     assert.equal(get(nodes(doc,n=>n.tagName==='html')[0],'lang'),locale);
-    if(locale==='ar')assert.equal(get(nodes(doc,n=>n.tagName==='html')[0],'dir'),'rtl');
+    if(locale==='ar') {
+      assert.equal(get(nodes(doc,n=>n.tagName==='html')[0],'dir'),'rtl');
+      verifyArabicLabels(doc, path);
+    }
     assert.equal(get(nodes(doc,n=>n.tagName==='link'&&get(n,'rel')==='canonical')[0],'href'),`https://www.tyuanwaterproof.com/${locale}${path}`);
     assert.equal(nodes(doc,n=>n.tagName==='h1').length,nodes(english,n=>n.tagName==='h1').length);
     assert.deepEqual(nodes(doc,n=>get(n,'id')).map(n=>get(n,'id')),ids,`Module IDs ${locale}${path}`);

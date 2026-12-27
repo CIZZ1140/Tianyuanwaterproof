@@ -1,3 +1,4 @@
+import {setTechnicalText} from '../../i18n/technical-direction.mjs';
 import {codeFor,putField,attribute,passProject} from './journey.js';
 const guide = document.querySelector('.pu');
 if (guide) initGuide(guide);
@@ -79,7 +80,7 @@ function initGuide(guide) {
     const summary=result.querySelector('h3').textContent+' — '+options[index].textContent;
     const detail=result.querySelector('h4').textContent+' — '+check;
     brief=[...lines,summary,detail].join('\n');
-    result.querySelector('pre').textContent=lines.join('\n');
+    setTechnicalText(result.querySelector('pre'),lines.join('\n'));
     wa.href='https://wa.me/'+wa.dataset.number+'?text='+encodeURIComponent([result.querySelector('.pu-ask').textContent,brief,guide.querySelector('#pu-pricing').textContent].join('\n\n'));
     selectionScene=scene;scope='selection';explicit='';recommended=['','','1K','2K'][index];refresh();
     result.hidden=false;

@@ -1,3 +1,4 @@
+import { setTechnicalText } from "../../i18n/technical-direction.mjs";
 export function initRoll({
   roll,
   $,
@@ -46,10 +47,14 @@ export function initRoll({
           cell.replaceChildren(...originals[i]),
         );
       const label = grade.options[index].textContent;
-      cells[0].textContent = cells[1].textContent = label;
-      value.textContent = limits
-        ? "≥ " + limits[index - 1]
-        : label + (index === 1 ? " (15#)" : " (30#)");
+      setTechnicalText(cells[0], label);
+      setTechnicalText(cells[1], label);
+      setTechnicalText(
+        value,
+        limits
+          ? "≥ " + limits[index - 1]
+          : label + (index === 1 ? " (15#)" : " (30#)"),
+      );
     };
   });
   function render() {
@@ -74,8 +79,8 @@ export function initRoll({
     const summary = chosen.map((b) => b.textContent).join(" · ") || l.help;
     $("#rollSpec").value =
       chosen.map((b) => b.dataset.value).join(" / ") || "Help me choose";
-    all(".summary").forEach((el) => (el.textContent = summary));
-    $("#sizeTag").textContent = mm || initial;
+    all(".summary").forEach((el) => setTechnicalText(el, summary));
+    setTechnicalText($("#sizeTag"), mm || initial);
     let use = { PY: l.py, G: l.g, PYG: l.pyg }[felt] || l.choose,
       warn = top === "Mineral" ? l.mineral : l.phase,
       value,
@@ -140,10 +145,10 @@ export function initRoll({
       highlight = [];
       highlight[6] = II;
     }
-    $("#use").textContent = use;
-    $("#warn").textContent = warn;
-    $(".tonnage").textContent = value;
-    $("#freight").textContent = l.checkLoad;
+    setTechnicalText($("#use"), use);
+    setTechnicalText($("#warn"), warn);
+    setTechnicalText($(".tonnage"), value);
+    setTechnicalText($("#freight"), l.checkLoad);
     all("[data-pick]").forEach((b) => {
       const match = Object.entries(JSON.parse(b.dataset.pick)).every(
         ([k, v]) =>
@@ -155,8 +160,10 @@ export function initRoll({
     all("#limits tbody tr").forEach((r, i) =>
       r.classList.toggle("match", !!highlight[i]),
     );
-    $("#scope").textContent =
-      (highlight.some(Boolean) ? l.highlight + " " : "") + l.verify;
+    setTechnicalText(
+      $("#scope"),
+      (highlight.some(Boolean) ? l.highlight + " " : "") + l.verify,
+    );
     updateDraft(
       [
         l.quote + " " + product,
@@ -222,11 +229,11 @@ export function initRoll({
       amount.validity.badInput ||
       (amount.value && !(u > 0))
     ) {
-      output.textContent = l.positive;
+      setTechnicalText(output, l.positive);
       return;
     }
     if (y > (app ? 10 : feltRoll ? Infinity : 20)) {
-      output.textContent = l.size;
+      setTechnicalText(output, l.size);
       return;
     }
     let result = l.rolls + " · " + count;
@@ -234,7 +241,7 @@ export function initRoll({
       result += feltRoll
         ? " · " + ((u * count) / a).toFixed(2) + " " + l.cost
         : " · " + Number((count * u).toFixed(2)) + " kg";
-    output.textContent = result;
+    setTechnicalText(output, result);
     apply.hidden = false;
   }
   for (const el of [area, net, amount]) el.addEventListener("input", estimate);
@@ -250,7 +257,7 @@ export function initRoll({
     if (!qty() || qty() === next) return copy();
     show(l.quantity);
     const b = document.createElement("button");
-    b.textContent = next;
+    setTechnicalText(b, next);
     b.onclick = () => {
       modal.close();
       copy();
