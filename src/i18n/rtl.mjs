@@ -26,7 +26,10 @@ export function applyArabicDirection(document) {
     });
   }
   isolate(document);
-  const css=`html[dir=rtl] .text-left{text-align:right}
+  // Avoid a temporary wide RTL layout that loses fragment navigation before external CSS loads.
+  const css=`:where(main img){max-width:100%}
+:where(main){overflow-wrap:anywhere}
+html[dir=rtl] .text-left{text-align:right}
 html[dir=rtl] .language-switcher>nav,html[dir=rtl] .site-header-mobile>nav{right:auto;left:0}
 html[dir=rtl] .ml-auto{margin-left:0;margin-right:auto}
 html[dir=rtl] .mr-auto{margin-right:0;margin-left:auto}

@@ -35,6 +35,7 @@ const items = products.map(({ slug, data }, i) => {
     url = "/products/" + slug + "/";
   return {
     ...config,
+    slug,
     url,
     name: names[i],
     details: data.coating_details,
@@ -223,6 +224,7 @@ const chat = "https://wa.me/8615263640998";
               </div>
               <div class="foot">
                 <>
+                  <a class="compare-link" href={"#compare-" + p.slug}>Compare</a>
                   <label>
                     <input type="checkbox" />
                     Compare
@@ -240,6 +242,16 @@ const chat = "https://wa.me/8615263640998";
     </div>
     <details class="tool" id="compare">
       <summary><Columns2 />Compare coating systems<ChevronDown /></summary>
+      <div class="compare-list">
+        {items.map(p => (
+          <article id={"compare-" + p.slug} tabindex="-1">
+            <h3>{p.name}</h3>
+            <div class="tags">{p.labels.map((s: string) => <span>{s}</span>)}</div>
+            <a href={p.specs}>View technical specifications <ArrowRight /></a>
+            <a href={p.app}>Applications <ArrowRight /></a>
+          </article>
+        ))}
+      </div>
       <div class="pair">
         {
           [0, 1].map((i) => (

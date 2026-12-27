@@ -267,9 +267,36 @@ function verifyApplicationGuide(doc, here) {
   }
 }
 
+const pageIds = new Map();
+const fragmentLinks = [];
+function collectFragments(doc, here, origin) {
+  const ids = new Set();
+  for (const element of nodes(doc, n => get(n, 'id'))) {
+    const id = get(element, 'id');
+    assert(!ids.has(id), 'Duplicate #' + id + ' on ' + here);
+    ids.add(id);
+  }
+  pageIds.set(here, ids);
+  const main = nodes(doc, n => n.tagName === 'main' && get(n, 'id') === 'main-content');
+  assert.equal(main.length, 1, 'Missing main content on ' + here);
+  assert.equal(get(main[0], 'tabindex'), '-1', 'Skip link must be able to focus the main content on ' + here);
+  const links = nodes(doc, n => n.tagName === 'a' && get(n, 'href')?.includes('#'));
+  assert(links.some(a => get(a, 'href') === '#main-content'), 'Missing skip link on ' + here);
+  for (const a of links) {
+    const url = new URL(get(a, 'href'), origin + here);
+    if (url.origin !== origin || !url.hash || !url.pathname.endsWith('/')) continue;
+    const id = decodeURIComponent(url.hash.slice(1));
+    fragmentLinks.push({ here, path: url.pathname, id });
+    if (id.startsWith('compare-') && here !== url.pathname && here.includes('/products/')) {
+      assert.equal(id, 'compare-' + here.split('/').at(-2), 'Wrong comparison product on ' + here);
+    }
+  }
+}
+
 function verifyNavigation(doc, path, locale) {
   const origin = 'https://www.tyuanwaterproof.com';
   const here = languagePath(path, locale);
+  collectFragments(doc, here, origin);
   verifyPageIdentity(doc, path, here);
   verifyApplicationGuide(doc, here);
   if (path === '/products/tpo-walkway-pad-manufacturer/') {
@@ -455,6 +482,10 @@ for(const path of localizedPaths) {
     pages.push({path:`/${locale}${path}`,images:images.length,tables:tables.length,forms:forms.length,ids:ids.length,layoutParity:true,interactionParity:true,numericParity:true});
   }
 }
+for (const { here, path, id } of fragmentLinks) {
+  assert(pageIds.get(path)?.has(id), 'Missing ' + path + '#' + id + ' linked from ' + here);
+}
+console.log('PASS:', fragmentLinks.length, 'fragment links and', pageIds.size, 'keyboard skip targets.');
 for (const { here, url, summary } of categoryDescriptions) {
   assert.equal(summary, catalogDescriptions.get(url), 'Category summary disagrees with the catalog on ' + here + ' ' + url);
 }

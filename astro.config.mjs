@@ -28,7 +28,7 @@ const lastModified = new Map([
   ['/sitemap/', '2026-12-27'],
   ['/blog/', '2026-12-10'],
   ['/3d/bitumen-roof/', '2026-12-09'],
-  ['/categories/waterproof-coatings/', '2026-12-24'],
+  ['/categories/waterproof-coatings/', '2026-12-27'],
   ['/products/metal-roof-steel-structure-waterproof-coating/', '2026-12-21'],
   ['/products/tpo-walkway-pad-manufacturer/', '2026-12-27'],
   ['/products/tpo-waterproofing-membrane-manufacturer/', '2026-12-27'],

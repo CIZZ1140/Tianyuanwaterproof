@@ -412,6 +412,37 @@ body:has(.coatings) > nav[hidden] {
   height: 25px;
   width: 25px;
 }
+/* Keep product-specific links useful until the interactive comparison is ready. */
+.coatings:not([data-compare-ready]) :is(.foot label, #compare > .pair, #compare > .actions),
+.coatings[data-compare-ready] :is(.compare-link, .compare-list) {
+  display: none;
+}
+.coatings .compare-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+.coatings .compare-list article {
+  padding: 1rem;
+  background: #f6f9fc;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+.coatings .compare-list :is(article:target, article:focus-visible) {
+  background: #fff6ec;
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+.coatings .compare-list a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  color: var(--orange);
+  font-weight: 700;
+  font-size: .9rem;
+}
+.coatings .compare-list a:is(:focus-visible, :hover) { text-decoration: underline; }
 .coatings .pair,
 .coatings .inputs {
   grid-template-columns: repeat(2, minmax(0, 1fr));

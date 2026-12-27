@@ -23,7 +23,7 @@ interface Props {
 const { title, overview, notice, applications, features, specs, technical, steps, images, procurement, selectionNotes, showComponentDetails, hasOverview, quoteHref, whatsappHref, tdsHref } = Astro.props;
 ---
 
-<section class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm" aria-labelledby="coating-applications">
+<section class="overflow-clip rounded-3xl border border-slate-200 bg-white shadow-sm" aria-labelledby="coating-applications">
   <div class="grid lg:grid-cols-2">
     <div class="min-w-0 bg-slate-100">
       {images[0] && <figure class="h-full flex flex-col">

@@ -165,7 +165,7 @@ const whatsappLink = 'https://wa.me/' + site.whatsapp.replace(/\D/g, '') + '?tex
 			{ui?.skip || 'Skip to content'}
 		</a>
 		<Header />
-		<main id="main-content">
+		<main id="main-content" tabindex="-1">
 			<slot />
 		</main>
 		<Footer {...footerProps} />

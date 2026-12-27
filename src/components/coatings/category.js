@@ -376,8 +376,9 @@ function init(root) {
       if (t?.tagName === "DETAILS") t.open = true;
     }
   });
-  if (location.hash === "#compare") jump(location.hash);
   refreshPair();
+  root.setAttribute("data-compare-ready", "");
+  if (location.hash === "#compare") jump(location.hash);
   const labels = Object.fromEntries(all("#motion-labels span").map(el => [el.dataset.key, el.textContent]));
   setupGuide(root, labels, name("single"), null, () => jump("#guide"));
 }

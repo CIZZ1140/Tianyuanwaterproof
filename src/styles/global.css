@@ -13,6 +13,13 @@
     font-display: swap;
   }
   h1, h2, h3, h4 { @apply text-slate-950; }
+
+  /* Preserve a clear landing below the sticky header for shared links and keyboard navigation. */
+  :where(
+    main#main-content, form#contact-form, h2#coating-applications,
+    section#technical-downloads, section#technical-specifications, section#quick-specifications,
+    section#installation-guide, section#packaging
+  ) { scroll-margin-top: 6rem; }
   
   /* Optimize LCP Element rendering */
   p {
@@ -23,6 +30,16 @@
   [data-catalog] p, p[data-product-summary], [data-tech-center] p, [data-site-checklist] p {
     content-visibility: visible;
     contain-intrinsic-size: none;
+  }
+}
+
+/* Wide tables create nested scroll containers that can clip the first heading's scroll margin. */
+@supports selector(html:has(h2:target)) {
+  html:has(:is([data-article-content], .product-editorial-content) :is(h2, h3, h4):target) {
+    scroll-padding-top: 6rem;
+  }
+  :is([data-article-content], .product-editorial-content) :is(h2, h3, h4):target {
+    scroll-margin-top: 1rem;
   }
 }
 
