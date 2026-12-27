@@ -1,4 +1,17 @@
-import { basePath, localizedPaths } from '../i18n/routes.mjs';
+import { basePath, languages, localizedPaths } from '../i18n/routes.mjs';
+
+// Old, localized PDF addresses redirect to the contact page. Only keep a
+// document source when the path and the selected catalog product agree.
+const dataSheets = [
+  ['sbs-waterproofing-membrane-tds.pdf', 'sbs-bitumen-waterproofing-membrane-manufacturer'],
+  ['self-adhesive-bitumen-membrane-tds.pdf', 'self-adhesive-bitumen-waterproofing-membrane-wholesale'],
+  ['tpo-walkway-pad-tds.pdf', 'tpo-walkway-pad-manufacturer'],
+];
+const documentProducts = new Map();
+for (const { code } of languages) {
+  const prefix = code === 'en' ? '/docs/' : '/docs/' + code + '/';
+  for (const [filename, slug] of dataSheets) documentProducts.set(prefix + filename, slug);
+}
 
 const commonIntents = new Set([
   'quote', 'tds', 'sample', 'advice', 'guide', 'test', 'oem',
@@ -18,6 +31,9 @@ export function resolveInquiry(params, items) {
   const product = params.get('product');
   const item = items.find(entry => slug ? entry.slug === slug : entry.name === product);
   const request = params.get('intent') || '';
+  if (request === 'Request TDS' && item && product === item.name && documentProducts.get(path) === item.slug) {
+    return { slug: item.slug, product: item.name, intent: 'tds', source: path };
+  }
   const intent = commonIntents.has(request) || item?.documents.some(title => request === 'Request ' + title)
     ? request
     : '';

@@ -260,6 +260,10 @@ const contactPageSchema = {
             <div id="product-context" class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy" hidden>
               <span class="font-bold">Product</span>
               <bdi class="ms-2" id="product-context-name"></bdi>
+              <p id="tds-context" class="mt-2 font-semibold text-blue-900" hidden>
+                <FileCheck2 class="inline-block me-1 h-4 w-4 align-text-bottom" aria-hidden="true" />
+                <span>Request TDS</span>
+              </p>
             </div>
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
@@ -431,6 +435,7 @@ const contactPageSchema = {
     const options = Array.from(productInterest.options);
     const context = document.getElementById('product-context');
     const name = document.getElementById('product-context-name');
+    const tdsContext = document.getElementById('tds-context');
 
     function applyInquiry() {
       const params = new URLSearchParams(window.location.search);
@@ -447,6 +452,7 @@ const contactPageSchema = {
         context.hidden = false;
         productInterest.dataset.item = slug;
       }
+      if (tdsContext) tdsContext.hidden = !match || intent !== 'tds';
       specificProduct.value = product;
       inquiryIntent.value = intent;
       sourcePage.value = source || window.location.pathname;
@@ -458,6 +464,7 @@ const contactPageSchema = {
     productInterest.addEventListener('change', () => {
       delete productInterest.dataset.item;
       if (context) context.hidden = true;
+      if (tdsContext) tdsContext.hidden = true;
       specificProduct.value = '';
       inquiryIntent.value = '';
     });

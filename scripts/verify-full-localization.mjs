@@ -628,6 +628,31 @@ for (const { here, locale, slug, category, name, params } of [...inquiryLinks, .
   const id = slug || resolved?.slug;
   if (id) assert.equal(catalog.get(id), category, 'Mismatched category for ' + id + ' on ' + here);
 }
+const redirects = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8')).redirects;
+const documentRoutes = redirects.filter(rule => rule.source.startsWith('/docs/') && rule.source.endsWith('.pdf') && rule.destination.includes('intent=Request+TDS'));
+const documentPaths = new Set();
+for (const { source, destination } of documentRoutes) {
+  const locale = source.split('/').length === 4 ? source.split('/')[2] : 'en';
+  const url = new URL(destination, 'https://www.tyuanwaterproof.com');
+  assert.equal(url.origin, 'https://www.tyuanwaterproof.com');
+  assert.equal(url.pathname, languagePath('/contact/', locale), 'Language of ' + source);
+  const {items, catalog} = inquiryCatalogs.get(locale);
+  const params = url.searchParams;
+  const resolved = resolveInquiry(params, items);
+  assert.equal(resolved.source, source, 'Lost document source for ' + source);
+  assert.equal(resolved.intent, 'tds', 'Incorrect document request for ' + source);
+  assert.equal(resolved.product, params.get('product'));
+  assert(catalog.has(resolved.slug), 'Missing product for ' + source);
+  const wrongProduct = new URLSearchParams(params);
+  wrongProduct.set('product', items.find(item => item.slug !== resolved.slug).name);
+  assert.equal(resolveInquiry(wrongProduct, items).source, '', 'Product mismatch for ' + source);
+  const otherPath = new URLSearchParams(params);
+  otherPath.set('source', source + '.other');
+  assert.equal(resolveInquiry(otherPath, items).source, '', 'Unlisted document accepted for ' + source);
+  documentPaths.add(source);
+}
+assert.equal(documentPaths.size, 3 * languages.length, 'One localized link per retired data sheet');
+console.log('PASS:', documentPaths.size, 'retired data sheets keep their product, request type and source.');
 console.log('PASS:', inquiryLinks.length, 'contextual contact links and', inquiryCatalogs.size, 'localized product catalogs.');
 console.log('PASS:', quickProducts.length, 'quick inquiry products match their categories.');
 console.log('PASS:', checkedImages.size, 'local image variants match their source, width and file size.');
