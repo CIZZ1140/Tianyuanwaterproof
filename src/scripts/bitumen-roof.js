@@ -1,65 +1,64 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
-export function mountBitumenRoof(demo){
+export function mountBitumenRoof(demo, onFailure){
   const $=id=>demo.querySelector('#'+id);
+  const label=key=>demo.querySelector('[data-'+key+']').textContent.trim();
   const stage=$('stage');
+  const nav=[...$('views').querySelectorAll('button')];
+  const details=[...$('roof-details').querySelectorAll('li p')];
+  const layers=[...demo.querySelectorAll('.roof-layers li')].reverse();
   const views=[
-    ['Roof Overview','Use Highlight the Membrane to identify the waterproofing sheets, then select a numbered detail to see how the sheets meet the surrounding roof components.',[.2,-.15,-.27],10,[8,6.8,11]],
-    ['Parapet Flashing','The base and cap flashing turn up the wall. The lighter patch identifies the corner reinforcement.',[-4.91,1.19,-4.03],3.7,[3.05,2.25,4.7]],
-    ['Roof Drain Cutaway','The roof falls toward the drain. The cutaway shows the membrane between the drain flange and clamping ring, above the open drain outlet.',[1.66,.46,.84],3.3,[2.4,2.1,5]],
-    ['Cap Sheet End Lap','The upper cap sheet overlaps the end of the lower cap sheet. Both sheets lie flat and bond across the overlap. The small cutaway reveals the lower sheet beneath the upper sheet.',[-1.23,.83,.49],1.76,[2.1,2.25,4.8]],
-    ['Pipe Flashing Cutaway','The pipe passes through a separate opening in the concrete deck. From top to bottom, the cutaway shows the sleeve seal, the base flange and the reinforcing membrane where it meets the roof field.',[-2.57,.72,-.52],3.4,[2.35,1.85,5]],
-    ['Equipment Curb Flashing','The equipment sits on a raised curb. The flashing follows the roof fall at the base, turns up the four sides and terminates beneath the metal cover.',[3.86,1.03,-2.08],3.75,[2.85,2,5]]
+    [[.2,-.15,-.27],10,[8,6.8,11]],
+    [[-4.91,1.19,-4.03],3.7,[3.05,2.25,4.7]],
+    [[1.66,.46,.84],3.3,[2.4,2.1,5]],
+    [[-1.23,.83,.49],1.76,[2.1,2.25,4.8]],
+    [[-2.57,.72,-.52],3.4,[2.35,1.85,5]],
+    [[3.86,1.03,-2.08],3.75,[2.85,2,5]]
   ];
-  const slugs={SBS:'sbs-bitumen-waterproofing-membrane-manufacturer',APP:'app-modified-bitumen-waterproofing-membrane-manufacturer'};
   const query=new URLSearchParams(location.search);
-  const product=query.get('roof-membrane')?.toUpperCase();
-  const locale=document.documentElement.lang;
-  const localePrefix=['th','vi','es','pt-br','fr','ar'].includes(locale)?'/'+locale:'';
-  const productKeys=Object.keys(slugs);
-  const related=productKeys.includes(product)?[product]:productKeys;
-  for(const key of related){
-    const link=document.createElement('a');
-    link.href=localePrefix+'/products/'+slugs[key]+'/';
-    link.textContent='View '+key+' Product Information ↗';
-    $('products').append(link);
-  }
   let exploded=query.get('view')==='layers';
   const requested=Number(query.get('node'));
   let active=!exploded&&Number.isInteger(requested)&&requested>0&&requested<views.length?requested:0;
-  let model;
   let highlight=false;
-  const nav=views.map(([name],index)=>{
-    const button=document.createElement('button');
-    button.textContent=index ? index+'　'+name : name;
-    button.onclick=()=>{active=index;exploded=false;update(true);};
-    $('views').append(button);
-    return button;
-  });
-  $('explode').onclick=()=>{exploded=!exploded;active=0;update(true);};
-  $('reset').onclick=()=>{active=0;exploded=false;highlight=false;update(true);};
-  $('highlight').onclick=()=>{highlight=!highlight;update(false);};
+  const model=createScene();
+  function choose(index){
+    active=index;exploded=false;update(true);
+  }
+  function revealStage(){
+    const rect=stage.getBoundingClientRect();
+    const top=(document.querySelector('header[role=banner]')?.getBoundingClientRect().bottom??80)+8;
+    if(rect.top<top||rect.bottom>innerHeight-76){
+      stage.focus({preventScroll:true});
+      // The clipped preview wrapper can discard the child's scroll margin.
+      window.scrollBy({top:rect.top-top,behavior:'instant'});
+    }
+  }
+  nav.forEach((button,i)=>button.onclick=()=>{choose(i);revealStage();});
+  $('explode').onclick=()=>{exploded=!exploded;active=0;update(true);revealStage();};
+  $('reset').onclick=()=>{highlight=false;choose(0);revealStage();};
+  $('highlight').onclick=()=>{highlight=!highlight;update(false);revealStage();};
   function update(move){
-    const [title,desc]=views[active];
-    const caption=$('node-caption');
-    caption.hidden=exploded||active===0;
-    caption.textContent=active+' · '+title+([2,3,4].includes(active)?' · Illustrative cutaway':'');
-    $('title').textContent=exploded?'Exploded Roof Assembly':title;
-    $('description').textContent=exploded?'The exploded view separates the two membrane plies, primer, screed and concrete deck.':' '+desc;
-    $('explode').textContent=exploded?'Reassemble Roof':'Explode Layers';
+    const title=exploded?demo.querySelector('aside h2'):nav[active];
+    $('node-caption').textContent=active?active+' · '+title.querySelector('span').textContent:title.textContent.trim();
+    $('description').textContent=exploded?label('separated'):active?details[active-1].textContent:label('overview');
     $('highlight').setAttribute('aria-pressed',highlight);
-    $('highlight').textContent=highlight?'Show Original Colors':'Highlight the Membrane';
     $('highlight-key').hidden=!highlight;
     $('explode').setAttribute('aria-pressed',exploded);
     nav.forEach((button,i)=>button.setAttribute('aria-pressed',i===active&&!exploded));
-    model?.update(move);
+    model.update(move);
   }
-  try{model=createScene();}catch(error){$('fallback').hidden=false;$('highlight').disabled=true;console.error(error);}
   update(true);
+  return ()=>{
+    for(const button of [...nav,$('explode'),$('highlight'),$('reset')])button.onclick=null;
+    model.dispose();
+  };
 
   function createScene(){
-    const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
+    const canvas=document.createElement('canvas');
+    const context=canvas.getContext('webgl2',{alpha:true,antialias:true});
+    if(!context)throw new Error('WebGL 2 unavailable');
+    const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
     renderer.shadowMap.enabled=true;
     renderer.localClippingEnabled=true;
@@ -399,19 +398,27 @@ export function mountBitumenRoof(demo){
     }
     const markerPoints=[[-4.91,1.29,-4.302],[dx,1.04,dz],[-1.23,.88,.44],[-2.57,1.86,-.80],[3.86,1.07,-2.00]]
       .map(point=>new T.Vector3(...point));
-    const markers=views.slice(1).map(([name],i)=>{
+    const markerLines=[];
+    const markers=nav.slice(1).map((view,i)=>{
+      const name=view.querySelector('span').textContent;
       const marker=document.createElement('button');
       marker.className='roof-marker';
       marker.textContent=i+1;
       marker.title=name;
-      marker.setAttribute('aria-label','Focus on '+name);
-      marker.onclick=()=>{active=i+1;update(true);};
-      stage.append(marker);
+      marker.setAttribute('aria-label',(i+1)+' · '+name);
+      marker.onclick=()=>{stage.focus({preventScroll:true});choose(i+1);revealStage();};
+      const leader=document.createElement('span');
+      leader.className='layer-leader marker-leader';
+      leader.setAttribute('aria-hidden','true');
+      marker.hidden=leader.hidden=true;
+      markerLines.push(leader);
+      stage.append(leader,marker);
       return marker;
     });
-    const tags=['Concrete Deck','Leveling Screed','Bitumen Primer','Base Sheet','Mineral-Surfaced Cap Sheet'].map(name=>{
+    const tags=layers.map(layer=>{
       const tag=document.createElement('span');
-      tag.className='tag';tag.textContent=name;
+      tag.className='tag';tag.textContent=layer.querySelector('i').textContent;
+      tag.setAttribute('aria-hidden','true');
       const line=document.createElement('span');
       line.className='layer-leader';
       line.setAttribute('aria-hidden','true');
@@ -419,8 +426,8 @@ export function mountBitumenRoof(demo){
       return {tag,line};
     });
     const openingTags=[
-      {text:'Drain opening',x:dx,z:dz},
-      {text:'Pipe penetration',x:px,z:pz}
+      {text:label('drain'),x:dx,z:dz},
+      {text:label('pipe'),x:px,z:pz}
     ].map(({text,x,z})=>{
       const tag=document.createElement('span');
       tag.className='opening-tag';
@@ -430,8 +437,8 @@ export function mountBitumenRoof(demo){
     });
     const lapCenter = (lap.left + lap.right) / 2;
     const lapLabels = [
-      { text: 'Upper cap sheet', z: .403, height: capTop, offset: -44 },
-      { text: 'Lower cap sheet', z: .537, height: capTop - lapDepth, offset: 44 }
+      { text: label('upper'), z: .403, height: capTop, offset: -44 },
+      { text: label('lower'), z: .537, height: capTop - lapDepth, offset: 44 }
     ].map(({text,z,height,offset})=>{
       const tag=document.createElement('span');
       tag.className='tag lap-label';
@@ -516,29 +523,51 @@ export function mountBitumenRoof(demo){
     const gaps=[0,.33,.85,1.38,1.92];
     const projected=new T.Vector3();
     const layerPoint=new T.Vector3();
-    let frame, span=7;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let frame,span=7,tick=0,disposed=false,visible=true;
+    function requestFrame(){
+      if(!tick&&visible&&!disposed)tick=requestAnimationFrame(draw);
+    }
     function resize(){
+      if(!stage.clientWidth||!stage.clientHeight)return;
       const ratio=stage.clientWidth/stage.clientHeight;
       camera.left=-span*ratio/2;camera.right=span*ratio/2;
       camera.top=span/2;camera.bottom=-span/2;
       camera.updateProjectionMatrix();
       renderer.setSize(stage.clientWidth,stage.clientHeight);
     }
-    new ResizeObserver(resize).observe(stage);
+    const observer=new ResizeObserver(()=>{
+      resize();
+      if(frame||active===0)aim();
+      requestFrame();
+    });
+    observer.observe(stage);
+    const viewport=new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      if(visible)requestFrame();
+    });
+    viewport.observe(stage);
+    canvas.addEventListener('webglcontextlost',onFailure,{once:true});
+    controls.addEventListener('change',requestFrame);
     controls.addEventListener('start',()=>{frame=null;});
     function aim(){
-      const [, , point,size,offset]=views[active];
+      const [point,size,offset]=views[active];
       const target=new T.Vector3(...point);
-      if(exploded){target.y=1.24;target.x+=2.3;}
+      if(exploded){target.y=1.24;target.x+=1.15;}
       const end=target.clone().add(new T.Vector3(...offset).normalize().multiplyScalar(14));
       const narrow=stage.clientWidth<stage.clientHeight;
       const ratio=stage.clientWidth/stage.clientHeight;
-      const next=active===0?Math.max(exploded?10.4:10.25,(exploded?19:15.15)/ratio):size*(narrow?1.16:1);
+      const next=active===0?Math.max(exploded?11:11.2,(exploded?18:16.25)/ratio):size*(narrow?1.16:1);
       frame={start:performance.now(),end,target,from:camera.position.clone(),old:controls.target.clone(),span,next,zoom:camera.zoom};
     }
-    renderer.setAnimationLoop(now=>{
+    function draw(now){
+      tick=0;
+      if(disposed||!visible||!stage.clientWidth||!stage.clientHeight)return;
+      try{render(now);}catch{onFailure();}
+    }
+    function render(now){
       if(frame){
-        const progress=Math.min((now-frame.start)/500,1),ease=1-(1-progress)**3;
+        const progress=reduced.matches?1:T.MathUtils.clamp((now-frame.start)/500,0,1),ease=1-(1-progress)**3;
         camera.position.lerpVectors(frame.from,frame.end,ease);
         controls.target.lerpVectors(frame.old,frame.target,ease);
         camera.zoom=T.MathUtils.lerp(frame.zoom,1,ease);
@@ -548,19 +577,42 @@ export function mountBitumenRoof(demo){
         camera.top=span/2;camera.bottom=-span/2;
         camera.updateProjectionMatrix();
         if(progress===1)frame=null;
+        else requestFrame();
       }
       groups.forEach((group,i)=>{
         const desired=exploded?gaps[i]:0;
-        group.position.y=T.MathUtils.lerp(group.position.y,desired,.16);
+        const moving=!reduced.matches&&Math.abs(group.position.y-desired)>.001;
+        group.position.y=moving?T.MathUtils.lerp(group.position.y,desired,.16):desired;
+        if(moving)requestFrame();
       });
       controls.update();
       renderer.render(scene,camera);
+      const visibleMarkers=[];
+      const minDistance=matchMedia('(max-width:480px)').matches?28:36;
       markers.forEach((marker,i)=>{
         projected.copy(markerPoints[i]).project(camera);
         const x=(projected.x*.5+.5)*stage.clientWidth;
         const y=(.5-projected.y*.5)*stage.clientHeight;
-        marker.hidden=exploded||(active===3&&i===2)||Math.abs(projected.z)>1||x<20||y<20||x>stage.clientWidth-20||y>stage.clientHeight-20||(active!==i+1&&occluded(markerPoints[i]));
-        marker.style.left=x+'px';marker.style.top=y+'px';
+        const leader=markerLines[i];
+        leader.hidden=true;
+        marker.hidden=exploded||active!==0||Math.abs(projected.z)>1||x<21||y<21||x>stage.clientWidth-21||y>stage.clientHeight-21||occluded(markerPoints[i]);
+        if(marker.hidden)return;
+        let left=x,top=y;
+        const free=(u,v)=>u>=21&&u<=stage.clientWidth-21&&v>=21&&v<=stage.clientHeight-21&&
+          visibleMarkers.every(([px,py])=>Math.hypot(px-u,py-v)>=minDistance);
+        if(!free(x,y)){
+          // Keep nearby details selectable on small screens without moving the actual anchor.
+          const position=[[-1,0],[1,0],[0,1],[0,-1],[-1,1],[1,1]]
+            .map(([dx,dy])=>[x+dx*minDistance,y+dy*minDistance]).find(([u,v])=>free(u,v));
+          if(!position){marker.hidden=true;return;}
+          [left,top]=position;
+          leader.style.left=x+'px';leader.style.top=y+'px';
+          leader.style.width=Math.hypot(left-x,top-y)+'px';
+          leader.style.transform='rotate('+Math.atan2(top-y,left-x)+'rad)';
+          leader.hidden=false;
+        }
+        visibleMarkers.push([left,top]);
+        marker.style.left=left+'px';marker.style.top=top+'px';
       });
       for(const {tag,line,z,height,offset} of lapLabels){
         layerPoint.set(lapCenter,height+fall(lapCenter,z),z);
@@ -581,16 +633,22 @@ export function mountBitumenRoof(demo){
         line.style.width=Math.hypot(middle-x,lineY-y)+'px';
         line.style.transform='rotate('+Math.atan2(lineY-y,middle-x)+'rad)';
       }
+      let previousOpening;
       for(const {tag,x,z} of openingTags){
         layerPoint.set(x,capTop+groups[4].position.y+fall(x,z),z);
         projected.copy(layerPoint).project(camera);
         const left=(.5+.5*projected.x)*stage.clientWidth;
         const top=(.5-.5*projected.y)*stage.clientHeight;
-        tag.hidden=!exploded||left<18||top<30||left>stage.clientWidth-100||top>stage.clientHeight-14;
+        tag.hidden=!exploded||stage.clientWidth<570||Math.abs(projected.z)>1||top>stage.clientHeight-14;
+        if(tag.hidden)continue;
+        const half=tag.offsetWidth/2+6;
+        tag.hidden=left<half||top<tag.offsetHeight*1.2||left>stage.clientWidth-52-half||
+          !!(previousOpening&&Math.abs(left-previousOpening.x)<half+previousOpening.half&&Math.abs(top-previousOpening.y)<Math.max(previousOpening.h,tag.offsetHeight)+5);
+        if(!tag.hidden)previousOpening={x:left,y:top,half,h:tag.offsetHeight};
         tag.style.left=left+'px';
         tag.style.top=top+'px';
       }
-      const labelX=Math.max(12,stage.clientWidth-184);
+      const labelX=Math.max(12,stage.clientWidth-40);
       const labelGap=34;
       const firstY=stage.clientHeight*.49-2*labelGap;
       tags.forEach(({tag,line},i)=>{
@@ -609,7 +667,7 @@ export function mountBitumenRoof(demo){
         line.style.width=Math.hypot(dx,dy)+'px';
         line.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
       });
-    });
+    }
     resize();
     return {update(move){
       wall.visible=!exploded;
@@ -634,6 +692,32 @@ export function mountBitumenRoof(demo){
       vent.visible=!exploded;
       markers.forEach((marker,i)=>marker.setAttribute('aria-pressed',active===i+1));
       if(move)aim();
+      requestFrame();
+    },dispose(){
+      disposed=true;
+      cancelAnimationFrame(tick);
+      viewport.disconnect();
+      observer.disconnect();
+      canvas.removeEventListener('webglcontextlost',onFailure);
+      controls.removeEventListener('change',requestFrame);
+      controls.dispose();
+      const materials=new Set();
+      scene.traverse(object=>{
+        object.geometry?.dispose();
+        if(object.material)materials.add(object.material);
+      });
+      for(const {original,clipped} of sectionMeshes){materials.add(original);materials.add(clipped);}
+      for(const {original} of contextMeshes)materials.add(original);
+      for(const variants of highlightMaterials.values())for(const material of variants.values())materials.add(material);
+      const textures=new Set();
+      for(const material of materials){
+        for(const value of Object.values(material))if(value?.isTexture)textures.add(value);
+        material.dispose();
+      }
+      textures.forEach(texture=>texture.dispose());
+      sun.shadow.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
     }};
   }
 }
