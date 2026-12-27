@@ -417,7 +417,10 @@ function verifyContactActions(doc, locale, here) {
 
 // A wrongly repeated heading can change how a buyer reads an otherwise correct number.
 function verifySpecTables(tables, route) {
-  for (const table of tables.filter(t => get(t, 'data-spec-table'))) {
+  for (const table of tables.filter(t => get(t, 'data-spec-table') || get(t, 'data-compare-table'))) {
+    assert.equal(get(table, 'role'), 'table', 'Missing table role on ' + route);
+    assert(get(table, 'aria-label') || get(table, 'aria-labelledby') ||
+      nodes(table, n => n.tagName === 'caption').some(n => content(n).trim()), 'Unnamed table on ' + route);
     const headers = nodes(table, n => get(n, 'scope') === 'col').map(n => content(n).trim());
     assert(headers.length >= 2 && headers.every(Boolean), 'Missing technical column on ' + route);
     const body = nodes(table, n => n.tagName === 'tbody')[0];
@@ -426,8 +429,10 @@ function verifySpecTables(tables, route) {
       const cells = row.childNodes.filter(n => ['td', 'th'].includes(n.tagName));
       assert.equal(cells.length, headers.length, 'Technical row width on ' + route);
       assert.equal(get(cells[0], 'scope'), 'row', 'Missing property heading on ' + route);
+      assert.equal(get(cells[0], 'role'), 'rowheader', 'Missing row header role on ' + route);
       for (const [i, cell] of cells.entries()) {
         if (!i) continue;
+        assert.equal(get(cell, 'role'), 'cell', 'Missing value role on ' + route);
         const labels = nodes(cell, n => get(n, 'data-column-label') !== undefined);
         assert.equal(labels.length, 1, 'Missing mobile heading on ' + route);
         assert.equal(get(labels[0], 'data-column-label'), headers[i], 'Mismatched mobile heading on ' + route);

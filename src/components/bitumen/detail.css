@@ -140,12 +140,6 @@
 #coating-detail[data-roll] .matrix .tablebox {
   overflow: auto;
 }
-#coating-detail[data-roll] .matrix .tablebox table {
-  min-width: 750px;
-}
-#coating-detail[data-roll] .matrix td:first-child {
-  width: 170px;
-}
 #coating-detail[data-roll] #specs .note {
   margin-bottom: 26px;
 }
@@ -164,7 +158,7 @@
 }
 #coating-detail[data-roll] #limits tbody tr.match td,
 #coating-detail[data-roll] #loading .match td,
-#coating-detail[data-roll] .matrix tr.match td {
+#coating-detail[data-roll] .matrix tr.match :is(th, td) {
   background: #fff0dc;
   color: #853707;
 }
@@ -288,19 +282,6 @@
   #coating-detail[data-roll] .matrix summary {
     font-size: 16px;
   }
-  #coating-detail[data-roll] .matrix .tablebox td:first-child,
-  #coating-detail[data-roll] .matrix .tablebox th:first-child {
-    position: sticky;
-    left: 0;
-    max-width: 120px;
-    background: white;
-  }
-  #coating-detail[data-roll] .matrix .tablebox th:first-child {
-    background: #112f4b;
-  }
-  #coating-detail[data-roll] .matrix td:first-child {
-    width: 35%;
-  }
   #coating-detail[data-roll] #limits td:first-child,
   #coating-detail[data-roll] #limits th:first-child {
     width: 136px;
@@ -354,9 +335,10 @@
 }
 #coating-detail[data-roll] #selection .matrix .link {
   display: flex;
+  min-height: 36px;
   gap: 5px;
   align-items: center;
-  text-align: left;
+  text-align: start;
 }
 #coating-detail[data-roll] #selection .matrix .link svg {
   flex-shrink: 0;
@@ -399,13 +381,6 @@
   }
   #coating-detail[data-roll] #specs .tablebox {
     max-height: 68vh;
-  }
-  #coating-detail[data-roll] #selection .matrix .tablebox table {
-    min-width: 640px;
-  }
-  #coating-detail[data-roll] #selection .matrix .tablebox td:first-child,
-  #coating-detail[data-roll] #selection .matrix .tablebox th:first-child {
-    width: 111px;
   }
   #coating-detail[data-roll] #selection .matrix .tablebox td {
     font-size: 13px;

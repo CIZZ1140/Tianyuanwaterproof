@@ -102,8 +102,8 @@ const mailUrl='mailto:'+site.email
 <div class="load"><small>{d.value}</small><strong class="tonnage"></strong></div>
 <button class="btn" data-ask="Quote">Request a Quote <ArrowRight aria-hidden="true" /></button><a class="custom" data-chat href={chatUrl} target="_blank" rel="noopener"><MessageCircle aria-hidden="true" /> Ask on WhatsApp</a></aside></div>
 {d.matrix.length>0 && <details open class="matrix"><summary>Compare roll options</summary>
-<div class="tablebox">
-<table><thead><tr>{d.cols.map(x=><th>{x}</th>)}</tr></thead><tbody>{d.matrix.map(([k,val,more,note,choice])=><tr><td>
+<div class="tablebox" data-comparison="rolls">
+<table aria-label="Compare roll options"><thead><tr>{d.cols.map(x=><th>{x}</th>)}</tr></thead><tbody>{d.matrix.map(([k,val,more,note,choice])=><tr><td>
 <button class="link" data-pick={JSON.stringify(choice)}>{k} <ArrowUpRight aria-hidden="true" /></button></td><td>{val}</td><td>{more}</td><td>{note}</td></tr>)}</tbody></table></div></details>}
 <p class="hint more">{d.note}</p></div></section>
 <section id="specs"><span class="legacy" id="technical-specifications"></span>

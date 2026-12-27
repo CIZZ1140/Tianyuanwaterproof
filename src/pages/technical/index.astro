@@ -1,4 +1,5 @@
 ---
+import "../../styles/comparison-tables.css";
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import { FileDown, ArrowDown } from "lucide-astro";
@@ -266,8 +267,8 @@ const technicalSchema = {
         </div>
 
         <div class="overflow-hidden rounded-[2rem] border border-[#dbe7f5] bg-white shadow-sm">
-          <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Testing &amp; Compliance">
-            <table class="w-full min-w-[680px] border-collapse text-left">
+          <div data-comparison="testing" class="overflow-x-auto">
+            <table class="w-full border-collapse text-left" aria-label="Testing &amp; Compliance">
               <thead class="bg-[#F5F7FA]">
                 <tr>
                   <th class="px-5 py-4 text-sm font-extrabold text-[#102033]">Testing Item</th>

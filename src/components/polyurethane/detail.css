@@ -406,7 +406,8 @@
 #coating-detail td button {
   text-align: left;
 }
-#coating-detail td svg {
+#coating-detail td svg,
+#coating-detail th[scope="row"] svg {
   margin-left: 7px;
   color: #397092;
   width: 15px;
@@ -911,25 +912,28 @@
   background: white;
   border-radius: 10px;
   border: 1px solid var(--line);
+}
+/* Give the two grades a single page scroll, including the last rows. */
+#coating-detail #specs .tablebox:not([data-comparison="grades"]) {
   max-height: 510px;
 }
 #coating-detail #limits {
   border-collapse: separate;
   border-spacing: 0;
 }
-#coating-detail #limits th {
+#coating-detail #limits thead th {
   position: sticky;
   top: 0;
   z-index: 2;
 }
-#coating-detail #limits th:first-child {
+#coating-detail #limits thead th:first-child {
   z-index: 3;
   left: 0;
 }
-#coating-detail #limits td {
+#coating-detail #limits tbody :is(th, td) {
   background: white;
 }
-#coating-detail #limits tr:nth-child(even) td {
+#coating-detail #limits tr:nth-child(even) :is(th, td) {
   background: #f7fafd;
 }
 #coating-detail #limits td:first-child {
@@ -937,7 +941,7 @@
   left: 0;
   z-index: 1;
 }
-#coating-detail #limits tr:hover td {
+#coating-detail #limits tbody tr:hover :is(th, td) {
   background: #fff4e6;
 }
 #coating-detail #limits .chosen {
@@ -1354,16 +1358,6 @@ body:has(#coating-detail dialog[open]) {
   #coating-detail .metric svg {
     margin: 0;
   }
-  #coating-detail #limits {
-    min-width: 435px;
-  }
-  #coating-detail .tablebox:after {
-    content: "Scroll horizontally to compare both grades →";
-    font-size: 11px;
-    padding: 8px;
-    color: #577085;
-    display: block;
-  }
   #coating-detail .poster img {
     width: 100%;
   }
@@ -1470,12 +1464,6 @@ body:has(#coating-detail dialog[open]) {
   }
   #coating-detail #limits .metric {
     font-size: 12px;
-  }
-  #coating-detail #limits {
-    min-width: 400px;
-  }
-  #coating-detail #limits td:first-child {
-    max-width: 137px;
   }
   #coating-detail .jump .wrap {
     scroll-snap-type: x proximity;

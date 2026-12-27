@@ -121,8 +121,6 @@ if (root) {
     if (autoExample && autoExample === msg.value) {
       msg.value = autoExample = draft;
     } else if (msg.value) $("#check").textContent = l.keep;
-    $(".tablebox").scrollLeft =
-      i === 2 ? (document.dir === "rtl" ? -500 : 500) : 0;
     updateLinks();
   }
 

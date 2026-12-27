@@ -71,9 +71,76 @@ export function mapStrings(document, translate) {
 }
 export const outputFile = (directory, path) => join(directory, path.replace(/^\//,''), 'index.html');
 const nodeText = node => node.nodeName === '#text' ? node.value : (node.childNodes || []).map(nodeText).join('');
+// Opted-in comparison tables can contain controls or come from Markdown.
+// Derive labels after translation, keeping one copy of each data cell.
+function prepareComparisons(document) {
+  const children = (node, tag) => node?.childNodes?.filter(n => n.tagName === tag) || [];
+  walk(document, container => {
+    const kind = attr(container, 'data-comparison');
+    if (!kind) return;
+    let heading;
+    for (const table of container.childNodes || []) {
+      if (/^h[2-6]$/.test(table.tagName)) heading = table;
+      if (table.tagName !== 'table' || attr(table, 'data-compare-table')) continue;
+      const head = children(table, 'thead')[0], body = children(table, 'tbody')[0];
+      const columns = children(children(head, 'tr')[0], 'th');
+      const rows = children(body, 'tr');
+      const titles = columns.map(c => nodeText(c).trim());
+      if (titles.length < 2 || titles.some(t => !t) || !rows.length || children(head, 'tr').length !== 1) {
+        throw new Error('Expected a single header and data rows for ' + kind);
+      }
+      if (!children(table, 'caption').length && !attr(table, 'aria-label') && !attr(table, 'aria-labelledby')) {
+        const id = attr(heading || {}, 'id');
+        if (!id) throw new Error('Missing comparison heading for ' + kind);
+        set(table, 'aria-labelledby', id);
+      }
+      set(table, 'data-compare-table', kind);
+      set(table, 'role', 'table');
+      set(head, 'role', 'rowgroup');
+      set(body, 'role', 'rowgroup');
+      set(children(head, 'tr')[0], 'role', 'row');
+      for (const col of columns) {
+        set(col, 'scope', 'col');
+        set(col, 'role', 'columnheader');
+      }
+      for (const row of rows) {
+        const cells = row.childNodes.filter(n => n.tagName === 'td' || n.tagName === 'th');
+        if (cells.length !== columns.length || !nodeText(cells[0]).trim()) {
+          throw new Error('Invalid comparison row in ' + kind);
+        }
+        set(row, 'role', 'row');
+        const [first, ...values] = cells;
+        first.tagName = first.nodeName = 'th';
+        set(first, 'scope', 'row');
+        set(first, 'role', 'rowheader');
+        values.forEach((cell, index) => {
+          set(cell, 'role', 'cell');
+          const span = () => ({
+            nodeName: 'span', tagName: 'span', namespaceURI: cell.namespaceURI,
+            attrs: [], parentNode: cell, childNodes: [],
+          });
+          const label = span(), value = span();
+          set(label, 'aria-hidden', 'true');
+          set(label, 'data-column-label', titles[index + 1]);
+          set(value, 'data-comparison-value', '');
+          // A numeric unit can read left-to-right in an Arabic table.
+          // Isolate only the value so the label stays on the right.
+          if (attr(cell, 'dir')) {
+            set(value, 'dir', attr(cell, 'dir'));
+            remove(cell, 'dir');
+          }
+          value.childNodes = cell.childNodes;
+          for (const item of value.childNodes) item.parentNode = value;
+          cell.childNodes = [label, value];
+        });
+      }
+    }
+  });
+}
+
 // Protect short technical expressions after translation. The text itself
 // remains unchanged for copying, search and Arabic directional isolation.
-const specExpression = /(?:[≥≤<>±−-]\s*)?\d+(?:[.,]\d+)?(?:\s*[±–-]\s*\d+(?:[.,]\d+)?)?(?:\s*(?:°C|MPa|kPa|kN(?:\/m)?|N\/mm|mm|cm|kg|m[²³]?|%|min|h|s|g)(?![a-zA-Z]))?/gu;
+const specExpression = /(?:[≥≤<>±−-]\s*)?\d+(?:[.,]\d+)?(?:\s*[±–-]\s*\d+(?:[.,]\d+)?)?(?:\s*(?:°C|MPa|kPa|kN(?:\/m)?|N\/mm|mm|cm|k?g\/m[²³]|kg|m[²³]?|%|min|h|s|g)(?![a-zA-Z]))?/gu;
 function keepSpecExpressions(document) {
   // Only the leaves containing a measurement or row name are eligible.
   function group(node) {
@@ -101,9 +168,9 @@ function keepSpecExpressions(document) {
     });
   }
   walk(document, node => {
-    if (node.tagName !== 'table' || !attr(node, 'data-spec-table')) return;
+    if (node.tagName !== 'table' || !(attr(node, 'data-spec-table') || attr(node, 'data-compare-table'))) return;
     walk(node, cell => {
-      if (attr(cell, 'scope') === 'row' || hasClass(cell, 'value')) group(cell);
+      if (attr(cell, 'scope') === 'row' || hasClass(cell, 'value') || attr(cell, 'data-comparison-value') !== undefined) group(cell);
     });
   });
 }
@@ -220,6 +287,7 @@ export async function localizePages(directory) {
       if (node.tagName === 'form' && attr(node, 'data-ajax') !== undefined) setFormLanguage(node, 'en');
     });
     prepareChat(english,path,'en');
+    prepareComparisons(english);
     if (path.startsWith('/products/')) keepSpecExpressions(english);
     await writeFile(outputFile(directory,path),serialize(english),'utf8');
     for (const locale of translationLocales) {
@@ -260,6 +328,7 @@ export async function localizePages(directory) {
       configureLanguagePicker(document,path,locale);
       refinePvcChecklist(document,path,locale);
       if(locale==='ar')applyArabicDirection(document);
+      prepareComparisons(document);
       if (path.startsWith('/products/')) keepSpecExpressions(document);
       const destination=outputFile(directory,`/${locale}${path}`);
       await mkdir(dirname(destination),{recursive:true});
