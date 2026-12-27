@@ -5,7 +5,7 @@ catalog_summary: "Sheets installed before the concrete pour for foundations and 
 category: "polymer-membranes"
 featured: true
 order: 70
-meta_description: "Pre-applied HDPE self-adhesive waterproof membrane for foundations, basements and tunnels. Bonds to curing concrete before the pour. Factory direct, OEM."
+meta_description: "Pre-applied HDPE waterproofing membrane for foundations, basements and tunnels. Compare 1.2mm and 1.5mm sheets, joint methods and concrete bond test reports."
 product_category: "Polymer Membranes"
 main_image: "https://img.tyuanwaterproof.com/products/hdpe-waterproof-membrane.webp"
 image: "https://img.tyuanwaterproof.com/products/hdpe-waterproof-membrane.webp"
@@ -17,13 +17,13 @@ hero_tags:
   - "EN 13967 + GB/T 23457"
   - "1.2mm / 1.5mm"
   - "1.0m / 2.0m Width"
-  - "Anti-Water Channeling"
-  - "Self-Healing Layer"
+  - "Bonded to Cast Concrete"
+  - "Pre-pour Inspection"
   - "70mm Lap Area"
   - "OEM Available"
 
 technical_scope: "Pre-Applied HDPE / 1.5mm / EN 13967"
-technical_disclaimer: "Values shown apply to the stated product configuration. Other thicknesses (1.2mm / 1.5mm), widths (1.0m / 2.0m), and standards (EN 13967 / GB/T 23457) may have different performance values. Request the corresponding TDS and batch test report before specification or procurement."
+technical_disclaimer: "These reference values do not establish project acceptance. Confirm the method, thickness and declared results against the current data sheet and test report for the offered grade."
 
 gallery:
   - image: "https://img.tyuanwaterproof.com/products/hdpe-waterproof-membrane.webp"
@@ -38,7 +38,7 @@ spec_table:
   - label: "Structure"
     value: "HDPE film substrate + Reactive polymer self-adhesive layer + Protective isolation coating"
   - label: "Bonding Mechanism"
-    value: "Chemical cross-linking with post-cast concrete — gap-free monolithic integration"
+    value: "The sheet is installed first. The bond develops as concrete cures against its bonding face."
   - label: "Thickness"
     value: "1.2mm (≥1.25 kg/m²) / 1.5mm (≥1.75 kg/m²)"
   - label: "Width"
@@ -53,14 +53,14 @@ spec_table:
     value: "Underground foundation / Basement / Tunnel / Blind-side wall"
 
 quick_facts:
-  - title: "Pre-Applied & Post-Cast Integrated"
-    text: "The membrane is installed before concrete pouring with the self-adhesive layer facing toward the future concrete. When the wet concrete is placed, cement slurry penetrates and reacts with the polymer layer — cross-linking into a permanent, monolithic bond as the concrete cures. The waterproofing becomes part of the structure, not a separate layer that can delaminate."
-  - title: "Zero Water Channeling Design"
-    text: "Conventional post-applied waterproofing creates a physical gap between the membrane and the structure — allowing water to migrate laterally (channel) through any breach. HDPE pre-applied membrane's chemical bond with the concrete eliminates this gap entirely, confining any potential water ingress to the exact point of entry for targeted repair."
-  - title: "Self-Healing Polymer Layer"
-    text: "The reactive self-adhesive compound has flow-and-seal properties. When liquid concrete fills small punctures, scuffs, or installation damage, the polymer flows around the rebar and aggregate, self-sealing during the concrete hydration process."
-  - title: "HDPE Core — Chemical & Puncture Barrier"
-    text: "The high-density polyethylene substrate provides physical puncture resistance against rebar placement and concrete aggregate, combined with chemical inertness against aggressive groundwater — acids, alkalis, and salts common in underground environments."
+  - title: "Before the Concrete Pour"
+    text: "Check the face orientation, laps and protection plan before casting concrete. Confirm the inspection and repair procedure with the installer."
+  - title: "Lateral Water Migration"
+    text: "Ask for a test of the membrane bonded to concrete. A sheet watertightness test alone cannot establish resistance to water tracking along the interface."
+  - title: "Damage Checks"
+    text: "Inspect the sheet after reinforcement work and repair any damage following the approved detail before concrete placement."
+  - title: "Puncture and Exposure"
+    text: "Confirm the protection measures and request chemical compatibility evidence for the expected groundwater."
 
 applications:
   - title: "Underground Foundation & Basement"
@@ -73,14 +73,14 @@ applications:
     text: "Specified for water treatment plants, pumping stations, lift pits, and other underground civil structures where structural waterproofing integrity is a life-cycle performance requirement."
 
 features:
-  - title: "Chemical Cross-Linking Bond"
-    text: "The reactive polymer self-adhesive layer chemically bonds with the calcium hydroxide in curing concrete, forming a permanent covalent bond — not just physical adhesion — that cannot be separated by hydrostatic pressure or ground movement."
-  - title: "Dimensional Stability Under Load"
-    text: "Maintains integrity under extreme soil pressure, thermal cycling, and construction loads including rebar placement and concrete pouring. HDPE substrate provides structural rigidity that flexible membranes cannot match."
-  - title: "Cold-Applied, No Hot Work"
-    text: "Self-adhesive lap joints require only a hand roller — no torches, no welding equipment (optional hot-air welding also available). Safe for confined underground spaces where hot-work permits add cost and delay."
-  - title: "Superior Chemical & Aging Resistance"
-    text: "Maintains waterproof integrity after EN 1847 chemical immersion and EN 1296 accelerated aging tests. Resistant to aggressive groundwater chemistry, soil-borne contaminants, and long-term degradation in buried applications."
+  - title: "Bond to Concrete"
+    text: "Ask for a bond test on the proposed sheet and concrete. Check how the sample was prepared and cured before comparing results."
+  - title: "Protection During Construction"
+    text: "Agree on access routes, reinforcement supports and inspection points. Repair and document damage before the concrete pour."
+  - title: "Adhesive Side Laps"
+    text: "Confirm the lap detail for the supplied roll. Check the site rules for access, ventilation and permitted tools even when no torch is used."
+  - title: "Groundwater Exposure"
+    text: "Identify the chemicals, concentrations and exposure conditions at the site. Compare them with the test report for the proposed grade."
 
 technical_data:
   - label: "Tensile Strength (L/T)"
@@ -115,8 +115,13 @@ technical_data:
     value: "Request configuration-specific test data"
   - label: "Joint Peel Resistance"
     unit: "N/50mm"
+    standard: "EN 12316-2"
+    requirement: "Confirm with project specification"
+    value: "Request configuration-specific test data"
+  - label: "Joint Shear Resistance"
+    unit: "N/50mm"
     standard: "EN 12317-2"
-    requirement: "≥ 400"
+    requirement: "Confirm with project specification"
     value: "Request configuration-specific test data"
   - label: "Chemical Durability (Post-Test)"
     unit: "kPa / h"
@@ -135,12 +140,12 @@ technical_data:
     value: "No leakage"
   - label: "Mass per Unit Area (1.2mm)"
     unit: "kg/m²"
-    standard: "EN 1848-2"
+    standard: "EN 1849-2"
     requirement: "≥ 1.25"
     value: "Request configuration-specific test data"
   - label: "Mass per Unit Area (1.5mm)"
     unit: "kg/m²"
-    standard: "EN 1848-2"
+    standard: "EN 1849-2"
     requirement: "≥ 1.75"
     value: "Request configuration-specific test data"
 
@@ -178,11 +183,11 @@ loading_data:
 
 downloads:
   - title: "HDPE Pre-Applied Membrane TDS"
-    description: "Complete EN 13967 and GB/T 23457 technical indexes with 1.2mm and 1.5mm comparison tables."
+    description: "Request the current data sheet for the selected thickness and the applicable test report."
     type: "PDF"
     href: ""
   - title: "Pre-Applied Installation & Overlap Guide"
-    description: "Full guidance covering surface preparation, membrane pre-laying, overlap methods (adhesive tape & welding), and concrete integration procedures."
+    description: "Request side and end lap drawings, repair details and the inspection checklist for the proposed roll."
     type: "PDF"
     href: ""
 
@@ -201,30 +206,32 @@ related_products:
     href: "/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/"
 
 faqs:
-  - question: "How does pre-applied HDPE membrane prevent water channeling?"
-    answer: "In conventional post-applied waterproofing, a physical gap exists between the membrane and the structure — any breach allows water to migrate laterally (channel) before leaking. HDPE pre-applied membrane is installed before concrete pouring with the reactive polymer layer facing the concrete. When wet concrete is cast, its cement slurry reacts and chemically cross-links with the polymer layer, forming a permanent gap-free bond. Water cannot travel between the membrane and the structure, so any potential leak is confined to the exact entry point."
+  - question: "How can I check resistance to lateral water migration?"
+    answer: "Ask for a test of the membrane bonded to concrete. A sheet watertightness test alone cannot establish resistance to water tracking along the interface."
   - question: "What is the difference between HDPE pre-applied membrane and traditional SBS torch-applied waterproofing?"
-    answer: "Traditional SBS membrane is installed after the concrete structure is built — it is applied to the outside face (post-applied). This creates a bonded-but-separable interface that can channel water. HDPE pre-applied membrane is installed before concrete pouring, and the self-adhesive layer chemically integrates with the concrete during curing — becoming part of the structure. For underground foundations, blind-side walls, and tunnels where post-application access is impossible, pre-applied HDPE is the technically superior choice."
+    answer: "A pre-applied sheet goes in before the concrete pour. A post-applied SBS system goes on the completed structure. Compare outside access, substrate preparation, allowed equipment and who checks the work before it is covered."
   - question: "Can I install reinforcement steel directly on the membrane?"
-    answer: "Yes. The HDPE substrate and protective coating are designed to withstand the mechanical stress of rebar placement, spacer installation, and concrete aggregate impact. The self-healing polymer layer seals any minor scuffs or punctures that may occur during rebar work."
+    answer: "Use the support and protection detail approved for the slab. Check for punctures after reinforcement work. Have damage repaired and inspected before placing concrete."
   - question: "Which overlap method should I use — self-adhesive or hot-air welding?"
-    answer: "The 70mm synthetic adhesive lap area on the long edge provides a reliable cold-applied joint — simply remove the release film and press with a hand roller. For projects requiring enhanced joint strength, additional hot-air welding is compatible. Select based on project specification and site conditions — both methods are validated under EN 13967 testing."
+    answer: "Check the joint drawing for the supplied grade. The adhesive edge width alone cannot determine the full overlap. Only specify hot-air welding when the manufacturer documents a compatible weldable joint."
   - question: "What is the installation temperature range?"
-    answer: "Standard product is designed for application at 5°C to 40°C. For projects in regions with sustained ambient temperatures above 40°C, we offer a customized high-temperature formulation. Contact our technical team with your site temperature data for the correct product recommendation."
+    answer: "Confirm the air and surface temperature limits for the exact roll, lap materials and accessories. Give the installer the expected site conditions and check the instructions before work starts."
   - question: "What thickness should I choose — 1.2mm or 1.5mm?"
-    answer: "1.2mm (mass ≥1.25 kg/m²) is suitable for standard basement and foundation waterproofing with moderate soil pressure. 1.5mm (mass ≥1.75 kg/m²) is recommended for deep foundations, high-water-table conditions, tunnels, and infrastructure projects where maximum puncture resistance and durability are required. The increased mass provides proportionally greater mechanical protection during rebar and concrete work."
+    answer: "Compare both thicknesses against the project specification and the relevant puncture, joint and concrete bond results. Confirm the protection detail for the expected site loads. Thickness alone cannot define the allowed water pressure."
   - question: "Do you offer OEM / private label for HDPE pre-applied membrane?"
     answer: "Yes. Full OEM and private-label programs available — including custom roll widths, thicknesses, branded labels, and packaging. Minimum order quantities vary by specification. Contact our export team with your project requirements for a tailored quotation and sample arrangement."
 
 ---
 
-### The Pre-Applied Revolution in Underground Waterproofing
+<h3 id="the-pre-applied-revolution-in-underground-waterproofing">What to Check Before Ordering Pre-Applied HDPE</h3>
 
-Self-adhesive pre-applied HDPE waterproof membrane represents a fundamental shift in underground waterproofing philosophy. Traditional systems install the waterproofing layer on the completed concrete structure — creating a physical interface that can separate, delaminate, or channel water. HDPE pre-applied membrane inverts this sequence: the membrane is laid first, and the concrete structure is cast directly against it.
+For a basement slab or blindside wall, send the section drawing, pour sequence and details at piles and penetrations. Ask who will inspect the membrane after reinforcement and before the pour.
 
-This is a different installation sequence from conventional post-applied systems. When wet concrete contacts the reactive polymer self-adhesive layer, the interface is designed to bond as the concrete cures. Actual bonding performance depends on the membrane formulation, substrate conditions, concrete placement, detailing, and installation quality; follow the project method and confirm the applicable test documentation.
+A joint value in N/50mm needs a test method. EN 12316-2 addresses peel and EN 12317-2 addresses shear. Match the joint type, specimen preparation and test conditions before comparing two offers.
 
-TY-SHIELD™ HDPE pre-applied membrane comprises four functional layers: a high-density polyethylene film substrate for physical strength and chemical barrier performance, a reactive polymer self-adhesive compound on one surface, a protective coating, and a 70mm synthetic adhesive lap area on the long edge for field jointing. The self-adhesive layer also exhibits self-healing behavior — flowing into small punctures and construction damage when concrete is placed, sealing them during the hydration process.
+For projects using Chinese specifications, check the [GB/T 23457-2025 listing](https://std.samr.gov.cn/gb/search/gbDetailed?id=HSSNs1dYZas%3D&mode=p) and the edition named in the contract.
+
+[ASTM D8669-26 method](https://store.astm.org/d8669-26.html) covers laboratory testing of lateral water migration between a pre-applied membrane and cast-in-place concrete. Request the report for the actual system. A method reference alone does not establish a test result.
 
 Applicable standards and test methods depend on the selected product configuration and destination market. Request the product-specific TDS and available test documentation for review before specification. As a direct manufacturer, Weifang Tianyuan supports civil engineering contractors, foundation waterproofing specialists, and project procurement teams with OEM options and export documentation.
 
