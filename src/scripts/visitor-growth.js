@@ -99,7 +99,7 @@ function renderSEO() {
     <input id="ledgerFile" type="file" hidden accept=".json,.html,.htm" onchange="importGrowth(this)">
     ${opsBtn("导出 CSV", "exportSEO()")}
     <a target="_blank" rel="noopener noreferrer" href="https://cizz-hub.pages.dev/products?folder=growth&amp;from=account">CIZZ HUB 私有台账 ↗</a></div>
-    <small>可导入桌面 SEO 优化台账 HTML 副本或 CIZZ HUB 的 ledger.json。先在本页预览，确认后才保存。GSC 与 GA4 未自动同步，空值表示未核实。</small>
+    <small>可导入桌面 SEO 优化台账 HTML 副本或 CIZZ HUB 的 ledger.json。先在本页预览，确认后才保存。<a href="/visitor-dashboard/workspace/#reports">查看 GA4 与搜索报表</a> · 连接后可按页面与统计期引用 GSC，空值表示未核实。</small>
     <div id="seoArchive"></div><div id="seoTable"></div><div id="organic"></div>`,
     opsBtn("＋ 新增版本", "editSEO()", "primary"),
   );
@@ -141,7 +141,7 @@ function paintSEO() {
     "<footer>按上线日安排 7、28、90 天复盘。点开页面记录查看收录确认后的完整 28 天区间。搜索词不用于识别个人访客。</footer>";
 }
 function editSEO(id, template) {
-  const existing = seoRows.find((x) => x.id === id);
+  const existing = seoRows?.find((x) => x.id === id);
   const d = { ...seoDefaults, ...(existing?.data || template) };
   const field = (key, type = "text", attr = "") =>
     formField(
@@ -160,6 +160,7 @@ function editSEO(id, template) {
     <p class="box" id="plan"></p>
     <div class="opfields">${field("source", "text", 'maxlength="120" placeholder="如 GSC 网页搜索"') + field("from", "date") + field("to", "date")}
     ${["impressions", "clicks", "position", "inquiries", "deals"].map((k) => field(k, "number", 'min="0" step="' + (k === "position" ? "any" : "1") + '" placeholder="未核实"')).join("")}</div>
+    <div class="row"><button type="button" id="readGsc">核对 GSC 数据</button><small id="gscNote" role="status">填写路径和统计周期，按搜索平台日期核对。</small></div>
     ${field("note", "text", 'maxlength="320"')}<div role="alert" class="err"></div>
     <div class="row">${existing ? opsBtn("修改记录", "revisionLog('" + id + "')") : ""}<button class="primary right">保存版本</button></div><div id="audit"></div></form></section>`,
   );
@@ -177,6 +178,30 @@ function editSEO(id, template) {
   };
   plan();
   form.onchange = plan;
+  $("readGsc").onclick=async()=>{
+    const f=form.elements,tip=$("gscNote"),button=$("readGsc");
+    const query=()=>new URLSearchParams({path:f.path.value,from:f.from.value,to:f.to.value}).toString();
+    const selected=query();
+    if(!f.path.value||!f.from.value||!f.to.value||f.from.value>f.to.value||f.to.value>day(0)) {
+      tip.textContent="请填写页面和不晚于今天的统计起止日。";return;
+    }
+    button.disabled=true;
+    tip.textContent="正在核对本机面板已同步的数据…";
+    try{
+      const {page}=await api("/api/visitor-sync/?"+selected);
+      if(query()!==selected){tip.textContent="页面或日期已变化，请重新核对。";return;}
+      if(!page.metrics){tip.textContent="没有该页同周期数据，请保持空白或核对授权和统计期。";return;}
+      const d=page.metrics;
+      const summary=`${page.days}/${page.total} 天有数据 · 展现 ${d.impressions} · 点击 ${d.clicks} · 平均排名 ${d.position?.toFixed(2)??"—"}`;
+      if(!page.complete){tip.textContent=summary+"。数据不全或有质量提示，未填入。";return;}
+      if(!confirm(summary+"\n仅替换来源、展现、点击和平均排名，需另行保存。继续？")){tip.textContent="未替换原有字段。";return;}
+      f.impressions.value=String(d.impressions); f.clicks.value=String(d.clicks);
+      f.position.value=d.position==null?"":String(+d.position.toFixed(4));
+      f.source.value="GSC 网页搜索 · API · 太平洋时间";
+      tip.textContent="已填入，核对后请保存。有效需求和成交需另外核实。";
+    }catch{tip.textContent="核对失败，请确认统计期不超过 90 天，或稍后重试。";}
+    finally{button.disabled=false;}
+  };
   form.onsubmit = async (event) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(form));

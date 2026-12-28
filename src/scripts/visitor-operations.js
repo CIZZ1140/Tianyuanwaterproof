@@ -402,7 +402,7 @@ function editCase(id) {
     ]),
   );
   const children = [...cases.values()].filter((c) => c.data.parent === id);
-  const canMerge = !children.length && peers.length;
+  const canMerge = !doc?.assigned_to && !children.length && peers.length;
   const prior = r?.views
     .filter(
       (v) => v.ms <= e.ms && isProduct(v.path) && !v.title?.startsWith("404 |"),
@@ -420,10 +420,11 @@ function editCase(id) {
       <h2>收件核查</h2><div class="opfields">
       ${formSelect("receipt", "收件状态", receipts, d.receipt)}
       ${formField("review", "下次复核", d.review, "date")}
-      ${formField("owner", "负责人代号", d.owner, "text", 'maxlength="32" placeholder="如 TY01"')}
+      ${formField("owner", doc?.assigned_to ? "已分配的销售账号" : "负责人代号 · 不授予访问权", d.owner, "text", doc?.assigned_to ? "readonly" : 'maxlength="32" placeholder="如 TY01"')}
       </div>
+      ${!d.parent?`<p class="box"><a href="/visitor-dashboard/workspace/?ref=${id}#queue" target="_blank" rel="noopener">${doc?.assigned_to?"转交或收回":"分配给销售"} ↗</a> · ${doc?.assigned_to?"合并到其他主单前，请先收回分配。":"保存当前修改后，再进入团队工作台分配。"}</p>`:""}
       <h2>销售跟进</h2>
-      ${canMerge ? formSelect("parent", "同一买家、同一需求可并入已登记的主单", { "": "独立需求", ...peersLabel }, d.parent) : '<input type="hidden" name="parent" value=""><small>先保存主单，再从其他联系记录合并。</small>'}
+      ${canMerge ? formSelect("parent", "同一买家、同一需求可并入已登记的主单", { "": "独立需求", ...peersLabel }, d.parent) : '<input type="hidden" name="parent" value="">' + (doc?.assigned_to?"":'<small>先保存主单，再从其他联系记录合并。</small>')}
       ${children.map((c) => opsBtn("关联 TY-" + c.id.slice(0, 8), "editCase('" + c.id + "')")).join("")}
       <div id="linked"></div>
       <div id="dealEditor">
@@ -553,8 +554,8 @@ async function revisionLog(id) {
       "<small>最近 50 次保存 · 北京时间</small>" +
       log
         .map(
-          ({ revision, data: d, saved_at }) =>
-            `<div class="history"><b>v${revision} · ${stampText(saved_at)}</b><small>${esc((d.path ? [d.path, d.version, d.before, d.after, d.launched, d.indexed, d.from, d.to, d.source, d.impressions && "展现 " + d.impressions, d.clicks && "点击 " + d.clicks, d.inquiries && "询盘 " + d.inquiries, d.position && "平均排名 " + d.position, d.deals && "成交 " + d.deals, d.note] : [receipts[d.receipt], stages[d.stage], d.owner, d.review && "复核 " + d.review, d.next && "跟进 " + d.next, d.parent, d.product, d.reason, d.quote && "报价 " + d.currency + " " + d.quote, d.paid && "实收 " + d.currency + " " + d.paid, d.note]).filter(Boolean).join(" · "))}</small></div>`,
+          ({ revision, data: d, saved_at,actor,action }) =>
+            `<div class="history"><b>v${revision} · ${stampText(saved_at)} · ${esc(({legacy:"历史记录",dashboard:"管理员",gmail:"邮箱核对"})[actor]||actor||"历史记录")} · ${({assign:"分配",unassign:"收回",verify:"自动核对"})[action]||"保存"}</b><small>${esc((d.path ? [d.path, d.version, d.before, d.after, d.launched, d.indexed, d.from, d.to, d.source, d.impressions && "展现 " + d.impressions, d.clicks && "点击 " + d.clicks, d.inquiries && "询盘 " + d.inquiries, d.position && "平均排名 " + d.position, d.deals && "成交 " + d.deals, d.note] : [receipts[d.receipt], stages[d.stage], d.owner, d.review && "复核 " + d.review, d.next && "跟进 " + d.next, d.parent, d.product, d.reason, d.quote && "报价 " + d.currency + " " + d.quote, d.paid && "实收 " + d.currency + " " + d.paid, d.note]).filter(Boolean).join(" · "))}</small></div>`,
         )
         .join("");
   } catch {
@@ -680,9 +681,10 @@ function recentWeek() {
 }
 function instructions() {
   modal(
-    "使用说明 · 访客分析 V3",
+    "使用说明 · 访客分析 V4",
     `<section class="edit">
-  <h2>每天先核实收件</h2><p>在收件与跟进中点「到期复核」，核对实际邮件、WhatsApp 和 Formspree 垃圾箱。表单成功只表示接口已接收。找到原信后选择「已收到」或「已被过滤」。未找到时指定复核日。默认等待 24 小时，可在提醒设置中调整。</p>
+  <h2>团队与数据源</h2><p>在团队工作台创建销售账号，分配主单。文本代号不会授予访问权。授权 Google 后可对照 GA4 会话与 GSC 网页搜索表现。GA4 历史快照单独保留。</p>
+  <h2>每天先核实收件</h2><p>授权 Gmail 后，仅自动核对近期、待核实且具有相同 TY 编号的可信来信。未匹配时，请在「到期复核」核对邮件、WhatsApp 和 Formspree 垃圾箱。表单成功只表示接口接收。找到原信后选择「已收到」或「已被过滤」。未找到时指定复核日。默认等待 24 小时，可在提醒设置中调整。</p>
   <h2>把同一需求合为一单</h2><p>核对买家和需求后，先保存主单。再打开其他渠道的联系记录，选中主单并保存。各次收件独立保留，报价、实收和销售进度以主单为准。需要拆分时选回独立需求。实收按币种分开显示，修改记录可查最近 50 版。</p>
   <h2>找到历史记录</h2><p>在更多筛选中粘贴完整 TY 编号，点「跨日期查编号」。旧表单可能没有外部编号。WhatsApp 不会把内部编号写入客户消息，可在询盘管理底部按时间匹配。无法关联的站外联系可单独补录。</p>
   <h2>识别值得回看的访问</h2><p>在访客概览选择近 7 天，按意向分排序，再检查回访和产品路径。分数只作核查参考。市场渠道按入口统计，行为诊断只用有信号的记录。站点测试、内部网络和爬虫默认排除，可取消勾选来恢复显示。地区基于网络估算，一个地址可能对应多人。</p>

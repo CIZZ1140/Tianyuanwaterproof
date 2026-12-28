@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowLeft, Users, RefreshCw, ChartNoAxesCombined, ListChecks, KeyRound, LogOut, Cable, Layers3, SunMoon } from 'lucide-astro';
+import { identify, dashboardHeaders } from '../../lib/dashboard-session';
+import '../../styles/visitor-workspace.css';
+export const prerender=false;
+for (const [k,v] of Object.entries(dashboardHeaders)) Astro.response.headers.set(k,v);
+const actor=await identify(Astro.request);
+if (actor instanceof Response) {
+  if(actor.status===401) return new Response(null,{status:303,headers:{...dashboardHeaders,Location:'/visitor-dashboard/login/'}});
+  return actor;
+}
+const admin=actor.role==='admin';
+const products=actor.mustChange?[]:(await getCollection('products')).map(p=>({
+  path:'/products/'+p.slug+'/',title:p.data.title.split(' | ')[0]
+})).sort((a,b)=>a.title.localeCompare(b.title));
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>{admin?'团队工作台':'我的跟进'} · 天元访客分析 V4</title>
+  <script is:inline>
+    try { document.documentElement.dataset.theme=localStorage.getItem('ty-theme-5')||'3' } catch {}
+  </script>
+</head>
+<body data-role={actor.role} data-reset={actor.mustChange?'true':'false'}>
+  <header class="mast">
+    <div class="bound head-row">
+      <div class="brand"><span><Layers3 size={23}/></span>天元访客分析 <small>V4</small></div>
+      <span class="head-spacer"></span>
+      {admin&&<a class="back" href="/visitor-dashboard/insights/"><ArrowLeft size={16}/>访客分析</a>}
+      <span id="userName">{actor.name}</span>
+      <button id="theme" aria-label="切换主题" title="切换主题"><SunMoon size={18}/></button>
+      {!admin&&!actor.mustChange&&<button id="password" aria-label="修改密码" title="修改密码"><KeyRound size={17}/></button>}
+      <button id="logout" aria-label="退出登录" title="退出登录"><LogOut size={17}/><span>退出</span></button>
+    </div>
+  </header>
+  <main class="bound">
+    <div class="title">
+      <div><h1 id="title">{actor.mustChange?'设置新密码':admin?'团队工作台':'我的跟进'}</h1><p id="intro"></p></div>
+      {!actor.mustChange&&<button id="refresh"><RefreshCw size={16}/>刷新</button>}
+    </div>
+    {admin&&<nav aria-label="工作台">
+      <a href="#queue" data-tab="queue"><ListChecks size={17}/>询盘分配</a>
+      <a href="#staff" data-tab="staff"><Users size={17}/>销售账号</a>
+      <a href="#reports" data-tab="reports"><ChartNoAxesCombined size={17}/>GA4 与搜索</a>
+      <a href="#sync" data-tab="sync"><Cable size={17}/>数据连接</a>
+    </nav>}
+    <div id="notice" role="status" hidden></div>
+    <div id="view" aria-live="polite"><div class="empty">正在读取工作台…</div></div>
+    <noscript>请启用 JavaScript 后使用工作台。</noscript>
+    <footer><span>天元防水 · 内部工作台</span><span id="stamp"></span></footer>
+  </main>
+  <datalist id="products">{products.map(p=><option value={p.path}>{p.title}</option>)}</datalist>
+  <dialog id="editor" aria-labelledby="editorTitle"><div class="panel-header"><h2 id="editorTitle"></h2><button type="button" id="close" aria-label="关闭">×</button></div><div id="panel"></div></dialog>
+  <div id="toast" role="status" popover="manual"></div>
+  <script src="../../scripts/visitor-workspace.js"></script>
+</body>
+</html>

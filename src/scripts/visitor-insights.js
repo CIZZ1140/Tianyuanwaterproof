@@ -1127,7 +1127,10 @@ async function logout() {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "logout" }),
   });
-  if (r.ok) location.replace("/visitor-dashboard/login/");
+  if (r.ok) {
+    window.dispatchEvent(new Event("ty-signout"));
+    location.replace("/visitor-dashboard/login/");
+  }
   else tell("退出失败，请重试");
 }
 
@@ -1305,9 +1308,15 @@ new MutationObserver(
   () => ($("footLive").textContent = $("live").textContent),
 ).observe($("live"), { childList: true });
 apply();
-reload();
-window.addEventListener("pageshow", (e) => {
-  if (e.persisted) location.reload();
+reload().then(()=>{
+  const params=new URLSearchParams(location.search);
+  const path=params.get("review")||"",from=params.get("from")||"",to=params.get("to")||"";
+  if(!/^\/(?!\/)[a-z0-9_./~-]{0,299}$/i.test(path)||path.includes("..")||
+    ![from,to].every(d=>/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&shiftDay(d,0)===d)||
+    from>to||to>day(0)||$("dlg").open)return;
+  switchTo(6);
+  editSEO(null,{path,from,to,after:productTitles()[path]||""});
+  history.replaceState(null,"",location.pathname);
 });
 
 setInterval(() => {

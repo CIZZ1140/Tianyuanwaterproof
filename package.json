@@ -10,7 +10,12 @@
     "postbuild": "node indexnow_push.js",
     "preview": "astro preview",
     "check": "astro check",
+    "test:visitor": "node scripts/test-visitor-v2.mjs && node scripts/test-visitor-modules.mjs && node scripts/test-visitor-operations.mjs && node scripts/test-visitor-upgrade.mjs && node scripts/test-visitor-sources.mjs && node scripts/test-visitor-team.mjs && node scripts/test-visitor-sync.mjs",
     "astro": "astro"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "vite": "6.4.3"
   },
   "dependencies": {
     "@astrojs/check": "0.9.9",

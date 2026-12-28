@@ -1,7 +1,9 @@
+import { announceChange, guardOtherTabs } from './visitor-auth-events';
 const form = document.querySelector<HTMLFormElement>('#dashboard-session')!;
 const submit = form.querySelector('button')!;
 const message = form.querySelector<HTMLElement>('[role=alert]')!;
 const logout = form.dataset.action === 'logout';
+if (logout) guardOtherTabs();
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -16,6 +18,7 @@ form.addEventListener('submit', async event => {
       signal: AbortSignal.timeout(20000)
     });
     if (response.status === 204) {
+      announceChange();
       location.replace(logout ? '/visitor-dashboard/login/' : '/visitor-dashboard/');
       return;
     }

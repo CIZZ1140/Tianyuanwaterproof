@@ -18,7 +18,7 @@ for (const [key, value] of Object.entries(dashboardHeaders)) Astro.response.head
       <header>
         <div class="brand"><span><Layers3 size={25}/></span>天元防水</div>
         <h1>访客与询盘</h1>
-        <p>登录网站运营看板</p>
+        <p>管理员进入访客分析，销售账号进入我的跟进</p>
       </header>
       <form id="dashboard-session" data-action="login" method="post" action="/api/visitor-session/">
         <label>账户<input name="username" autocomplete="username" autocapitalize="none" required /></label>

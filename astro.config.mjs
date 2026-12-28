@@ -71,6 +71,10 @@ export default defineConfig({
   base: '/',
   trailingSlash: 'always',
   output: 'static',
+  // The local acceptance reports can contain very large workspaces. Only watch development inputs.
+  vite: {
+    server: { watch: { ignored: ['**/outputs/**', '**/reports/**', '**/.vercel/**', '**/temp_gallery/**'] } },
+  },
   adapter: vercel(),
   i18n: { defaultLocale: 'en', locales: ['en', 'th', 'vi', 'es', 'pt-br', 'fr', 'ar'], routing: { prefixDefaultLocale: false } },
   // Legacy URL redirects live in vercel.json, not here: a static build can only

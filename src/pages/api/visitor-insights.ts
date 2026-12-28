@@ -84,9 +84,11 @@ export const POST: APIRoute = async ({ request }) => {
       idPattern.test(key) &&
       ["yes", "no"].includes(value)
     ) {
-      const changed =
-        await sql`UPDATE visitor_events SET confirmed_at=CASE WHEN ${value}='yes' THEN coalesce(confirmed_at,now()) ELSE NULL END
- WHERE id=${key} AND kind IN ('whatsapp','email','form') AND NOT EXISTS (SELECT 1 FROM visitor_cases WHERE event_id=visitor_events.id) RETURNING id`;
+      const [,changed] = await sql.transaction([
+        sql`SELECT pg_advisory_xact_lock(746681058)`,
+        sql`UPDATE visitor_events SET confirmed_at=CASE WHEN ${value}='yes' THEN coalesce(confirmed_at,now()) ELSE NULL END
+ WHERE id=${key} AND kind IN ('whatsapp','email','form') AND NOT EXISTS (SELECT 1 FROM visitor_cases WHERE event_id=visitor_events.id) RETURNING id`
+      ]);
       return json({}, changed.length ? 200 : 404);
     }
     if (

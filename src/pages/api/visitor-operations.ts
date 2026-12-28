@@ -30,7 +30,7 @@ export const GET: APIRoute = async ({ request, url }) => {
     if (id !== null) {
       if (!idPattern.test(id)) return json({}, 400);
       return json(
-        await sql`SELECT revision,data,saved_at FROM visitor_revisions WHERE id=${id}
+        await sql`SELECT revision,data,saved_at,actor,action FROM visitor_revisions WHERE id=${id}
         ORDER BY revision DESC LIMIT 50`,
       );
     }
@@ -40,7 +40,7 @@ export const GET: APIRoute = async ({ request, url }) => {
       );
     // Keep saved tasks accessible even after their original sessions leave the active window.
     return json(
-      await sql`SELECT c.event_id AS id,c.revision,c.data,c.updated_at,
+      await sql`SELECT c.event_id AS id,c.revision,c.data,c.updated_at,c.assigned_to,
       e.session_id,coalesce(e.kind,c.manual_kind) AS kind,coalesce(e.path,'') AS path,
       e.confirmed_at,e.country,coalesce(e.received_at,c.manual_at) AS received_at,
       c.manual_kind IS NOT NULL AS manual FROM visitor_cases c
@@ -83,7 +83,7 @@ export const POST: APIRoute = async ({ request }) => {
         INSERT INTO visitor_seo (id,data) SELECT gen_random_uuid(),item FROM entries
         WHERE NOT EXISTS (SELECT 1 FROM visitor_seo WHERE data->>'path'=item->>'path' AND data->>'version'=item->>'version')
         ON CONFLICT DO NOTHING RETURNING id,revision,data
-      ) INSERT INTO visitor_revisions(kind,id,revision,data) SELECT 'seo',id,revision,data FROM added RETURNING id`,
+      ) INSERT INTO visitor_revisions(kind,id,revision,data,actor) SELECT 'seo',id,revision,data,'dashboard' FROM added RETURNING id`,
       ]);
       return json({ count: inserted.length });
     }
@@ -126,7 +126,7 @@ export const POST: APIRoute = async ({ request }) => {
         WHERE NOT EXISTS(SELECT 1 FROM visitor_events WHERE id=${id})
         ON CONFLICT DO NOTHING RETURNING *
       ), audit AS (
-        INSERT INTO visitor_revisions(kind,id,revision,data) SELECT 'case',event_id,revision,data FROM saved
+        INSERT INTO visitor_revisions(kind,id,revision,data,actor) SELECT 'case',event_id,revision,data,'dashboard' FROM saved
       ) SELECT event_id AS id,data,revision,manual_kind AS kind,manual_at AS received_at,true AS manual,'' AS path FROM saved`;
     } else if (kind === "case" && validCase(data, id, idPattern)) {
       // Serialize relationship changes. Reject stale edits, chains and circular merges.
@@ -147,15 +147,16 @@ export const POST: APIRoute = async ({ request }) => {
             AND NOT EXISTS (SELECT 1 FROM visitor_cases WHERE parent_id=e.id)))
           ON CONFLICT(event_id) DO UPDATE SET parent_id=excluded.parent_id,data=excluded.data,
             updated_at=now(),revision=c.revision+1 WHERE c.revision=${revision}
-          RETURNING event_id,revision,data,updated_at,manual_kind,manual_at
+            AND (c.assigned_to IS NULL OR (excluded.parent_id IS NULL AND c.data->>'owner'=excluded.data->>'owner'))
+          RETURNING event_id,revision,data,updated_at,manual_kind,manual_at,assigned_to
         ), audit AS (
-          INSERT INTO visitor_revisions(kind,id,revision,data) SELECT 'case',event_id,revision,data FROM saved
+          INSERT INTO visitor_revisions(kind,id,revision,data,actor) SELECT 'case',event_id,revision,data,'dashboard' FROM saved
         ), updated AS (UPDATE visitor_events e SET confirmed_at=CASE WHEN ${data.receipt === "received"}::boolean
           THEN coalesce(e.confirmed_at,now()) ELSE NULL END
           FROM saved s WHERE e.id=s.event_id RETURNING e.id,e.confirmed_at,s.revision,s.data,s.updated_at,
-          e.kind,e.path,e.country,e.received_at,e.session_id)
+          e.kind,e.path,e.country,e.received_at,e.session_id,s.assigned_to)
           SELECT *,false AS manual FROM updated
-          UNION ALL SELECT event_id,NULL,revision,data,updated_at,manual_kind,'',NULL,manual_at,NULL,true
+          UNION ALL SELECT event_id,NULL,revision,data,updated_at,manual_kind,'',NULL,manual_at,NULL,assigned_to,true
           FROM saved WHERE manual_kind IS NOT NULL`,
       ]);
       changed = result;
@@ -166,7 +167,7 @@ export const POST: APIRoute = async ({ request }) => {
           ON CONFLICT(id) DO UPDATE SET data=excluded.data,revision=s.revision+1,
             updated_at=now() WHERE s.revision=${revision} RETURNING *
         ), audit AS (
-          INSERT INTO visitor_revisions(kind,id,revision,data) SELECT 'seo',id,revision,data FROM saved
+          INSERT INTO visitor_revisions(kind,id,revision,data,actor) SELECT 'seo',id,revision,data,'dashboard' FROM saved
         ) SELECT * FROM saved`;
     } else return json({}, 400);
     return changed.length ? json(changed[0]) : json({}, 409);

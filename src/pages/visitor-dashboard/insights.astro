@@ -17,6 +17,7 @@ import '../../styles/visitor-operations.css'
 export const prerender=false
 for(const [key,value] of Object.entries(dashboardHeaders)) Astro.response.headers.set(key,value)
 const denied=await authorize(Astro.request)
+if (denied?.status === 403) return new Response(null, { status: 303, headers: { ...dashboardHeaders, Location: '/visitor-dashboard/workspace/' } });
 if(denied?.status===401)return new Response(null,{status:303,headers:{...dashboardHeaders,Location:'/visitor-dashboard/login/'}})
 if(denied)return denied
 const catalogue = await getCollection('products');
@@ -31,8 +32,14 @@ const productNames = Object.fromEntries(catalogue.map(product =>
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex,nofollow"/>
-<title>天元 · 访客与询盘管理 V3</title>
-</head><body><div id="dream"><img alt="" id="portrait" data-src="/api/visitor-art/?name=lily"></div><div aria-hidden="true" id="garden"></div><main><header><div class="brand"><img src="/api/visitor-art/?name=avatar" alt="" onerror="this.hidden=true"><b>天元访客分析 <sup>V3</sup></b></div><div id="tabs"></div><div id="tools"></div></header><div id="lytitle"><b>✧</b><h1 id="lyname">访客概览</h1><small>花眠幻梦</small><button id="lconfig" onclick="customize()">✿　主题设置</button></div>
+<title>天元 · 访客与询盘管理 V4</title>
+</head><body><div id="dream"><img alt="" id="portrait" data-src="/api/visitor-art/?name=lily"></div><div aria-hidden="true" id="garden"></div><main><header><div class="brand"><img id="brandAvatar" src="/api/visitor-art/?name=avatar" alt=""><b>天元访客分析 <sup>V4</sup></b></div><div id="tabs"></div><div id="tools"></div></header><div id="lytitle"><b>✧</b><h1 id="lyname">访客概览</h1><small>花眠幻梦</small><button id="lconfig" onclick="customize()">✿　主题设置</button></div>
+<div id="workspaceLinks">
+  <a href="/visitor-dashboard/workspace/#queue">团队工作台</a>
+  <a href="/visitor-dashboard/workspace/#reports">GA4 与搜索</a>
+  <a href="/visitor-dashboard/workspace/#sync">数据连接</a>
+  <small id="syncHealth" role="status">检查同步状态…</small>
+</div>
 <section id="filters"><button id="compactFilters" type="button" aria-expanded="false" onclick="toggleCompact()"></button><div class="fields" id="topbar"></div><div class="row" id="range" hidden style="margin-top:12px">起止日期<input type="date" id="start">至<input type="date" id="end"></div><div class="fields more" id="extra" hidden></div><div class="row" id="tags"></div></section>
 <div id="lens" class="row"></div><div id="coverage" role="status"></div><div id="tasks"></div>
 <div id="sub" data-catalog={JSON.stringify(localizedPaths)} data-titles={JSON.stringify(seoTitles)}></div>

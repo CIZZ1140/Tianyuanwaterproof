@@ -191,10 +191,10 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const { id } = await request.json();
     if (typeof id !== 'string' || !idPattern.test(id)) return json({ error: '编号无效' }, 400);
-    const rows = await sql`
+    const [,rows] = await sql.transaction([sql`SELECT pg_advisory_xact_lock(746681058)`,sql`
       UPDATE visitor_events SET confirmed_at = coalesce(confirmed_at, now())
       WHERE id = ${id} AND kind IN ('whatsapp', 'email', 'form') AND NOT EXISTS (SELECT 1 FROM visitor_cases WHERE event_id=visitor_events.id) RETURNING id
-    `;
+    `]);
     return rows.length ? json({ ok: true }) : json({ error: '找不到联系记录' }, 404);
   } catch {
     return json({ error: '无法确认收件' }, 503);

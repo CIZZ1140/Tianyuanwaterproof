@@ -774,6 +774,19 @@ body.sand {
   margin: 0;
   touch-action: pan-y;
 }
+#workspaceLinks {
+  display:flex; gap:8px 18px; flex-wrap:wrap; align-items:center; margin:10px 0 14px;
+  padding:10px 15px; border:1px solid var(--ops-border); border-radius:12px;
+  color:var(--ops-ink); background:var(--ops-surface);
+}
+#workspaceLinks a { font-size:14px; color:var(--ops-accent); font-weight:650; text-decoration:none; }
+#workspaceLinks a:hover { text-decoration:underline; }
+#workspaceLinks small { margin-left:auto; color:var(--ops-ink); font-size:13px; }
+@media(max-width:500px){
+  #workspaceLinks { padding:9px 10px; gap:6px 12px; }
+  #workspaceLinks a {font-size:13px;}
+  #workspaceLinks small {width:100%;font-size:12px;}
+}
 .sparkbars:focus-within {
   outline: 2px solid var(--ops-accent);
   outline-offset: 3px;
