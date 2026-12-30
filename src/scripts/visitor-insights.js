@@ -123,8 +123,8 @@ let rows = [],
   browsers = [],
   manual = {},
   tab = 0,
-  hideIn = true,
-  hideBot = true,
+  hideIn = false,
+  hideBot = false,
   pg = 0,
   shown = [],
   filtered = [],
@@ -583,7 +583,7 @@ function resetAll() {
   $("end").value = day(0);
   $("extra").hidden = true;
   sort = 0;
-  hideIn = hideBot = true;
+  hideIn = hideBot = false;
   apply();
 }
 function apply() {
