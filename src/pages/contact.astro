@@ -389,7 +389,7 @@ const contactPageSchema = {
                     </span>
                   </div>
                 ) : (
-                  <a href={card.href || undefined} class="group flex items-center gap-4 rounded-2xl border border-[#D1C7B7] bg-[#F4F0E8] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#A87835] hover:shadow-md">
+                  <a data-public-copy={card.label === "WhatsApp" ? "whatsapp" : undefined} href={card.href || undefined} class="group flex items-center gap-4 rounded-2xl border border-[#D1C7B7] bg-[#F4F0E8] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#A87835] hover:shadow-md">
                     <span class={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${card.iconBg} ${card.iconText}`}>
                       {card.icon === 'whatsapp' && <MessageCircle size={24} />}
                       {card.icon === 'email' && <Mail size={24} />}
@@ -398,7 +398,7 @@ const contactPageSchema = {
                     </span>
                     <span class="min-w-0">
                       <span class="block text-xs font-bold tracking-wider text-[#6F6255]">{card.label}</span>
-                      <span class="mt-1 block break-words text-sm font-black text-[#241F1A] group-hover:text-[#784a16] transition-colors">{card.value}</span>
+                      <span data-public-copy={card.label === "Factory" ? "address" : undefined} class="mt-1 block break-words text-sm font-black text-[#241F1A] group-hover:text-[#784a16] transition-colors">{card.value}</span>
                     </span>
                   </a>
                 )

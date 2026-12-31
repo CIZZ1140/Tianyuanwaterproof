@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { randomBytes } from "node:crypto";
 import { createServer } from "vite";
 import assert from "node:assert/strict";
-export async function fixture() {
+export async function fixture(monitorTestKey) {
   const { PGlite } = await import(
     process.env.VISITOR_TEST_PGLITE
       ? pathToFileURL(process.env.VISITOR_TEST_PGLITE).href
@@ -45,6 +45,7 @@ export async function fixture() {
   globalThis.__testVisitorSql = sql;
   const vite = await createServer({
     configFile: false,
+    define: { "import.meta.env.PUBLIC_VISITOR_DASHBOARD": '"true"' },
     envFile: false,
     server: { middlewareMode: true, watch: null, hmr: false, ws: false },
     appType: "custom",
@@ -54,6 +55,8 @@ export async function fixture() {
         name: "isolated-sql",
         enforce: "pre",
         transform(src, id) {
+          if (monitorTestKey && id.endsWith("/pages/api/visitor-monitor.ts"))
+            return src.replace(/const uploadKey\s*=\s*"[^"]+"/, 'const uploadKey = '+JSON.stringify(monitorTestKey));
           if (id.endsWith("/lib/visitor-dashboard.ts")) {
             const changed = src.replace(
               "return url ? neon(url) : null;",

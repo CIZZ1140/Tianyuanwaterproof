@@ -24,6 +24,10 @@ const signalsText = [
   "尝试提交",
 ];
 const targetText = {
+  "copy-phone": "复制电话",
+  "copy-whatsapp": "复制 WhatsApp 号码",
+  "copy-email": "复制邮箱",
+  "copy-address": "复制工厂地址",
   quote: "点击报价",
   tds: "申请资料入口",
   sample: "申请样品入口",

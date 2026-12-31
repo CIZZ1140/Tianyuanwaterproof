@@ -7,6 +7,7 @@ const navNames = [
     "市场渠道",
     "SEO 台账",
     "行为诊断",
+    "采集健康",
   ],
   icons = [
     "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
@@ -30,6 +31,7 @@ let moduleNo = 0;
 function switchTo(i) {
   if (i === 2 && moduleNo !== 2 && queueMode === "all") casePage = 0;
   moduleNo = i;
+  if(i===8)void loadHealth();
   if (i === 6 && !seoRows) loadSEO();
   tab = 0;
   pg = 0;
@@ -225,3 +227,5 @@ icons.push(
   "M10 17a7 7 0 1 0 0-14 7 7 0 1 0 0 14M15 15l6 6",
   "M2 12h5l3-8 4 16 3-8h5",
 );
+
+icons.push("M3 3v18h18 M6 14l4-5 4 4 7-9 M16 4h5v5");

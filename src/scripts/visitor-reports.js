@@ -158,11 +158,11 @@ function related(index) {
 }
 function showReports() {
   $("lyname").textContent = navNames[moduleNo];
-  const order = [0, 2, 1, 5, 7, 3, 4, 6];
+  const order = [0, 2, 1, 5, 7, 3, 4, 6, 8];
   $("tabs").innerHTML = order
     .map((i) =>
       btn(
-        ic([0, 1, 2, 3, 4, 12, 13, 14][i]) + navNames[i],
+        ic([0, 1, 2, 3, 4, 12, 13, 14, 15][i]) + navNames[i],
         "switchTo(" + i + ")",
         i === moduleNo ? "current" : "",
       ).replace(
@@ -177,6 +177,7 @@ function showReports() {
   const sub = $("sub");
   sub.innerHTML = "";
   if (!moduleNo) return;
+  if(moduleNo===8)return paintHealth();
   if (moduleNo === 6) {
     renderSEO();
     return;

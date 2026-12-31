@@ -11,6 +11,7 @@ import operations from '../../scripts/visitor-operations.js?raw'
 import intelligence from '../../scripts/visitor-intelligence.js?raw'
 import growth from '../../scripts/visitor-growth.js?raw'
 import theme from '../../scripts/visitor-themes.js?raw'
+import health from '../../scripts/visitor-health.js?raw'
 import reports from '../../scripts/visitor-reports.js?raw'
 import '../../styles/visitor-themes.css'
 import '../../styles/visitor-operations.css'
@@ -32,8 +33,8 @@ const productNames = Object.fromEntries(catalogue.map(product =>
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex,nofollow"/>
-<title>天元 · 访客与询盘管理 V4</title>
-</head><body><div id="dream"><img alt="" id="portrait" data-src="/api/visitor-art/?name=lily"></div><div aria-hidden="true" id="garden"></div><main><header><div class="brand"><img id="brandAvatar" src="/api/visitor-art/?name=avatar" alt=""><b>天元访客分析 <sup>V4</sup></b></div><div id="tabs"></div><div id="tools"></div></header><div id="lytitle"><b>✧</b><h1 id="lyname">访客概览</h1><small>花眠幻梦</small><button id="lconfig" onclick="customize()">✿　主题设置</button></div>
+<title>天元 · 访客与询盘管理 V4.1</title>
+</head><body><div id="dream"><img alt="" id="portrait" data-src="/api/visitor-art/?name=lily"></div><div aria-hidden="true" id="garden"></div><main><header><div class="brand"><img id="brandAvatar" src="/api/visitor-art/?name=avatar" alt=""><b>天元访客分析 <sup>V4.1</sup></b></div><div id="tabs"></div><div id="tools"></div></header><div id="lytitle"><b>✧</b><h1 id="lyname">访客概览</h1><small>花眠幻梦</small><button id="lconfig" onclick="customize()">✿　主题设置</button></div>
 <div id="workspaceLinks">
   <a href="/visitor-dashboard/workspace/#queue">团队工作台</a>
   <a href="/visitor-dashboard/workspace/#reports">GA4 与搜索</a>
@@ -104,6 +105,7 @@ const productNames = Object.fromEntries(catalogue.map(product =>
 <script is:inline set:html={operations}></script>
 <script is:inline set:html={intelligence}></script>
 <script is:inline set:html={growth}></script>
+<script is:inline set:html={health}></script>
 <script is:inline set:html={reports}></script>
 <script is:inline set:html={theme}></script>
 <script is:inline set:html={script}></script></body></html>

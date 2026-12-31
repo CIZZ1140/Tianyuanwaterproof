@@ -112,12 +112,13 @@ const {
             ) : item.href ? (
               <a
                 href={item.href}
+                data-public-copy={item.label === "WhatsApp" ? "whatsapp" : undefined}
                 class="text-[#DDE7F2] transition hover:text-[#F58A1F] break-words whitespace-normal"
               >
                 {item.value}
               </a>
             ) : (
-              <span class="text-[#DDE7F2]">{item.value}</span>
+              <span data-public-copy={item.label === "Location" ? "address" : undefined} class="text-[#DDE7F2]">{item.value}</span>
             )}
           </li>
         ))}

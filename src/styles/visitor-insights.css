@@ -882,3 +882,31 @@ header a {
 #metrics svg {
   pointer-events: none;
 }
+
+.health41 {min-width:0;overflow-wrap:anywhere}
+.health41 .row {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.health41 p {line-height:1.7;margin:12px 0}
+#sub .health41 .metrics {grid-template-columns:repeat(3,minmax(0,1fr))}
+.health41 .metric {min-width:0}
+.health41 .row small {font-variant-numeric:tabular-nums}
+.health41 .row button {white-space:nowrap}
+.health41 .metric small {white-space:normal}
+.health41 section {margin-bottom:14px}
+.health41 .metric strong {font-variant-numeric:tabular-nums}
+.health41 a {color:inherit;text-decoration:underline;text-underline-offset:4px}
+.health41 input {width:125px}
+.health41 section {min-width:0;overflow:auto}
+.health41 .paneltitle {flex-wrap:wrap}
+.health41 .monitorNotice {border-left:4px solid #12836a;background:rgba(18,131,106,.09);padding:10px 14px;border-radius:6px;font-weight:600}
+.health41 .monitorNotice.attention {border-color:#db7825;background:rgba(219,120,37,.12)}
+.health41 .usageBar {display:inline-flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.health41 progress {width:86px;height:10px;accent-color:currentColor}
+.health41 .tone0 {color:#138469}
+.health41 .tone1,.health41 .tone2 {color:#ad5905}
+.health41 .tone3,.health41 .tone4 {color:#c52d35}
+.health41 details>summary {cursor:pointer;padding:14px 0;font-weight:600}
+.health41 .scroll {max-width:100%;overflow:auto}
+.health41 .mini td {white-space:nowrap}
+.health41 .monitorNotice.neutral {border-color:#7288a0;background:rgba(114,136,160,.08)}
+@media(min-width:1550px){#sub .health41 .metrics{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:640px){#sub .health41 .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.health41 .row h2{width:100%}.health41 .metric{padding:12px}}

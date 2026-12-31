@@ -21,7 +21,7 @@ const products=actor.mustChange?[]:(await getCollection('products')).map(p=>({
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>{admin?'团队工作台':'我的跟进'} · 天元访客分析 V4</title>
+  <title>{admin?'团队工作台':'我的跟进'} · 天元访客分析 V4.1</title>
   <script is:inline>
     try { document.documentElement.dataset.theme=localStorage.getItem('ty-theme-5')||'3' } catch {}
   </script>
@@ -29,7 +29,7 @@ const products=actor.mustChange?[]:(await getCollection('products')).map(p=>({
 <body data-role={actor.role} data-reset={actor.mustChange?'true':'false'}>
   <header class="mast">
     <div class="bound head-row">
-      <div class="brand"><span><Layers3 size={23}/></span>天元访客分析 <small>V4</small></div>
+      <div class="brand"><span><Layers3 size={23}/></span>天元访客分析 <small>V4.1</small></div>
       <span class="head-spacer"></span>
       {admin&&<a class="back" href="/visitor-dashboard/insights/"><ArrowLeft size={16}/>访客分析</a>}
       <span id="userName">{actor.name}</span>

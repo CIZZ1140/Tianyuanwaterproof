@@ -5,12 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "visitor:collect": "node scripts/visitor-monitor.mjs",
+    "visitor:watch": "node scripts/visitor-monitor.mjs --watch",
     "start": "astro dev",
     "build": "node scripts/test-quote-comparison.mjs && node scripts/test-pallet-estimate.mjs && node scripts/test-order-quantity.mjs && node scripts/init-visitor-dashboard.mjs && astro build && node scripts/verify-full-localization.mjs .vercel/output/static && node scripts/verify-coating-details.mjs .vercel/output/static",
     "postbuild": "node indexnow_push.js",
     "preview": "astro preview",
     "check": "astro check",
-    "test:visitor": "node scripts/test-visitor-v2.mjs && node scripts/test-visitor-modules.mjs && node scripts/test-visitor-operations.mjs && node scripts/test-visitor-upgrade.mjs && node scripts/test-visitor-sources.mjs && node scripts/test-visitor-team.mjs && node scripts/test-visitor-sync.mjs",
+    "test:visitor": "node scripts/test-visitor-v2.mjs && node scripts/test-visitor-modules.mjs && node scripts/test-visitor-operations.mjs && node scripts/test-visitor-upgrade.mjs && node scripts/test-visitor-sources.mjs && node scripts/test-visitor-team.mjs && node scripts/test-visitor-sync.mjs && node scripts/test-visitor-v41.mjs && node scripts/test-visitor-monitor.mjs",
     "astro": "astro"
   },
   "devDependencies": {

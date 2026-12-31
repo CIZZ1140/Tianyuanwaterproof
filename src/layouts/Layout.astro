@@ -159,6 +159,7 @@ const whatsappLink = 'https://wa.me/' + site.whatsapp.replace(/\D/g, '') + '?tex
 
 		{/* Pages inject extra head tags here (e.g. per-page robots, structured data). */}
 		<slot name="head" />
+		<script src="../scripts/visitor-tracking.ts"></script>
 	</head>
 	<body class="bg-[#F5F7FA] text-[#102033] antialiased font-sans">
 		<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-[200] focus:bg-white focus:p-4 focus:text-navy focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-brand">
@@ -360,6 +361,5 @@ const whatsappLink = 'https://wa.me/' + site.whatsapp.replace(/\D/g, '') + '?tex
 			getInquiryAttribution();
 		</script>
 		<script src="../scripts/whatsapp.ts"></script>
-		<script src="../scripts/visitor-tracking.ts"></script>
 	</body>
 </html>

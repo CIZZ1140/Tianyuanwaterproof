@@ -339,16 +339,23 @@ const prev = (r) => r.prior,
   bot = (r) => [1, 2].includes(kind(r)),
   done = (r) => r.contactEvents.some(received),
   pending = (r) => r.contactEvents.some(waiting),
+  copyLabel = (r) => {
+    for (let i = r.events.length - 1; i >= 0; i--) {
+      const e = r.events[i];
+      if (e.kind === "click" && e.target.startsWith("copy-")) return targetText[e.target];
+    }
+    return "";
+  },
   state = (r) =>
     r.contactEvent
       ? receipts[receipt(r.contactEvent)] +
         " · " +
         eventLabels[r.contactEvent.kind]
-      : r.down
+      : copyLabel(r) || (r.down
         ? "资料下载"
         : r.spec
           ? "查看技术参数"
-          : "无联系动作",
+          : "无联系动作"),
   flags = (r) => [
     r.views.some(
       (e) =>
@@ -454,6 +461,7 @@ const labels = [
       "已确认收件",
       "未记录联系动作",
       "表单提交成功",
+      "已复制联系方式",
     ],
     ["全部设备", ...devices],
     ["全部访客", ...types],
@@ -652,6 +660,7 @@ function match(r, a) {
       done(r),
       !r.contact,
       r.contactEvents.some((e) => e.kind === "form"),
+      !!copyLabel(r),
     ][v[4]] &&
     (!v[5] || devices[v[5] - 1] === r.dev) &&
     (!v[6] || v[6] === kind(r) + 1) &&
@@ -855,7 +864,7 @@ ${body ? table("来访时间|国家 / 地区|设备|访客判定|入口页 / 来
 <div class="compact">${cur.map((r) => '<div class="history"><div class="flex">' + btn(r.t, "detail(" + r.id + ")", "link") + r.c + mark(r) + rank(r) + '</div><p style="margin:9px 0" onclick="detail(' + r.id + ')">' + products[r.p[0]] + " · " + state(r) + " ›</p><small>" + r.date + " · " + r.dev + " · " + dur(r.a) + " · 滚动 " + (r.b == null ? "未采集" : r.b + "%") + "</small>" + btn(r.ip || "未采集", "ipView('" + r.ip + "')", "link") + "</div>").join("")}</div>
 <footer>悬停 IP 高亮同址记录，点击查看历史。<span class="right"></span>${pg ? btn("上一页", "pg--;render()") : ""} ${pg + 1} / ${pagesCount} ${pg + 1 < pagesCount ? btn("下一页", "pg++;render()") : ""}</footer></section>`;
   $("tasks").innerHTML = ready && [0, 2].includes(moduleNo) ? taskBanner() : "";
-  $("lens").hidden = moduleNo === 6;
+  $("lens").hidden = moduleNo === 6 || moduleNo === 8;
   $("lens").innerHTML =
     opsBtn("使用说明", "instructions()") +
     "<span>" +
@@ -889,10 +898,10 @@ ${body ? table("来访时间|国家 / 地区|设备|访客判定|入口页 / 来
         firstDay +
         "，所选期或对比期覆盖不足。空白日期表示未记录，不能视为零流量。"
       : "");
-  $("filters").hidden = moduleNo === 6;
-  $("coverage").hidden = moduleNo === 6;
+  $("filters").hidden = moduleNo === 6 || moduleNo === 8;
+  $("coverage").hidden = moduleNo === 6 || moduleNo === 8;
   showReports();
-  if (!ready && moduleNo !== 6)
+  if (!ready && moduleNo !== 6 && moduleNo !== 8)
     for (const id of [
       "metrics",
       "sessions",
@@ -1194,6 +1203,7 @@ let firstDay = "",
   pendingLoad = false,
   loadedFrom = "",
   loadedTo = "";
+let lastBackfill=0;
 let cache = [],
   latestDay = "",
   busy = false;
@@ -1204,6 +1214,7 @@ const skipUpdate = () =>
   dirty ||
   document.activeElement?.matches("input,select,textarea");
 async function reload(incremental = false) {
+  if (moduleNo === 8) return loadHealth(true);
   if ($("dlg").open) return;
   if (busy) {
     if (!incremental) pendingLoad = true;
@@ -1223,7 +1234,7 @@ async function reload(incremental = false) {
       loadedTo === day(0);
     const params = new URLSearchParams({
       from: quick
-        ? day(0)
+        ? (Date.now()-lastBackfill>300000?day(1):day(0))
         : deep
           ? [
               prior,
@@ -1258,7 +1269,8 @@ async function reload(incremental = false) {
     if (incremental && skipUpdate()) return;
 
     if (quick)
-      ev.push(...cache.filter((e) => localDate(e.ms).slice(0, 10) < day(0)));
+      ev.push(...cache.filter((e) => e.day < params.get("from")));
+    if(params.get("from")<day(0))lastBackfill=Date.now();
     if (ev.length > 30000) {
       ev.length = 30000;
       more = true;
@@ -1319,8 +1331,23 @@ reload().then(()=>{
   history.replaceState(null,"",location.pathname);
 });
 
+let lastUse=Date.now(),lastPoll=Date.now();
+function pollVisitors(){
+ const now=Date.now(),idle=now-lastUse;
+ if(idle>=600000 || now-lastPoll<(idle>=180000?59000:14500))return;
+ if(!skipUpdate() && !clipped && (!ready || reportRange()[1]===day(0))){
+   lastPoll=now;
+   reload(true);
+ }
+}
+function resumeVisitors(){
+ const idle=Date.now()-lastUse;
+ lastUse=Date.now();
+ if(idle>=600000 || Date.now()-lastPoll>=60000)pollVisitors();
+}
+for(const event of ["pointerdown","keydown","scroll","touchstart"])window.addEventListener(event,resumeVisitors,{passive:true,capture:true});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){lastUse=Date.now();pollVisitors()}});
 setInterval(() => {
   $("start").max = $("end").max = day(0);
-  if (!skipUpdate() && !clipped && (!ready || reportRange()[1] === day(0)))
-    reload(true);
+  pollVisitors();
 }, 15000);

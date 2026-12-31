@@ -1,21 +1,16 @@
 import { campaignTag } from "../lib/visitor-campaign";
 
-function allowed() {
-  try {
-    return localStorage.getItem("ty-analytics-off") !== "1";
-  } catch {
-    return true;
-  }
-}
-if (
-  allowed() &&
-  import.meta.env.PUBLIC_VISITOR_DASHBOARD === "true" &&
-  navigator.doNotTrack !== "1" &&
-  !(
-    "globalPrivacyControl" in navigator &&
-    navigator.globalPrivacyControl === true
-  )
-) {
+import {
+  allowed,
+  clearDelivery,
+  deliver,
+  startDelivery,
+  uuid,
+} from "./visitor-delivery";
+if (import.meta.env.PUBLIC_VISITOR_DASHBOARD === "true" && !allowed())
+  clearDelivery();
+if (allowed() && import.meta.env.PUBLIC_VISITOR_DASHBOARD === "true") {
+  startDelivery();
   type Kind = "page" | "click" | "whatsapp" | "email" | "form";
 
   let current: { id: string; at: number } | undefined;
@@ -28,9 +23,14 @@ if (
     const now = Date.now();
     current = {
       id:
-        stored?.id && now - stored.at < 30 * 60_000
+        stored?.id &&
+        /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(
+          stored.id,
+        ) &&
+        now >= stored.at &&
+        now - stored.at < 30 * 60_000
           ? stored.id
-          : crypto.randomUUID(),
+          : uuid(),
       at: now,
     };
     try {
@@ -42,7 +42,7 @@ if (
   let visitor = "";
   try {
     const stored = JSON.parse(localStorage.getItem("ty-browser-v2") || "null");
-    visitor = stored?.until > Date.now() ? stored.id : crypto.randomUUID();
+    visitor = stored?.until > Date.now() ? stored.id : uuid();
     if (visitor !== stored?.id)
       localStorage.setItem(
         "ty-browser-v2",
@@ -67,7 +67,7 @@ if (
             ? "referral"
             : "direct";
 
-  function track(kind: Kind, target = "", id = crypto.randomUUID()) {
+  function track(kind: Kind, target = "", id = uuid()) {
     if (!allowed()) return;
     const title = kind === "page" ? document.title.slice(0, 160) : "";
     const tags =
@@ -78,10 +78,11 @@ if (
             utmCampaign: campaignTag(params.get("utm_campaign")),
           }
         : {};
-    const body = JSON.stringify({
+    if (kind !== "page") wake();
+    deliver({
       visitor,
       id,
-      session: session(),
+      session: pageSession,
       kind,
       target,
       path: location.pathname,
@@ -90,17 +91,9 @@ if (
       title,
       ...tags,
     });
-    const blob = new Blob([body], { type: "application/json" });
-    if (!navigator.sendBeacon?.("/api/visitor-events/", blob)) {
-      void fetch("/api/visitor-events/", {
-        method: "POST",
-        body: blob,
-        keepalive: true,
-      }).catch(() => {});
-    }
   }
 
-  let pageId = crypto.randomUUID(),
+  let pageId = uuid(),
     pageSession = session(),
     signals = 0,
     seconds = 0,
@@ -126,7 +119,7 @@ if (
   }
   function flush() {
     if (!allowed()) return;
-    const data = JSON.stringify({
+    const snapshot = {
       id: pageId,
       session: pageSession,
       kind: "metrics",
@@ -135,31 +128,31 @@ if (
       specs,
       signals,
       image,
-    });
+    };
+    const data = JSON.stringify(snapshot);
     if (data === last) return;
     last = data;
-    const body = new Blob([data], { type: "application/json" });
-    if (!navigator.sendBeacon?.("/api/visitor-events/", body))
-      void fetch("/api/visitor-events/", {
-        method: "POST",
-        keepalive: true,
-        body,
-      }).catch(() => {});
+    deliver(snapshot);
   }
+  let touched = Date.now();
   function wake() {
-    if (Date.now() - active > 30 * 60000) {
-      flush();
+    if (!allowed()) return clearDelivery();
+    const now = Date.now();
+    if (now - touched >= 15000 || now - active >= 1800000) {
       const fresh = session();
+      touched = now;
       if (fresh !== pageSession) {
+        flush();
         pageSession = fresh;
-        pageId = crypto.randomUUID();
-        specTicks = packTicks = signals = 0;
-        seconds = depth = 0;
+        pageId = uuid();
+        specTicks = packTicks = signals = seconds = depth = 0;
         specs = image = false;
+        last = "";
+        tick = now;
         track("page", "", pageId);
       }
     }
-    active = Date.now();
+    active = now;
   }
   for (const name of ["scroll", "pointerdown", "keydown", "touchstart"])
     window.addEventListener(name, wake, { passive: true, capture: true });
@@ -254,12 +247,49 @@ if (
       if (specTicks >= 3) specs = true;
     }
   }, 1000);
+  // No selection text or clipboard contents are read.
+  document.addEventListener("copy", (event) => {
+    if (
+      !event.isTrusted ||
+      !allowed() ||
+      (event.target instanceof Element &&
+        event.target.closest("input,textarea,[contenteditable]"))
+    )
+      return;
+    const selection = document.getSelection();
+    if (!selection || selection.isCollapsed || selection.rangeCount !== 1)
+      return;
+    const node = selection.getRangeAt(0).commonAncestorContainer;
+    const el = node instanceof Element ? node : node.parentElement;
+    const contact = el?.closest<HTMLElement>(
+      '[data-public-copy],a[href^="mailto:"],a[href^="tel:"]',
+    );
+    if (!contact || contact.closest("form,[contenteditable]")) return;
+    const href = contact.getAttribute("href") || "";
+    const kind =
+      contact.dataset.publicCopy ||
+      (href.startsWith("mailto:")
+        ? "email"
+        : href.startsWith("tel:")
+          ? "phone"
+          : "whatsapp");
+    if (["phone", "email", "address", "whatsapp"].includes(kind))
+      track("click", "copy-" + kind);
+  });
+  setTimeout(() => {
+    if (!document.hidden && !last) flush();
+  }, 5000);
   setInterval(flush, 20000);
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) flush();
-    else wake();
+    if (document.hidden) {
+      measure();
+      flush();
+    } else wake();
   });
-  window.addEventListener("pagehide", flush);
+  window.addEventListener("pagehide", () => {
+    measure();
+    flush();
+  });
 
   window.addEventListener("tianyuan:form-success", (event) => {
     const reference = (event as CustomEvent).detail?.reference;
