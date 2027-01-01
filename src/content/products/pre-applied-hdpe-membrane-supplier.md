@@ -2,6 +2,18 @@
 title: "Pre-Applied HDPE Waterproof Membrane Manufacturer | OEM"
 displayName: "Pre-applied HDPE Membrane"
 catalog_summary: "Sheets installed before the concrete pour for foundations and tunnels."
+updatedDate: "2027-01-01T05:11:14+08:00"
+hero_specs: ["Thickness","Width","Length"]
+use_guide:
+  title: "Which HDPE sheet bonds to fresh concrete?"
+  text: "Install the pre-applied membrane before the pour. The bond develops as the concrete cures. For a 1.5 mm sheet, request a report on the bond to concrete as well as the joint tests."
+  links:
+    - href: "/products/hdpe-geomembrane-liner-manufacturer/"
+      label: "HDPE geomembrane for ponds and containment"
+    - href: "/products/pp-pe-composite-membrane-factory/"
+      label: "PP/PE composite membrane for tiled wet rooms"
+project_checks: ["underground"]
+quote_prompt: "Tell us where the concrete will be poured and the area to cover. Add the membrane thickness and roll width if specified."
 category: "polymer-membranes"
 featured: true
 order: 70
@@ -10,7 +22,7 @@ product_category: "Polymer Membranes"
 main_image: "https://img.tyuanwaterproof.com/products/hdpe-waterproof-membrane.webp"
 image: "https://img.tyuanwaterproof.com/products/hdpe-waterproof-membrane.webp"
 
-hero_description: "TY-SHIELD™ pre-applied HDPE self-adhesive waterproof membrane — a high-density polyethylene sheet with a reactive polymer self-adhesive layer for installation before concrete pouring. The system is designed to bond with the curing concrete and help limit water movement at the membrane-concrete interface when installed according to the project method. Available in selected thicknesses and widths with OEM and private-label support. Confirm the applicable standard, test documentation, and project configuration with our technical team."
+hero_description: "This self-adhesive HDPE sheet goes in before the concrete pour. For foundations and tunnels, ask for bond and joint test reports for the selected thickness."
 
 hero_tags:
   - "HDPE Pre-Applied"
@@ -28,7 +40,7 @@ technical_disclaimer: "These reference values do not establish project acceptanc
 gallery:
   - image: "https://img.tyuanwaterproof.com/products/hdpe-waterproof-membrane.webp"
     title: "HDPE Membrane Surface"
-    alt: "Pre-applied HDPE self-adhesive waterproof membrane roll white substrate"
+    alt: "White pre-applied HDPE membrane with a blue edge strip and a corner folded back"
 
 spec_table:
   - label: "Product Type"
@@ -64,22 +76,30 @@ quick_facts:
 
 applications:
   - title: "Underground Foundation & Basement"
+    icon: "building"
     text: "Used for basement slabs, pile caps, and deep foundation waterproofing where a bonded membrane-concrete interface is required by the project design."
   - title: "Blind-Side & Retaining Walls"
+    icon: "layers"
     text: "Ideal for diaphragm walls, secant pile walls, and subway stations where waterproofing must be installed on the outside face before the concrete structure is cast — with no access for post-application inspection or repair."
   - title: "Tunnels & Cut-and-Cover"
+    icon: "traintrack"
     text: "Reliable anti-seepage barrier for cut-and-cover tunnels, culverts, and underground municipal works in high-water-table conditions."
   - title: "Civil Infrastructure"
+    icon: "construction"
     text: "Specified for water treatment plants, pumping stations, lift pits, and other underground civil structures where structural waterproofing integrity is a life-cycle performance requirement."
 
 features:
   - title: "Bond to Concrete"
+    icon: "layers"
     text: "Ask for a bond test on the proposed sheet and concrete. Check how the sample was prepared and cured before comparing results."
   - title: "Protection During Construction"
+    icon: "shield"
     text: "Agree on access routes, reinforcement supports and inspection points. Repair and document damage before the concrete pour."
   - title: "Adhesive Side Laps"
+    icon: "grip"
     text: "Confirm the lap detail for the supplied roll. Check the site rules for access, ventilation and permitted tools even when no torch is used."
   - title: "Groundwater Exposure"
+    icon: "droplets"
     text: "Identify the chemicals, concentrations and exposure conditions at the site. Compare them with the test report for the proposed grade."
 
 technical_data:
@@ -165,10 +185,13 @@ application_guide:
 
 packaging:
   - title: "Protective Roll Packing"
+    icon: "package"
     text: "Membrane rolls are supplied with core sleeves and protective wrapping to prevent deformation and damage during handling, storage, and transit."
   - title: "OEM & Private Label"
+    icon: "tag"
     text: "Custom roll labels with your company logo, product type, thickness, batch number, and barcode. Full OEM packaging and branding support for international distributors and project procurement."
   - title: "Storage Requirements"
+    icon: "warehouse"
     text: "Store rolls horizontally in original packaging in a dry, ventilated area below 40°C. Avoid direct sunlight and rain. Shelf life: 12 months under standard conditions."
 
 loading_data:
@@ -191,35 +214,30 @@ downloads:
     type: "PDF"
     href: ""
 
+related_note: "Compare installation before and after the concrete pour. A containment liner has a different function from a sheet bonded to concrete."
 related_products:
-  - title: "TPO Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/tpo-waterproof-membrane.webp"
-    href: "/products/tpo-waterproofing-membrane-manufacturer/"
-  - title: "EPDM Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/epdm-rubber-waterproofing-membrane.webp"
-    href: "/products/epdm-waterproofing-membrane-wholesale/"
-  - title: "PP/PE Composite Membrane"
-    image: "https://img.tyuanwaterproof.com/products/polyethylene-propylene-waterproof-membrane.webp"
-    href: "/products/pp-pe-composite-membrane-factory/"
-  - title: "Self-Adhesive Bitumen Membrane"
-    image: "https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp"
-    href: "/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/"
+  - href: "/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/"
+  - href: "/products/sbs-bitumen-waterproofing-membrane-manufacturer/"
+  - href: "/products/hdpe-geomembrane-liner-manufacturer/"
 
 faqs:
   - question: "How can I check resistance to lateral water migration?"
+    topic: "Choosing the system"
     answer: "Ask for a test of the membrane bonded to concrete. A sheet watertightness test alone cannot establish resistance to water tracking along the interface."
   - question: "What is the difference between HDPE pre-applied membrane and traditional SBS torch-applied waterproofing?"
     answer: "A pre-applied sheet goes in before the concrete pour. A post-applied SBS system goes on the completed structure. Compare outside access, substrate preparation, allowed equipment and who checks the work before it is covered."
   - question: "Can I install reinforcement steel directly on the membrane?"
+    topic: "Before the concrete pour"
     answer: "Use the support and protection detail approved for the slab. Check for punctures after reinforcement work. Have damage repaired and inspected before placing concrete."
   - question: "Which overlap method should I use — self-adhesive or hot-air welding?"
     answer: "Check the joint drawing for the supplied grade. The adhesive edge width alone cannot determine the full overlap. Only specify hot-air welding when the manufacturer documents a compatible weldable joint."
   - question: "What is the installation temperature range?"
     answer: "Confirm the air and surface temperature limits for the exact roll, lap materials and accessories. Give the installer the expected site conditions and check the instructions before work starts."
-  - question: "What thickness should I choose — 1.2mm or 1.5mm?"
+  - question: "Should I specify 1.2 mm or 1.5 mm for a pre-applied HDPE membrane?"
+    topic: "Thickness and custom orders"
     answer: "Compare both thicknesses against the project specification and the relevant puncture, joint and concrete bond results. Confirm the protection detail for the expected site loads. Thickness alone cannot define the allowed water pressure."
   - question: "Do you offer OEM / private label for HDPE pre-applied membrane?"
-    answer: "Yes. Full OEM and private-label programs available — including custom roll widths, thicknesses, branded labels, and packaging. Minimum order quantities vary by specification. Contact our export team with your project requirements for a tailored quotation and sample arrangement."
+    answer: "We offer private-label options. Send the roll size, thickness, label artwork and order quantity. Ask us to confirm the minimum order, packaging and sample availability for that specification."
 
 ---
 

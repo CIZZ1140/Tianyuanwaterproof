@@ -2,6 +2,18 @@
 title: "Non-Curing Rubber Asphalt Coating Manufacturer | Hot-Applied"
 displayName: "Non-Curing Rubber Asphalt Waterproof Coating"
 catalog_summary: "Hot-applied coating that stays tacky under a protective membrane."
+updatedDate: "2027-01-01T06:28:10+08:00"
+hero_specs: ["Product Form","Application Method","System Use"]
+project_checks: ["underground"]
+use_guide:
+  title: "Why name the sheet membrane in the coating inquiry?"
+  text: "This hot-applied paste stays tacky under the sheet. The supplier needs the membrane type and protective layer to check the assembly. If the specification calls for a cold-applied film, compare the systems below."
+  links:
+    - href: "/products/polymer-modified-asphalt-waterproof-coating/"
+      label: "Cold-applied water-based coating for protected concrete"
+    - href: "/products/spraying-quick-setting-rubber-asphalt-waterproof-coating/"
+      label: "Quick-setting rubber asphalt with a dual-feed spray unit"
+quote_prompt: "Send the area to be coated and the membrane that will go over it. Add the specified coating thickness if known."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:
@@ -9,7 +21,7 @@ coating_details:
   - image: /images/coating-noncuring-application-v1.webp
     title: Protected basement waterproofing assembly — illustration
     alt: 'Illustration: Protected basement waterproofing assembly'
-  intro: Hot-applied rubber asphalt that remains tacky after cooling. Use beneath a compatible sheet membrane in protected waterproofing systems.
+  intro: "This hot-applied paste stays tacky after cooling. Specify the compatible sheet membrane and protective layer with it for basement or roof projects."
   overview: For basement slabs and walls, podiums and protected roof decks. Select the coating and sheet membrane as a system.
   notice: Requires controlled heating, a compatible sheet membrane and protection. The tacky coating is not a finished exposed or traffic-bearing
     surface.
@@ -40,7 +52,7 @@ main_image_caption: "Product packaging and application illustrations"
 gallery:
 - image: https://img.tyuanwaterproof.com/products/non-curing-rubber-asphalt-coating-v3.webp
   title: Non-Curing Rubber Asphalt Coating
-  alt: Tianyuan non-curing rubber asphalt waterproof coating in steel drums
+  alt: "Tianyuan pail with a blue label for non-curing rubber asphalt waterproof coating"
 - image: /images/coating-noncuring-gallery-scrape-v1.webp
   title: Hot-applied rubber asphalt spreading — illustration
   alt: 'Illustration: Hot-applied rubber asphalt spreading'
@@ -53,7 +65,7 @@ gallery:
 spec_table:
   - label: "Product Form"
     value: "Single-component rubber asphalt paste"
-  - label: "Installation"
+  - label: "Application Method"
     value: "Heat, then spray or scrape with suitable equipment"
   - label: "System Use"
     value: "Bonding and waterproofing layer beneath compatible sheet membrane"
@@ -177,16 +189,12 @@ downloads:
     type: "PDF"
     href: ""
 
+related_note: "For a composite system, confirm the sheet membrane and the coating together. Ask for a separate price for any alternative coating."
 related_products:
-  - title: "SBS Bitumen Membrane"
-    image: "https://img.tyuanwaterproof.com/products/sbs-waterproof-membrane.webp"
-    href: "/products/sbs-bitumen-waterproofing-membrane-manufacturer/"
-  - title: "Self-Adhesive Bitumen Membrane"
-    image: "https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp"
-    href: "/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/"
-  - title: "Polymer Modified Asphalt Coating"
-    image: "https://img.tyuanwaterproof.com/products/polymer-modified-asphalt-coating.webp"
-    href: "/products/polymer-modified-asphalt-waterproof-coating/"
+  - href: "/products/sbs-bitumen-waterproofing-membrane-manufacturer/"
+  - href: "/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/"
+  - href: "/products/polymer-modified-asphalt-waterproof-coating/"
+  - href: "/products/spraying-quick-setting-rubber-asphalt-waterproof-coating/"
 
 faqs:
   - question: "Does this coating cure into a dry film?"

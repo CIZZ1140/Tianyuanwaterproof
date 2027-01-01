@@ -2,6 +2,9 @@
 title: "Epoxy Color Sand Self-Leveling Floor Coating | Project Supply"
 displayName: "Epoxy Color Sand Self-Leveling Floor Coating"
 catalog_summary: "Two-part epoxy with colored quartz for indoor concrete floors."
+updatedDate: "2027-01-01T02:09:07+08:00"
+hero_specs: ["Suitable Substrate","Finish Options","Surface-Dry / Through-Dry"]
+quote_prompt: "Give the floor area and tell us what traffic it carries. Include the desired texture or slip resistance if specified."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:
@@ -9,8 +12,7 @@ coating_details:
   - image: /images/coating-epoxy-application-v1.webp
     title: Colored-quartz epoxy floor installation — application illustration
     alt: 'Illustration: Colored-quartz epoxy floor installation'
-  intro: Two-component epoxy and colored-quartz flooring for indoor concrete. Specify the appearance, texture and traffic requirements for your
-    project.
+  intro: "This indoor floor system combines epoxy and colored quartz. Specify the expected traffic and slip requirements before approving a smooth or textured sample."
   overview: For showrooms, commercial interiors and suitable industrial floors. Select the floor build-up by substrate condition and actual traffic.
   notice: Indoor flooring system. Confirm concrete moisture, surface preparation, slip requirements and chemical exposure. Approve the color and
     texture sample before bulk supply.
@@ -149,10 +151,12 @@ downloads:
     description: "Request substrate, mixing and layer-sequence instructions."
     type: "PDF"
     href: ""
+related_note: "These products serve other waterproofing and lining needs. For a decorative floor, request the complete epoxy and quartz system."
 related_products:
-  - title: "Polyurethane Waterproof Coating"
-    image: "https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp"
-    href: "/products/polyurethane-waterproof-coating-factory/"
+  - href: "/products/spray-polyurea-waterproofing-coating/"
+  - href: "/products/two-component-polyurethane-waterproof-coating/"
+  - href: "/products/polyurethane-waterproof-coating-factory/"
+  - href: "/products/polymer-cement-js-waterproof-coating-factory/"
 faqs:
   - question: "Is this one coating or a complete installed floor system?"
     answer: "The decorative layer is only one part of the floor. Primer, repairs, leveling or quartz mortar and a selected seal coat may be required. Quote the complete build-up and specified thickness for a fair comparison."

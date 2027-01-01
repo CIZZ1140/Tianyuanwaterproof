@@ -1,0 +1,53 @@
+---
+import { ArrowDown, ChevronDown } from 'lucide-astro';
+
+interface Question {
+  question: string;
+  answer: string;
+  topic?: string;
+}
+
+interface Props {
+  questions: Question[];
+}
+
+const { questions } = Astro.props;
+// A topic starts a new group. Keep the editorial order used by FAQPage.
+const groups: { title?: string; items: Question[] }[] = [];
+for (const item of questions) {
+  if (item.topic || !groups.length) groups.push({ title: item.topic, items: [] });
+  groups[groups.length - 1].items.push(item);
+}
+const grouped = groups.length > 1;
+if (questions.length > 6 && (!grouped || groups.some(group => !group.title?.trim()))) {
+  throw new Error('Add topic headings to the longer FAQ for ' + questions[0].question);
+}
+---
+
+<section id="product-faq" aria-labelledby="faq-heading" class="mx-auto w-full max-w-[1680px] px-4 sm:px-6 lg:px-8">
+  <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+    <h2 id="faq-heading" class="mb-6 text-xl font-black tracking-tight text-slate-950 sm:text-2xl">Frequently asked questions</h2>
+    <div class:list={['grid gap-6', grouped && (groups.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2')]}>
+      {groups.map(group => (
+        <div data-faq-group class="min-w-0 space-y-3">
+          {group.title && <h3 class="border-t-2 border-blue-700 pt-4 text-base font-bold leading-6 text-slate-950">{group.title}</h3>}
+          {group.items.map(item => (
+            <details class="group rounded-2xl border border-slate-200 bg-slate-50/50 transition-colors hover:border-blue-300 open:border-blue-200 open:bg-blue-50/50">
+              <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-4 text-sm font-bold leading-6 text-slate-900 transition-colors [overflow-wrap:anywhere] group-open:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:px-5">
+                <span data-faq-question class="min-w-0">{item.question}</span>
+                <ChevronDown aria-hidden="true" class="h-4 w-4 shrink-0 text-blue-700 group-open:rotate-180" />
+              </summary>
+              <p data-faq-answer class="px-4 pb-5 text-sm leading-6 text-slate-700 [overflow-wrap:anywhere] sm:px-5">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="mt-6 border-t border-slate-200 pt-4">
+      <a data-faq-contact data-product-contact href="#quick-inquiry-form" class="inline-flex min-h-12 items-center gap-3 rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold leading-6 text-white hover:bg-blue-800">
+        {'Request a quote for this product'}
+        <ArrowDown aria-hidden="true" class="h-4 w-4 shrink-0" />
+      </a>
+    </div>
+  </div>
+</section>

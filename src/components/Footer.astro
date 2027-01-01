@@ -71,7 +71,7 @@ const {
   contactItems = defaultContactItems,
   legalLinks = defaultLegalLinks,
   contactHeading = "CONTACT INFO",
-  copyright = `© ${new Date().getFullYear()} ${site.brand}. All Rights Reserved.`,
+  copyright,
 } = Astro.props as FooterProps;
 ---
 
@@ -128,7 +128,7 @@ const {
 
   <div class="border-t border-white/5 bg-[#051124]">
     <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-[11px] text-white/85 font-bold uppercase tracking-widest md:flex-row md:items-center md:justify-between md:px-6 lg:px-8">
-      <p>{copyright}</p>
+      <p>{copyright ?? <><span>© {new Date().getFullYear()}</span> {site.brand}. All Rights Reserved.</>}</p>
 
       <nav class="flex flex-wrap gap-8" aria-label="Legal navigation">
         {legalLinks.map((link) => (

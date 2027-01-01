@@ -2,12 +2,24 @@
 title: "TPE Expansion Joint Tape | 120 mm Fleece-Edge Rolls"
 displayName: "TPE Expansion Joint Tape"
 catalog_summary: "Flexible center and fleece edges for movement joints and wall transitions."
+updatedDate: "2027-01-01T04:17:55+08:00"
+hero_specs: ["Standard roll width","Roll lengths","Nominal thickness"]
+project_checks: ["joints"]
+use_guide:
+  title: "What does the 120 mm width include?"
+  text: "The roll width includes both fleece edges. Only the flexible centre spans the opening. Send the joint drawing and expected movement so the project team can check the required free width."
+  links:
+    - href: "/products/butyl-waterproof-sealing-tape-supplier/"
+      label: "Butyl sealing tape for metal roof laps"
+    - href: "/products/self-adhesive-bitumen-tape-wholesale/"
+      label: "Aluminum-faced bitumen tape for flashing details"
+quote_prompt: "Give the total joint length. If you have a drawing, include the joint opening and expected movement range."
 category: "waterproof-tapes"
 product_category: "Waterproof Tapes"
 image: "https://img.tyuanwaterproof.com/products/tpe-joint-expansion-tape.webp"
 main_image: "https://img.tyuanwaterproof.com/products/tpe-joint-expansion-tape.webp"
 
-hero_description: "TPE joint lap tape with a flexible centre and fleece bonding edges for waterproofing movement joints and wall-to-floor transitions. Specify the joint detail, bonding system and roll quantity for a project quote."
+hero_description: "The flexible TPE centre spans the joint. The fleece edges anchor into the bonding system. Specify the joint opening and expected movement when requesting a quote."
 meta_description: "TPE expansion joint tape with fleece edges, 120 mm width and 10 m or 50 m roll options. Compare thickness and material indices; request a project supply quote."
 
 hero_tags:
@@ -51,22 +63,30 @@ quick_facts:
 
 applications:
   - title: "Movement joints"
+    icon: "construction"
     text: "Bridges a designed gap between waterproofed building elements where the joint remains free to move."
   - title: "Wall-to-floor transitions"
+    icon: "layers"
     text: "Connects the waterproofing across inside corners and perimeter junctions in wet-area or basement details."
   - title: "Pipe penetrations"
+    icon: "wrench"
     text: "Supports pipe-base detailing when a matching formed piece and compatible bonding system are selected."
   - title: "Precast and façade joints"
+    icon: "building"
     text: "Provides a tape-format option for project-designed connections between panels or dissimilar surfaces."
 
 features:
   - title: "Defined two-zone construction"
+    icon: "layers"
     text: "Fleece edges provide a bonding interface; the uncoated TPE centre is reserved for the joint rather than rigidly embedded across its moving span."
   - title: "Comparable procurement indices"
+    icon: "scale"
     text: "Width, roll length, thickness, density, hardness, tensile strength and elongation can be stated together in the purchase specification."
   - title: "Detail-led supply"
+    icon: "ruler"
     text: "Straight tape and formed corner or pipe pieces can be discussed as one joint-detail package, with shapes confirmed against drawings."
   - title: "System-specific bonding"
+    icon: "grip"
     text: "Bonding material, edge embedment and TPE-to-TPE connections are selected for the specified substrate and waterproofing system."
 
 technical_scope: "Standard 120 mm roll format and material indices for project specification."
@@ -119,10 +139,13 @@ installation_summary: "Select adhesives, overlap method and protection from the 
 
 packaging:
   - title: "Straight rolls"
+    icon: "ruler"
     text: "Roll formats: 120 mm × 10 m and 120 mm × 50 m. State the required roll count and destination."
   - title: "Formed details"
+    icon: "wrench"
     text: "Identify inside corners, outside corners and pipe-base pieces by drawing and quantity when requesting a combined supply."
   - title: "Project documentation"
+    icon: "file"
     text: "Request the current supply-grade technical sheet, material sample and packing details with the quotation."
 
 downloads:
@@ -134,13 +157,11 @@ downloads:
     description: "Request bonding and movement-joint detailing instructions."
     type: "PDF"
     href: ""
+related_note: "For a wet room, compare the main waterproofing layer separately from the tape used at joints and corners."
 related_products:
-  - title: "Butyl Sealing Tape"
-    image: "https://img.tyuanwaterproof.com/products/butyl-tape.webp"
-    href: "/products/butyl-waterproof-sealing-tape-supplier/"
-  - title: "JS Polymer Cement Coating"
-    image: "https://img.tyuanwaterproof.com/products/js-polymer-cement-coating.webp"
-    href: "/products/polymer-cement-js-waterproof-coating-factory/"
+  - href: "/products/polymer-cement-js-waterproof-coating-factory/"
+  - href: "/products/pp-pe-composite-membrane-factory/"
+  - href: "/products/two-component-polyurethane-waterproof-coating/"
 
 faqs:
   - question: "What is the difference between 500% elongation and joint movement capacity?"

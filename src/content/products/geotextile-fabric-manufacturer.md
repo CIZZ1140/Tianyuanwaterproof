@@ -2,11 +2,16 @@
 title: "Needle-Punched Nonwoven Geotextile Fabric | PP & PET Rolls"
 displayName: "Nonwoven Geotextile Fabric"
 catalog_summary: "Needle-punched PP or PET rolls for filtration, separation and liner protection."
+updatedDate: "2027-01-01T05:46:26+08:00"
+hero_specs: ["Fiber Options","Mass per Unit Area","Roll Width"]
+project_checks: ["tunnel"]
+quote_prompt: "Tell us the area and whether you need filtration, separation or liner protection. Include the specified fabric weight if known."
 category: "geosynthetics"
 product_category: "Geotextile Nonwoven"
 image: "https://img.tyuanwaterproof.com/products/geotextile-nonwoven.webp"
 main_image: "https://img.tyuanwaterproof.com/products/geotextile-nonwoven.webp"
-hero_description: "Specify needle-punched PP or PET nonwoven geotextile rolls for soil separation, filtration, drainage and geomembrane cushioning. Send your target mass, hydraulic and strength requirements for a project quotation."
+image_alt: "Roll of white nonwoven geotextile with the fibrous fabric partly unrolled"
+hero_description: "Choose PET or PP needle-punched nonwoven rolls made from staple fibers. For filtration, check opening size and flow. For liner protection, check puncture resistance."
 meta_description: "PP or PET needle-punched nonwoven geotextile rolls for filtration, separation and liner protection. Compare 200–500 g/m² reference grades and request a quote."
 hero_tags:
   - "PP or PET Staple Fiber"
@@ -19,11 +24,11 @@ spec_table:
   - label: "Product Construction"
     value: "Needle-punched nonwoven geotextile; staple-fiber grade is the reference configuration on this page"
   - label: "Fiber Options"
-    value: "Polypropylene (PP) or polyester (PET); identify the required polymer in the RFQ"
+    value: "Polypropylene (PP) or polyester (PET)"
   - label: "Mass per Unit Area"
-    value: "100–800 g/m² available by grade; 200, 300, 400 and 500 g/m² are common RFQ starting points"
+    value: "100–800 g/m² depending on grade"
   - label: "Roll Width"
-    value: "About 2–6 m wide. Confirm both width and roll length when requesting a quote."
+    value: "Approx. 2–6 m"
   - label: "Reference Standard"
     value: "GB/T 17638-2017 for staple-fiber needle-punched nonwoven geotextile; specify an alternative project standard in the RFQ"
   - label: "Primary Functions"
@@ -41,21 +46,29 @@ quick_facts:
     text: "Include width, length, total area, packing and destination in the enquiry so the quotation matches site handling and freight."
 applications:
   - title: "Road and Rail Separation"
+    icon: "traintrack"
     text: "A permeable layer between subgrade and aggregate helps limit intermixing; traffic and subgrade conditions determine the required strength."
   - title: "Drainage Filter Layers"
+    icon: "droplets"
     text: "Place around granular drains or drainage composites where soil retention and water passage must be designed together."
   - title: "Geomembrane Protection"
+    icon: "layers"
     text: "Use as a cushioning layer next to an HDPE liner; select mass and puncture resistance against the actual support surface and overburden."
   - title: "Embankments and Waterworks"
+    icon: "waves"
     text: "Provide filtration or separation in channels, slopes and bank works when the soil gradation and hydraulic conditions have been assessed."
 features:
   - title: "Needle-Punched Structure"
+    icon: "layers"
     text: "The flexible nonwoven structure conforms to irregular prepared surfaces and can serve as a permeable separator or filter."
   - title: "Polymer Choice"
+    icon: "flask"
     text: "PP and PET are quoted as distinct material options; confirm chemical exposure and system compatibility for the project."
   - title: "Protection by Design"
+    icon: "shield"
     text: "Mass, thickness and static puncture resistance provide a practical starting point when choosing a liner cushion."
   - title: "Clear Procurement Schedule"
+    icon: "clipboard"
     text: "Request one grade-specific schedule covering mass, tensile strength, puncture, opening size, flow and roll dimensions."
 technical_data:
   - label: "Mass per unit area — reference grades"
@@ -99,12 +112,16 @@ application_guide:
     text: "Check seams, overlaps, tears and continuity, then repair damage according to the approved site method."
 packaging:
   - title: "Roll Configuration"
+    icon: "ruler"
     text: "Quote the selected polymer, nominal mass, width, length and total project area together."
   - title: "Packing and Identification"
+    icon: "tag"
     text: "Confirm protective wrapping, roll labels and traceability requirements before the order is released."
   - title: "Documentation"
+    icon: "file"
     text: "List the test methods, grade schedule and submittals required by the project or destination market."
   - title: "Export Planning"
+    icon: "truck"
     text: "Share the delivery port, unloading limits and preferred roll dimensions for a workable shipment plan."
 loading_data:
   - label: "Supply Form"
@@ -124,11 +141,9 @@ downloads:
     description: "Request roll dimensions, packing details and installation guidance for your application."
     type: "PDF"
     href: "#"
+related_note: "For liner protection, send the proposed geomembrane details with the puncture requirements for the cushioning layer."
 related_products:
-  - title: "HDPE Geomembrane"
-    description: "Pair a liner with a project-selected nonwoven protective cushion."
-    image: "https://img.tyuanwaterproof.com/products/hdpe-geomembrane.webp"
-    href: "/products/hdpe-geomembrane-liner-manufacturer/"
+  - href: "/products/hdpe-geomembrane-liner-manufacturer/"
 faqs:
   - question: "Is PP or PET the better choice for my project?"
     answer: "Both can be supplied as needle-punched nonwoven fabrics. Select the polymer against the required mechanical properties, temperature, chemical exposure and system design rather than assuming the two grades are interchangeable."
@@ -142,14 +157,20 @@ faqs:
     answer: "Send the application, polymer preference, required grade or performance limits, roll width and length, total area, destination and required documents."
 ---
 
-## Nonwoven Geotextile for Project Procurement
+<h3 id="nonwoven-geotextile-for-project-procurement">Specifying PET or PP geotextile rolls</h3>
 
 A needle-punched nonwoven can act as a separator, a filter or a protective cushion, but the correct grade depends on the site assembly. This page focuses on **staple-fiber PP or PET rolls**. If your specification calls for a continuous-filament construction, request a separate offer and test schedule.
 
-## Select the Performance That Matters
+<h3 id="select-the-performance-that-matters">Which test results should the supplier provide?</h3>
 
-For a drainage filter, provide the soil gradation and required hydraulic performance; opening size and water flow matter alongside mass. For road separation, provide the subgrade and aggregate loading conditions. For geomembrane cushioning, identify the liner, support surface and puncture exposure. A roll described only as “300 gsm geotextile” does not establish suitability for all three uses.
+A roll specified as 300 g/m² can serve different functions. Ask the supplier to identify the fiber, construction and test method for each quoted grade.
 
-## Build a Complete RFQ
+| Project use | What to send | What to compare |
+| :--- | :--- | :--- |
+| Drainage filtration | Soil gradation and required water flow | Opening size and permeability under the specified test method |
+| Road separation | Subgrade conditions and aggregate loading | Tensile strength in both directions and puncture resistance |
+| Liner protection | Liner type, support surface and puncture exposure | Static puncture strength and thickness at the stated pressure |
+
+### Build a Complete RFQ
 
 Specify the polymer, nominal mass or strength class, tensile and puncture targets, opening size, permeability, roll dimensions, quantity and destination. Include the required standard and test methods. Use the grade table for pricing and request the technical data sheet for the exact grade offered.

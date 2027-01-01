@@ -2,10 +2,16 @@
 title: "Laminated Asphalt Shingles | Architectural Roof Supply"
 displayName: "Laminated Asphalt Shingles"
 catalog_summary: "Double-layer shingles for pitched roofs. Compare exposed area per bundle."
+updatedDate: "2027-01-01T03:59:05+08:00"
+hero_specs: ["Nominal Thickness","Exposed Course","Bundle Format"]
+bundle_estimate:
+  coverage: 2.32
+  note: "At 2.32 m² per bundle, 100 m² of roof takes about 44 bundles before cutting waste."
+quote_prompt: "Send the roof area and delivery port. If you have a layout, include the exposed height of each shingle course."
 category: "asphalt-shingles"
 product_category: "Asphalt Shingles"
 main_image: "https://img.tyuanwaterproof.com/products/asphalt-shingles-laminated.webp"
-hero_description: "Double-layer asphalt shingles for pitched-roof projects. Compare strip format, exposed coverage, bundle count and roof-system details before requesting a quotation."
+hero_description: "At a 145 mm exposure, one bundle of double-layer shingles covers about 2.32 m² before waste. Use this area when comparing prices per bundle."
 meta_description: "Source laminated asphalt roof shingles in 1000 × 333 mm strips. Compare 16-piece bundles, 145 mm exposure and approximately 2.32 m² coverage per bundle."
 hero_tags:
   - "Double-Layer Profile"
@@ -15,6 +21,7 @@ hero_tags:
 gallery:
   - image: "https://img.tyuanwaterproof.com/products/asphalt-shingles-laminated.webp"
     title: "Laminated asphalt shingles"
+    alt: "Brown laminated asphalt shingles showing staggered tabs and a dark shadow line"
 spec_table:
   - label: "Construction"
     value: "Laminated asphalt shingle with fiberglass reinforcement and mineral-granule surface"
@@ -41,19 +48,26 @@ quick_facts:
     text: "Quote shingles together with starter, underlayment, flashing and ridge details for the project."
 applications:
   - title: "Residential Roof Programs"
+    icon: "house"
     text: "A dimensional finish for pitched roofs on housing developments and villas."
   - title: "Hospitality Roofs"
+    icon: "building"
     text: "Color and roofline coordination for resorts, lodges and other low-rise projects."
   - title: "Roof Refurbishment"
+    icon: "hammer"
     text: "Use after checking deck condition, slope, local code and the complete roof assembly."
 features:
   - title: "Laminated Profile"
+    icon: "layers"
     text: "Overlapping cutouts add visual depth while retaining a repeatable strip format for takeoff."
   - title: "Granule Finish"
+    icon: "palette"
     text: "A mineral-granule surface gives the visible roof its color and texture; approve the batch sample."
   - title: "Defined Supply Unit"
+    icon: "boxes"
     text: "Piece count, exposure and bundle mass help compare offers and plan shipping."
   - title: "Project-Matched Details"
+    icon: "wrench"
     text: "Nailing, underlayment and accessory selection are specified to the roof design and local conditions."
 technical_data:
   - label: "Nominal Strip Size"
@@ -102,12 +116,16 @@ application_guide:
     text: "Follow the current guide for nail location, fastener count and sealing. Use compatible starter and hip/ridge components, then inspect valleys and penetrations."
 packaging:
   - title: "Bundle Reference"
+    icon: "package"
     text: "Plan around 16 strips, approximately 2.32 m² installed exposure and 27–28 kg per bundle for the quoted configuration."
   - title: "Quantity Takeoff"
+    icon: "calculator"
     text: "Calculate the laminated-course quantity from the quoted exposure, then allow separately for hips, ridges, valleys and roof cut loss."
   - title: "Color and Sample"
+    icon: "palette"
     text: "Approve the granule blend and shadow-band appearance on a physical sample before confirming bulk color."
   - title: "Export Quote"
+    icon: "truck"
     text: "Provide the chosen profile, shade, bundle and pallet quantity, destination port and roof-system requirements for shipping."
 downloads:
   - title: "Laminated Shingles Technical Data"
@@ -118,13 +136,11 @@ downloads:
     description: "Request fastening and roof-assembly details for the offered profile."
     type: "PDF"
     href: ""
+related_note: "Compare the roof covering by exposed area per bundle. Price the felt underlayment separately."
 related_products:
-  - title: "3-Tab Asphalt Shingles"
-    image: "https://img.tyuanwaterproof.com/products/asphalt-shingles-3-tab.webp"
-    href: "/products/3-tab-asphalt-shingles-wholesale/"
-  - title: "Artistic Asphalt Shingles"
-    image: "https://img.tyuanwaterproof.com/products/asphalt-shingles-artistic.webp"
-    href: "/products/artistic-asphalt-shingles-supplier/"
+  - href: "/products/3-tab-asphalt-shingles-wholesale/"
+  - href: "/products/artistic-asphalt-shingles-supplier/"
+  - href: "/products/asphalt-roofing-felt-manufacturer/"
 faqs:
   - question: "How do laminated shingles differ from 3-tab shingles?"
     answer: "Laminated shingles use bonded layers to create a deeper, varied roofline. A 3-tab strip has a flatter, regular cutout pattern. Compare the actual bundle format, roof-system requirements and approved sample for your project."

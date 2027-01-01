@@ -2,11 +2,15 @@
 import { inquiryCategories, site } from '../data/site';
 import EmailLink from './EmailLink.astro';
 import Turnstile from './Turnstile.astro';
+import '../styles/choice-label.css';
+import QuickInquiryFields from './QuickInquiryFields.astro';
+import InquiryFeedback from './InquiryFeedback.astro';
 import FormAjax from './FormAjax.astro';
-const { application, defaultCategory, defaultProduct } = Astro.props as {
+const { application, defaultCategory, defaultProduct, quotePrompt } = Astro.props as {
   application?: string;
   defaultCategory?: string;
   defaultProduct?: string;
+  quotePrompt?: string;
 };
 const projectBrief = application ? `Project location:\nSubstrate or detail:\nEstimated area or quantity:\nProject requirements:\n` : undefined;
 const whatsappLink = "https://wa.me/" + site.whatsapp.replace(/\D/g, '') + "?text=Hi%2C%20I'm%20interested%20in%20your%20waterproofing%20materials.";
@@ -14,7 +18,7 @@ const whatsappLink = "https://wa.me/" + site.whatsapp.replace(/\D/g, '') + "?tex
 
 <section class="scroll-mt-24 bg-white py-16" id="inquiry" aria-labelledby="inq-title">
   <div class="container mx-auto px-4">
-    <div class="rounded-[2rem] bg-gradient-to-br from-[#0E2A47] to-[#1F4E8C] px-5 pt-8 pb-12 md:p-12 shadow-2xl relative overflow-hidden">
+    <div class:list={["rounded-[2rem] bg-gradient-to-br from-[#0E2A47] to-[#1F4E8C] px-5 pt-8 pb-12 md:p-12 shadow-2xl relative", quotePrompt ? "overflow-clip" : "overflow-hidden"]}>
       <!-- Background Decorative Elements -->
       <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-white/5 rounded-full blur-3xl" aria-hidden="true"></div>
       <div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-brand/10 rounded-full blur-3xl" aria-hidden="true"></div>
@@ -63,33 +67,42 @@ const whatsappLink = "https://wa.me/" + site.whatsapp.replace(/\D/g, '') + "?tex
           </div>
         </div>
 
-        <div class="min-w-0 rounded-3xl bg-white p-3 shadow-2xl min-[380px]:p-5 sm:rounded-[2rem] sm:p-8">
-          <form action="https://formspree.io/f/mzdqdpwd" method="POST" data-ajax class="space-y-3 sm:space-y-4">
+        <div data-quick-panel={quotePrompt ? true : undefined} class="min-w-0 rounded-3xl bg-white p-3 shadow-2xl min-[380px]:p-5 sm:rounded-[2rem] sm:p-8">
+          <form action="https://formspree.io/f/mzdqdpwd" method="POST" data-ajax class="space-y-3 sm:space-y-4"
+            id={quotePrompt ? "quick-inquiry-form" : undefined}
+            tabindex={quotePrompt ? -1 : undefined}
+            aria-labelledby={quotePrompt ? "inq-title" : undefined}>
+            {quotePrompt && <p class="text-sm leading-5 text-slate-600">Fields marked with * are required.</p>}
             <!-- Honeypot -->
             <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off" />
             
-            <div class="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2">
+            <div class:list={["grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2",quotePrompt && "sm:items-end"]}>
               <div>
-                <label for="full-name" class="block text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-1.5 ml-1">Full Name</label>
-                <input id="full-name" type="text" name="Name" autocomplete="name" placeholder="Your Name" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all" />
+                <label for="full-name" class="block text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-1.5 ml-1">Full Name{quotePrompt && <span data-required aria-hidden="true"> *</span>}</label>
+                <input id="full-name" type="text" name="Name" pattern={quotePrompt ? ".*\\S.*" : undefined} autocomplete="name" placeholder="Your Name" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all" />
               </div>
               <div>
-                <label for="email-address" class="block text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-1.5 ml-1">Email Address</label>
-                <input id="email-address" type="email" name="Email" autocomplete="email" placeholder="name@company.com" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all" />
+                <label for="email-address" class="block text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-1.5 ml-1">{quotePrompt ? "Personal or work email" : "Email Address"}{quotePrompt && <span data-required aria-hidden="true"> *</span>}</label>
+                <input id="email-address" type="email" name="Email" autocomplete="email" placeholder={quotePrompt ? "Your email" : "name@company.com"} required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all" />
               </div>
             </div>
+            {quotePrompt ? <QuickInquiryFields part="buyer" /> : (
+              <div>
+                <label for="company-name" class="block text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-1.5 ml-1">Company</label>
+                <input id="company-name" type="text" name="Company" autocomplete="organization" placeholder="Company Name" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all" />
+              </div>
+            )}
             <div>
-              <label for="company-name" class="block text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-1.5 ml-1">Company</label>
-              <input id="company-name" type="text" name="Company" autocomplete="organization" placeholder="Company Name" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all" />
-            </div>
-            <div>
-              <label for="interested-product" class="block text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-1.5 ml-1">Interested Product</label>
-              <select id="interested-product" name="Product" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C/polyline%3E%3C/svg%3E')] bg-[length:18px_18px] bg-[right_1rem_center] bg-no-repeat cursor-pointer">
-                <option value="">Select category...</option>
-                {inquiryCategories.map(({ title, slug }) => (
-                  <option value={title} data-category={defaultProduct ? slug : undefined} selected={defaultCategory === title}>{title}</option>
-                ))}
-              </select>
+              <label for="interested-product" class="block text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-1.5 ml-1">{quotePrompt ? "Product category" : "Interested Product"}</label>
+              <div class={quotePrompt ? "quick-category wrapped-choice" : "contents"}>
+                <select id="interested-product" name="Product" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C/polyline%3E%3C/svg%3E')] bg-[length:18px_18px] bg-[right_1rem_center] bg-no-repeat cursor-pointer">
+                  <option value="">Select category...</option>
+                  {inquiryCategories.map(({ title, slug }) => (
+                    <option value={title} data-category={defaultProduct ? slug : undefined} selected={defaultCategory === title}>{title}</option>
+                  ))}
+                </select>
+                {quotePrompt && <span data-choice-label data-category-name hidden aria-hidden="true"></span>}
+              </div>
               {defaultProduct && defaultCategory && (
                 <div id="quick-item" hidden>
                   <input type="hidden" name="Source Page" value={Astro.url.pathname} />
@@ -100,16 +113,20 @@ const whatsappLink = "https://wa.me/" + site.whatsapp.replace(/\D/g, '') + "?tex
                   </label>
                 </div>
               )}
+              <slot name="product-grade" />
             </div>
             <div>
               {application && <input type="hidden" name="Application" value={application} />}
-              <label for="message-text" class="block text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-1.5 ml-1">Message</label>
-              <textarea id="message-text" name="Message" placeholder={projectBrief ?? "How can we help you? (Quantity, Specifications...)"} required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-navy focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all resize-none h-28 sm:h-36"></textarea>
+              <label for="message-text" class="block text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-1.5 ml-1">Message{quotePrompt && <span data-required aria-hidden="true"> *</span>}</label>
+              {quotePrompt && <p id="quick-quote-prompt" class="mb-2 text-sm leading-5 text-slate-700" hidden>{quotePrompt}</p>}
+              <textarea id="message-text" name="Message" placeholder={quotePrompt ? "Tell us what you need." : projectBrief ?? "How can we help you? (Quantity, Specifications...)"} required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-navy focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all resize-none h-28 sm:h-36"></textarea>
             </div>
 
+            {quotePrompt && <QuickInquiryFields part="details" />}
             <Turnstile />
 
-            <button type="submit" class="w-full rounded-xl bg-[#C05800] py-4 text-[15px] font-bold text-white shadow-xl shadow-[#C05800]/20 transition-all hover:bg-[#9E4700] hover:-translate-y-1 active:translate-y-0">Submit Inquiry →</button>
+            {quotePrompt && <InquiryFeedback />}
+            <button type="submit" class="w-full rounded-xl bg-[#C05800] py-4 text-[15px] font-bold text-white shadow-xl shadow-[#C05800]/20 transition-all hover:bg-[#9E4700] hover:-translate-y-1 active:translate-y-0">{quotePrompt ? "Send inquiry" : "Submit Inquiry →"}</button>
           </form>
         </div>
       </div>
@@ -117,4 +134,17 @@ const whatsappLink = "https://wa.me/" + site.whatsapp.replace(/\D/g, '') + "?tex
   </div>
   </section>
   <FormAjax />
+
+<style>
+  #quick-inquiry-form label[for] {
+    font-size: .875rem;
+    line-height: 1.4;
+    color: #1e293b;
+    letter-spacing: normal;
+    text-transform: none;
+    margin-inline: 0;
+  }
+  #quick-inquiry-form :is(input:not([type=checkbox]), textarea, select) { font-size: 1rem; }
+  #quick-inquiry-form [data-required] { color: #b42318; }
+</style>
 

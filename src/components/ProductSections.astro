@@ -1,0 +1,115 @@
+---
+import { ChevronLeft, ChevronRight } from 'lucide-astro';
+
+interface Props {
+  applicationId?: string;
+  estimate: boolean;
+  walkway: boolean;
+  overview: boolean;
+  technical: boolean;
+  installation: boolean;
+  packaging: boolean;
+  downloads: boolean;
+  questions: boolean;
+  guides: boolean;
+}
+
+const { applicationId, estimate, walkway, overview, technical, installation, packaging, downloads, questions, guides } = Astro.props;
+const links = [
+  overview && ['quick-specifications', 'Overview'],
+  estimate && ['bundle-estimate', 'Bundle count'],
+  walkway && ['roll-estimate', 'Roll count'],
+  applicationId && [applicationId, 'Applications'],
+  technical && ['technical-specifications', 'Specifications'],
+  installation && ['installation-guide', 'Installation guide'],
+  packaging && ['packaging', 'Packing & supply'],
+  downloads && ['technical-downloads', 'Documents'],
+  questions && ['product-faq', 'Questions'],
+  guides && ['product-guides', 'Guides'],
+].filter((link): link is string[] => Array.isArray(link));
+---
+
+{links.length > 1 && (
+  <nav data-product-nav aria-label="Product sections">
+    <div class="section-tools">
+      <button type="button" data-back aria-label="Previous sections" aria-controls="section-links">
+        <ChevronLeft size={18} aria-hidden="true" />
+      </button>
+      <div id="section-links">
+        {links.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
+      </div>
+      <button type="button" data-next aria-label="More sections" aria-controls="section-links">
+        <ChevronRight size={18} aria-hidden="true" />
+      </button>
+    </div>
+  </nav>
+)}
+
+<script src="../scripts/product-sections.ts"></script>
+
+<style>
+  nav {
+    z-index: 30;
+    position: relative;
+    border-block: 1px solid #dbe3ee;
+    background: #fff;
+    margin-bottom: 1rem;
+  }
+  .section-tools {
+    display: flex;
+    max-width: 1680px;
+    margin-inline: auto;
+    align-items: center;
+    padding-inline: clamp(.25rem, 2vw, 2rem);
+  }
+  #section-links {
+    min-width: 0;
+    display: flex;
+    gap: .25rem;
+    flex: auto;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  #section-links a {
+    flex: none;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding-inline: .875rem;
+    font-size: .875rem;
+    font-weight: 700;
+    color: #334155;
+    text-decoration: none;
+  }
+  #section-links a:hover, button:hover { background: #f1f5f9; color: #1e40af; }
+  #section-links a[aria-current] {
+    background: #eff6ff;
+    color: #1e40af;
+    box-shadow: inset 0 -3px #1d4ed8;
+  }
+  :is(a, button):focus-visible { outline: 2px solid #1d4ed8; outline-offset: -3px; }
+  button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 2.75rem;
+    height: 2.75rem;
+    color: #1e40af;
+  }
+  button:dir(rtl) { transform: scaleX(-1); }
+  nav[data-scrollable] button { display: flex; }
+  nav[data-scrollable] #section-links {
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 .65rem, #000 calc(100% - .65rem), transparent);
+  }
+  @media (max-width: 359px) {
+    #section-links a { padding-inline: .625rem; font-size: .8125rem; }
+  }
+  button[aria-disabled="true"] { color: #94a3b8; cursor: default; }
+  @media (min-height: 36rem) {
+    nav[data-ready] { position: sticky; top: var(--product-header-height); }
+    nav[data-pinned] { box-shadow: 0 .25rem .8rem #0e2a470c; }
+  }
+  @media print { nav { display: none; } }
+</style>

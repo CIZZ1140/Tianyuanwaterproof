@@ -1,14 +1,18 @@
 ---
+import type { ProductGrade } from "../lib/product-grades";
+
 type Column = { key: string; label: string; fallback?: string };
 
 interface Props {
-  kind: "primary" | "hybrid" | "standards";
+  kind: "primary" | "hybrid" | "standards" | "comparison";
   caption: string;
   columns: Column[];
+  grades?: readonly ProductGrade[];
   rows: Record<string, string | undefined>[];
 }
 
-const { kind, caption, columns, rows } = Astro.props;
+const { kind, caption, columns, rows, grades = [] } = Astro.props;
+const gradeCode = (key: string) => grades.find(grade => grade.column === key)?.code;
 const [first, ...fields] = columns;
 if (!first || !fields.length || new Set(columns.map(col => col.key)).size !== columns.length) {
   throw new Error("Check the technical table columns for " + caption);
@@ -20,14 +24,14 @@ function badge(key: string, value: string) {
   return "";
 }
 ---
-<div class="matrix">
+<div class="matrix" data-long-matrix={rows.length >= 7 || undefined}>
   <!-- Keep the same caption, header and data cells in both layouts. Explicit
        roles retain the native table relationships when rows switch to grids. -->
   <table role="table" data-spec-table={kind} class:list={{ compact: fields.length === 1 }}>
     <caption class="sr-only">{caption}</caption>
     <thead role="rowgroup">
       <tr role="row">
-        {columns.map(col => <th scope="col" role="columnheader">{col.label}</th>)}
+        {columns.map(col => <th scope="col" role="columnheader" data-grade-column={gradeCode(col.key)}>{col.label}</th>)}
       </tr>
     </thead>
     <tbody role="rowgroup">
@@ -37,7 +41,7 @@ function badge(key: string, value: string) {
           {fields.map(col => {
             const value = row[col.key] || col.fallback || "";
             return (
-              <td role="cell" class:list={{ result: col.key === "value" && col.label === "Result / Notes" }}>
+              <td role="cell" data-grade-column={gradeCode(col.key)} class:list={{ result: col.key === "value" && col.label === "Result / Notes" }}>
                 <span aria-hidden="true" data-column-label={col.label}></span>
                 <span class:list={["value", badge(col.key, value)]}>{value}</span>
               </td>
@@ -73,10 +77,25 @@ function badge(key: string, value: string) {
   th { color: #1e293b; font-weight: 700; }
   td { color: #475569; font-weight: 500; }
   .result { color: #0f172a; font-weight: 700; }
-  thead { background: #f1f5f9; }
+  thead { background: #0e2a47; }
+  thead th { color: white; }
   tbody tr { border-top: 1px solid #e2e8f0; }
-  tbody tr:hover { background: #f8fbff; }
+  tbody tr:nth-child(even) { background: #f5f8fc; }
+  tbody tr:hover { background: #edf4fd; }
   [data-column-label] { display: none; }
+  [data-grade-column][aria-current="true"] {
+    background: #e8f2ff;
+    color: #123475;
+    font-weight: 700;
+    border-inline-start: 3px solid #2563eb;
+    padding-inline-start: max(.5rem, calc(clamp(.7rem, 1.35vw, 1.5rem) - 3px));
+  }
+  thead [data-grade-column][aria-current="true"] {
+    background: #1d4ed8;
+    color: white;
+    box-shadow: inset 0 -3px #fdba74;
+  }
+  td[aria-current="true"] [data-column-label] { color: #123475; font-weight: 700; }
   .matrix :global([data-spec-expression]) { white-space: nowrap; }
   .match, .equivalent {
     display: inline-block;
@@ -87,6 +106,20 @@ function badge(key: string, value: string) {
   }
   .match { background: #d1fae5; color: #065f46; }
   .equivalent { background: #dbeafe; color: #1e40af; }
+
+  /* A scroll container would trap a sticky heading. Only remove that
+     container when all the columns fit, including after zoom or translation. */
+  @media screen and (min-height: 36rem) {
+    .matrix[data-columns-fit] { overflow: clip; }
+    @container (width > 48rem) {
+      .matrix[data-columns-fit] thead {
+        position: sticky;
+        top: calc(var(--product-header-height, 5rem) + var(--product-nav-height, 3.125rem));
+        z-index: 2;
+        box-shadow: 0 2px 3px #0e2a4714;
+      }
+    }
+  }
 
   /* Glance down a property on small screens, across a row on wide screens. */
   @container (max-width: 48rem) {

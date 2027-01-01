@@ -2,11 +2,23 @@
 title: "HDPE Geomembrane Liner | Smooth & Textured Rolls"
 displayName: "HDPE Geomembrane"
 catalog_summary: "Smooth or textured liners for water containment and landfill projects."
+updatedDate: "2027-01-01T05:50:40+08:00"
+hero_specs: ["Surface Options","Nominal Thickness","Roll Dimensions"]
+use_guide:
+  title: "Is this the same as pre-applied HDPE?"
+  text: "This liner uses field-welded seams for containment. A pre-applied sheet bonds to fresh concrete. Both can be 1.5 mm thick, so check how the sheet will be installed before comparing prices."
+  links:
+    - href: "/products/pp-pe-composite-membrane-factory/"
+      label: "PP/PE composite membrane for tiled wet rooms"
+    - href: "/products/pre-applied-hdpe-membrane-supplier/"
+      label: "Pre-applied HDPE membrane for cast concrete"
+quote_prompt: "Give the area and thickness. For textured liners, specify one or both sides. Confirm availability and thickness tolerance."
 category: "geosynthetics"
 product_category: "HDPE Geomembrane"
 image: "https://img.tyuanwaterproof.com/products/hdpe-geomembrane-liner-roll.webp?v=2"
 main_image: "https://img.tyuanwaterproof.com/products/hdpe-geomembrane-liner-roll.webp?v=2"
-hero_description: "Source smooth or textured HDPE geomembrane rolls for landfill, mining and water-containment systems. Specify thickness, surface finish, panel size and test requirements for a project quotation."
+image_alt: "Black HDPE geomembrane sheet unrolled across stacked liner rolls"
+hero_description: "For ponds, landfills and mining, specify the liner surface and thickness. The table covers smooth HDPE at 1.5 mm. Request separate data for textured grades."
 meta_description: "HDPE geomembrane liner rolls for landfill, mining and water containment. Compare smooth and textured options, 1.5 mm reference indices and project RFQ details."
 hero_tags:
   - "Smooth or Textured HDPE"
@@ -20,11 +32,11 @@ spec_table:
   - label: "Product Construction"
     value: "High-density polyethylene (HDPE) geomembrane roll for welded containment systems"
   - label: "Surface Options"
-    value: "Smooth; single- or double-sided textured by project specification"
+    value: "Smooth or textured on one or both sides"
   - label: "Nominal Thickness"
-    value: "0.75, 1.0, 1.5, 2.0, 2.5 and 3.0 mm project grades; confirm availability and tolerance"
+    value: "0.75, 1.0, 1.5, 2.0, 2.5 or 3.0 mm"
   - label: "Roll Dimensions"
-    value: "Width and length quoted for the selected thickness, surface finish and shipping plan"
+    value: "Width and length depend on thickness, finish and shipping."
   - label: "Reference Specifications"
     value: "GB/T 17643-2025 for polyethylene geomembranes; GRI-GM13 can be specified for qualifying HDPE grades"
   - label: "Joining Method"
@@ -44,22 +56,30 @@ quick_facts:
 
 applications:
   - title: "Landfill Base and Capping"
+    icon: "layers"
     text: "Specify a liner as part of the designed barrier assembly, with drainage, protection and construction quality assurance."
   - title: "Mining and Process Ponds"
+    icon: "mountain"
     text: "Use in engineered heap-leach, tailings or process-water systems after reviewing chemical compatibility and slope stability."
   - title: "Water Storage and Conveyance"
+    icon: "waves"
     text: "Line reservoirs, irrigation ponds and channels where hydraulic loading, anchorage and exposure conditions are defined."
   - title: "Secondary Containment"
+    icon: "shield"
     text: "Provide a welded barrier beneath or around facilities where the retained liquid and site details are known."
 
 features:
   - title: "Continuous Barrier Sheet"
+    icon: "shield"
     text: "Welded HDPE panels form the primary low-permeability layer of a specified containment system."
   - title: "Smooth or Textured Design"
+    icon: "grip"
     text: "Select surface finish against the actual interface shear requirement; textured and smooth sheets have different technical indices."
   - title: "Mechanical Performance"
+    icon: "scale"
     text: "Tensile, tear and puncture targets help buyers compare proposed grades for handling and installed loads."
   - title: "Durability Schedule"
+    icon: "clipboard"
     text: "Request formulation-related indices such as carbon black, stress-crack resistance and oxidative induction time for the selected grade."
 
 technical_data:
@@ -126,12 +146,16 @@ application_guide:
 
 packaging:
   - title: "Roll Schedule"
+    icon: "ruler"
     text: "State thickness, finish, width, length and total area so quoted rolls match the panel layout."
   - title: "Handling and Freight"
+    icon: "truck"
     text: "Confirm roll weight, core, lifting method, wrapping and container fit for the selected grade."
   - title: "Traceable Supply"
+    icon: "tag"
     text: "Request roll identification and the grade-specific manufacturing and test records required by the project."
   - title: "Accessories and Samples"
+    icon: "package"
     text: "List welding rod, trial panels and any geotextile protection as separate quotation items."
 
 loading_data:
@@ -154,15 +178,10 @@ downloads:
     type: "PDF"
     href: "#"
 
+related_note: "A geotextile can cushion a containment liner. Pre-applied HDPE serves a separate purpose under cast concrete."
 related_products:
-  - title: "Nonwoven Geotextile Fabric"
-    description: "Specify a protective cushion for the designed liner assembly."
-    image: "https://img.tyuanwaterproof.com/products/geotextile-nonwoven.webp"
-    href: "/products/geotextile-fabric-manufacturer/"
-  - title: "Pre-Applied HDPE Waterproof Membrane"
-    description: "A distinct bonded membrane system for below-grade concrete construction."
-    image: "https://img.tyuanwaterproof.com/products/hdpe-waterproof-membrane.webp"
-    href: "/products/pre-applied-hdpe-membrane-supplier/"
+  - href: "/products/geotextile-fabric-manufacturer/"
+  - href: "/products/pre-applied-hdpe-membrane-supplier/"
 
 faqs:
   - question: "Should I specify smooth or textured HDPE geomembrane?"

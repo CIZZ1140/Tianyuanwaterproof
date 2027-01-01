@@ -1,0 +1,41 @@
+---
+import { ArrowUpRight, Building2, ClipboardCheck, Files, FileCheck2 } from 'lucide-astro';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const links = [
+  { label: "Factory profile", icon: Building2, href: "/about/#supplier-profile" },
+  { label: "Inspection process", icon: ClipboardCheck, href: "/about/#inspection-process" },
+  { label: "Company documents", icon: FileCheck2, href: "/about/#certifications" },
+  { label: "Request product documents", icon: Files, href: "/technical/#request-" + slug },
+];
+---
+
+<aside data-product-evidence aria-label="Supplier and document checks"
+  class="mt-3 grid min-w-0 grid-cols-2 gap-2 [overflow-wrap:anywhere] sm:mt-4 lg:grid-cols-4 lg:gap-3">
+  {links.map(({ label, icon: Icon, href }) => (
+    <a href={href} target="_blank" rel="noopener" data-document-row={href.includes('#request-') ? '' : undefined}
+      class="group flex min-h-14 min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[.8125rem] font-bold leading-snug text-slate-800 hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:gap-3 sm:px-4 sm:py-3 sm:text-sm">
+      <Icon size={20} aria-hidden="true" class="shrink-0 text-blue-700" />
+      <span class="min-w-0 flex-1 group-hover:underline">{label}</span>
+      <ArrowUpRight size={15} aria-hidden="true" class="shrink-0 text-slate-500 rtl:-scale-x-100" />
+      <span class="sr-only">Opens in a new tab</span>
+    </a>
+  ))}
+</aside>
+<style>
+  @media (max-width: 479px) {
+    a {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-content: start;
+      padding: .6rem .65rem;
+      gap: .35rem;
+    }
+    a > span:first-of-type { grid-area: 2 / 1 / auto / -1; text-wrap: balance; }
+    a :global(svg:first-child) { width: 1.125rem; height: 1.125rem; }
+  }
+</style>

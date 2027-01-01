@@ -2,6 +2,18 @@
 title: "Self-Adhesive Bitumen Flashing Tape | Aluminum-Faced Rolls"
 displayName: "Self-Adhesive Bitumen Flashing Tape"
 catalog_summary: "Aluminum-faced tape for roof edges, gutters and changes of material."
+updatedDate: "2027-01-01T04:17:55+08:00"
+hero_specs: ["Order Widths","Order Thicknesses","Roll Lengths"]
+project_checks: ["tapes"]
+use_guide:
+  title: "Is this a hot-applied bitumen tape?"
+  text: "No. This self-adhesive strip bonds under pressure once the liner is removed. The heat test checks for slippage and changes to the facing on an aluminum plate. It gives no melting point."
+  links:
+    - href: "/products/butyl-waterproof-sealing-tape-supplier/"
+      label: "Butyl sealing tape for metal roof laps"
+    - href: "/products/tpe-joint-lap-tape-reinforcement/"
+      label: "TPE tape with fleece edges for movement joints"
+quote_prompt: "For flashing tape, give the total run and the width across both surfaces. Include the delivery port if known."
 category: "waterproof-tapes"
 featured: true
 order: 75
@@ -9,7 +21,7 @@ product_category: "Waterproof Tapes"
 main_image: "https://img.tyuanwaterproof.com/products/bitumen-tape.webp"
 image: "https://img.tyuanwaterproof.com/products/bitumen-tape.webp"
 meta_description: "Aluminum-faced self-adhesive bitumen flashing tape for roof and gutter details. Compare width, thickness, roll length and project test indices; request a bulk quote."
-hero_description: "Cold-applied, aluminum-faced modified-bitumen flashing tape for roof edges, metal-to-masonry transitions, gutters and selected repair details. Quote by facing, substrate, width, thickness and roll length."
+hero_description: "Aluminum-faced bitumen tape seals roof edges, gutters and transitions between metal and masonry. Specify both surfaces and the width to be covered."
 hero_tags:
   - "Bitumen Flashing Tape"
   - "Aluminum-Faced"
@@ -46,21 +58,29 @@ quick_facts:
     text: "Adhesion changes with coated metal, old bitumen, porous masonry and plastic. Provide the actual substrate and approve a primer or trial patch where required."
 applications:
   - title: "Roof Edges and Flashings"
+    icon: "house"
     text: "Form a narrow, faced waterproofing detail at selected roof edges, upstands, rooflights and parapet junctions, with terminations integrated into the roof system."
   - title: "Gutters and Downpipes"
+    icon: "droplets"
     text: "Patch localized seams or penetrations on sound metal gutters and downpipes after cleaning, drying and checking the required overlap."
   - title: "Metal-to-Masonry Transitions"
+    icon: "building"
     text: "Bridge specified junctions between sheet metal and prepared masonry or concrete, using compatible primer on porous surfaces where the project trial calls for it."
   - title: "Compatible Bitumen-Roof Repairs"
+    icon: "wrench"
     text: "Use as a repair strip on suitable existing bituminous surfaces after removing loose granules, dirt and degraded material and confirming adhesion on site."
 features:
   - title: "Aluminum Face for Exposed Details"
+    icon: "sun"
     text: "The protective top layer separates the bitumen adhesive from direct contact and defines the appearance of an exposed repair. Confirm facing grade and exposure conditions for the order."
   - title: "Flame-Free Placement"
+    icon: "wrench"
     text: "A removable liner allows the strip to be positioned and pressure-bonded without torching the tape. Substrate preparation and rolling still control the finished seal."
   - title: "Dimensioned Repair Coverage"
+    icon: "ruler"
     text: "Select tape width to cover the defect plus a sound margin on each side. The correct width depends on the detail drawing and substrate, not a universal overlap figure."
   - title: "Procurement-Ready Roll Schedule"
+    icon: "clipboard"
     text: "Confirm facing, roll dimensions, color, carton quantity and label artwork together so bulk quotations and delivery checks are comparable."
 technical_scope: "Aluminum-faced modified-bitumen flashing strip — project specification indices"
 technical_data:
@@ -103,8 +123,10 @@ application_guide:
     text: "Check overlaps, edges, corners and terminations against the project drawing. Protect the patch from traffic or mechanical damage and inspect representative adhesion."
 packaging:
   - title: "Bulk Roll & Carton Schedule"
+    icon: "package"
     text: "Specify thickness, width, length, foil finish, color, rolls per carton and destination port. Agree palletization and private-label artwork against an approved sample."
   - title: "Technical Documents & Samples"
+    icon: "file"
     text: "Request the offered grade's TDS, SDS, substrate test and facing sample. State whether the tape will be exposed, overlaid or used on an existing bitumen roof."
 downloads:
   - title: "Bitumen Flashing Tape TDS"
@@ -115,16 +137,11 @@ downloads:
     description: "Request substrate and roof-detail installation instructions."
     type: "PDF"
     href: ""
+related_note: "Compare the joint and substrate first. A tape for a local detail and a coating for a wider roof area have different coverage requirements."
 related_products:
-  - title: "Butyl Rubber Sealing Tape"
-    image: "https://img.tyuanwaterproof.com/products/butyl-tape.webp"
-    href: "/products/butyl-waterproof-sealing-tape-supplier/"
-  - title: "SBS Modified Bitumen Membrane"
-    image: "https://img.tyuanwaterproof.com/products/sbs-waterproof-membrane.webp"
-    href: "/products/sbs-bitumen-waterproofing-membrane-manufacturer/"
-  - title: "Self-Adhesive Bitumen Membrane"
-    image: "https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp"
-    href: "/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/"
+  - href: "/products/butyl-waterproof-sealing-tape-supplier/"
+  - href: "/products/metal-roof-steel-structure-waterproof-coating/"
+  - href: "/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/"
 faqs:
   - question: "How is this different from butyl sealing tape?"
     answer: "This page covers an aluminum-faced modified-bitumen flashing strip. Butyl tape has a different adhesive base. Choose by roof system, substrate, facing and required test record rather than treating the tapes as direct substitutes."

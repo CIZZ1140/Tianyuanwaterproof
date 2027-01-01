@@ -2,14 +2,26 @@
 title: "Damp-Substrate PP/PE Composite Waterproof Membrane Factory"
 displayName: "PP-PE Composite Membrane"
 catalog_summary: "Composite sheets for damp concrete with cement-based bonding."
+updatedDate: "2027-01-01T03:59:05+08:00"
+hero_specs: ["Core Material","Surface","Weight"]
+use_guide:
+  title: "What does the PE film do in a PP/PE membrane?"
+  text: "The polyethylene film forms the water barrier. The polypropylene fleece provides a bonding surface for compatible mortar. Ask for the film thickness and the weight per square metre of the whole sheet separately."
+  links:
+    - href: "/products/hdpe-geomembrane-liner-manufacturer/"
+      label: "HDPE geomembrane for ponds and containment"
+    - href: "/products/pre-applied-hdpe-membrane-supplier/"
+      label: "Pre-applied HDPE membrane for cast concrete"
+quote_prompt: "Send the area to be tiled and the substrate type. If specified, include the sheet weight and PE film thickness."
 category: "polymer-membranes"
 featured: true
 order: 75
 meta_description: "PP/PE composite waterproofing membrane for wet rooms and damp concrete. Compare sheet weight, PE core thickness, bonding mortar and tile detailing."
 main_image: "https://img.tyuanwaterproof.com/products/polyethylene-propylene-waterproof-membrane.webp"
+image_alt: "Orange PP/PE composite membrane roll with water droplets on the exposed sheet"
 image: "https://img.tyuanwaterproof.com/products/polyethylene-propylene-waterproof-membrane.webp"
 
-hero_description: "TY-SHIELD™ PP/PE composite membrane has a polyethylene film core and polypropylene fleece faces for cement-based bonding. For bathrooms and other tiled wet areas, confirm the mortar, substrate moisture and drain details before ordering."
+hero_description: "For tiled wet rooms, PP fleece bonds the PE sheet to compatible mortar. Include the drain detail and substrate moisture in your enquiry."
 
 hero_tags:
   - "Damp-Substrate Bond"
@@ -29,15 +41,36 @@ spec_table:
   - label: "Weight"
     value: "200–1000 g/m²"
 
-quick_facts:
-  - title: "Damp-Substrate Direct Bond"
-    text: "Check the moisture limits for the selected bonding mortar. A damp surface and standing water require different preparation."
-  - title: "Multi-Layer Composite Matrix"
-    text: "Polypropylene fleece on the faces provides a bonding surface. Check the polyethylene film thickness separately from the total sheet thickness."
-  - title: "Mechanical Keying for Finishes"
-    text: "Confirm the primer, mortar and tile finish for the full assembly. Use direct tiling only when the system instructions permit it."
-  - title: "Water Contact Requirements"
-    text: "A wet room and a drinking water tank have different requirements. Tell us what the finished surface will touch and where the project is located."
+applications:
+  - title: "Tiled wet rooms"
+    icon: "shower"
+    text: "For bathrooms and kitchens, check the primer, mortar and tile adhesive as a system before specifying direct tiling."
+  - title: "Damp concrete"
+    icon: "droplets"
+    text: "Check the moisture limit for the bonding mortar. Tell the supplier if there is standing water on the concrete."
+  - title: "Drains and corners"
+    icon: "wrench"
+    text: "Send a drawing of the floor drains, corners and pipe penetrations. Confirm how the sheet connects to each fitting."
+  - title: "Water contact"
+    icon: "flask"
+    text: "A wet-room specification does not establish suitability for drinking water. Request documentation for the complete system and intended use."
+
+packaging:
+  - title: "Confirm roll size"
+    icon: "ruler"
+    text: "Ask for the width, length and number of rolls. Include the extra sheet needed for laps and cutting."
+  - title: "Net sheet weight"
+    icon: "scale"
+    text: "Multiply the ordered area by the mass per square metre in grams. Divide by 1000 to get kilograms."
+  - title: "Packed weight"
+    icon: "truck"
+    text: "For freight, request the packed weight and dimensions. Check whether the figures include pallets and roll cores."
+
+sheet_weight_example:
+  area: 1200
+  grades: [300, 500]
+  heading: "Sheet weight example for 1200 m² before packing"
+  note: "These examples exclude laps, cutting waste, pallets and cores. Confirm the actual packing list with the supplier."
 
 technical_disclaimer: "Check the exact grade and test report before specification. Confirm how the sheet thickness and mass per unit area were measured."
 technical_data:
@@ -87,13 +120,11 @@ faqs:
   - question: "What weight should I choose?"
     answer: "Start with the specified use and required test results. Compare mass per unit area, core film thickness and total thickness separately. A heavier sheet alone does not qualify a system for tunnels."
 
+related_note: "For a wet room, compare the main waterproofing layer separately from the tape used at joints and corners."
 related_products:
-  - title: "TPO Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/tpo-waterproof-membrane.webp"
-    href: "/products/tpo-waterproofing-membrane-manufacturer/"
-  - title: "EPDM Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/epdm-rubber-waterproofing-membrane.webp"
-    href: "/products/epdm-waterproofing-membrane-wholesale/"
+  - href: "/products/polymer-cement-js-waterproof-coating-factory/"
+  - href: "/products/tpe-joint-lap-tape-reinforcement/"
+  - href: "/products/two-component-polyurethane-waterproof-coating/"
 
 downloads:
   - title: "PP/PE Composite TDS"
@@ -108,9 +139,9 @@ downloads:
 
 <h2 id="cement-bonded-composite-waterproofing-for-every-surface">PP/PE Membrane Selection for Tiled Wet Areas</h2>
 
-The table below gives FS2 reference limits. Compare them with the project specification for the selected thickness. Ask for a dated test report for the exact sheet before approval.
+Compare the FS2 reference limits in the technical specifications with a dated test report for the sheet grade and thickness you plan to order.
 
-For example, 1200 m² of sheet at 300 g/m² weighs 360 kg. The same area at 500 g/m² weighs 600 kg. These examples cover the sheet only. Add the extra area for laps and cutting, then confirm packed weight separately.
+[Compare the sheet weight of two grades before packing](#packaging)
 
 <h3 id="five-engineering-advantages-of-pppe-composite">Five Checks for a PP/PE Quotation</h3>
 

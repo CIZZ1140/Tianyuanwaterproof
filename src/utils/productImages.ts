@@ -22,6 +22,29 @@ export function productImageSet(url: string) {
   return [...candidates].map(([width, src]) => `${src} ${width}w`).join(', ');
 }
 
+// The generic product gallery uses object-contain. The image can occupy less
+// than the width of the frame, especially for square packaging photographs.
+// Keep these limits paired with the small/large frame heights in [slug].astro.
+export function productGalleryImage(url: string) {
+  const entry = images[url];
+  if (!entry) {
+    // Unscaled local photos use their own dimensions, never a thumbnail as the main image.
+    const original = previews[url];
+    return { src: url, enlarged: url, width: original?.width, height: original?.height };
+  }
+  const primary = entry.variants['800'];
+  const ratios = [480, 800, 1200].map(size => {
+    const v = entry.variants[String(size)];
+    return v.width / v.height;
+  });
+  const ratio = Math.ceil(Math.max(...ratios) * 1000) / 1000;
+  const sizes = [
+    '(min-width: 1024px) min(684px, calc(46vw - 5.5rem), calc(clamp(20rem, 29vw, 30rem) * ' + ratio + '))',
+    'min(calc(100vw - 4rem), calc(clamp(13rem, 63vw, 22rem) * ' + ratio + '))',
+  ].join(', ');
+  return { src: primary.src, enlarged: entry.variants['1200'].src, width: primary.width, height: primary.height, srcset: productImageSet(url), sizes };
+}
+
 // Intrinsic dimensions of single-size covers outside the generated manifest.
 const covers: Record<string, [number, number]> = {
   '/assets/images/optimized/commercial-roof.webp': [800, 450],

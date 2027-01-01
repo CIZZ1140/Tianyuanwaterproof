@@ -1,0 +1,82 @@
+---
+import {
+  ArrowLeftRight, ArrowUpDown, Blend, Box, Brush, Cable, CircleDot, Expand, FlaskConical, FoldVertical,
+  Grid2X2, Grip, Layers, MoveHorizontal, Package, PaintRoller, PanelTop, Ruler, Scan, Shapes,
+  ShieldCheck, SlidersHorizontal, Snowflake, Tags, ThermometerSun, Timer, Weight,
+} from 'lucide-astro';
+
+interface Props {
+  rows: { label: string; value: string }[];
+  geotextile: boolean;
+}
+
+const { rows, geotextile } = Astro.props;
+// Labels come from the approved English rows. Icons add no claim or technical
+// value, and remain decorative when the visible terms are localized.
+function symbol(label: string) {
+  switch (label.toLowerCase()) {
+    case 'strip size':
+    case 'strip dimensions':
+    case 'roll dimensions': return Scan;
+    case 'width':
+    case 'roll width':
+    case 'standard roll width':
+    case 'order widths': return ArrowLeftRight;
+    case 'length':
+    case 'roll length':
+    case 'roll lengths': return Ruler;
+    case 'nominal thickness':
+    case 'order thicknesses':
+    case 'thickness': return ArrowUpDown;
+    case 'bundle format':
+    case 'bundle reference': return Package;
+    case 'available profiles': return Shapes;
+    case 'available grades':
+    case 'grade selection':
+    case 'grade options': return SlidersHorizontal;
+    case 'type options': return Tags;
+    case 'fiber options': return Cable;
+    case 'surface':
+    case 'surface options': return Grip;
+    case 'suitable substrate': return PanelTop;
+    case 'finish options': return PaintRoller;
+    case 'surface-dry / through-dry':
+    case 'hard drying time':
+    case 'gel time': return Timer;
+    case 'weight':
+    case 'mass per unit area': return Weight;
+    case 'core material':
+    case 'system use': return Layers;
+    case 'reinforcement options': return Grid2X2;
+    case 'exposed course': return FoldVertical;
+    case 'product form': return Box;
+    case 'application': return CircleDot;
+    case 'application method': return Brush;
+    case 'elongation at break': return Expand;
+    case 'adhesion strength': return Blend;
+    case 'heat resistance': return ThermometerSun;
+    case 'low-temperature flexibility': return Snowflake;
+    case 'pure — tensile strength':
+    case 'hybrid — tensile strength': return MoveHorizontal;
+    case 'curing mechanism': return FlaskConical;
+    case 'protective finish': return ShieldCheck;
+    default: return Tags;
+  }
+}
+---
+
+<dl data-product-specs class="divide-y divide-slate-200 border-y border-slate-200 text-sm leading-normal sm:leading-6">
+  {rows.map(({ label, value }) => {
+    const Icon = symbol(label);
+    return (
+      <div data-geotextile-width={geotextile && label === "Roll Width" || undefined}
+        class="flex flex-wrap items-center gap-x-2 gap-y-0.5 py-1.5 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.85fr)] sm:gap-x-[15px] sm:py-2">
+        <dt class="inline-flex min-w-[32%] max-w-full items-center gap-[5px] rounded-lg bg-blue-50 px-1.5 py-px text-[.8125rem] font-bold leading-5 text-blue-900 sm:w-fit sm:min-w-0 sm:px-[7px] sm:py-0.5 sm:leading-[1.3125rem]">
+          <Icon size={15} class="shrink-0 text-blue-700" aria-hidden="true" />
+          <span class="min-w-0">{label}</span>
+        </dt>
+        <dd class="min-w-0 flex-auto font-semibold text-slate-950">{value}</dd>
+      </div>
+    );
+  })}
+</dl>

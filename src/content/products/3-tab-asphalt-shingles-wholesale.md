@@ -2,10 +2,16 @@
 title: "3-Tab Asphalt Shingles | 1000 × 333 mm Roof Tiles"
 displayName: "3-Tab Asphalt Shingles"
 catalog_summary: "Single-layer fiberglass shingles with a three-tab cut and mineral granules."
+updatedDate: "2027-01-01T03:59:05+08:00"
+hero_specs: ["Strip Size","Nominal Thickness","Bundle Reference"]
+bundle_estimate:
+  coverage: 3.1
+  note: "At 3.1 m² per bundle, 100 m² of roof takes about 33 bundles before cutting waste."
+quote_prompt: "Give the sloped roof area or bundle count and your delivery port. Does your estimate include cutting waste?"
 category: "asphalt-shingles"
 product_category: "Asphalt Shingles"
 main_image: "https://img.tyuanwaterproof.com/products/asphalt-shingles-3-tab.webp"
-hero_description: "Single-layer fiberglass asphalt shingles with a regular three-tab profile and mineral-granule finish. Compare dimensions, bundle coverage and project indices for pitched-roof procurement."
+hero_description: "Each bundle contains 21 single-layer strips and covers about 3.1 m² at the specified exposure. Allow separately for cuts and waste on the pitched roof."
 meta_description: "Source 3-tab asphalt shingles in 1000 × 333 mm strips. Compare 2.6 mm thickness, 21-piece bundles, 3.1 m² coverage and project indices; request a bulk quote."
 hero_tags:
   - "Single-Layer 3-Tab Profile"
@@ -15,6 +21,7 @@ hero_tags:
 gallery:
   - image: "https://img.tyuanwaterproof.com/products/asphalt-shingles-3-tab.webp"
     title: "Three-tab mineral-surfaced asphalt shingle strip"
+    alt: "Three-tab asphalt shingle samples with red, blue-grey, brown and charcoal granules"
 spec_table:
   - label: "Profile"
     value: "Single-layer, three-tab cut"
@@ -43,21 +50,29 @@ quick_facts:
     text: "Specify the deck, underlayment, starter course, fasteners, valleys and ridge finish as one roof assembly."
 applications:
   - title: "Standard Pitched Housing"
+    icon: "house"
     text: "A regular three-tab appearance for villas, residential developments and light-building roof packages."
   - title: "Reroofing Procurement"
+    icon: "hammer"
     text: "Match the existing roof geometry and local fixing requirements before calculating replacement quantities."
   - title: "Distributor Programs"
+    icon: "warehouse"
     text: "Quote by color, bundle count, pallet plan and destination for repeat wholesale orders."
   - title: "Complex Roof Details"
+    icon: "ruler"
     text: "Coordinate separate starter, valley, hip and ridge details for roofs with penetrations or multiple slopes."
 features:
   - title: "Defined Single-Layer Profile"
+    icon: "layers"
     text: "The three-tab cut creates an even course pattern and is distinct from thicker laminated or shaped shingle designs."
   - title: "Visible Mineral Finish"
+    icon: "palette"
     text: "The exposed granule surface supplies the roof color and protects the asphalt coating from direct sunlight."
   - title: "Practical Coverage Planning"
+    icon: "calculator"
     text: "Strip size, exposure and bundle area help buyers compare takeoffs and freight across quotations."
   - title: "Project-Matched Roof System"
+    icon: "shield"
     text: "Fastening, wind exposure, fire classification and underlayment must match the complete assembly required at the destination."
 technical_scope: "Single-layer 3-tab format. Values below are procurement specification indices for the selected supply configuration."
 technical_data:
@@ -113,12 +128,16 @@ application_guide:
     text: "Follow the approved nail and joint-offset pattern for the roof pitch and wind zone; finish flashings, valleys, hips and ridges with compatible system details."
 packaging:
   - title: "Bundle Reference"
+    icon: "package"
     text: "Plan around 21 strips, about 3.1 m² installed coverage and 27 ± 1 kg per bundle for the quoted configuration."
   - title: "Quantity Takeoff"
+    icon: "calculator"
     text: "Send roof area, pitch, plan complexity and waste allowance to calculate a project bundle count."
   - title: "Color and Sample"
+    icon: "palette"
     text: "Approve a physical granule-color sample; screen and printed colors may vary from production batches."
   - title: "Export Quote"
+    icon: "truck"
     text: "State destination, requested color, bundle volume, pallet requirements and project standard in the RFQ."
 downloads:
   - title: "3-Tab Asphalt Shingles TDS"
@@ -129,15 +148,11 @@ downloads:
     description: "Request the roof-system fixing and detailing instructions."
     type: "PDF"
     href: ""
+related_note: "Compare the roof covering by exposed area per bundle. Price the felt underlayment separately."
 related_products:
-  - title: "Laminated Asphalt Shingles"
-    description: "Compare a dimensional, multilayer shingle appearance with the regular 3-tab profile."
-    image: "https://img.tyuanwaterproof.com/products/asphalt-shingles-laminated.webp"
-    href: "/products/laminated-asphalt-shingles-manufacturer/"
-  - title: "Artistic Asphalt Shingles"
-    description: "Review shaped profiles for a different exposed-roof visual."
-    image: "https://img.tyuanwaterproof.com/products/asphalt-shingles-artistic.webp"
-    href: "/products/artistic-asphalt-shingles-supplier/"
+  - href: "/products/laminated-asphalt-shingles-manufacturer/"
+  - href: "/products/artistic-asphalt-shingles-supplier/"
+  - href: "/products/asphalt-roofing-felt-manufacturer/"
 faqs:
   - question: "How much roof area does one bundle of 3-tab shingles cover?"
     answer: "The 21-strip reference bundle covers approximately 3.1 m² at about 148 mm exposure. Add an allowance for cutting, roof geometry and detail waste when ordering."

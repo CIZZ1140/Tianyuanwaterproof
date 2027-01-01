@@ -1,11 +1,15 @@
 ---
-title: "TPO Waterproofing Membrane Manufacturer | Cool Roof"
+title: "TPO Roofing Membrane Manufacturer | H, L & P Types"
 displayName: "TPO Waterproofing Membrane"
 catalog_summary: "Single-ply roof sheets with hot-air welded seams. Compare H, L and P types."
+updatedDate: "2027-01-01T05:11:14+08:00"
+hero_specs: ["Type Options","Thickness","Width"]
+project_checks: ["roof"]
+quote_prompt: "Send the roof area, fixing method and sheet thickness. Tell us which accessories to quote separately."
 category: "polymer-membranes"
 featured: true
 order: 90
-meta_description: "TPO roofing membrane manufacturer with H/L/P configurations and hot-air welded seams. Request product-specific technical data and export supply options."
+meta_description: "Compare H, L and P single-ply TPO roof membranes, sheet thicknesses and attachment methods. Request a factory quote and test data for the selected type."
 main_image: "https://img.tyuanwaterproof.com/products/tpo-gallery/tpo-white-roll-main.webp"
 image: "https://img.tyuanwaterproof.com/products/tpo-gallery/tpo-white-roll-main.webp"
 
@@ -26,10 +30,10 @@ gallery:
     title: "Weld Nozzle & Roller Close-Up"
     alt: "close-up of hot-air weld nozzle inserted under TPO membrane seam with silicone roller pressing weld"
 
-technical_scope: "TPO, Type P (Reinforced), 1.5mm, White Surface"
-technical_disclaimer: "Values shown apply to the stated product configuration. Other types (H / L / P), thicknesses (1.2mm / 1.5mm / 2.0mm), colors, and reinforcement options may have different performance values. GB 27789-2011 is the current edition; confirm the applicable product TDS and batch test report before specification or procurement."
+technical_scope: "Read each H, L or P row for that sheet type only. The table combines catalogue references for several constructions. Ask for the test report for the quoted sheet."
+technical_disclaimer: "For a white 1.5 mm Type P sheet, check the Type P rows and request the matching data sheet. Confirm the standard edition, test methods and batch report before approval."
 
-hero_description: "TPO (Thermoplastic Polyolefin) waterproofing membrane is a hot-air weldable single-ply sheet for roofing systems. Available configurations include homogeneous, fabric-backed and reinforced sheets. Confirm the product-specific thickness, reinforcement, backing and test documentation for the proposed roof assembly. Reflective performance and welding settings must be verified for the supplied product."
+hero_description: "For single-ply TPO roofing, match the sheet to the attachment method. Compare homogeneous H, fabric-backed L and reinforced P sheets for your roof assembly."
 
 hero_tags:
   - "Hot-Air Weldable"
@@ -139,53 +143,60 @@ application_guide:
 
 applications:
   - title: "Commercial Low-Slope Roofing"
+    icon: "building"
     text: "A single-ply option for offices, retail and institutional roofs. Verify the proposed assembly and any required cool-roof test results against the project requirements; membrane color alone does not establish compliance or energy savings."
   - title: "Industrial & Warehouse Roofing"
+    icon: "factory"
     text: "For mechanically fastened roofs, match the deck, insulation, fasteners and attachment pattern to the required wind uplift resistance in each roof zone."
   - title: "Cold Storage & Refrigerated Facilities"
+    icon: "snowflake"
     text: "For a refrigerated building, request the roof section and vapour control design. Check penetrations and transitions between cold and warm areas."
   - title: "Roof Renovation & Re-cover Systems"
+    icon: "wrench"
     text: "Before pricing a re-cover, check trapped moisture, deck condition, attachment and separation from the old membrane. Allow for removal where the existing roof cannot stay."
 
 features:
   - title: "Hot-Air Weld Inspection"
+    icon: "clipboard"
     text: "Ask how trial welds, seam checks and any repairs will be recorded. Compare peel results only for matching methods, units and conditioning."
   - title: "Installation Flexibility"
+    icon: "wrench"
     text: "Select the sheet and accessories for the proposed attachment method. Confirm the complete build-up for an adhered, fastened or ballasted roof."
   - title: "Dimensional Stability"
+    icon: "ruler"
     text: "Compare the measured dimensional change after heat exposure with the specified limit. Check the test duration and temperature on the report."
   - title: "End-of-Life Options"
+    icon: "recycle"
     text: "Ask the local recycler which sheets, backing and residues it accepts. Request a product-specific environmental declaration if required by the tender."
 
 faqs:
   - question: "What is the difference between TPO Type H, L, and P?"
-    answer: "Type H (homogeneous) is the general-purpose sheet for waterproofing and fabrication — tensile ≥ 12.0 MPa, elongation ≥ 500%. Type L has a textile backing for direct bonding to substrates — max tension ≥ 200 N/cm. Type P is polyester-reinforced for mechanically fastened exposed roofs — max tension ≥ 250 N/cm and tear strength ≥ 450 N. Select by attachment method: H for adhered/fabricated details, L for bonded systems, P for mechanically fastened decks."
-  - question: "What is the solar reflectance of white TPO?"
-    answer: "Request the measured solar reflectance and thermal emittance for the exact membrane, color and test condition. If SRI is required, request that result separately with its calculation method. Solar reflectance and SRI are different metrics; a reflectance fraction such as 0.85 must not be reported as SRI."
-  - question: "What temperature is used for TPO hot-air welding?"
-    answer: "Temperature, speed and airflow depend on the supplied membrane, thickness, equipment, substrate and weather. Follow the installation instructions and establish settings by trial welds under actual conditions. Carry out the specified seam inspection and testing; appearance alone does not establish seam quality."
-  - question: "Is TPO better than PVC for roofing?"
-    answer: "Neither material is best for every roof. Compare the specific membrane and complete assembly against chemical exposure, attachment, substrate compatibility, reflective performance and required documentation. PVC and TPO require compatible welded accessories and must not be welded directly to each other."
+    topic: "Sheet type and price"
+    answer: "Type H is a homogeneous sheet for details and fabrication. Type L has a fabric backing for bonding to the substrate. Type P has polyester reinforcement for mechanically fastened roofs. Check the roof design and the test data for the specified type."
+  - question: "What should a TPO membrane quotation include?"
+    answer: "Ask the manufacturer to list the sheet type, thickness, roll dimensions and quantity. Identify the roof deck and attachment method. Request separate costs for fasteners or adhesive, flashing, walkway pads and freight where applicable."
   - question: "What thickness should I choose?"
     answer: "Compare 1.2, 1.5 and 2.0 mm options against the roof specification. For reinforced sheets, ask for the thickness above the reinforcement as well as total thickness. Plan protection along maintenance routes."
+  - question: "Is TPO better than PVC for roofing?"
+    topic: "Performance and service life"
+    answer: "Neither material is best for every roof. Compare the specific membrane and complete assembly against chemical exposure, attachment, substrate compatibility, reflective performance and required documentation. PVC and TPO require compatible welded accessories and must not be welded directly to each other."
+  - question: "What is the solar reflectance of white TPO?"
+    answer: "Request the measured solar reflectance and thermal emittance for the exact membrane, color and test condition. If SRI is required, request that result separately with its calculation method. Solar reflectance and SRI are different metrics; a reflectance fraction such as 0.85 must not be reported as SRI."
   - question: "How long does TPO membrane last?"
     answer: "There is no single lifespan for every TPO roof. Request service records for comparable roofs and a written warranty. Compare the term, exclusions and responsibility for materials, welded seams and installation."
+  - question: "What temperature is used for TPO hot-air welding?"
+    topic: "Installation and roof access"
+    answer: "Temperature, speed and airflow depend on the supplied membrane, thickness, equipment, substrate and weather. Follow the installation instructions and establish settings by trial welds under actual conditions. Carry out the specified seam inspection and testing; appearance alone does not establish seam quality."
   - question: "Can TPO be installed without an open flame?"
     answer: "TPO seams use heated air without a torch. Check site hot-work rules for the welder and review the safety data sheets for cleaners and adhesives before choosing the assembly."
+  - question: "Can you walk on a TPO roof for maintenance?"
+    answer: "Only use routes approved for that roof. Confirm load limits, safe access and fall protection with the site team first. For regular visits to equipment, check whether the roof system requires a compatible walkway pad to protect the membrane from wear."
 
+related_note: "Price the walkway separately from the TPO roof sheet. Compare PVC and EPDM as alternative roof systems, each with its own seam details."
 related_products:
-  - title: "PVC Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/pvc-waterproof-membrane.webp"
-    href: "/products/pvc-waterproofing-membrane-manufacturer/"
-  - title: "EPDM Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/epdm-rubber-waterproofing-membrane.webp"
-    href: "/products/epdm-waterproofing-membrane-wholesale/"
-  - title: "PP-PE Composite Membrane"
-    image: "https://img.tyuanwaterproof.com/products/polyethylene-propylene-waterproof-membrane.webp"
-    href: "/products/pp-pe-composite-membrane-factory/"
-  - title: "Pre-Applied HDPE Membrane"
-    image: "https://img.tyuanwaterproof.com/products/hdpe-waterproof-membrane.webp"
-    href: "/products/pre-applied-hdpe-membrane-supplier/"
+  - href: "/products/tpo-walkway-pad-manufacturer/"
+  - href: "/products/pvc-waterproofing-membrane-manufacturer/"
+  - href: "/products/epdm-waterproofing-membrane-wholesale/"
 
 downloads:
   - title: "TPO Technical Data Sheet (TDS)"
@@ -252,10 +263,13 @@ configurations:
 
 packaging:
   - title: "Roll & Pallet Protection"
+    icon: "package"
     text: "TPO rolls are wound on rigid cores, wrapped in protective film, and secured on fumigated pallets with corner protectors and strapping. The film shields the polyolefin surface from UV and abrasion during ocean transit."
   - title: "OEM Roll Configuration"
+    icon: "ruler"
     text: "Roll width, length, and color are configurable at production. Custom core labels and branded packaging are supported for distributor and contractor programs."
   - title: "Storage Recommendations"
+    icon: "warehouse"
     text: "Store rolls upright in original packaging, indoors, away from direct sunlight, heat sources, and sharp objects. Extended outdoor exposure of unpacked rolls can affect surface appearance and weldability; keep storage under cover."
 
 loading_data:
@@ -271,13 +285,41 @@ loading_data:
     value: "Estimates based on typical roll dimensions and weight; final loading depends on width, length, reinforcement type, pallet configuration, and destination-country weight limits."
 ---
 
-## High-Performance Thermoplastic Polyolefin Roofing Membrane
+<h3 id="high-performance-thermoplastic-polyolefin-roofing-membrane">Sheet selection and seam checks</h3>
 
 TPO (Thermoplastic Polyolefin) waterproofing membrane is a single-ply roofing sheet with hot-air welded seams. Select the configuration for the proposed roof assembly and confirm its technical documentation. White surface options require measured reflectance and thermal emittance data; SRI, where specified, is a separate calculated index. Welding settings must be established through trial welds under actual installation conditions.
 
 Read the [ASTM D6878/D6878M scope](https://store.astm.org/d6878_d6878m-21.html) for TPO sheet properties. Request separate evidence for field seams, fire performance and wind uplift of the installed roof.
 
-For projects where a flame-free, self-adhered installation is preferred over mechanical fastening, see our [Self-Adhesive Bitumen Membrane](/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/). Where a rubber-sheet system with taped or bonded seams is required, compare our [EPDM Waterproofing Membrane](/products/epdm-waterproofing-membrane-wholesale/) — and for a polymer sheet with strong chemical resistance, review our [PVC Waterproofing Membrane](/products/pvc-waterproofing-membrane-manufacturer/).
+### TPO Type Selection Guide — H, L, or P?
+
+Match each test value and unit to the quoted sheet type.
+
+<table>
+  <thead>
+    <tr><th>Type</th><th>Typical Application</th><th>Reference values by type</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Type H — Homogeneous</th>
+      <td>Homogeneous sheet for detailing and fabrication.</td>
+      <td><span>Tensile Strength (H type)</span> <bdi dir="ltr">≥ 12.0 MPa</bdi><br><span>Elongation at Break (H)</span> <bdi dir="ltr">≥ 500%</bdi></td>
+    </tr>
+    <tr>
+      <th>Type L with fabric backing</th>
+      <td>Designed for direct bonding to substrates.</td>
+      <td><span>Max Tension (L type)</span> <bdi dir="ltr">≥ 200 N/cm</bdi><br><span>Low Temp Flexibility</span> <bdi dir="ltr">-40°C</bdi></td>
+    </tr>
+    <tr>
+      <th>Type P — Reinforced</th>
+      <td>Polyester reinforced for mechanically fastened roofs.</td>
+      <td><span>Max Tension (P type)</span> <bdi dir="ltr">≥ 250 N/cm</bdi><br><span>Tear Strength (P type)</span> <bdi dir="ltr">≥ 450 N</bdi></td>
+    </tr>
+  </tbody>
+</table>
+
+- [TPO Roofing Membrane Types: A Procurement Guide](/blog/tpo-roofing-membrane-types-procurement-guide/)
+- [PVC vs TPO roofing membrane selection](/blog/pvc-vs-tpo-roofing-membrane-selection/)
 
 ### Maintenance routes on TPO roofs
 
@@ -285,26 +327,3 @@ The roofing membrane keeps water out. A walkway pad protects the surface along s
 
 - [Plan the route and estimate walkway rolls](/blog/tpo-walkway-pad-selection-guide/)
 - [Compare TPO walkway pad sizes](/products/tpo-walkway-pad-manufacturer/)
-
-### TPO Type Selection Guide — H, L, or P?
-
-Selecting the right TPO type is the most important specification decision:
-
-<div class="rwd-cards-3col">
-<table style="width:100%; border-collapse: separate; border-spacing: 10px; margin: 16px 0; font-size: 13px;">
-  <tr>
-    <td style="width:33.33%; padding: 18px; background: var(--color-background-secondary, #f8fafc); border-radius: 16px; border: 1px solid var(--color-border-tertiary, #e2e8f0); vertical-align: top;">
-      <p style="margin: 0 0 8px; font-weight: 700; font-size: 15px; color: var(--color-viz-2-ink, #C56443);">Type H — Homogeneous</p>
-      <p style="margin: 0; color: var(--color-text-primary, #0f172a); line-height: 1.7;">Best for general waterproofing and fabrication.<br/><br/><strong>Tensile:</strong> ≥ 12.0 MPa<br/><strong>Elongation:</strong> ≥ 500%</p>
-    </td>
-    <td style="width:33.33%; padding: 18px; background: var(--color-background-secondary, #f8fafc); border-radius: 16px; border: 1px solid var(--color-border-tertiary, #e2e8f0); vertical-align: top;">
-      <p style="margin: 0 0 8px; font-weight: 700; font-size: 15px; color: var(--color-viz-2-ink, #C56443);">Type L — Fabric-Backed</p>
-      <p style="margin: 0; color: var(--color-text-primary, #0f172a); line-height: 1.7;">Designed for direct bonding to substrates.<br/><br/><strong>Max Tension:</strong> ≥ 200 N/cm<br/><strong>Low-temp:</strong> -40°C</p>
-    </td>
-    <td style="width:33.33%; padding: 18px; background: var(--color-background-secondary, #f8fafc); border-radius: 16px; border: 1px solid var(--color-border-tertiary, #e2e8f0); vertical-align: top;">
-      <p style="margin: 0 0 8px; font-weight: 700; font-size: 15px; color: var(--color-viz-2-ink, #C56443);">Type P — Reinforced</p>
-      <p style="margin: 0; color: var(--color-text-primary, #0f172a); line-height: 1.7;">Polyester reinforced for mechanically fastened roofs.<br/><br/><strong>Max Tension:</strong> ≥ 250 N/cm<br/><strong>Tear:</strong> ≥ 450 N</p>
-    </td>
-  </tr>
-</table>
-</div>

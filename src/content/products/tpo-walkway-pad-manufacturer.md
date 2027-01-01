@@ -2,6 +2,9 @@
 title: "TPO Walkway Pad Manufacturer | Embossed Roof Walkway Rolls"
 displayName: "TPO Walkway Pad"
 catalog_summary: "Weldable protection for maintenance routes on TPO roofs."
+updatedDate: "2027-01-01T06:28:10+08:00"
+hero_specs: ["Width","Roll Length","Thickness"]
+quote_prompt: "Give the length and width of the maintenance route. Name the roof membrane so we can check compatibility."
 category: "roofing-accessories"
 featured: false
 order: 70
@@ -12,24 +15,24 @@ image: "https://img.tyuanwaterproof.com/products/tpo-walkway-pad-main.webp"
 gallery:
   - image: "https://img.tyuanwaterproof.com/products/tpo-walkway-pad-main.webp"
     title: "TPO Walkway Pad Roll"
-    alt: "TPO walkway pad roll with embossed anti-slip surface and yellow safety borders"
+    alt: "Blue TPO walkway pad unrolled to show a raised tread and yellow borders"
   - image: "https://img.tyuanwaterproof.com/products/tpo-walkway-pad-application.webp"
     title: "Application Scenarios"
-    alt: "TPO roof walkway installed on a commercial roof with HVAC service areas and maintenance access"
+    alt: "Illustration of a TPO maintenance walkway leading to rooftop air-conditioning units"
   - image: "https://img.tyuanwaterproof.com/products/tpo-walkway-pad-texture.webp"
     title: "Anti-Slip Texture Detail"
-    alt: "Close-up of the raised diamond-plate anti-slip texture on a TPO walkway pad with yellow safety edge"
+    alt: "Close-up of the raised diamond pattern beside the yellow edge of a TPO walkway pad"
   - image: "https://img.tyuanwaterproof.com/products/tpo-walkway-pad-oem.webp"
     title: "OEM Size & Color Options"
-    alt: "TPO walkway pad OEM size and color options including blue, gray, black and custom colors"
+    alt: "TPO walkway roll chart showing 500 mm and 600 mm widths, blue, grey and black samples and a custom color option"
   - image: "https://img.tyuanwaterproof.com/products/tpo-walkway-pad-roll.webp"
     title: "Flexible Roll Design"
-    alt: "TPO walkway board flexible roll design for roof protection and maintenance access"
+    alt: "Illustration of a blue TPO roof walkway roll with yellow edges and a textured surface"
 
 technical_scope: "TPO walkway rolls for maintenance access"
 technical_disclaimer: "Confirm the roll dimensions, surface and attachment detail in writing. A test report for a roofing sheet does not establish the performance of a walkway pad."
 
-hero_description: "Protect the membrane along service routes to roof equipment. Tianyuan offers embossed TPO walkway rolls in 500 mm and 600 mm widths, with custom sizes on request. Tell us which membrane you use so we can check compatibility before quoting."
+hero_description: "Embossed TPO walkway rolls protect service routes to rooftop equipment. Confirm compatibility with the roof membrane before choosing the width."
 
 hero_tags:
   - "Embossed surface"
@@ -53,7 +56,7 @@ spec_table:
     value: "Blue / Gray / Black / Custom"
   - label: "Edge Design"
     value: "High-visibility yellow safety border"
-  - label: "Installation"
+  - label: "Welding method"
     value: "Hot-air welding where approved for the roof system"
 
 technical_data:
@@ -80,25 +83,34 @@ application_guide:
 
 applications:
   - title: "Rooftop Maintenance Walkways"
+    icon: "footprints"
     text: "Protect the route between an access hatch and equipment that needs regular service."
   - title: "Commercial Roof Access"
+    icon: "building"
     text: "Define access to air-conditioning units and separate the walking route from restricted areas."
   - title: "Industrial & Warehouse Roofs"
+    icon: "factory"
     text: "Map inspection routes around solar arrays. Ask the roof designer to assess any equipment loads separately."
 
 features:
   - title: "Embossed surface"
+    icon: "grip"
     text: "A raised pattern marks the walking area. Request test data for the surface conditions on your project."
   - title: "High-Visibility Yellow Border"
+    icon: "palette"
     text: "Contrasting edges help crews identify the planned route. The border provides no fall protection."
   - title: "Heat-Weldable Integration"
+    icon: "layers"
     text: "Use the approved detail for the specific pad and roof membrane. Check warranty conditions before ordering."
   - title: "OEM Customization"
+    icon: "tag"
     text: "Thickness, width, color, embossing pattern and branded packaging are configurable for distributor, contractor and OEM programs."
 
 faqs:
   - question: "What is a TPO walkway pad used for?"
     answer: "It helps protect the roof membrane from wear along maintenance routes. The membrane below still provides the waterproofing."
+  - question: "Where should TPO walkway pads go?"
+    answer: "Ask the roof designer to mark the maintenance route from each access point to the equipment. Check seams and drains on the drawing and keep drainage paths clear. A pad protects against wear. It provides no fall protection and does not raise the roof’s load limit."
   - question: "Can the walkway pad be welded to any TPO membrane?"
     answer: "No. Confirm the exact membrane, its condition and the proposed pad with the roof system manufacturer before specifying a weld."
   - question: "What thickness should I choose for my project?"
@@ -108,19 +120,9 @@ faqs:
   - question: "Do you provide samples before a container order?"
     answer: "Tell us the dimensions, surface and destination. We will confirm sample availability and shipping arrangements."
 
+related_note: "Confirm the exact TPO roof sheet and the approved attachment detail before ordering walkway rolls."
 related_products:
-  - title: "TPO Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/tpo-waterproof-membrane.webp"
-    href: "/products/tpo-waterproofing-membrane-manufacturer/"
-  - title: "PVC Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/pvc-waterproof-membrane.webp"
-    href: "/products/pvc-waterproofing-membrane-manufacturer/"
-  - title: "EPDM Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/epdm-rubber-waterproofing-membrane.webp"
-    href: "/products/epdm-waterproofing-membrane-wholesale/"
-  - title: "Butyl Waterproof Sealing Tape"
-    image: "https://img.tyuanwaterproof.com/products/butyl-tape.webp"
-    href: "/products/butyl-waterproof-sealing-tape-supplier/"
+  - href: "/products/tpo-waterproofing-membrane-manufacturer/"
 
 downloads:
   - title: "TPO Walkway Pad Technical Data Sheet (TDS)"
@@ -166,10 +168,13 @@ configurations:
 
 packaging:
   - title: "Roll & Pallet Protection"
+    icon: "package"
     text: "Pads are wound on rigid cores, wrapped in protective film, and secured on fumigated pallets with corner protection and strapping for ocean transit. The film shields the surface from UV and abrasion during shipment."
   - title: "OEM Roll Configuration"
+    icon: "ruler"
     text: "Width, thickness, color and roll length are configurable at production. Custom core labels and branded packaging are supported for distributor and contractor programs."
   - title: "Storage Recommendations"
+    icon: "warehouse"
     text: "Store rolls upright in original packaging, indoors, away from direct sunlight, heat sources and sharp objects. Extended outdoor exposure of unpacked rolls can affect surface appearance and weldability."
 
 loading_data:

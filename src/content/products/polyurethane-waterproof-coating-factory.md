@@ -1,5 +1,6 @@
 ---
 title: "Single-Component Polyurethane Waterproof Coating Manufacturer"
+seoTitle: "Polyurethane Waterproof Coating Manufacturer | Single-Component"
 displayName: "Single-Component PU Waterproof Coating"
 catalog_summary: "Moisture-curing PU for protected concrete. Compare Type I and Type II."
 category: "waterproof-coatings"

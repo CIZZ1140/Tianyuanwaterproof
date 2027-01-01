@@ -2,6 +2,10 @@
 title: "PVC Waterproofing Membrane Manufacturer | Roofing & Tunnel"
 displayName: "PVC Waterproofing Membrane"
 catalog_summary: "Hot-air weldable sheets for roofs and tunnels. Specify the reinforcement."
+updatedDate: "2027-01-01T05:11:14+08:00"
+hero_specs: ["Type Options","Thickness","Width"]
+project_checks: ["roof","tunnel","bridge"]
+quote_prompt: "Give the membrane area and thickness. For a roof, describe the fixing method. For a tunnel, include the specified liner construction."
 category: "polymer-membranes"
 featured: true
 order: 80
@@ -9,7 +13,7 @@ meta_description: "PVC waterproofing membrane for roofing and tunnels with hot-a
 main_image: "https://img.tyuanwaterproof.com/products/pvc-waterproof-membrane.webp"
 image: "https://img.tyuanwaterproof.com/products/pvc-waterproof-membrane.webp"
 
-hero_description: "Professional-grade PVC (Polyvinyl Chloride) waterproofing membranes for roofing, tunnels, and below-grade applications. Available with polyester reinforcement, UV-stabilized formulations, and hot-air weldable seams. Confirm the applicable grade and test documentation for your project."
+hero_description: "PVC sheets have hot-air welded seams. For a roof, specify the attachment method. For a tunnel, send the approved lining detail."
 
 hero_tags:
   - "Hot-Air Weldable"
@@ -20,12 +24,17 @@ hero_tags:
 gallery:
   - image: "https://img.tyuanwaterproof.com/products/pvc-membrane-roll.jpg"
     title: "PVC Membrane Roll"
+    alt: "PVC waterproofing membrane partly unrolled to show the grey face and white reverse"
   - image: "https://img.tyuanwaterproof.com/products/pvc-membrane-type-options.jpg"
     title: "Membrane Type Options"
+    alt: "PVC layer diagrams for H, L, G, GL and fabric on both sides. Type P is not pictured."
+    note: "The diagram also shows GL and fabric on both sides. Type P is not pictured. Check the H, P, L and G comparison table and confirm the construction on the data sheet for your order."
   - image: "https://img.tyuanwaterproof.com/products/pvc-hot-air-welded-seam.jpg"
     title: "Hot-Air Welded Seam"
+    alt: "PVC installation examples showing sheet layout, seam welding and corner details"
   - image: "https://img.tyuanwaterproof.com/products/pvc-bulk-supply-packing.jpg"
     title: "Bulk Supply & Packing"
+    alt: "Workers loading upright, wrapped PVC membrane rolls onto a truck"
 
 spec_table:
   - label: "Standard"
@@ -51,12 +60,16 @@ quick_facts:
 
 features:
   - title: "Cool Roof Reflective Surface"
+    icon: "sun"
     text: "White PVC roofing options can help reduce solar heat gain. Request measured solar reflectance and thermal emittance for the proposed configuration, and an SRI result if required. These metrics are distinct and do not by themselves establish building energy savings."
   - title: "Green roofs"
+    icon: "leaf"
     text: "Ask for root penetration test evidence for the exact sheet or the specified root barrier."
   - title: "Cold-weather work"
+    icon: "snowflake"
     text: "A low-temperature bend test does not set the installation temperature. Check the limits for the sheet, substrate and adhesive in the written installation instructions."
   - title: "Compatible accessories"
+    icon: "wrench"
     text: "List the corners, pipe boots and drains by quantity and size. Confirm which components the quotation includes."
 
 technical_scope: "These catalogue figures cover different configurations. Ask for the data sheet and test report for the quoted type and thickness. Compare results only when the method, specimen and units match."
@@ -129,9 +142,9 @@ applications:
   - title: "Swimming Pools & Water Features"
     icon: "waves"
     text: "Welded PVC lining for concrete pools, fountains, and reflecting ponds."
-  - title: "Bridge Deck Waterproofing"
+  - title: "Bridge deck enquiries"
     icon: "layers"
-    text: "Crack-bridging membrane under asphalt overlay for highway and rail bridges."
+    text: "For a bridge deck, ask for approval of the complete system. Check the proposed overlay, paving temperature limits and bond tests before selecting a sheet."
 
 downloads:
   - title: "PVC Technical Data Sheet (TDS)"
@@ -143,13 +156,11 @@ downloads:
     type: "PDF"
     href: "#"
 
+related_note: "For roofing, compare sheet and seam systems. For below-grade concrete, check whether the membrane must go in before the pour."
 related_products:
-  - title: "TPO Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/tpo-waterproof-membrane.webp"
-    href: "/products/tpo-waterproofing-membrane-manufacturer/"
-  - title: "Pre-applied HDPE Membrane"
-    image: "https://img.tyuanwaterproof.com/products/hdpe-waterproof-membrane.webp"
-    href: "/products/pre-applied-hdpe-membrane-supplier/"
+  - href: "/products/tpo-waterproofing-membrane-manufacturer/"
+  - href: "/products/epdm-waterproofing-membrane-wholesale/"
+  - href: "/products/pre-applied-hdpe-membrane-supplier/"
 
 faqs:
   - question: "What is PVC waterproofing membrane and how is it different from TPO?"
@@ -170,7 +181,18 @@ faqs:
 
 For exposed roofing, start with the specified attachment system. For a tunnel lining, start with the approved waterproofing detail. The table below compares the four constructions available for enquiry.
 
-[GB 12952-2011](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D801EED3A7E05397BE0A0AB82A) · [ASTM D4434/D4434M](https://store.astm.org/d4434_d4434m-21.html)
+<h4 id="5-technical-comparison-choosing-between-h-p-l-and-g-types">Compare H, P, L and G sheet constructions</h4>
+
+**Does PVC-P mean Type P?** PVC-P describes plasticized PVC. In this table, Type P identifies a sheet reinforced with an internal polyester scrim. Specify the material and reinforcement separately in your quotation request.
+
+| Type | Name | Structure | Typical Application |
+| :--- | :--- | :--- | :--- |
+| **Type H** | Homogeneous | Homogeneous PVC sheet | Tunnels, underground, and detail applications |
+| **Type P** | Reinforced | Internal Polyester Scrim | **Exposed roofing (Mechanically Fastened)** |
+| **Type L** | Fleece-backed | Fabric/Fleece Backing | **Fully Adhered systems** and renovations |
+| **Type G** | Glass Fiber | Internal Glass Fiber | Systems requiring enhanced dimensional stability |
+
+[PVC-P material designation](https://www.iso.org/standard/77541.html) · [GB 12952-2011](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D801EED3A7E05397BE0A0AB82A) · [ASTM D4434/D4434M](https://store.astm.org/d4434_d4434m-21.html)
 
 The ASTM specification covers reinforced PVC sheets for exposed roofing. It does not establish wind uplift or fire performance for a finished roof, or qualify a tunnel liner. Identify the required standard and edition in the enquiry.
 
@@ -215,14 +237,5 @@ Include the application, country, project area, sheet type, thickness, roll widt
 <span>View full-size image</span>
 </a>
 </figure>
-
-### 5. Technical Comparison: Choosing Between H, P, L, and G Types
-
-| Type | Name | Structure | Typical Application |
-| :--- | :--- | :--- | :--- |
-| **Type H** | Homogeneous | Homogeneous PVC sheet | Tunnels, underground, and detail applications |
-| **Type P** | Reinforced | Internal Polyester Scrim | **Exposed roofing (Mechanically Fastened)** |
-| **Type L** | Fleece-backed | Fabric/Fleece Backing | **Fully Adhered systems** and renovations |
-| **Type G** | Glass Fiber | Internal Glass Fiber | Systems requiring enhanced dimensional stability |
 
 [Technical documentation](/technical/) · [PVC Roofing Membrane Specifications: TDS Checklist](/blog/pvc-roofing-membrane-specifications-tds-checklist/)

@@ -2,6 +2,7 @@
 import "../../styles/comparison-tables.css";
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
+import { gradesFor } from "../../lib/product-grades";
 import { FileDown, ArrowDown } from "lucide-astro";
 import { productCategories, site } from "../../data/site";
 
@@ -211,10 +212,15 @@ const technicalSchema = {
             <h3 class="rounded-t-2xl bg-[#E9EFF8] px-4 py-4 text-lg font-extrabold text-navy">{group.title}</h3>
             <ul class="divide-y divide-slate-200">
               {group.items.map((product) => (
-                <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2">
+                <li id={"request-" + product.slug}
+                  class="flex scroll-mt-28 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2 target:bg-blue-50 target:ring-2 target:ring-inset target:ring-blue-600">
                   <a href={'/products/' + product.slug + '/'} class="flex min-h-11 basis-48 grow items-center py-1.5 font-semibold hover:text-[#934300] hover:underline">
-                    {product.title}
+                    <span>{product.title}</span>
                   </a>
+                  {gradesFor(product.slug).map(grade => (
+                    <span data-document-option={grade.code} hidden
+                      class="rounded-md bg-blue-100 px-3 py-1.5 text-sm font-bold text-blue-950">{grade.label}</span>
+                  ))}
                   <a href={documentRequest(group.title,product)} data-doc-request={product.slug} data-keep-clear
                     class="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-3 py-2 text-start text-sm font-bold text-[#1F4E8C] hover:border-blue-500 hover:underline">
                     Request document<span class="sr-only"> – </span><span class="sr-only">{product.title}</span>
@@ -364,4 +370,5 @@ const technicalSchema = {
     </section>
   </div>
   <script src="../../scripts/technical-dock.ts"></script>
+  <script src="../../scripts/document-grade.ts"></script>
 </Layout>

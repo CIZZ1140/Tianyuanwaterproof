@@ -2,7 +2,7 @@
 import "../../styles/comparison-tables.css";
 import PuBacklink from "../../components/pu-guide/Backlink.astro";
 import { productMaterials } from "../../data/product-materials";
-import { site } from "../../data/site";
+import { site, productCategories } from "../../data/site";
 import { getCollection } from "astro:content";
 import { byProductPriority } from "../../lib/product-order";
 import { organizationReference } from "../../lib/organization";
@@ -18,10 +18,24 @@ import CTA from "../../components/CTA.astro";
 import CoatingProductDetails from "../../components/CoatingProductDetails.astro";
 import ProductTechnicalSpecifications from "../../components/ProductTechnicalSpecifications.astro";
 import GeotextileGrades from "../../components/GeotextileGrades.astro";
-import { productImage, productImageSet, thumbnail } from "../../utils/productImages";
+import ProductImageViewer from "../../components/ProductImageViewer.astro";
+import ProductFaq from "../../components/ProductFaq.astro";
+import GradePicker from "../../components/GradePicker.astro";
+import InquiryGrade from "../../components/InquiryGrade.astro";
+import { gradesFor } from "../../lib/product-grades";
+import ProductUseGuide, { type UseGuide } from "../../components/ProductUseGuide.astro";
+import ProductProjectChecks from "../../components/ProductProjectChecks.astro";
+import ProductSections from "../../components/ProductSections.astro";
+import ProductEvidence from "../../components/ProductEvidence.astro";
+import ProductAttributes from "../../components/ProductAttributes.astro";
+import ProductGuides from "../../components/ProductGuides.astro";
+import { guidesFor } from "../../lib/product-guides";
+import WalkwayEstimate from "../../components/WalkwayEstimate.astro";
+import ShingleEstimate from "../../components/ShingleEstimate.astro";
+import { productGalleryImage, thumbnail } from "../../utils/productImages";
 import RelatedProductImage from "../../components/RelatedProductImage.astro";
 import {
-  ArrowRight,
+  ArrowDown,
   Box,
   Boxes,
   Building2,
@@ -48,6 +62,17 @@ import {
   Waves,
   Wrench,
   Snowflake,
+  Scale,
+  ShowerHead,
+  House,
+  Tag,
+  Construction,
+  Calculator,
+  Palette,
+  Footprints,
+  Grip,
+  Recycle,
+  Mountain,
 } from "lucide-astro";
 
 function normalizeAsset(value: any) {
@@ -82,11 +107,14 @@ function normalizeCards(value: any) {
 }
 
 const ICON_MAP: Record<string, any> = {
+  house: House, tag: Tag, construction: Construction, calculator: Calculator,
+  palette: Palette, footprints: Footprints, grip: Grip, recycle: Recycle,
+  mountain: Mountain, file: FileText,
   box: Box, boxes: Boxes, building: Building2, clipboard: ClipboardCheck,
   droplets: Droplets, factory: Factory, flame: Flame, flask: FlaskConical,
   hammer: Hammer, layers: Layers, leaf: Leaf, package: Package,
   ruler: Ruler, shield: ShieldCheck, sun: Sun, snowflake: Snowflake,
-  traintrack: TrainTrack, truck: Truck, warehouse: Warehouse, waves: Waves, wrench: Wrench,
+  scale: Scale, shower: ShowerHead, traintrack: TrainTrack, truck: Truck, warehouse: Warehouse, waves: Waves, wrench: Wrench,
 };
 
 function getCardIcon(item: any, fallbackIcons: any[], index: number) {
@@ -101,16 +129,9 @@ function normalizeGallery(value: any) {
   return value.map(item => ({
     image: normalizeAsset(typeof item === 'string' ? item : (item.image || item.src)),
     title: item.title || "Product Detail",
-    alt: item.alt || item.title || ""
+    alt: item.alt || item.title || "",
+    note: item.note?.trim()
   })).filter(i => i.image);
-}
-
-function getSpecValue(rows: any[], keywords: string[]) {
-  const target = rows.find((row) => {
-    const label = String(row?.label ?? "").toLowerCase();
-    return keywords.some((keyword) => label.includes(keyword.toLowerCase()));
-  });
-  return target?.value ?? "";
 }
 
 export async function getStaticPaths() {
@@ -136,8 +157,8 @@ const productWhatsappHref = `https://wa.me/8615263640998?text=${encodeURICompone
 // SEO title: use frontmatter title when explicitly different from displayName (custom crafted), otherwise fallback to "displayName | Brand"
 const hasCustomSeoTitle = data.displayName && data.title && data.title.trim() !== data.displayName.trim();
 const isMetalRoof = entry.slug === "metal-roof-steel-structure-waterproof-coating";
-const seoTitle = isMetalRoof ? metal.seo : hasCustomSeoTitle ? data.title.trim() : `${title} | Tianyuan Waterproof`;
-const productCategory = normalizeString(data.product_category || data.category, "Waterproofing");
+const pageTitle = isMetalRoof ? metal.seo : hasCustomSeoTitle ? data.title.trim() : `${title} | Tianyuan Waterproof`;
+const productCategory = productCategories.find(group => group.slug === data.category)?.title ?? data.product_category;
 const inquiryCategoryMap: Record<string, string> = {
   "bitumen-membranes": "Bitumen Membranes",
   "polymer-membranes": "Polymer Membranes",
@@ -155,15 +176,15 @@ const contactHref = (intent: string) => {
     intent,
     source: `/products/${entry.slug}/`,
   });
-  return `/contact/?${params.toString()}`;
+  return `/contact/?${params.toString()}#contact-form`;
 };
 const mainImage = normalizeAsset(data.main_image || data.image);
 const gallery = normalizeGallery(data.gallery || []);
 const initialImage = gallery.length > 0 ? gallery[0].image : mainImage;
-const displayImage = productImage(initialImage);
-const mainImageSrcset = productImageSet(initialImage);
+const initialAlt = gallery[0]?.alt || data.image_alt?.trim() || title;
+const displayImage = productGalleryImage(initialImage);
+const galleryItems = gallery.slice(0, 8).map(item => ({ ...item, display: productGalleryImage(item.image) }));
 
-const heroTags = data.hero_tags || [];
 const heroDesc = normalizeString(coatingLayout ? data.coating_details?.intro : data.hero_description, data.hero_description || `Industrial grade ${title} for global B2B supply.`);
 const productDescription = isMetalRoof ? metal.desc : data.meta_description || heroDesc;
 const installationSummary = normalizeString(data.installation_summary, "Refer to the applicable product TDS for substrate preparation, application conditions and detailing requirements.");
@@ -190,15 +211,25 @@ const applicationGuide = normalizeCards(data.application_guide || []);
 const packaging = normalizeCards(data.packaging || data.packaging_oem || data.oem_packaging || []);
 const loadingData = normalizeRows(data.loading_data || []);
 const downloads = (data.downloads || []).filter((d: any) => d.title);
+const reading = guidesFor(entry.slug);
+const gradeOptions = gradesFor(entry.slug);
+const sheetTypes = gradeOptions.filter(option => !option.column);
+const sheetCodes = sheetTypes.length ? sheetTypes.map(type => type.code).join(" ") : undefined;
 const configurations = Array.isArray(data.configurations) ? data.configurations : [];
 const isGeotextile = entry.slug === "geotextile-fabric-manufacturer";
-const geotextileWidth = isGeotextile ? getSpecValue(specTable, ["roll width"]) : "";
+const geotextileWidth = specTable.find(row => row.label === "Roll Width")?.value;
 if (isGeotextile && (!geotextileWidth || !data.technical_scope?.trim() || !downloads.length)) {
   throw new Error("Missing geotextile roll width, quotation scope or document request.");
 }
 const isWalkwayPad = entry.slug === "tpo-walkway-pad-manufacturer";
 const isTpo = isWalkwayPad || entry.slug === "tpo-waterproofing-membrane-manufacturer";
 const isPvc = entry.slug === "pvc-waterproofing-membrane-manufacturer";
+const comparisonLinks: Record<string, { href: string; label: string }> = {
+  "geotextile-fabric-manufacturer": { href: "#select-the-performance-that-matters", label: "Compare uses and test criteria" },
+  "pvc-waterproofing-membrane-manufacturer": { href: "#5-technical-comparison-choosing-between-h-p-l-and-g-types", label: "Compare PVC sheet types" },
+  "tpo-waterproofing-membrane-manufacturer": { href: "#tpo-type-selection-guide--h-l-or-p", label: "Compare TPO sheet types" },
+};
+const comparisonLink = comparisonLinks[entry.slug];
 const supplyInfo = normalizeCards(data.supply_info ?? []);
 const projectReferences = Array.isArray(data.project_references) ? data.project_references : [];
 const isSingleCoating = entry.slug === "polyurethane-waterproof-coating-factory";
@@ -206,55 +237,41 @@ const roll = rolls[entry.slug as keyof typeof rolls];
 const faqs = isMetalRoof ? metalFaq : roll ? roll.qa : isSingleCoating ? polyurethaneFaq : (data.faqs || []).filter((f: any) => f.question && f.answer);
 
 const allProducts = await getCollection("products", ({ data }) => !data.draft);
-const autoRelated = allProducts
-  .filter(p => p.slug !== entry.slug && p.data.category === entry.data.category)
-  .sort(byProductPriority)
-  .map(p => ({
-    href: `/products/${p.slug}/`,
-    title: p.data.displayName || p.data.title,
-  }));
-// Only editorial recommendations can cross categories.
-const manualRelated = (data.related_products || []).slice(0, 4).map((rp: { href: string; title: string }) => ({
-  href: rp.href,
-  title: rp.title,
-}));
-const relatedHrefs = new Set([`/products/${entry.slug}`]);
-const relatedProducts = [...manualRelated, ...autoRelated].filter((product) => {
-  const href = product.href.replace(/\/+$/, "");
-  if (relatedHrefs.has(href)) return false;
-  relatedHrefs.add(href);
-  return true;
-}).slice(0, 4);
+// A curated list may intentionally have only one compatible product.
+const relatedCatalog = new Map(allProducts.map(product => ["/products/" + product.slug + "/", product]));
+const useGuide: UseGuide | undefined = data.use_guide;
+if (useGuide) {
+  const seen = new Set<string>();
+  for (const link of useGuide.links) {
+    const target = relatedCatalog.get(link.href);
+    if (!target || target.slug === entry.slug || !link.label.trim() || seen.has(link.href)) {
+      throw new Error("Invalid use guide link for " + entry.slug + ": " + link.href);
+    }
+    seen.add(link.href);
+  }
+}
+const sheetWeight: { area: number; grades: number[]; heading: string; note: string } | undefined = data.sheet_weight_example;
+const relatedPaths: string[] = Array.isArray(data.related_products)
+  ? data.related_products.map((item: {href: string}) => item.href)
+  : allProducts.filter(p => p.slug !== entry.slug && p.data.category === data.category)
+      .sort(byProductPriority).slice(0, 4).map(p => "/products/" + p.slug + "/");
+const relatedProducts = relatedPaths.map(href => {
+  const target = relatedCatalog.get(href);
+  if (!target || target.slug === entry.slug || !target.data.catalog_summary ||
+      relatedPaths.indexOf(href) !== relatedPaths.lastIndexOf(href)) {
+    throw new Error("Check related product for " + entry.slug + ": " + href);
+  }
+  return { href, title: target.data.displayName || target.data.title, summary: target.data.catalog_summary };
+});
 
-const heroSpecCards = isThreeTabShingleIndexTable ? [
-  { label: "Shingle Profile", value: "Single-layer, three-tab", icon: Boxes },
-  { label: "Strip Size", value: "1000 × 333 mm", icon: Ruler },
-  { label: "Bundle Reference", value: "21 strips / approx. 3.1 m²", icon: Factory },
-] : isTpeTapeIndexTable ? [
-  { label: "Tape Construction", value: "TPE centre + fleece edges", icon: Boxes },
-  { label: "Standard Roll", value: "120 mm × 10 m / 50 m", icon: Factory },
-  { label: "Material Index", value: "500% elongation at break", icon: Ruler },
-] : isBitumenTapeIndexTable ? [
-  { label: "Tape Build", value: "Aluminum-faced bitumen strip", icon: Boxes },
-  { label: "Primary Detail", value: "Roof flashings and gutters", icon: Factory },
-  { label: "Reference", value: "JC/T 1070-2008", icon: Ruler },
-] : isButylTapeIndexTable ? [
-  { label: "Tape Format", value: "Single-sided faced butyl tape", icon: Boxes },
-  { label: "Primary Detail", value: "Metal roof laps and joints", icon: Factory },
-  { label: "Reference", value: "JC/T 942-2022", icon: Ruler },
-] : isEpoxyFloorIndexTable ? [
-  { label: "System Format", value: "A+B epoxy with colored quartz", icon: Boxes },
-  { label: "Base Substrate", value: "Prepared indoor concrete", icon: Factory },
-  { label: "Technical Basis", value: "GB/T 22374-2018", icon: Ruler },
-] : isPolyureaGradeTable ? [
-  { label: "Grade Options", value: "Pure polyurea / polyurethane–polyurea hybrid", icon: Boxes },
-  { label: "Spray Equipment", value: "Heated, high-pressure A+B proportioning unit", icon: Factory },
-  { label: "Project Uses", value: "Bridge decks, tunnels and containment", icon: Ruler },
-] : [
-  { label: "Reinforcement Options", value: getSpecValue(specTable, ["reinforcement options", "reinforcement", "reinforcement material"]), icon: Boxes },
-  { label: "Typical Applications", value: getSpecValue(specTable, ["typical applications", "applications", "application"]), icon: Factory },
-  { label: "Standard Roll Size", value: getSpecValue(specTable, ["standard roll size", "roll size", "roll width"]), icon: Ruler },
-].filter((item) => item.value);
+// Select buying criteria by exact label. Values always come from the product table.
+const heroSpecs = Array.isArray(data.hero_specs)
+  ? data.hero_specs.map((label: string) => {
+      const row = specTable.find(item => item.label === label);
+      if (!row?.value) throw new Error("Missing hero specification for " + entry.slug + ": " + label);
+      return row;
+    })
+  : specTable.slice(0, 3);
 
 const applicationIcons = [Factory, Box, Truck, Wrench, Droplets, ShieldCheck];
 const benefitIcons = [ShieldCheck, Ruler, Snowflake, Sun];
@@ -262,28 +279,35 @@ const packagingIcons = [Package, Truck, Box, Factory, FileText, FlaskConical];
 
 const hasBody = (entry.body ?? "").replace(/---[\s\S]*?---/, "").trim().length > 0;
 const isSimpleTechnicalTable = technicalData.every(row => !row.unit && !row.standard && !row.requirement);
-const coatingFact = specTable.find(row => row.label === "Available Grades") ?? specTable[0];
-const technicalProps = { data, title, technicalData, technicalDataHybrid, isBitumenTapeIndexTable, isButylTapeIndexTable, isEpoxyFloorIndexTable, isJsGradeTable, isLaminatedShingleIndexTable, isNonCuringIndexTable, isPolymerAsphaltGradeTable, isPolyureaGradeTable, isPuCatalogTable, isSimpleTechnicalTable, isSprayAsphaltIndexTable, isThreeTabShingleIndexTable, isTpeTapeIndexTable };
+
+const technicalProps = { data, title, slug: entry.slug, technicalData, technicalDataHybrid, isBitumenTapeIndexTable, isButylTapeIndexTable, isEpoxyFloorIndexTable, isJsGradeTable, isLaminatedShingleIndexTable, isNonCuringIndexTable, isPolymerAsphaltGradeTable, isPolyureaGradeTable, isPuCatalogTable, isSimpleTechnicalTable, isSprayAsphaltIndexTable, isThreeTabShingleIndexTable, isTpeTapeIndexTable };
 
 // Inquiry catalog: do not derive SKUs, prices or ratings from URL slugs.
 const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
+// Use the same approved specification rows for the visible list and Product markup.
+const visibleSpecs = specTable.filter(({ label }) =>
+  !(entry.slug === "pre-applied-hdpe-membrane-supplier" && label === "Installation Temperature") &&
+  !(isWalkwayPad && label === "Material Basis"));
 const properties = roll
   ? roll.fields.flatMap(([key, label, choices]) =>
       typeof label === 'string' && Array.isArray(choices)
         ? choices.map(value => ({ label, value })) : [])
   : isSingleCoating
     ? ['Type I', 'Type II'].map(value => ({ label: 'Grade', value }))
-    : specTable.filter(({ label }) =>
-        !(entry.slug === "pre-applied-hdpe-membrane-supplier" && label === "Installation Temperature") &&
-        !(isWalkwayPad && label === "Material Basis"));
+    : visibleSpecs;
 const photos = roll ? roll.gallery : gallery.map(item => item.image);
+// The product page can start on a different image from the catalog cover.
+// Share the visible slide first, retaining the other image URLs as alternatives.
+const usesGallery = !isMetalRoof && !roll && !isSingleCoating;
+const primaryPhoto = usesGallery ? initialImage : mainImage;
+const socialPhoto = usesGallery ? new URL(primaryPhoto, site.url).href : mainImage;
 const productJsonLd = {
   "@context": "https://schema.org/",
   "@type": "Product",
   "@id": canonicalUrl + "#product",
   url: canonicalUrl,
   name: isMetalRoof ? metal.heading : roll?.heading || (isSingleCoating ? data.title : title),
-  image: [...new Set([mainImage, ...photos].filter(Boolean).map(url => new URL(url, site.url).href))],
+  image: [...new Set([primaryPhoto, ...photos, mainImage].filter(Boolean).map(url => new URL(url, site.url).href))],
   description: productDescription,
   brand: { "@type": "Brand", name: site.brand },
   manufacturer: organizationReference,
@@ -305,7 +329,7 @@ const breadcrumbLd = {
 };
 ---
 
-<Layout title={seoTitle} description={productDescription} ogImage={mainImage} ogType="product" readerActions={!roll && !isSingleCoating}>
+<Layout title={data.seoTitle?.trim() || pageTitle} inquiryTitle={pageTitle} description={productDescription} ogImage={socialPhoto} ogImageAlt={usesGallery ? initialAlt : undefined} ogType="product" readerActions={!roll && !isSingleCoating} productActions={usesGallery}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(productJsonLd)} />
   {faqs.length > 0 && (
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -338,119 +362,111 @@ const breadcrumbLd = {
     <!-- 2. Hero Card -->
     <section class="mx-auto w-full max-w-[1680px] px-4 py-4 sm:px-6 lg:px-8 lg:py-8">
       <div class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:p-10">
-        <div class:list={["grid gap-8 lg:grid-cols-[0.9fr_1.1fr]", { "coating-hero": coatingLayout }]}>
-          <!-- Left: Gallery Switcher -->
-          <div class="flex min-w-0 flex-col">
-            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 flex-1 min-h-[300px] flex items-center justify-center relative shadow-inner">
+        <div data-product-hero class="grid grid-cols-1 gap-y-4 [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-x-12 lg:gap-y-5">
+          <div class="min-w-0 self-end lg:col-start-2 lg:row-start-1">
+            <h1 class="text-balance text-[1.75rem] font-black leading-[1.12] tracking-tight text-slate-950 sm:text-4xl xl:text-[2.75rem]">{title}</h1>
+            <p class="mt-3 max-w-[64ch] text-base leading-7 text-slate-700 sm:text-lg sm:leading-7">{heroDesc}</p>
+            <div class="mt-2 flex flex-wrap items-center gap-x-4 text-sm font-bold text-blue-800">
+              {(technicalData.length > 0 || isGeotextile) && (
+                <a href="#technical-specifications" class="inline-flex min-h-11 items-center gap-1.5 underline decoration-blue-200 underline-offset-4 hover:decoration-current">
+                  <ArrowDown aria-hidden="true" class="h-4 w-4 shrink-0" />
+                  {isGeotextile ? "Compare reference grades" : "Specifications"}
+                </a>
+              )}
+              {(applicationGuide.length > 0 || isPvc) && (
+                <a href="#installation-guide" class="inline-flex min-h-11 items-center gap-1.5 underline decoration-blue-200 underline-offset-4 hover:decoration-current">
+                  <ArrowDown aria-hidden="true" class="h-4 w-4 shrink-0" />
+                  {isPvc ? "Installation & documents" : "Installation guide"}
+                </a>
+              )}
+            </div>
+          </div>
+          <div data-product-gallery class="min-w-0 self-center lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white h-[clamp(13rem,63vw,22rem)] lg:h-[clamp(20rem,29vw,30rem)] flex items-center justify-center relative shadow-inner">
               <img 
                 id="main-product-image" 
-                src={displayImage?.src || initialImage}
+                src={displayImage.src}
                 data-fallback={initialImage}
-                alt={gallery[0]?.alt || title}
-                width={displayImage?.width || data.image_width || 1200}
-                height={displayImage?.height || data.image_height || 900}
+                data-enlarged={displayImage.enlarged}
+                alt={initialAlt}
+                width={displayImage.width || data.image_width || 1200}
+                height={displayImage.height || data.image_height || 900}
                 fetchpriority="high" 
                 loading="eager"
-                srcset={mainImageSrcset} 
-                sizes="(min-width: 1680px) 680px, (min-width: 1024px) 42vw, calc(100vw - 68px)"
-                class="max-h-[620px] w-full object-contain transition-opacity duration-300" 
+                srcset={displayImage.srcset}
+                sizes={displayImage.sizes}
+                class="h-full w-full object-contain transition-opacity duration-300"
               />
+              <ProductImageViewer multiple={galleryItems.length > 1} />
             </div>
             {!coatingLayout && data.main_image_caption && <p class="mt-3 text-xs text-slate-500">{data.main_image_caption}</p>}
             {gallery.length > 1 && (
-              <div class={"mt-4 grid gap-3 grid-cols-4" + (gallery.length > 4 ? " sm:grid-cols-5" : "")}>
-                {gallery.slice(0, 8).map((item, index) => (
+              <div class:list={["mt-3 grid gap-2", gallery.length > 4 ? "grid-cols-5" : "grid-cols-4"]}>
+                {galleryItems.map((item, index) => (
                   <button 
-                    class={`gallery-thumb group flex rounded-2xl border-2 transition shadow-sm overflow-hidden ${index === 0 ? 'active border-blue-600 ring-2 ring-blue-100' : 'border-slate-200 bg-white hover:border-blue-400'}`} 
+                    type="button"
+                    class={`gallery-thumb group flex min-w-0 rounded-xl border-2 border-slate-200 bg-white transition shadow-sm hover:border-blue-400 overflow-hidden ${index === 0 ? 'active' : ''}`}
                     data-full={item.image}
-                    data-display={productImage(item.image)?.src || item.image}
-                    data-srcset={productImageSet(item.image)}
+                    data-display={item.display.src}
+                    data-enlarged={item.display.enlarged}
+                    data-srcset={item.display.srcset}
+                    data-sizes={item.display.sizes}
                     data-alt={item.alt || item.title}
-                    data-width={productImage(item.image)?.width}
-                    data-height={productImage(item.image)?.height}
+                    data-width={item.display.width}
+                    data-height={item.display.height}
                     aria-pressed={index === 0 ? "true" : "false"}
-                    aria-label={`View product image ${index + 1}`}
+                    aria-label={item.alt || item.title}
+                    aria-describedby={item.note ? "photo-note-" + index : undefined}
                   >
-                    <div class="aspect-[4/3] w-full bg-slate-50 p-1 flex items-center justify-center pointer-events-none">
+                    <div class="aspect-square min-h-11 w-full sm:aspect-[4/3] bg-slate-50 p-1 flex items-center justify-center pointer-events-none">
                       <img {...thumbnail(item.image, index)} alt={item.alt || item.title} class="h-full w-full object-contain transition group-hover:scale-105" loading="lazy" />
                     </div>
                   </button>
                 ))}
               </div>
             )}
+            {galleryItems.map((item, index) => item.note && (
+              <p id={"photo-note-" + index} data-gallery-note={index} hidden={index !== 0}
+                class="mt-3 border-s-2 border-blue-300 ps-3 text-sm leading-6 text-slate-600">{item.note}</p>
+            ))}
           </div>
-          <!-- Right: Info Area -->
-          <div class="flex min-w-0 flex-col">
-            <h1 class="text-3xl font-black text-slate-950 sm:text-4xl lg:text-5xl tracking-tight leading-tight">{title}</h1>
-            <p class="mt-6 text-base leading-8 text-slate-600 sm:text-lg">{heroDesc}</p>
-            
-            {coatingLayout ? (
-              <dl class="mt-5 divide-y divide-slate-200 border-y border-slate-200 text-sm">
-                <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-3">
-                  <dt class="font-bold text-slate-600">Applications</dt>
-                  <dd class="flex flex-wrap gap-x-3">{applications.slice(0, 3).map(item => <span>{item.title}</span>)}</dd>
-                </div>
-                <div class="flex items-baseline gap-6 py-3">
-                  <dt class="font-bold text-slate-600">{coatingFact?.label}</dt>
-                  <dd>{coatingFact?.value}</dd>
-                </div>
-              </dl>
-            ) : (
-            <div class="mt-6 flex flex-wrap gap-3">
-              {heroTags.map((tag: string) => <span class="rounded-full border border-blue-100 bg-blue-50 px-4 py-1.5 text-xs font-bold text-blue-800">{tag}</span>)}
+          <div class="min-w-0 self-start lg:col-start-2 lg:row-start-2">
+            <ProductAttributes rows={heroSpecs} geotextile={isGeotextile} />
+            <div data-product-contact class="mt-4 flex flex-col gap-2.5 text-sm font-bold sm:mt-5 sm:flex-row sm:flex-wrap">
+              <a href={contactHref("quote")} class="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#b45309] px-6 py-3 text-center text-white transition hover:bg-[#92400e]">Get Factory Quote</a>
+              <a href={productWhatsappHref} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-center text-emerald-800 transition hover:bg-emerald-100"><MessageCircle class="h-4 w-4 shrink-0" /> Chat on WhatsApp</a>
+              <a href={contactHref("tds")} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-blue-200 px-5 py-3 text-center text-blue-800 transition hover:bg-blue-50"><FileText class="h-4 w-4 shrink-0" /> Request TDS</a>
             </div>
+            <p data-quote-prompt class="mt-4 text-sm leading-6 text-slate-600">{data.quote_prompt || "Pricing depends on specification and quantity. Tell us your application and destination, even if you are still choosing a grade."}</p>
+            {data.bundle_estimate && (
+              <a href="#bundle-estimate" class="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-blue-800 underline decoration-blue-200 underline-offset-4 hover:decoration-current">
+                <ArrowDown aria-hidden="true" class="h-4 w-4 shrink-0" /> Estimate bundle count
+              </a>
             )}
-
-            {isSbs ? (
-              <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-slate-200 pt-4 text-sm font-bold text-blue-700">
-                <a href="#sbs-options" class="underline underline-offset-4">Available configurations</a>
-                <a href="#packaging" class="underline underline-offset-4">Packaging &amp; OEM</a>
-                <a href="#sbs-ordering" class="underline underline-offset-4">Ordering information</a>
-              </div>
-            ) : isGeotextile ? (
-              <div data-geotextile-width class="mt-5 border-y border-slate-200 pt-4 pb-2 text-sm">
-                <p class="font-bold text-slate-950">Roll Width</p>
-                <p class="mt-1 leading-6 text-slate-700">{geotextileWidth}</p>
-                <a class="inline-flex min-h-11 items-center font-bold text-blue-700 underline underline-offset-4" href="#technical-specifications">Compare reference grades</a>
-              </div>
-            ) : !coatingLayout && heroSpecCards.length > 0 && (
-              <div class="mt-8 grid gap-4 sm:grid-cols-3">
-                {heroSpecCards.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div class="rounded-2xl border border-slate-100 bg-slate-50/50 p-4 lg:px-2.5 xl:px-4 transition hover:bg-slate-50">
-                      <div class="mb-3 flex items-center gap-2 text-blue-700">
-                        <Icon class="h-4 w-4" /><p class="text-[11px] font-black uppercase tracking-widest ">{item.label}</p>
-                      </div>
-                      <p class="text-sm font-bold text-slate-950 leading-relaxed">{item.value}</p>
-                    </div>
-                  );
-                })}
-              </div>
+            {isWalkwayPad && (
+              <a href="#roll-estimate" class="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-blue-800 underline decoration-blue-200 underline-offset-4 hover:decoration-current">
+                <ArrowDown aria-hidden="true" class="h-4 w-4 shrink-0" /> Estimate walkway rolls
+              </a>
             )}
-
-            <div class:list={[isGeotextile ? "mt-4" : isSbs ? "mt-6" : "mt-10", "flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap"]}>
-              <a href={contactHref("quote")} class="inline-flex w-full items-center justify-center rounded-xl bg-blue-700 px-10 py-3.5 text-sm font-black text-white shadow-xl shadow-blue-700/20 transition hover:bg-blue-800 sm:w-auto">Get Factory Quote</a>
-              <a href={productWhatsappHref} target="_blank" rel="noopener" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-emerald-100 bg-emerald-50 px-8 py-3.5 text-sm font-black text-emerald-700 transition hover:bg-emerald-100 sm:w-auto"><MessageCircle class="h-4 w-4" /> Chat on WhatsApp</a>
-              <a href={contactHref("tds")} class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-blue-100 bg-blue-50 px-8 py-3.5 text-sm font-black text-blue-800 transition hover:bg-blue-100 sm:w-auto"><FileText class="h-4 w-4" /> Request TDS</a>
-              {roofMembrane && (
-                <a href={"/3d/bitumen-roof/?roof-membrane=" + roofMembrane} class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-blue-100 bg-blue-50 px-8 py-3.5 text-sm font-black text-blue-800 transition hover:bg-blue-100 sm:w-auto">
-                  <Box class="h-4 w-4" aria-hidden="true" /> View in 3D
-                </a>
-              )}
-            </div>
-            
-            <p class="mt-4 text-[11px] font-medium text-slate-600 italic">Pricing depends on specification and quantity. Tell us your application and destination, even if you are still choosing a grade.</p>
-
-            <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[10px] font-black uppercase tracking-widest text-slate-600 border-t border-slate-100 pt-6 mt-auto">
-              <span class="flex items-center gap-2"><Factory class="h-3.5 w-3.5" /> Direct Supply</span>
-              <span class="flex items-center gap-2"><ShieldCheck class="h-3.5 w-3.5" /> OEM Labeling</span>
-              <span class="flex items-center gap-2"><FileText class="h-3.5 w-3.5" /> Technical Support</span>
-            </div>
           </div>
         </div>
       </div>
+      <ProductEvidence slug={entry.slug} />
     </section>
+
+    <div data-product-sections data-application-count={applications.length} data-guide-count={data.project_checks?.length ?? 0} data-reading-count={reading.length}>
+      <ProductSections
+        overview={!coatingLayout && specTable.length > 0}
+        estimate={Boolean(data.bundle_estimate)}
+        walkway={isWalkwayPad}
+        applicationId={coatingLayout ? 'coating-applications' : applications.length ? 'product-applications' : undefined}
+        technical={technicalData.length > 0 || entry.slug === 'two-component-polyurethane-waterproof-coating'}
+        installation={!coatingLayout || applicationGuide.length > 0}
+        packaging={!coatingLayout && (packaging.length > 0 || loadingData.length > 0)}
+        downloads={downloads.length > 0}
+        questions={faqs.length > 0}
+        guides={reading.length > 0}
+      />
 
     <!-- 3. Full Width Modular Blocks -->
     <div class="mx-auto w-full max-w-[1680px] space-y-4 px-4 sm:px-6 lg:px-8">
@@ -473,8 +489,10 @@ const breadcrumbLd = {
         tdsHref={contactHref("tds")}
       >
         <Content />
-        {entry.slug !== "two-component-polyurethane-waterproof-coating" && <div slot="technical" class="space-y-7">
-      <ProductTechnicalSpecifications {...technicalProps} embedded />
+        <ProductUseGuide slot="use-guide" guide={useGuide} />
+        <ProductProjectChecks slot="project-checks" ids={data.project_checks} />
+        {entry.slug !== "two-component-polyurethane-waterproof-coating" && <div slot="technical" class="space-y-4">
+      <ProductTechnicalSpecifications {...technicalProps} />
 
         </div>}
       </CoatingProductDetails>}
@@ -482,26 +500,35 @@ const breadcrumbLd = {
       {!coatingLayout && <>
       
       {specTable.length > 0 && (
-        <section class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
+        <section id="quick-specifications" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
           <div class="mb-6 flex flex-col gap-2 border-b border-slate-100 pb-5 sm:flex-row sm:items-end sm:justify-between">
             <h2 class="text-xl font-black text-slate-950 sm:text-2xl">Quick specifications</h2>
+            {comparisonLink && (
+              <a data-spec-comparison href={comparisonLink.href} class="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-blue-800 underline underline-offset-4 hover:text-blue-950">
+                <ArrowDown class="h-4 w-4 shrink-0" aria-hidden="true" /> {comparisonLink.label}
+              </a>
+            )}
           </div>
-          <dl class="grid gap-x-8 md:grid-cols-2">
-            {specTable.slice(0, 8).map((row) => (
-              <div class="grid grid-cols-[minmax(8rem,0.8fr)_minmax(0,1.2fr)] gap-4 border-b border-slate-100 px-1 py-4 text-sm last:border-b-0 md:[&:nth-last-child(2)]:border-b-0">
+          <dl data-product-specs class="grid gap-x-8 lg:grid-cols-2">
+            {visibleSpecs.map((row) => (
+              <div class="grid min-w-0 gap-1 [overflow-wrap:anywhere] sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-4 border-b border-slate-100 px-1 py-4 text-sm last:border-b-0 lg:[&:nth-last-child(2)]:border-b-0">
                 <dt class="font-black text-slate-500">{row.label}</dt>
                 <dd class="font-medium leading-6 text-slate-700">{row.value}</dd>
               </div>
             ))}
           </dl>
+          <ProductUseGuide guide={useGuide} />
         </section>
       )}
+
+      {data.bundle_estimate && <ShingleEstimate {...data.bundle_estimate} />}
+      {isWalkwayPad && <WalkwayEstimate />}
 
       {configurations.length > 0 && (
         <section id={isSbs ? "sbs-options" : undefined} class:list={["rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm", isSbs && "scroll-mt-28", isWalkwayPad && "walkway-options"]}>
           <h2 class="text-xl font-black text-slate-950 sm:text-2xl mb-8 tracking-tight">Available configurations</h2>
           <p class="mb-6 max-w-3xl text-sm font-medium leading-7 text-slate-600">Select the configuration that matches your substrate, exposure condition and project specification.</p>
-          <div data-comparison={isWalkwayPad ? "compact" : "options"} class="overflow-x-auto rounded-2xl border border-slate-200">
+          <div data-sheet-codes={sheetCodes} data-comparison={isWalkwayPad ? "compact" : "options"} class="overflow-x-auto rounded-2xl border border-slate-200">
             <table class:list={["w-full border-collapse text-left text-sm", isWalkwayPad && "walkway-sizes"]}>
               <caption class="sr-only">Available configurations of {title}</caption>
               <thead class="bg-slate-50 text-slate-950">
@@ -532,8 +559,9 @@ const breadcrumbLd = {
       {hasBody && (
         <section class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-12 shadow-sm" data-product-reading={(!isSbs && !isPvc && !isTpo) || undefined} data-sbs-buying={isSbs || undefined} data-tpo-overview={isTpo || undefined} data-pvc-overview={isPvc || undefined}>
           <h2 class="text-xl font-black text-slate-950 sm:text-2xl mb-10 tracking-tight">{isSbs ? "SBS Membrane Pricing & Bulk Orders" : isPvc ? "How to specify PVC waterproofing membrane" : "Product overview"}</h2>
-          <div data-comparison={isPvc ? "types" : undefined} class="product-editorial-content prose prose-slate max-w-none overflow-x-auto prose-headings:font-black prose-headings:text-slate-950 prose-p:text-slate-600 prose-p:leading-8 prose-img:rounded-3xl prose-img:shadow-xl prose-table:rounded-xl prose-table:overflow-hidden prose-table:border prose-table:border-slate-100 prose-th:bg-slate-50 prose-th:font-black prose-hr:my-12 prose-hr:border-slate-100">
+          <div data-sheet-codes={sheetCodes} data-comparison={comparisonLink ? "types" : undefined} class="product-editorial-content prose prose-slate max-w-none overflow-x-auto prose-headings:font-black prose-headings:text-slate-950 prose-p:text-slate-600 prose-p:leading-8 prose-img:rounded-3xl prose-img:shadow-xl prose-table:rounded-xl prose-table:overflow-hidden prose-table:border prose-table:border-slate-100 prose-th:bg-slate-50 prose-th:font-black prose-hr:my-12 prose-hr:border-slate-100">
             <Content />
+            {sheetCodes && <GradePicker slug={entry.slug} grades={sheetTypes} />}
           </div>
           {isSbs && (
             <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-blue-100 bg-blue-50 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -548,20 +576,21 @@ const breadcrumbLd = {
       )}
 
       {applications.length > 0 && (
-        <section class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
+        <section id="product-applications" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
           <h2 class="text-xl font-black text-slate-950 sm:text-2xl mb-8 tracking-tight">Applications</h2>
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {applications.slice(0, 5).map((item, index) => {
+          <div class:list={["grid gap-4 sm:grid-cols-2", applications.length === 5 ? "lg:grid-cols-3 xl:grid-cols-5" : applications.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"]}>
+            {applications.map((item, index) => {
               const Icon = getCardIcon(item, applicationIcons, index);
               return (
                 <article class="rounded-2xl border border-slate-100 bg-slate-50/50 p-6">
-                  <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-blue-700 shadow-sm border border-blue-50"><Icon class="h-6 w-6" /></div>
+                  <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-blue-700 shadow-sm border border-blue-50"><Icon aria-hidden="true" class="h-6 w-6" /></div>
                   <h3 class="text-sm font-black text-slate-950 mb-2">{item.title}</h3>
                   <p class="text-sm font-medium leading-relaxed text-slate-600">{item.text}</p>
                 </article>
               );
             })}
           </div>
+          <ProductProjectChecks ids={data.project_checks} />
         </section>
       )}
 
@@ -573,7 +602,7 @@ const breadcrumbLd = {
               const Icon = getCardIcon(item, benefitIcons, index);
               return (
                 <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm border-l-4 border-l-blue-600">
-                  <Icon class="mb-5 h-8 w-8 text-blue-700" />
+                  <Icon aria-hidden="true" class="mb-5 h-8 w-8 text-blue-700" />
                   <h3 class="text-base font-black text-slate-950 mb-3">{item.title}</h3>
                   <p class="text-sm font-medium leading-7 text-slate-600">{item.text}</p>
                 </article>
@@ -631,7 +660,7 @@ const breadcrumbLd = {
           <div class="mt-6 grid gap-4 md:grid-cols-3">
             <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
               <p class="text-xs font-bold text-slate-500">Installation method</p>
-              <p class="mt-2 text-sm font-bold text-slate-900">{getSpecValue(specTable, ["installation method", "application method"]) || "Confirm by configuration"}</p>
+              <p class="mt-2 text-sm font-bold text-slate-900">{specTable.find(row => /^(installation|application) methods?$/i.test(row.label))?.value || "Confirm by configuration"}</p>
             </div>
             <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
               <p class="text-xs font-bold text-slate-500">Substrate / application</p>
@@ -648,15 +677,15 @@ const breadcrumbLd = {
 
       {(packaging.length > 0 || loadingData.length > 0) && (
         <section id="packaging" class:list={["rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm", isSbs && "scroll-mt-28"]}>
-          <h2 class="text-xl font-black text-slate-950 sm:text-2xl mb-8 tracking-tight">{isEpoxyFloorIndexTable ? "Project Supply & Documents" : isButylTapeIndexTable || isBitumenTapeIndexTable || isTpeTapeIndexTable ? "Roll Supply & Documents" : "Packaging & OEM"}</h2>
+          <h2 class="text-xl font-black text-slate-950 sm:text-2xl mb-8 tracking-tight">{sheetWeight ? "Packing & supply" : isEpoxyFloorIndexTable ? "Project Supply & Documents" : isButylTapeIndexTable || isBitumenTapeIndexTable || isTpeTapeIndexTable ? "Roll Supply & Documents" : "Packaging & OEM"}</h2>
           <div class={packaging.length > 0 && loadingData.length > 0 ? "grid gap-8 lg:grid-cols-[0.8fr_1.2fr]" : "block"}>
             {packaging.length > 0 && (
               <div class={loadingData.length > 0 ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" : packaging.length >= 4 ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-4" : packaging.length === 3 ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3" : "grid gap-4 sm:grid-cols-2"}>
                 {packaging.slice(0, 4).map((item, index) => {
-                  const Icon = packagingIcons[index % packagingIcons.length];
+                  const Icon = getCardIcon(item, packagingIcons, index);
                   return (
                     <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 transition hover:bg-white hover:shadow-md">
-                      <Icon class="mb-4 h-6 w-6 text-blue-700" />
+                      <Icon aria-hidden="true" class="mb-4 h-6 w-6 text-blue-700" />
                       <h3 class="text-xs font-black text-slate-950 mb-2">{item.title}</h3>
                       <p class="text-sm font-medium leading-relaxed text-slate-600">{item.text}</p>
                     </div>
@@ -681,6 +710,20 @@ const breadcrumbLd = {
               </div>
             )}
           </div>
+          {sheetWeight && (
+            <div data-sheet-mass class="mt-5 rounded-2xl border border-blue-100 bg-blue-50/60 p-4 [overflow-wrap:anywhere] sm:p-6">
+              <h3 class="text-base font-extrabold text-slate-950">{sheetWeight.heading}</h3>
+              <dl class="mt-3 grid gap-3 sm:grid-cols-2">
+                {sheetWeight.grades.map(grade => (
+                  <div class="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-white p-4">
+                    <dt class="text-base font-semibold text-slate-800"><bdi dir="ltr">{grade} g/m²</bdi></dt>
+                    <dd class="text-2xl font-black tabular-nums text-blue-900"><bdi dir="ltr">{grade * sheetWeight.area / 1000} kg</bdi></dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="mt-3 max-w-prose text-sm leading-6 text-slate-700">{sheetWeight.note}</p>
+            </div>
+          )}
         </section>
       )}
 
@@ -734,41 +777,44 @@ const breadcrumbLd = {
 
       <div class={downloads.length > 0 ? "grid min-w-0 gap-4 lg:grid-cols-2" : "grid min-w-0 gap-4"}>
         {downloads.length > 0 && <section id="technical-downloads" class="min-w-0 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
-          <h2 class="text-xl font-black text-slate-950 mb-8 tracking-tight">Technical downloads</h2>
-          <div class="space-y-3">
+          <h2 class="text-xl font-black text-slate-950 tracking-tight sm:text-2xl">{downloads.some((doc: {href?: string}) => doc.href && doc.href !== "#") ? "Technical Documentation" : "Request technical documents"}</h2>
+          {downloads.every((doc: {href?: string}) => !doc.href || doc.href === "#") && <p class="mt-3 max-w-prose text-sm leading-6 text-slate-600">Choose a document to open the contact form with this product and your request already selected.</p>}
+          <div class="mt-5 space-y-3">
             {downloads.map((doc: any) => (
-              <div class="flex min-w-0 flex-col items-start gap-3 rounded-2xl border border-slate-100 bg-slate-50/50 p-4 transition-all hover:bg-white hover:shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-5">
-                <div class="flex min-w-0 items-center gap-4">
-                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 shadow-inner"><FileText size={20} /></div>
+              <div class="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div class="flex min-w-0 grow basis-52 items-center gap-3 [overflow-wrap:anywhere]">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-800"><FileText size={20} /></div>
                   <div class="min-w-0">
-                    <h3 class="text-sm font-black text-slate-900 leading-tight">{doc.title}</h3>
-                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">{doc.href && doc.href !== "#" ? "PDF available" : "Request via contact form"}</p>
+                    <h3 class="text-base font-bold leading-snug text-slate-950">{doc.title}</h3>
+                    <p class="mt-1 text-xs leading-5 text-slate-600">{doc.href && doc.href !== "#" ? "PDF available" : "Request via contact form"}</p>
                   </div>
                 </div>
                 <a 
                   href={doc.href && doc.href !== "#" ? doc.href : contactHref(`Request ${doc.title}`)}
                   target={doc.href && doc.href !== "#" ? "_blank" : "_self"}
-                  class="shrink-0 rounded-xl border border-slate-200 bg-white px-5 py-2 text-[10px] font-black uppercase tracking-widest text-slate-600 shadow-sm transition hover:border-blue-300 hover:text-blue-700"
+                  class="inline-flex min-h-11 max-w-full items-center rounded-lg border border-blue-200 bg-white px-4 py-2 text-sm font-bold text-blue-800 [overflow-wrap:anywhere] hover:border-blue-400 hover:bg-blue-50"
                 >
-                  {doc.href && doc.href !== "#" ? "Download" : "Request PDF"}
+                  {doc.href && doc.href !== "#" ? "Download" : "Request document"}<span class="sr-only"> {doc.title}</span>
                 </a>
               </div>
             ))}
           </div>
         </section>}
         {relatedProducts.length > 0 && (
-          <section class="min-w-0 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-xl font-black text-slate-950 mb-5 tracking-tight">Related product</h2>
-            {coatingLayout && <a class="mb-4 inline-flex font-bold text-blue-800" href={'/categories/waterproof-coatings/#compare-'+entry.slug}>Compare coating systems</a>}
+          <section data-product-alternatives class="min-w-0 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <h2 class="text-xl font-black tracking-tight text-slate-950 sm:text-2xl">Related products</h2>
+            {data.related_note && <p class="my-3 max-w-prose text-sm leading-6 text-slate-700">{data.related_note}</p>}
+            {coatingLayout && <a class="mb-3 inline-flex min-h-11 items-center font-bold text-blue-800 underline underline-offset-4" href={'/categories/waterproof-coatings/#compare-'+entry.slug}>Compare coating systems</a>}
             <div class={downloads.length > 0
               ? "grid grid-cols-1 min-[480px]:grid-cols-2 gap-4 max-w-xl"
               : "grid grid-cols-1 min-[480px]:grid-cols-2 xl:grid-cols-4 gap-4 max-w-[1168px]"}>
-              {relatedProducts.map((rp: { href: string; title: string }) => (
-                <a href={rp.href} class="group flex min-w-0 max-w-[280px] flex-col gap-2">
-                  <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100 border border-slate-200">
-                    <RelatedProductImage href={rp.href} class="h-full w-full object-contain transition duration-500 group-hover:scale-105" alt={rp.title} />
+              {relatedProducts.map(rp => (
+                <a href={rp.href} class="group flex min-w-0 max-w-[280px] flex-col gap-2 rounded-xl border border-slate-200 p-3 transition hover:border-blue-400">
+                  <div class="h-28 overflow-hidden rounded-lg bg-white">
+                    <RelatedProductImage href={rp.href} class="h-full w-full object-contain transition duration-500 group-hover:scale-105" alt="" />
                   </div>
-                  <h3 class="text-xs font-black text-slate-900 [overflow-wrap:anywhere] group-hover:text-blue-700 transition-colors">{rp.title}</h3>
+                  <h3 class="text-sm font-bold leading-snug text-blue-800 [overflow-wrap:anywhere] group-hover:underline">{rp.title}</h3>
+                  <p class="text-sm leading-[1.55] text-slate-600 [overflow-wrap:anywhere]">{rp.summary}</p>
                 </a>
               ))}
             </div>
@@ -777,26 +823,8 @@ const breadcrumbLd = {
       </div>
     </div>
 
-    {faqs.length > 0 && (
-      <section class="mx-auto w-full max-w-[1680px] px-4 sm:px-6 lg:px-8">
-        <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
-          <h2 class="text-xl font-black text-slate-950 sm:text-2xl mb-8 tracking-tight">Frequently asked questions</h2>
-          <div class="space-y-4">
-            {faqs.map((f: any, i: number) => (
-              <details class="group rounded-2xl border border-slate-200 bg-slate-50/50 overflow-hidden transition hover:border-blue-200">
-                <summary class="flex items-center justify-between px-6 py-5 cursor-pointer list-none font-black text-slate-900 text-sm leading-snug group-open:text-blue-700 transition-colors">
-                  <span class="pr-8">{f.question}</span>
-                  <span class="flex-shrink-0 text-slate-600 group-open:rotate-180 transition-transform duration-200">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </summary>
-                <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">{f.answer}</div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
+    {faqs.length > 0 && <ProductFaq questions={faqs} />}
+    {reading.length > 0 && <ProductGuides links={reading} />}
 
     {data.category === "bitumen-membranes" && (
       <section class="mx-auto w-full max-w-[1680px] px-4 sm:px-6 lg:px-8 my-20">
@@ -891,60 +919,25 @@ const breadcrumbLd = {
       </section>
     )}
 
-    <CTA defaultCategory={inquiryCategory} defaultProduct={title} />
+    </div>
 
-    <script is:inline>
-      const mainImg = document.getElementById('main-product-image');
-      const thumbs = document.querySelectorAll('.gallery-thumb');
-      if (mainImg) {
-        mainImg.addEventListener('error', () => {
-          const fallback = mainImg.dataset.fallback;
-          if (!fallback || mainImg.src === fallback) return;
-          mainImg.removeAttribute('srcset');
-          mainImg.src = fallback;
-        });
-        let hoverTimer;
-        const cancelHover = () => clearTimeout(hoverTimer);
-        thumbs.forEach((thumb) => {
-          const switchImage = () => {
-            cancelHover();
-            const original = thumb.getAttribute('data-full');
-            const display = thumb.getAttribute('data-display');
-            if (!original || !display) return;
-            thumbs.forEach(t => {
-              const active = t === thumb;
-              t.classList.toggle('active', active);
-              t.setAttribute('aria-pressed', String(active));
-            });
-            mainImg.dataset.fallback = original;
-            const srcset = thumb.getAttribute('data-srcset');
-            if (srcset) mainImg.setAttribute('srcset', srcset);
-            else mainImg.removeAttribute('srcset');
-            mainImg.src = display;
-            mainImg.alt = thumb.getAttribute('data-alt') || '';
-            for (const attr of ['width', 'height']) {
-              const value = thumb.getAttribute('data-' + attr);
-              if (value) mainImg.setAttribute(attr, value);
-            }
-          };
-          thumb.addEventListener('click', switchImage);
-          thumb.addEventListener('pointerenter', (event) => {
-            if (event.pointerType !== 'mouse') return;
-            cancelHover();
-            hoverTimer = setTimeout(switchImage, 150);
-          });
-          thumb.addEventListener('pointerleave', cancelHover);
-          thumb.addEventListener('pointercancel', cancelHover);
-        });
-      }
-    </script>
+    <CTA defaultCategory={inquiryCategory} defaultProduct={title} quotePrompt={data.quote_prompt}>
+      {gradeOptions.length > 0 && <InquiryGrade slot="product-grade" slug={entry.slug} />}
+    </CTA>
+
     <style is:global>
+      /* A note appears below the selected thumbnail. Keep both columns still
+         so the hovered button cannot move out from under the pointer. */
+      @media (min-width: 1024px) {
+        [data-product-hero]:has([data-gallery-note]) { grid-template-rows: auto 1fr; }
+        [data-product-gallery]:has([data-gallery-note]) { align-self: start; }
+      }
       .walkway-sizes :is(th,td) { text-align: start; }
       .walkway-sizes td { text-wrap: balance; }
       .walkway-sizes tbody th { white-space: nowrap; }
       /* Only the standard product overview uses the shared Markdown layout. */
       [data-product-reading] > h2 { margin-bottom: 1.25rem; }
-      html:has([data-product-reading] a:focus-visible) { scroll-padding-block: 7rem; }
+      html:has([data-product-reading] a:focus-visible) { scroll-padding-block: var(--product-offset, 7rem) 7rem; }
       [data-product-reading] .product-editorial-content {
         overflow: visible;
         color: #334155;
@@ -1006,6 +999,16 @@ const breadcrumbLd = {
       [data-epdm-grades] section + section h4 { color: #115c55; }
       [data-epdm-grades] p { font-size: .9375rem; line-height: 1.65; }
       [data-epdm-grades] p + p { padding-block-start: .6rem; margin-block-start: .6rem; border-top: 1px solid #d5e2ea; }
+      [data-product-reading] [data-compare-table="types"] { line-height: 1.55; font-size: .9375rem; }
+      [data-product-reading] [data-compare-table="types"] :is(th, td) { padding: .875rem; border: 1px solid #dbe4ef; }
+      [data-product-reading] [data-compare-table="types"] th { color: #133452; background: #eef4fa; }
+      @container comparison (max-width: 24rem) {
+        [data-tpo-overview] table[data-compare-table="types"] tbody tr > th { padding-block: .45rem; }
+        [data-tpo-overview] table[data-compare-table="types"] tbody tr > td { padding-block: .25rem; }
+      }
+      [data-tpo-overview] [data-compare-table] :is(th,td) { padding: .875rem; border: 1px solid #dbe4ef; font-size: .9375rem; }
+      [data-tpo-overview] [data-compare-table] th { background: #f1f5f9; }
+      [data-tpo-overview] [data-compare-table] bdi { display: inline-block; font-weight: 700; color: #143a72; }
       [data-tpo-overview] .product-editorial-content { line-height: 1.8; color: #334155; }
       [data-tpo-overview] .product-editorial-content :is(h2,h3) { font-size: 1.12rem; line-height: 1.45; font-weight: 750; margin: 1.35rem 0 .5rem; }
       [data-tpo-overview] .product-editorial-content > :first-child { margin-top: 0; }
@@ -1014,7 +1017,8 @@ const breadcrumbLd = {
       [data-tpo-overview] .product-editorial-content li + li { margin-top: .6rem; }
       [data-pvc-overview] .product-editorial-content { color: #334155; line-height: 1.75; }
       [data-pvc-overview] > h2 { margin-bottom: 1.5rem; }
-      [data-pvc-overview] h3 { font-size: 1.125rem; line-height: 1.45; font-weight: 750; margin-bottom: .625rem; }
+      [data-pvc-overview] h4 { margin-top: 1.25rem; }
+      [data-pvc-overview] :is(h3, h4) { font-size: 1.125rem; line-height: 1.45; font-weight: 750; margin-bottom: .625rem; }
       [data-pvc-overview] p { margin: .8rem 0; }
       [data-pvc-overview] hr { margin: 0 0 1.5rem; }
       [data-pvc-overview] p a { color: #1e40af; text-decoration: underline; text-underline-offset: .22em; font-weight: 650; }
@@ -1046,24 +1050,3 @@ const breadcrumbLd = {
   </div>
   )}
 </Layout>
-
-<style>
-  .coating-hero > :last-child h1 { font-size: clamp(2rem, 3vw, 3.25rem); line-height: 1.06; text-wrap: balance; }
-  .coating-hero dl { border: 0; display: grid; gap: 14px; margin-block: 24px 0; }
-  .coating-hero dl > div { display: grid; gap: 4px; padding: 0; border: 0; }
-  .coating-hero dt { color: #536777; }
-  .coating-hero dd { font-weight: 600; }
-  .coating-hero dd span:not(:last-child)::after { content: " ·"; color: #879aaa; }
-  .coating-hero > :last-child > :last-child { margin-top: 18px; padding-top: 14px; }
-  @media (min-width: 1024px) {
-    .coating-hero { grid-template-columns: 1fr 1.05fr; align-items: center; gap: clamp(32px, 4vw, 76px); }
-    .coating-hero > :last-child { grid-column: 2; grid-row: 1; }
-    .coating-hero > :first-child { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .coating-hero > :first-child > :first-child { height: clamp(300px, 24vw, 420px); background: white; }
-    .coating-hero #main-product-image { height: 100%; }
-    .coating-hero > :first-child > .grid { grid-row: 2; margin: 0; display: flex; justify-content: center; gap: 8px; }
-    .coating-hero .gallery-thumb { width: clamp(80px, 6vw, 96px); border-radius: 8px; }
-    .coating-hero > :first-child > p { margin: 0; text-align: center; }
-    .coating-hero > :last-child > .mt-10 { margin-top: 24px; }
-  }
-</style>

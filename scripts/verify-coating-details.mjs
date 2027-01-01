@@ -129,7 +129,7 @@ for (const slug of slugs) {
     }
     const specs = byId(single ? 'limits' : 'technical-specifications');
     const tables = tags(doc, 'table');
-    const count = two ? 0 : single || slug.startsWith('spray-polyurea-') ? 2 : 1;
+    const count = two ? 0 : slug.startsWith('spray-polyurea-') ? 3 : single ? 2 : 1;
     assert.equal(tables.length, count, path + ' technical tables');
     for (const table of tables) assert(tags(table, 'tr').length > 1, path + ' empty table');
     if (two) {

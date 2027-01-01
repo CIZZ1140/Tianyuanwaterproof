@@ -2,6 +2,18 @@
 title: "Spray Quick-Setting Rubber Asphalt Coating | A+B System"
 displayName: "Spray Quick-Setting Rubber Asphalt Coating"
 catalog_summary: "Two-component cold spray for large surfaces and complex details."
+updatedDate: "2027-01-01T04:25:16+08:00"
+hero_specs: ["Application","Gel Time","Hard Drying Time"]
+project_checks: ["underground"]
+use_guide:
+  title: "What does the spray unit need to feed?"
+  text: "This system feeds emulsion and coagulant separately. Include both components and the spray unit model in your inquiry. Non-curing asphalt can also be sprayed, so the word “spray” alone leaves the equipment unclear."
+  links:
+    - href: "/products/non-curing-rubber-asphalt-waterproof-coating/"
+      label: "Hot-applied non-curing paste under a sheet membrane"
+    - href: "/products/polymer-modified-asphalt-waterproof-coating/"
+      label: "Cold-applied water-based coating for protected concrete"
+quote_prompt: "Give the spray area and target thickness. Tell us whether you already have a dual-feed spray unit."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:
@@ -9,7 +21,7 @@ coating_details:
   - image: /images/coating-quickasphalt-application-v1.webp
     title: Underground concrete spray waterproofing — application illustration
     alt: 'Illustration: Underground concrete spray waterproofing'
-  intro: Two-component, spray-applied rubber asphalt coating for project waterproofing. Confirm the matched materials and spray setup before ordering.
+  intro: "This cold-spray system pairs a rubber asphalt emulsion with a coagulant. Compare gel time and hard drying time separately when planning the next layer."
   overview: A sprayed waterproofing layer for prepared substrates and detailed junctions. Match the grade and assembly to the project conditions.
   notice: Use the matched components and specified spray equipment. Confirm substrate preparation, film thickness, drying and protection requirements
     in the product instructions.
@@ -170,16 +182,12 @@ downloads:
     description: "Request equipment, substrate and detailing instructions."
     type: "PDF"
     href: ""
+related_note: "Compare the application equipment, drying behaviour and protective layers before changing asphalt coating systems."
 related_products:
-  - title: "Non-Curing Rubber Asphalt Coating"
-    image: "https://img.tyuanwaterproof.com/products/non-curing-rubber-asphalt-coating-v2.webp"
-    href: "/products/non-curing-rubber-asphalt-waterproof-coating/"
-  - title: "Polymer Modified Asphalt Coating"
-    image: "https://img.tyuanwaterproof.com/products/polymer-modified-asphalt-coating-v2.webp"
-    href: "/products/polymer-modified-asphalt-waterproof-coating/"
-  - title: "Spray Polyurea Coating"
-    image: "https://img.tyuanwaterproof.com/products/spray-polyurea-coating-v3.webp"
-    href: "/products/spray-polyurea-waterproofing-coating/"
+  - href: "/products/non-curing-rubber-asphalt-waterproof-coating/"
+  - href: "/products/polymer-modified-asphalt-waterproof-coating/"
+  - href: "/products/spray-polyurea-waterproofing-coating/"
+  - href: "/products/two-component-polyurethane-waterproof-coating/"
 faqs:
   - question: "What is supplied with the A+B spray system?"
     answer: "Component A is the modified rubber-asphalt emulsion and Component B is the coagulant. Their working ratio, pack sizes and required spray equipment must be confirmed together for the quoted project; buying only the base emulsion is not a complete spray system."

@@ -2,6 +2,18 @@
 title: "Polymer Modified Asphalt Waterproof Coating | L & H Grades"
 displayName: "Polymer Modified Asphalt Coating"
 catalog_summary: "Water-based coating for concrete. Compare L and H grades."
+updatedDate: "2027-01-01T04:34:57+08:00"
+hero_specs: ["Grade Selection","Heat Resistance","Low-Temperature Flexibility"]
+project_checks: ["underground","joints"]
+use_guide:
+  title: "Which water-based coating does the concrete detail call for?"
+  text: "This coating comes in one component and forms a film on protected concrete. For a basement wall, state the specified grade and what will cover the coating. A spray system with a separate coagulant needs a different quotation."
+  links:
+    - href: "/products/non-curing-rubber-asphalt-waterproof-coating/"
+      label: "Hot-applied non-curing paste under a sheet membrane"
+    - href: "/products/spraying-quick-setting-rubber-asphalt-waterproof-coating/"
+      label: "Quick-setting rubber asphalt with a dual-feed spray unit"
+quote_prompt: "Give the concrete area and the protective finish. If the grade is undecided, include the expected temperature range."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:
@@ -9,7 +21,7 @@ coating_details:
   - image: /images/coating-polymerasphalt-application-v1.webp
     title: Below-grade concrete waterproofing — application illustration
     alt: 'Illustration: Below-grade concrete waterproofing'
-  intro: Water-based, cold-applied asphalt coating for protected concrete waterproofing. Available in L and H grades.
+  intro: "This water-based asphalt coating is applied cold to protected concrete. Grade L offers more flexibility at low temperatures. Grade H withstands more heat in the listed test."
   overview: For buried concrete, covered roofs and detailed junctions. Confirm compatibility when combining with sheet membranes.
   notice: L grade prioritizes low-temperature flexibility; H grade prioritizes heat resistance. For direct weather exposure, request an exposed-use
     system.
@@ -149,19 +161,12 @@ downloads:
     description: "Request substrate, thickness and application details for the proposed system."
     type: "PDF"
     href: ""
+related_note: "Compare the application equipment, drying behaviour and protective layers before changing asphalt coating systems."
 related_products:
-  - title: "SBS Bitumen Membrane"
-    image: "https://img.tyuanwaterproof.com/products/sbs-waterproof-membrane.webp"
-    href: "/products/sbs-bitumen-waterproofing-membrane-manufacturer/"
-  - title: "Non-Curing Rubber Asphalt Coating"
-    image: "https://img.tyuanwaterproof.com/products/non-curing-rubber-asphalt-coating-v2.webp"
-    href: "/products/non-curing-rubber-asphalt-waterproof-coating/"
-  - title: "JS Polymer Cement Coating"
-    image: "https://img.tyuanwaterproof.com/products/js-polymer-cement-coating.webp"
-    href: "/products/polymer-cement-js-waterproof-coating-factory/"
-  - title: "Polyurethane Waterproof Coating"
-    image: "https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp"
-    href: "/products/polyurethane-waterproof-coating-factory/"
+  - href: "/products/non-curing-rubber-asphalt-waterproof-coating/"
+  - href: "/products/spraying-quick-setting-rubber-asphalt-waterproof-coating/"
+  - href: "/products/sbs-bitumen-waterproofing-membrane-manufacturer/"
+  - href: "/products/polymer-cement-js-waterproof-coating-factory/"
 faqs:
   - question: "Which grade should I request for my project?"
     answer: "Choose by the temperature requirement of the assembly: L is specified at −15°C low-temperature flexibility and 80 ± 2°C heat resistance; H at 0°C and 110 ± 2°C respectively. Share the climate, protected or exposed position, substrate and project specification so the offered grade can be checked against the design."

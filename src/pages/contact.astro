@@ -1,10 +1,13 @@
 ---
+import '../styles/choice-label.css';
+import InquiryGrade from "../components/InquiryGrade.astro";
 import Layout from '@/layouts/Layout.astro';
 import { inquiryCategories, site } from '@/data/site';
 import { organization } from '@/lib/organization';
 import { getCollection } from 'astro:content';
 import { ChevronDown, MessageCircle, Mail, MapPin, Store, ArrowRight, FileCheck2, ArrowUpRight } from 'lucide-astro';
 import Turnstile from '@/components/Turnstile.astro';
+import InquiryFeedback from '@/components/InquiryFeedback.astro';
 import FormAjax from '@/components/FormAjax.astro';
 import EmailLink from '@/components/EmailLink.astro';
 
@@ -22,6 +25,7 @@ const products = await getCollection('products', ({ data }) => !data.draft);
 const inquiryItems = products.map(({ slug, data }) => ({
   slug,
   name: data.displayName || data.title,
+  quotePrompt: data.quote_prompt,
   documents: (data.downloads || []).filter((d: { href?: string }) => !d.href || d.href === '#')
     .map((d: { title: string }) => d.title),
 })).sort((a, b) => a.slug.localeCompare(b.slug, 'en'));
@@ -264,6 +268,19 @@ const contactPageSchema = {
                 <FileCheck2 class="inline-block me-1 h-4 w-4 align-text-bottom" aria-hidden="true" />
                 <span>Request TDS</span>
               </p>
+              <p id="document-context" class="mt-2 text-sm leading-6 text-blue-900 [overflow-wrap:anywhere]" hidden>
+                <FileCheck2 class="inline-block me-1 h-4 w-4 align-text-bottom" aria-hidden="true" />
+                <span class="font-semibold">Request document</span>
+                <bdi class="ms-2" id="document-context-name"></bdi>
+              </p>
+              <div id="technical-request" class="mt-2 text-sm leading-6 text-blue-900 [overflow-wrap:anywhere]" hidden>
+                <p class="font-semibold">
+                  <FileCheck2 class="inline-block me-1 h-4 w-4 align-text-bottom" aria-hidden="true" />
+                  <span>Request technical documents</span>
+                </p>
+                <p>In your message, specify the document you need and the destination market.</p>
+              </div>
+              <InquiryGrade />
             </div>
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
@@ -314,29 +331,38 @@ const contactPageSchema = {
                       </div>
                     </div>
                   </div>
-                  <input id="phone" name="Phone" type="tel" autocomplete="tel-national" dir="ltr" required placeholder="Please enter your mobile phone" class="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-[#4A453E] outline-none" />
+                  <input id="phone" name="Phone" type="tel" autocomplete="tel-national" dir="ltr" required placeholder="Number" aria-describedby="phone-help phone-mismatch phone-missing" class="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-[#4A453E] outline-none" />
                   <input type="hidden" name="Full Phone" id="full-phone" />
                   <input type="hidden" name="Selected Code" id="selected-code" value="" />
                 </div>
+                <p id="phone-help" class="mt-1.5 text-sm leading-5 text-slate-700">Select the country code, then enter your number.</p>
+                <p id="phone-mismatch" class="mt-1.5 text-sm text-red-700" role="alert" hidden>The number starts with a different country code. Check the code or enter the local number.</p>
+                <p id="phone-missing" class="mt-1.5 text-sm text-red-700" role="alert" hidden>Enter the phone number after the country code.</p>
                 <p id="code-hint" class="mt-1.5 text-sm text-red-700 hidden" role="alert">Please select your country code</p>
               </div>
 
               <div>
                 <label class={labelClass} for="role">Your Role *</label>
-                <select id="role" name="Your Role" required class={inputClass}>
-                  <option value="">Select your role...</option>
-                  {buyerTypes.map((type) => <option value={type}>{type}</option>)}
-                </select>
+                <div class="wrapped-choice">
+                  <select id="role" name="Your Role" required class={inputClass}>
+                    <option value="">Select your role...</option>
+                    {buyerTypes.map((type) => <option value={type}>{type}</option>)}
+                  </select>
+                  <span data-choice-label aria-hidden="true" hidden></span>
+                </div>
               </div>
 
               <div>
                 <label class={labelClass} for="productInterest">Product Interest</label>
-                <select id="productInterest" name="Product Interest" data-items={JSON.stringify(inquiryItems)} class={inputClass}>
-                  <option value="">Select product interest...</option>
-                  {productInterests.map(item => (
-                    <option value={item.title} data-category={item.slug} data-products={item.items}>{item.title}</option>
-                  ))}
-                </select>
+                <div class="wrapped-choice">
+                  <select id="productInterest" name="Product Interest" data-items={JSON.stringify(inquiryItems)} class={inputClass}>
+                    <option value="">Select product interest...</option>
+                    {productInterests.map(item => (
+                      <option value={item.title} data-category={item.slug} data-products={item.items}>{item.title}</option>
+                    ))}
+                  </select>
+                  <span data-choice-label aria-hidden="true" hidden></span>
+                </div>
               </div>
 
               <div>
@@ -347,6 +373,7 @@ const contactPageSchema = {
 
             <div>
               <label class={labelClass} for="message">Message *</label>
+              <p id="quote-prompt" class="mb-2 text-sm leading-6 text-slate-700 [overflow-wrap:anywhere]" hidden></p>
               <textarea id="message" name="Message" rows="6" required placeholder="Tell us your application, required specifications, quantity, destination port, or any technical questions." class={`${inputClass} resize-y`}></textarea>
             </div>
 
@@ -363,6 +390,7 @@ const contactPageSchema = {
               </div>
             </div>
             <div class="space-y-4">
+              <InquiryFeedback />
               <button type="submit" class="inline-flex w-full items-center justify-center rounded-xl bg-[#1E4F9A] px-10 py-4 text-base font-bold text-white shadow-lg transition hover:bg-[#163D79] hover:-translate-y-0.5 group">
                 Submit Inquiry
                 <ArrowRight class="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -425,8 +453,21 @@ const contactPageSchema = {
 
   <!-- Inquiry context and phone selector logic -->
   <script>
+    import { syncChoiceLabel } from '@/scripts/choice-label';
+    import { inquiryPhone } from '@/lib/inquiry-phone.mjs';
+    import { inquiryGrade } from '@/scripts/inquiry-grade';
     import { resolveInquiry } from '@/lib/inquiry-context.mjs';
+    import { basePath } from '@/i18n/routes.mjs';
     const productInterest = document.getElementById('productInterest') as HTMLSelectElement;
+    for (const select of document.querySelectorAll<HTMLSelectElement>('.wrapped-choice select')) {
+      const sync = () => syncChoiceLabel(select);
+      select.addEventListener('input', sync);
+      select.addEventListener('change', sync);
+      select.form?.addEventListener('reset', () => queueMicrotask(sync));
+      window.addEventListener('pageshow', sync);
+      sync();
+    }
+    const grade = inquiryGrade(productInterest.form);
     const specificProduct = document.getElementById('specific-product') as HTMLInputElement;
     const inquiryIntent = document.getElementById('inquiry-intent') as HTMLInputElement;
     const sourcePage = document.getElementById('source-page') as HTMLInputElement;
@@ -436,6 +477,31 @@ const contactPageSchema = {
     const context = document.getElementById('product-context');
     const name = document.getElementById('product-context-name');
     const tdsContext = document.getElementById('tds-context');
+    const documentContext = document.getElementById('document-context');
+    const technicalRequest = document.getElementById('technical-request');
+    const documentName = document.getElementById('document-context-name');
+    const quotePrompt = document.getElementById('quote-prompt');
+    const message = document.getElementById('message');
+
+    function showRequestDetails(slug = '', intent = '') {
+      // Both the quotation prompt and document label come from the local catalog.
+      // Neither URL text nor suggested wording is inserted in the buyer's message.
+      const item = items.find((entry: { slug: string }) => entry.slug === slug);
+      if (technicalRequest) technicalRequest.hidden = !item || intent !== 'Request technical documents';
+      if (quotePrompt && message) {
+        const hint = intent === 'quote' ? item?.quotePrompt : '';
+        quotePrompt.textContent = hint || '';
+        quotePrompt.hidden = !hint;
+        if (hint) message.setAttribute('aria-describedby', quotePrompt.id);
+        else if (technicalRequest && !technicalRequest.hidden) message.setAttribute('aria-describedby', technicalRequest.id);
+        else message.removeAttribute('aria-describedby');
+      }
+      if (!documentContext || !documentName) return;
+      const index = item?.documents.findIndex((label: string) => intent === 'Request ' + label) ?? -1;
+      const label = index >= 0 ? item.documentLabels?.[index] ?? item.documents[index] : '';
+      documentName.textContent = label;
+      documentContext.hidden = !label;
+    }
 
     function applyInquiry() {
       const params = new URLSearchParams(window.location.search);
@@ -447,12 +513,23 @@ const contactPageSchema = {
       const match = slug && options.find(option => option.dataset.products?.split(' ').includes(slug));
       const initial = match || options.find(option => option.value === params.get('category'));
       if (initial) productInterest.value = initial.value;
+      syncChoiceLabel(productInterest);
       if (context && name && match && Object.prototype.hasOwnProperty.call(catalog, slug)) {
         name.textContent = catalog[slug];
         context.hidden = false;
         productInterest.dataset.item = slug;
       }
       if (tdsContext) tdsContext.hidden = !match || intent !== 'tds';
+      showRequestDetails(match ? slug : '', intent);
+      // Accept only a single catalog option from a matching product link.
+      const direct = basePath(source) === "/products/" + slug + "/" &&
+        (!params.has("item") || params.get("item") === slug);
+      const viaDocuments = basePath(source) === "/technical/" && intent === "Request technical documents" &&
+        params.get("item") === slug;
+      const linked = match && intent && (direct || viaDocuments) && params.get("product") === product &&
+        ["source", "product", "intent", "grade"].every(key => params.getAll(key).length === 1) &&
+        params.getAll("item").length <= 1;
+      grade?.show(match && intent ? slug : "", linked ? params.get("grade") ?? "" : "");
       specificProduct.value = product;
       inquiryIntent.value = intent;
       sourcePage.value = source || window.location.pathname;
@@ -465,9 +542,13 @@ const contactPageSchema = {
       delete productInterest.dataset.item;
       if (context) context.hidden = true;
       if (tdsContext) tdsContext.hidden = true;
+      showRequestDetails();
+      grade?.show();
       specificProduct.value = '';
       inquiryIntent.value = '';
     });
+
+    productInterest.form?.addEventListener("reset", () => queueMicrotask(applyInquiry));
 
     const selector = document.getElementById('country-selector');
     const trigger = selector?.querySelector('button');
@@ -544,37 +625,56 @@ const contactPageSchema = {
       emptyResult.hidden = countryItems.some(item => item.style.display !== 'none');
     });
 
+    const defaultCode = currentCodeDisplay?.textContent || '';
+    const mismatch = document.getElementById('phone-mismatch')!;
+    const missing = document.getElementById('phone-missing')!;
+    const fullPhoneInput = document.getElementById('full-phone') as HTMLInputElement;
+
+    function clearPhoneError() {
+      fullPhoneInput.value = '';
+      mismatch.hidden = missing.hidden = true;
+      phoneInput.removeAttribute('aria-invalid');
+      document.getElementById('code-hint')?.classList.add('hidden');
+      phoneContainer?.classList.remove('!border-red-400');
+      trigger?.removeAttribute('aria-invalid');
+    }
+    phoneInput.addEventListener('input', clearPhoneError);
+    phoneInput.form?.addEventListener('reset', () => queueMicrotask(() => {
+      selectedCodeInput.value = '';
+      if (currentCodeDisplay) currentCodeDisplay.textContent = defaultCode;
+      clearPhoneError();
+      setPicker(false);
+    }));
+
     // Select Logic
     countryItems.forEach(item => {
       item.addEventListener('click', () => {
         const code = item.getAttribute('data-code') || '';
         if (currentCodeDisplay) currentCodeDisplay.innerText = code;
         if (selectedCodeInput) selectedCodeInput.value = code;
-        document.getElementById('code-hint')?.classList.add('hidden');
-        phoneContainer?.classList.remove('!border-red-400');
-        trigger?.removeAttribute('aria-invalid');
+        clearPhoneError();
         setPicker(false);
         phoneInput.focus();
       });
     });
 
-    // Form validation — require country code + phone number
-    const form = selector?.closest('form');
-    const fullPhoneInput = document.getElementById('full-phone') as HTMLInputElement;
-    form?.addEventListener('submit', (e) => {
-      // Populate before FormAjax constructs the submission payload.
-      fullPhoneInput.value = '';
-      if (!selectedCodeInput?.value || !phoneInput?.value.trim()) {
-        e.preventDefault();
-        document.getElementById('code-hint')?.classList.remove('hidden');
-        phoneContainer?.classList.add('!border-red-400');
-        trigger?.setAttribute('aria-invalid', 'true');
-        trigger?.focus();
-        selector?.scrollIntoView({ block: 'center' });
+    // Validate before FormAjax constructs the request, keeping the original input intact.
+    phoneInput.form?.addEventListener('submit', (event) => {
+      clearPhoneError();
+      const { full, error } = inquiryPhone(selectedCodeInput.value, phoneInput.value);
+      if (!error) {
+        fullPhoneInput.value = full;
         return;
       }
-      const number = phoneInput.value.trim().replace(/[\s().-]/g, '');
-      fullPhoneInput.value = number.startsWith(selectedCodeInput.value) ? number : selectedCodeInput.value + number;
+      event.preventDefault();
+      phoneContainer?.classList.add('!border-red-400');
+      const control = error === 'code' ? trigger : phoneInput;
+      if (error === 'code') document.getElementById('code-hint')?.classList.remove('hidden');
+      else if (error === 'mismatch') mismatch.hidden = false;
+      else missing.hidden = false;
+      control?.setAttribute('aria-invalid', 'true');
+      control?.focus();
+      control?.scrollIntoView({ block: 'center' });
     }, { capture: true });
   </script>
 <FormAjax />

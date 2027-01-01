@@ -1,0 +1,51 @@
+---
+import GradePicker from './GradePicker.astro';
+import TechnicalMatrix from './TechnicalMatrix.astro';
+import { gradesFor } from '../lib/product-grades';
+
+type Test = { label: string; unit: string; requirement: string };
+interface Props {
+  slug: string;
+  pure: Test[];
+  hybrid: Test[];
+  specs: { label: string; value: string }[];
+}
+
+const { slug, pure, hybrid, specs } = Astro.props;
+const grades = gradesFor(slug);
+const columns = [
+  { key: 'label', label: 'Test Item' },
+  { key: 'unit', label: 'Unit' },
+  ...grades.map(grade => ({ key: grade.column!, label: grade.label })),
+];
+
+// Only compare measurements present in both tables with the same units.
+// Keep gel time, no-flow time and test-specific limits in their own tables.
+const data = [
+  ['Solid content', '%', 'Solid Content'],
+  ['Tensile strength', 'MPa', 'Tensile Strength'],
+  ['Elongation at break', '%', 'Elongation'],
+].map(([label, unit, property]) => {
+  function read(rows: Test[], type: string) {
+    const matches = rows.filter(row => row.label === label && row.unit === unit);
+    const value = matches[0]?.requirement;
+    const spec = specs.find(row => row.label === type + ' — ' + property)?.value;
+    if (matches.length !== 1 || !value || spec !== value + (unit === '%' ? '%' : ' ' + unit)) {
+      throw new Error('Check the ' + type + ' polyurea data for ' + label);
+    }
+    return value;
+  }
+  return { label, unit, requirement: read(pure, 'Pure'), value: read(hybrid, 'Hybrid') };
+});
+if (grades[0]?.code !== 'pure' || grades[0].column !== 'requirement' ||
+    grades[1]?.code !== 'hybrid' || grades[1].column !== 'value' || grades.length !== 2) {
+  throw new Error('Check the polyurea comparison columns');
+}
+---
+<GradePicker slug={slug} grades={grades} />
+<TechnicalMatrix kind="comparison" grades={grades} caption="Pure and hybrid spray polyurea" columns={columns} rows={data} />
+<p class="mt-4 text-sm leading-6 text-slate-700">The pure grade lists no-flow time. The hybrid lists gel time. Check each test condition before comparing setting times.</p>
+<div class="mb-8 mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-blue-900">
+  <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="#pure-polyurea">Pure grade data</a>
+  <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="#hybrid-polyurea">Hybrid grade data</a>
+</div>

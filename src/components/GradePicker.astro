@@ -1,0 +1,47 @@
+---
+import type { ProductGrade } from '../lib/product-grades';
+interface Props {
+  slug: string;
+  grades: readonly ProductGrade[];
+}
+const { slug, grades } = Astro.props;
+const sheet = grades.every(grade => !grade.column);
+---
+<fieldset data-grade-picker={slug} class="not-prose" hidden>
+  <legend>{sheet ? "Sheet type" : "Product grade"}</legend>
+  <div class="options">
+    <label>
+      <input type="radio" name="compare-grade" value="" checked />
+      <span>{sheet ? "All types" : "All grades"}</span>
+    </label>
+    {grades.map(grade => (
+      <label>
+        <input type="radio" name="compare-grade" value={grade.code} />
+        <span>{grade.label}</span>
+      </label>
+    ))}
+  </div>
+  <p>{sheet ? "Select a sheet type to highlight the matching row and include it in your inquiry." : "Select a grade to highlight its values and include it in your inquiry."}</p>
+</fieldset>
+<script>
+  import { setupGradeComparison } from '../scripts/inquiry-grade';
+  setupGradeComparison();
+</script>
+<style>
+  fieldset { min-width: 0; margin-block: 0 1.25rem; border: 0; padding: 0; }
+  legend { margin-bottom: .6rem; font-size: .9375rem; font-weight: 700; color: #0f2941; }
+  .options { display: flex; gap: .5rem; flex-wrap: wrap; }
+  label { display: flex; gap: .5rem; align-items: center; position: relative; cursor: pointer;
+    padding: .625rem 1rem; min-height: 2.875rem; border-radius: .75rem; border: 1px solid #cbd5e1;
+    background: #fff; font-weight: 600; color: #1e3a5f; font-size: .875rem; line-height: 1.375; }
+  label:hover { border-color: #2563eb; }
+  input { appearance: auto; margin: 0; width: 1rem; height: 1rem; flex: none; accent-color: #1e40af; }
+  label:has(:checked) { border-color: #1d4ed8; color: #1e3a8a; background: #eff6ff; box-shadow: inset 0 0 0 1px #1d4ed8; }
+  label:has(:focus-visible) { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+  p { color: #475569; margin-top: .625rem; font-size: .875rem; line-height: 1.5; }
+  @media (max-width: 38rem) {
+    .options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .options:has(> :last-child:nth-child(odd)) label:first-child { grid-column: 1 / -1; }
+    label { padding-inline: .625rem; overflow-wrap: anywhere; }
+  }
+</style>

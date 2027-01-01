@@ -2,6 +2,10 @@
 title: "Two-Component Polyurethane Waterproof Coating | Tianyuan"
 displayName: "Two-Component Polyurethane Waterproof Coating"
 catalog_summary: "Two-part PU for basements, wet areas and protected roofs."
+updatedDate: "2027-01-01T05:11:14+08:00"
+hero_specs: ["Curing Mechanism","Application Method","Protective Finish"]
+project_checks: ["underground","wet"]
+quote_prompt: "Give the area to coat and the protective finish. For a repeat order, include the pack sizes for both components."
 category: "waterproof-coatings"
 order: 66
 detail_layout: "coating-v1"
@@ -10,7 +14,7 @@ coating_details:
     - image: "/images/two-component-pu-application-pipe-detail-v1.webp"
       title: "Pipe and wall-floor junction treatment — application illustration"
       alt: "Illustration of polyurethane coating brushed around a pipe base and concrete wall-floor junction before a protective finish"
-  intro: "A two-component liquid coating for continuous, flexible waterproofing on prepared concrete. Suitable for basements, wet areas and protected roof assemblies."
+  intro: "Parts A and B react after mixing to form a flexible coating on concrete. For basements, wet areas and roofs, include the protective finish in the specification."
   overview: "For prepared concrete in basements, wet areas, terraces and roofs with a protective finish. Apply after treating corners, joints and pipe penetrations."
   notice: "A protective finish is required. For roofs exposed directly to sunlight or foot traffic, contact us to discuss a suitable waterproofing system."
   highlights:
@@ -115,13 +119,12 @@ supply_info:
     text: "Request the A/B component pack sizes and total set weight with your quotation so site batching can be planned."
   - title: "Technical Requirements"
     text: "Include required performance criteria, film thickness and any drawings so the product and application requirements can be reviewed together."
+related_note: "Compare curing method and application equipment for the proposed coating. Check the required primer and finish for each system."
 related_products:
-  - title: "Single-Component Polyurethane Waterproof Coating"
-    image: "https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp"
-    href: "/products/polyurethane-waterproof-coating-factory/"
-  - title: "JS Polymer Cement Waterproof Coating"
-    image: "https://img.tyuanwaterproof.com/products/js-polymer-cement-coating.webp"
-    href: "/products/polymer-cement-js-waterproof-coating-factory/"
+  - href: "/products/polyurethane-waterproof-coating-factory/"
+  - href: "/products/polymer-cement-js-waterproof-coating-factory/"
+  - href: "/products/spray-polyurea-waterproofing-coating/"
+  - href: "/products/spraying-quick-setting-rubber-asphalt-waterproof-coating/"
 faqs:
   - question: "How does it differ from single-component polyurethane coating?"
     answer: "This product requires mixing Part A and Part B before application. Single-component PU does not require separate A/B mixing and cures with moisture. Choose according to the project specification and site handling requirements."

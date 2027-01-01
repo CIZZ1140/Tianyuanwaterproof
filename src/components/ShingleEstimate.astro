@@ -1,0 +1,96 @@
+---
+import { Calculator } from 'lucide-astro';
+
+interface Props {
+  coverage?: number;
+  note: string;
+}
+
+const { coverage, note } = Astro.props;
+const inputs = [
+  { key: 'area', label: 'Sloped roof area (m²)', value: '' },
+  { key: 'extra', label: 'Extra for cuts (%)', value: '0' },
+  { key: 'coverage', label: 'Installed coverage per bundle (m²)', value: coverage ?? '' },
+];
+---
+
+<section id="bundle-estimate" aria-labelledby="bundle-title" tabindex="-1"
+  class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm [overflow-wrap:anywhere] sm:p-9">
+  <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
+    <div>
+      <h2 id="bundle-title" class="flex items-start gap-3 text-xl font-black text-slate-950 sm:text-2xl">
+        <Calculator aria-hidden="true" class="mt-0.5 h-6 w-6 shrink-0 text-blue-700" />
+        <span>How many bundles of shingles do I need?</span>
+      </h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-700">Add a cutting allowance to the sloped roof area. Divide by the installed coverage per bundle and round up once.</p>
+      <p data-bundle-note class="mt-4 rounded-xl bg-blue-50 px-4 py-3 text-sm font-semibold leading-6 text-blue-950">{note}</p>
+      <p class="mt-3 text-sm leading-6 text-slate-600">Confirm the layout and coverage with the supplier. Count underlayment and ridge caps separately.</p>
+    </div>
+    <div data-shingle-tool data-quote-tool hidden class="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+      <div class="grid gap-3 sm:grid-cols-3">
+        {inputs.map(({ key, label, value }) => (
+          <label class="flex min-w-0 flex-col justify-end gap-2 text-sm font-bold text-slate-800">
+            <span>{label}</span>
+            <input type="text" inputmode="decimal" dir="ltr" autocomplete="off" data-bundle-field={key}
+              value={value} aria-describedby="bundle-format" spellcheck="false"
+              class="min-h-12 w-full min-w-0 rounded-lg border border-slate-400 bg-white px-3 text-base font-normal tabular-nums text-slate-950 focus-visible:outline-blue-700 aria-[invalid=true]:border-red-700" />
+          </label>
+        ))}
+      </div>
+      <p id="bundle-format" class="mt-3 text-sm leading-6 text-slate-600">Use up to 6 digits before the decimal and 2 after it. Omit thousands separators. Enter 0 if cuts are already included.</p>
+      <div role="status" aria-live="polite" aria-atomic="true" class="mt-3">
+        <p id="bundle-error" hidden class="mb-3 text-sm font-semibold text-red-800">Check the highlighted values. Area and coverage must be positive. The allowance cannot be negative.</p>
+        <dl class="grid gap-2 sm:grid-cols-2">
+          <div class="rounded-xl bg-navy px-4 py-3 text-white">
+            <dt class="text-sm font-semibold">Estimated whole bundles</dt>
+            <dd class="mt-1 text-2xl font-bold tabular-nums"><bdi dir="ltr" data-bundle-result="bundles">—</bdi></dd>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-navy">
+            <dt class="text-sm font-semibold">Nominal coverage (m²)</dt>
+            <dd class="mt-1 text-2xl font-bold tabular-nums"><bdi dir="ltr" data-bundle-result="covered">—</bdi></dd>
+          </div>
+        </dl>
+      </div>
+      <button data-bundle-reset type="button" class="mt-3 min-h-11 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-navy hover:border-blue-700">Reset estimate</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { readShingleField, shingleQuantity } from '../lib/shingle-quantity.mjs';
+
+  for (const tool of document.querySelectorAll<HTMLElement>('[data-shingle-tool]')) {
+    const fields = Array.from(tool.querySelectorAll<HTMLInputElement>('[data-bundle-field]'));
+    const error = tool.querySelector<HTMLElement>('#bundle-error')!;
+    const format = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 2 });
+
+    function update() {
+      const values: Record<string, string> = {};
+      let invalid = false;
+      for (const field of fields) {
+        const key = field.dataset.bundleField!;
+        values[key] = field.value.trim();
+        const bad = values[key] !== '' && readShingleField(key, values[key]) === null;
+        if (bad) invalid = true;
+        field.setAttribute('aria-invalid', String(bad));
+        field.setAttribute('aria-describedby', bad ? 'bundle-format bundle-error' : 'bundle-format');
+      }
+      error.hidden = !invalid;
+      const estimate = shingleQuantity(values);
+      for (const output of tool.querySelectorAll<HTMLElement>('[data-bundle-result]')) {
+        const key = output.dataset.bundleResult as keyof NonNullable<typeof estimate>;
+        output.textContent = estimate ? format.format(estimate[key]) : '—';
+      }
+    }
+
+    tool.addEventListener('input', update);
+    window.addEventListener('pageshow', update);
+    tool.querySelector('[data-bundle-reset]')!.addEventListener('click', () => {
+      for (const field of fields) field.value = field.defaultValue;
+      update();
+      fields[0].focus();
+    });
+    tool.hidden = false;
+    update();
+  }
+</script>

@@ -2,6 +2,18 @@
 title: "Butyl Waterproof Sealing Tape for Metal Roof Joints | Roll Supply"
 displayName: "Butyl Rubber Waterproof Sealing Tape"
 catalog_summary: "Pressure-sensitive tape for metal roof laps and building joints."
+updatedDate: "2027-01-01T04:17:55+08:00"
+hero_specs: ["Order Widths","Order Thicknesses","Roll Lengths"]
+project_checks: ["metal","tapes"]
+use_guide:
+  title: "Can I compare peel values to choose a roof tape?"
+  text: "The target for this butyl tape refers to sheet metal. The bitumen tape lists a value for an aluminum plate. Ask for tests on the same surface under the same conditions before comparing the figures."
+  links:
+    - href: "/products/self-adhesive-bitumen-tape-wholesale/"
+      label: "Aluminum-faced bitumen tape for flashing details"
+    - href: "/products/tpe-joint-lap-tape-reinforcement/"
+      label: "TPE tape with fleece edges for movement joints"
+quote_prompt: "For a butyl tape quote, give the total joint length and the width to cover. Add your preferred roll length if known."
 category: "waterproof-tapes"
 featured: true
 order: 80
@@ -9,7 +21,7 @@ product_category: "Waterproof Tapes"
 main_image: "https://img.tyuanwaterproof.com/products/butyl-tape.webp"
 image: "https://img.tyuanwaterproof.com/products/butyl-tape.webp"
 meta_description: "Butyl rubber waterproof sealing tape for metal roof laps and building joints. Compare roll sizes, facing, peel adhesion and project acceptance indices. Request a quote."
-hero_description: "Pressure-sensitive butyl sealing tape for building-envelope joints and metal-roof details. Specify the substrate, joint profile, facing, roll size and exposure condition together so the supplied tape and installation method match the project."
+hero_description: "This single-sided butyl tape seals metal roof laps and building joints. Send the substrate, joint profile and exposure so the supplier can check the facing and width."
 hero_tags:
   - "Butyl Rubber Tape"
   - "Metal Roof Laps"
@@ -46,21 +58,29 @@ quick_facts:
     text: "Heat resistance and low-temperature bending are laboratory checks. Site application temperature and service exposure must be selected from the offered grade's instructions."
 applications:
   - title: "Metal Roof Side and End Laps"
+    icon: "factory"
     text: "Seal specified laps in profiled or standing-seam metal systems, with tape position and compression coordinated with the panel manufacturer's fastening detail."
   - title: "Flashings and Penetrations"
+    icon: "wrench"
     text: "Detail roof curbs, skylights, pipe collars and gutter junctions where a continuous pressure-applied seal can be formed on a prepared surface."
   - title: "Membrane Laps and Repairs"
+    icon: "layers"
     text: "Use a compatible butyl configuration for selected polymer-membrane laps or patches only after checking the membrane surface and system approval."
   - title: "Concrete-to-Metal Transitions"
+    icon: "building"
     text: "Plan a suitable facing, substrate preparation and primer where porous mineral surfaces meet metal or prefabricated building components."
 features:
   - title: "Defined Backing and Adhesive Configuration"
+    icon: "layers"
     text: "The protective face, butyl layer and release liner are specified together. A faced patch tape and an exposed double-sided lap strip should not be treated as the same product."
   - title: "Pressure-Sealed Contact"
+    icon: "grip"
     text: "Butyl conforms to sound, prepared profiles when rolled firmly. Corners, fastener rows and overlap ends need continuous contact without trapped air or stretched edges."
   - title: "Measured Adhesion After Conditioning"
+    icon: "clipboard"
     text: "A project can require peel checks at standard conditions and after heat, alkali or water conditioning on the intended substrate, rather than relying on a generic strong-adhesion claim."
   - title: "Roll Supply That Matches the Detail"
+    icon: "ruler"
     text: "Select width, thickness, length, facing and carton marking by drawing and order quantity. Quoting the complete roll schedule avoids comparing unlike tape formats."
 technical_scope: "Single-sided metal-sheet joint tape — project acceptance targets"
 technical_data:
@@ -103,8 +123,10 @@ application_guide:
     text: "Check continuous contact, overlap continuity, termination and panel fastening or cover details. Protect the tape during subsequent work and inspect representative adhesion where specified."
 packaging:
   - title: "Roll and Carton Schedule"
+    icon: "package"
     text: "Quote by facing, width, thickness, roll length, color, roll count and carton count. Confirm the chosen combination before setting pallet and container quantities."
   - title: "Technical Documents and Samples"
+    icon: "file"
     text: "Request the offered grade's TDS, SDS, product classification, test record and substrate-compatibility information. Approve a roll sample and facing appearance for the project."
 downloads:
   - title: "Butyl Sealing Tape TDS"
@@ -115,16 +137,11 @@ downloads:
     description: "Request substrate preparation and joint-sealing instructions."
     type: "PDF"
     href: ""
+related_note: "Compare the joint and substrate first. A tape for a local detail and a coating for a wider roof area have different coverage requirements."
 related_products:
-  - title: "Self-Adhesive Bitumen Tape"
-    image: "https://img.tyuanwaterproof.com/products/bitumen-tape.webp"
-    href: "/products/self-adhesive-bitumen-tape-wholesale/"
-  - title: "Metal Roof Waterproof Coating"
-    image: "https://img.tyuanwaterproof.com/products/metal-roof-acrylic-coating.webp"
-    href: "/products/metal-roof-steel-structure-waterproof-coating/"
-  - title: "EPDM Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/epdm-rubber-waterproofing-membrane.webp"
-    href: "/products/epdm-waterproofing-membrane-wholesale/"
+  - href: "/products/self-adhesive-bitumen-tape-wholesale/"
+  - href: "/products/metal-roof-steel-structure-waterproof-coating/"
+  - href: "/products/tpe-joint-lap-tape-reinforcement/"
 faqs:
   - question: "Is this tape the same as a bitumen repair tape?"
     answer: "No. This page covers butyl-rubber sealing tape. Bitumen repair tape uses a different adhesive chemistry; compare substrate compatibility, facing, exposure and system approval before substituting one for the other."

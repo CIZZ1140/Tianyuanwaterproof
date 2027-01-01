@@ -9,7 +9,7 @@ import fullPageLocalization from './src/i18n/localize-html.mjs';
 // Record substantive changes for pages whose content has no date field.
 const lastModified = new Map([
   ['/privacy-policy/', '2026-12-27'],
-  ['/contact/', '2026-12-27'],
+  ['/contact/', '2027-01-01T05:56:46+08:00'],
   ['/about/', '2026-12-27'],
   ['/applications/roof-waterproofing/', '2026-12-27'],
   ['/applications/underground-waterproofing/', '2026-12-27'],
@@ -38,24 +38,37 @@ const lastModified = new Map([
   ['/3d/bitumen-roof/', '2026-12-27'],
   ['/categories/waterproof-coatings/', '2026-12-27'],
   ['/products/metal-roof-steel-structure-waterproof-coating/', '2026-12-21'],
-  ['/products/tpo-walkway-pad-manufacturer/', '2026-12-27'],
-  ['/products/tpo-waterproofing-membrane-manufacturer/', '2026-12-27'],
-  ['/products/pvc-waterproofing-membrane-manufacturer/', '2026-12-27'],
-  ['/products/polyurethane-waterproof-coating-factory/', '2026-12-24'],
-  ['/products/two-component-polyurethane-waterproof-coating/', '2026-12-24']
+  ['/products/polyurethane-waterproof-coating-factory/', '2026-12-24']
 ]);
 
-const blogDirectory = new URL('./src/content/blog/', import.meta.url);
+function* publishedEntries(collection) {
+  const directory = new URL(`./src/content/${collection}/`, import.meta.url);
+  for (const file of readdirSync(directory).filter(name => name.endsWith('.md'))) {
+    const source = readFileSync(new URL(file, directory), 'utf8');
+    const frontmatter = source.match(/^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/)?.[1];
+    if (!frontmatter || /^draft:\s*true\b/m.test(frontmatter)) continue;
+    yield { path: `/${collection}/${file.slice(0, -3)}/`, frontmatter };
+  }
+}
+
+// Product editors set updatedDate on substantive revisions. A checkout,
+// rebuild or copyright change must leave all other lastmod values alone.
+for (const { path, frontmatter } of publishedEntries('products')) {
+  const updated = frontmatter.match(/^updatedDate:[ \t]*["']?([^\s"'#]+)/m)?.[1];
+  if (!updated) continue;
+  if (!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2}))?$/.test(updated) || !Number.isFinite(Date.parse(updated))) {
+    throw new Error(`Invalid updatedDate on ${path}. Use a date or an ISO timestamp with a time zone.`);
+  }
+  lastModified.set(path, updated);
+}
+
 let latestPublication = '';
-for (const file of readdirSync(blogDirectory).filter(name => name.endsWith('.md'))) {
-  const source = readFileSync(new URL(file, blogDirectory), 'utf8');
-  const frontmatter = source.match(/^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/)?.[1];
-  const updated = frontmatter?.match(/^updatedDate:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
-  const published = frontmatter?.match(/^publishDate:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
-  if (/^draft:\s*true\b/m.test(frontmatter ?? '')) continue;
+for (const { path, frontmatter } of publishedEntries('blog')) {
+  const updated = frontmatter.match(/^updatedDate:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+  const published = frontmatter.match(/^publishDate:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
   if (published && published > latestPublication) latestPublication = published;
   const date = updated || published;
-  if (date) lastModified.set(`/blog/${file.slice(0, -3)}/`, date);
+  if (date) lastModified.set(path, date);
 }
 
 // A newly published guide shifts the entries on every paginated archive.

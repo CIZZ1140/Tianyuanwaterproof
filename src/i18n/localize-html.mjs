@@ -57,7 +57,7 @@ export function mapStrings(document, translate) {
     if (!skip) for (const item of node.attrs || []) {
       if (visibleAttributes.has(item.name) && item.value.trim() && needsTranslation(item.value.trim())) item.value = translate(item.value.trim());
     }
-    if (node.tagName === 'meta' && ['description','og:title','og:description','twitter:title','twitter:description'].includes(attr(node,'name') || attr(node,'property'))) {
+    if (node.tagName === 'meta' && ['description','og:title','og:description','og:image:alt','twitter:title','twitter:description','twitter:image:alt'].includes(attr(node,'name') || attr(node,'property'))) {
       const value = attr(node,'content');
       if (value && needsTranslation(value)) set(node,'content',translate(value));
     }
@@ -85,6 +85,32 @@ function prepareComparisons(document) {
     }
     const kind = attr(container, 'data-comparison');
     if (!kind) return;
+    // PVC and TPO have different row orders. Read each visible type code
+    // after translation, and fail the build on missing or ambiguous rows.
+    const codes = attr(container, 'data-sheet-codes');
+    if (codes) {
+      const tables = children(container, 'table');
+      const pending = new Set(codes.split(' '));
+      if (tables.length !== 1) throw new Error('Expected one sheet comparison table');
+      const table = tables[0];
+      for (const row of children(children(table, 'tbody')[0], 'tr')) {
+        const first = row.childNodes.find(n => n.tagName === 'td' || n.tagName === 'th');
+        const tokens = nodeText(first).trim().split(/\s+/);
+        const found = codes.split(' ').filter(code => tokens.includes(code));
+        if (found.length !== 1 || !pending.delete(found[0])) {
+          throw new Error('Check sheet code in ' + nodeText(first));
+        }
+        set(row, 'data-grade-row', found[0]);
+      }
+      if (pending.size) throw new Error('Missing sheet types ' + [...pending].join(', '));
+      if (kind === 'types') {
+        // Place the control after the Markdown heading and its explanation.
+        const picker = children(container, 'fieldset').find(n => attr(n, 'data-grade-picker'));
+        if (!picker) throw new Error('Missing sheet selector');
+        container.childNodes.splice(container.childNodes.indexOf(picker), 1);
+        container.childNodes.splice(container.childNodes.indexOf(table), 0, picker);
+      }
+    }
     let heading;
     for (const table of container.childNodes || []) {
       if (/^h[2-6]$/.test(table.tagName)) heading = table;
@@ -147,14 +173,14 @@ function prepareComparisons(document) {
 
 // Protect short technical expressions after translation. The text itself
 // remains unchanged for copying, search and Arabic directional isolation.
-const specExpression = /(?:[≥≤<>±−-]\s*)?\d+(?:[.,]\d+)?(?:\s*[±–-]\s*\d+(?:[.,]\d+)?)?(?:\s*(?:°C|MPa|kPa|kN(?:\/m)?|N\/mm|mm|cm|k?g\/m[²³]|kg|m[²³]?|%|min|h|s|g)(?![a-zA-Z]))?/gu;
+const specExpression = /(?:[≥≤<>±−-]\s*)?\d+(?:[.,]\d+)?(?:\s*[±–-]\s*\d+(?:[.,]\d+)?)?(?:\s*(?:°C|MPa|kPa|kN(?:\/m)?|N(?:\/[cm]m)?|mm|cm|k?g\/m[²³]|kg|m[²³]?|%|min|h|s|g)(?![a-zA-Z]))?/gu;
 function keepSpecExpressions(document) {
   // Only the leaves containing a measurement or row name are eligible.
-  function group(node) {
+  function group(node, measurementsOnly = false) {
     if (!node.childNodes?.length) return;
     node.childNodes = node.childNodes.flatMap(child => {
       if (child.nodeName !== '#text') {
-        group(child);
+        group(child, measurementsOnly);
         return [child];
       }
       const value = child.value;
@@ -162,6 +188,7 @@ function keepSpecExpressions(document) {
       const parts = [];
       for (const hit of value.matchAll(specExpression)) {
         if (!/[\s±–-]/u.test(hit[0])) continue;
+        if (measurementsOnly && !/[a-zA-Z%°]/u.test(hit[0])) continue;
         if (hit.index > start) parts.push({ ...text(value.slice(start, hit.index)), parentNode: node });
         const span = {nodeName:'span', tagName:'span', namespaceURI:'http://www.w3.org/1999/xhtml', attrs:[], parentNode:node};
         set(span, 'data-spec-expression', '');
@@ -174,7 +201,32 @@ function keepSpecExpressions(document) {
       return parts;
     });
   }
+  // Preserve quantities in plain product descriptions, card titles, questions and worked examples.
+  // Rich text, form controls and existing technical tables have their own markup.
+  walk(document, root => {
+    if (attr(root, 'data-product-hero') === undefined && attr(root, 'data-product-sections') === undefined) return;
+    walk(root, node => {
+      if (attr(node, 'data-faq-question') !== undefined) {
+        group(node, true);
+        return;
+      }
+      if (!['p', 'h3', 'dt', 'dd'].includes(node.tagName)) return;
+      if (node.childNodes.some(child => child.tagName && child.tagName !== 'bdi')) return;
+      let eligible = node.tagName === 'p' || node.tagName === 'h3';
+      for (let parent = node.parentNode; parent && parent !== root; parent = parent.parentNode) {
+        if (parent.tagName === 'table' || attr(parent, 'data-product-specs') !== undefined) return;
+        if (attr(parent, 'data-sheet-mass') !== undefined) eligible = true;
+      }
+      if (eligible) group(node, true);
+    });
+  });
   walk(document, node => {
+    if (node.tagName === 'dl' && attr(node, 'data-product-specs') !== undefined) {
+      walk(node, item => {
+        if (item.tagName === 'dt' || item.tagName === 'dd') group(item);
+      });
+      return;
+    }
     if (node.tagName !== 'table' || !(attr(node, 'data-spec-table') || attr(node, 'data-compare-table'))) return;
     walk(node, cell => {
       if (attr(cell, 'scope') === 'row' || hasClass(cell, 'value') || attr(cell, 'data-comparison-value') !== undefined) group(cell);
@@ -327,6 +379,21 @@ export async function localizePages(directory) {
         }
         // Canonical source page in inquiry metadata must describe the localized page.
         if (node.tagName==='input' && /source page/i.test(attr(node,'name')||'')) set(node,'value',`/${locale}${path}`);
+        if (path === '/contact/' && node.tagName === 'select' && attr(node, 'id') === 'productInterest') {
+          // The English titles identify requests. Keep them stable when translating the receipt.
+          const items = JSON.parse(attr(node, 'data-items'));
+          for (const item of items) {
+            if (item.quotePrompt) {
+              if (!dictionary[item.quotePrompt]) throw new Error('Missing ' + locale + ' quotation prompt: ' + item.slug);
+              item.quotePrompt = dictionary[item.quotePrompt];
+            }
+            item.documentLabels = item.documents.map(title => {
+              if (!dictionary[title]) throw new Error('Missing ' + locale + ' document label: ' + title);
+              return dictionary[title];
+            });
+          }
+          set(node, 'data-items', JSON.stringify(items));
+        }
         if (hasClass(node,'country-item')) {
           const name=attr(node,'data-name');
           if (name && dictionary[name]) set(node,'data-name',`${name} ${dictionary[name]}`);

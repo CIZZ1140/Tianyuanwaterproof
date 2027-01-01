@@ -1,0 +1,59 @@
+---
+const { part } = Astro.props as { part: 'buyer' | 'details' };
+const options = [
+  { code: 'quote', label: 'Factory quote', fields: ['Quantity and unit', 'Destination port'] },
+  { code: 'sample', label: 'Request a sample', fields: ['Sample size or format', 'Delivery city'] },
+  { code: 'tds', label: 'Technical data sheet', fields: ['Document language', 'Required test standard'] },
+  { code: 'oem', label: 'Private label / OEM', fields: ['Packaging or label needs', 'Estimated order quantity'] },
+  { code: 'advice', label: 'Project advice', fields: ['Substrate or surface', 'Project area'] },
+];
+const labelClass = 'mb-1.5 block font-bold';
+const inputClass = 'w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-base text-navy focus:border-brand focus:outline-2 focus:outline-blue-700';
+---
+{part === 'buyer' ? (
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end sm:gap-4">
+    <div class="min-w-0">
+      <label for="quick-country" class={labelClass}>Country or region<span data-required aria-hidden="true"> *</span></label>
+      <input class={inputClass} id="quick-country" name="Country" autocomplete="country-name" required pattern={".*\\S.*"} />
+    </div>
+    <div class="min-w-0">
+      <label for="company-name" class={labelClass}>Company</label>
+      <input class={inputClass} id="company-name" name="Company" autocomplete="organization" />
+    </div>
+    <div class="min-w-0">
+      <label for="quick-phone" class={labelClass}>WhatsApp / Phone</label>
+      <input class={inputClass} id="quick-phone" name="Phone" type="tel" dir="ltr" autocomplete="tel" />
+    </div>
+    <div class="min-w-0">
+      <label for="quick-intent" class={labelClass}>Inquiry type</label>
+      <div class="wrapped-choice">
+        <select id="quick-intent" aria-controls="purpose-details" name="Inquiry Intent" class={inputClass}>
+          {options.map(({ code, label }) => <option value={code}>{label}</option>)}
+        </select>
+        <span data-choice-label aria-hidden="true" hidden></span>
+      </div>
+    </div>
+  </div>
+) : (
+  <div id="purpose-details" data-quick-details>
+    {options.map(({ code, label, fields }) => (
+      <fieldset data-purpose={code} disabled hidden class="min-w-0 rounded-xl border border-slate-200 px-3 pb-3 pt-1">
+        <legend class="max-w-full px-1 text-sm font-bold text-slate-800">
+          <span>{label}</span>
+          <span class="ms-1 font-normal text-slate-600">(optional details)</span>
+        </legend>
+        <div class="grid gap-3 sm:grid-cols-2 sm:items-end">
+          {fields.map((name, index) => (
+            <div class="min-w-0">
+              <label class={labelClass} for={'quick-' + code + '-' + index}>{name}</label>
+              <input class={inputClass} id={'quick-' + code + '-' + index} name={name} type="text" />
+            </div>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+  </div>
+)}
+<style>
+  [data-quick-details]:not(:has(fieldset:not([hidden]))) { display: none; }
+</style>

@@ -2,6 +2,10 @@
 title: "JS Polymer Cement Waterproof Coating | Type I, II & III"
 displayName: "JS Polymer Cement Waterproof Coating"
 catalog_summary: "Cement and polymer components for wet areas, balconies and concrete walls."
+updatedDate: "2027-01-01T04:34:57+08:00"
+hero_specs: ["Available Grades","Elongation at Break","Adhesion Strength"]
+project_checks: ["wet"]
+quote_prompt: "Tell us which surfaces you plan to coat and their total area. If you are still choosing a grade, describe the finish."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:
@@ -9,7 +13,7 @@ coating_details:
     - image: "/images/js-coating-application-wet-area-v1.webp"
       title: "Bathroom waterproofing before tiling — application illustration"
       alt: "Illustration of brush-applied grey polymer cement waterproofing on an unfinished bathroom floor and wall-floor junctions before tiling"
-  intro: Two-component polymer cement coating for concrete and mortar waterproofing. Choose Type I, II or III to match your project.
+  intro: "For bathrooms and balconies, compare elongation and adhesion together. Type I has the highest listed elongation, while Type III has the highest listed adhesion."
   overview: For bathrooms, balconies and protected below-grade concrete. Water-retaining applications require project-specific review.
   notice: Select the grade before ordering. Mixing ratios and liquid/powder pack sizes must match that grade. Confirm any required water-contact
     approvals separately.
@@ -174,16 +178,12 @@ downloads:
     type: "PDF"
     href: ""
 
+related_note: "For a wet room, compare the main waterproofing layer separately from the tape used at joints and corners."
 related_products:
-  - title: "Single-Component PU Waterproof Coating"
-    image: "https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp"
-    href: "/products/polyurethane-waterproof-coating-factory/"
-  - title: "Spray Polyurea Coating"
-    image: "https://img.tyuanwaterproof.com/products/spray-polyurea-coating-v2.webp"
-    href: "/products/spray-polyurea-waterproofing-coating/"
-  - title: "Self-Adhesive Bitumen Membrane"
-    image: "https://img.tyuanwaterproof.com/products/self-adhesive-membrane.webp"
-    href: "/products/self-adhesive-bitumen-waterproofing-membrane-wholesale/"
+  - href: "/products/pp-pe-composite-membrane-factory/"
+  - href: "/products/tpe-joint-lap-tape-reinforcement/"
+  - href: "/products/polyurethane-waterproof-coating-factory/"
+  - href: "/products/two-component-polyurethane-waterproof-coating/"
 
 faqs:
   - question: "Which JS grade should I request?"

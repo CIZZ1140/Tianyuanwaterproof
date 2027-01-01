@@ -4,12 +4,13 @@
   FormAjax: turns any <form data-ajax> into an in-page AJAX submission.
   - Success: the form is replaced in place by a confirmation card (no redirect away from the site).
   - Server-side validation error: inline error message + Turnstile reset + retry stays enabled.
-  - Network/CSP failure: falls back to the native POST so an inquiry is never lost.
+  - Product and contact forms preserve the draft when delivery is uncertain. Other pages keep their native fallback.
   - Fires GA4 events (form_submit_success / form_submit_error) via window.__track when GA4 is configured.
   Used by: /contact/ full form and the site-wide CTA quick form.
 -->
 <script>
   import './pu-guide/journey.js';
+  import { syncChoiceLabel } from '../scripts/choice-label';
   import { getInquiryAttribution } from '@/utils/inquiryAttribution';
 
   (function () {
@@ -20,7 +21,16 @@
     };
 
     function clearMessages(form: HTMLFormElement) {
-      form.querySelectorAll('.form-ajax-error').forEach(function (el) { el.remove(); });
+      form.querySelectorAll('.form-ajax-error').forEach(el => el.remove());
+      const host = form.querySelector<HTMLElement>('[data-inquiry-feedback]');
+      if (host) host.hidden = true;
+    }
+
+    function reveal(box: HTMLElement) {
+      box.dataset.inquiryResult = '';
+      box.tabIndex = -1;
+      box.focus({ preventScroll: true });
+      box.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
 
     function showError(form: HTMLFormElement, message: string) {
@@ -29,28 +39,41 @@
       box.className = 'form-ajax-error mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700';
       box.setAttribute('role', 'alert');
       box.textContent = message;
-      form.prepend(box);
+      const host = form.querySelector<HTMLElement>('[data-inquiry-feedback]');
+      if (host) {
+        host.append(box);
+        host.hidden = false;
+        reveal(box);
+      } else {
+        form.prepend(box);
+      }
       // Turnstile tokens expire (~5 min); force a fresh challenge after a server-side rejection.
       if (trackingWindow.turnstile) {
         const widget = form.querySelector<HTMLElement>('.cf-turnstile');
-        if (widget) trackingWindow.turnstile.reset(widget);
+        try {
+          if (widget) trackingWindow.turnstile.reset(widget);
+        } catch { /* An expired widget must not trigger a second POST. */ }
       }
     }
 
     function showSuccess(form: HTMLFormElement) {
       var wrap = document.createElement('div');
-      wrap.className = 'rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center';
+      const feedback = form.querySelector('[data-inquiry-feedback]');
+      wrap.className = 'rounded-2xl border border-emerald-200 bg-emerald-50 text-center ' + (feedback ? 'px-4 py-5' : 'p-8');
       wrap.setAttribute('role', 'status');
       var heading = document.createElement('p');
       heading.className = 'text-lg font-black text-emerald-800';
-      heading.textContent = form.dataset.successTitle || 'Inquiry received - thank you!';
+      heading.textContent = form.dataset.successTitle || (feedback ? 'Inquiry submitted' : 'Inquiry received - thank you!');
       var note = document.createElement('p');
       note.className = 'mt-2 text-sm leading-6 text-emerald-700';
-      note.textContent = form.dataset.successNote || 'Our sales team will reply within 1 business day. Adding your quantity, specification and destination port to your email thread helps us quote faster.';
+      note.textContent = form.dataset.successNote || (feedback
+        ? 'Thank you. Our team will review your request and contact you.'
+        : 'Our sales team will reply within 1 business day. Adding your quantity, specification and destination port to your email thread helps us quote faster.');
       wrap.appendChild(heading);
       wrap.appendChild(note);
       if (form.parentNode) form.parentNode.insertBefore(wrap, form);
       form.style.display = 'none';
+      if (feedback) reveal(wrap);
     }
 
     function fire(form: HTMLFormElement, name: string, extra: Record<string, string> = {}) {
@@ -82,19 +105,53 @@
       const item = context?.querySelector<HTMLInputElement>('input[type="checkbox"]');
       const category = form.querySelector<HTMLSelectElement>('#interested-product');
       if (context && item && category) {
+        const prompt = form.querySelector<HTMLElement>('#quick-quote-prompt');
+        const message = form.querySelector<HTMLTextAreaElement>('#message-text');
         // The buyer can remove the suggested product or choose a different category.
         // A disabled checkbox is also omitted from the native fallback submission.
+        const intent = form.querySelector<HTMLSelectElement>('#quick-intent');
+        const details = form.querySelectorAll<HTMLFieldSetElement>('[data-purpose]');
         const updateItem = () => {
+          if (intent) {
+            syncChoiceLabel(intent);
+            for (const group of details) {
+              // Switching purpose preserves the draft locally but excludes unrelated fields.
+              group.hidden = group.disabled = group.dataset.purpose !== intent.value;
+            }
+          }
+          syncChoiceLabel(category);
           const active = category.value === item.dataset.category;
           context.hidden = !active;
           item.disabled = !active;
+          if (prompt && message) {
+            prompt.hidden = !active || !item.checked || intent?.value !== 'quote';
+            if (prompt.hidden) message.removeAttribute('aria-describedby');
+            else message.setAttribute('aria-describedby', prompt.id);
+          }
         };
+        intent?.addEventListener('input', updateItem);
+        intent?.addEventListener('change', updateItem);
+        item.addEventListener('change', updateItem);
+        category.addEventListener('input', updateItem);
         category.addEventListener('change', updateItem);
         window.addEventListener('pageshow', updateItem);
         form.addEventListener('reset', () => queueMicrotask(updateItem));
         form.addEventListener('submit', updateItem, { capture: true });
         updateItem();
       }
+      const feedback = form.querySelector<HTMLElement>('[data-inquiry-feedback]');
+      const progress = feedback?.querySelector<HTMLElement>('[data-progress]');
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const sending = (active: boolean) => {
+        if (button) button.disabled = active;
+        if (feedback && progress) {
+          feedback.hidden = progress.hidden = !active;
+          form.setAttribute('aria-busy', String(active));
+        }
+      };
+      form.addEventListener('reset', () => {
+        if (!form.dataset.sending) clearMessages(form);
+      });
       form.addEventListener('submit', function (e) {
         if (form.dataset.fallback) return; // native fallback path: allow default navigation
         if (e.defaultPrevented) return; // another handler (e.g. phone/country validation) already blocked the submit
@@ -121,9 +178,8 @@
           }
           field.value = value;
         }
-        var btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-        if (btn) btn.disabled = true;
         clearMessages(form);
+        sending(true);
 
         window.dispatchEvent(new Event('tianyuan:form-attempt'));
         fetch(form.action, {
@@ -133,35 +189,37 @@
         })
           .then(function (res) {
             if (res.ok) {
+              sending(false);
               fire(form, 'form_submit_success');
               window.dispatchEvent(new CustomEvent('tianyuan:form-success', { detail: { reference } }));
               showSuccess(form);
               return;
             }
-            return res.json().catch(function () { return null; }).then(function (j) {
-              var msg = 'Submission failed. Please try again.';
-              if (j && j.errors && j.errors.length) {
-                var joined = (j.errors as Array<{ message: string }>).map((x) => x.message).filter(Boolean).join('; ');
-                if (joined) msg = joined;
-              } else if (j && j.error) {
-                msg = String(j.error);
-              }
+            return res.json().catch(() => null).then(j => {
+              const messages = Array.isArray(j?.errors)
+                ? j.errors.map((x: { message?: string }) => x?.message).filter(Boolean).join('; ')
+                : '';
+              const message = form.dataset.errorMessage || messages || j?.error || 'Submission failed. Please try again.';
               window.dispatchEvent(new Event('tianyuan:form-error'));
               fire(form, 'form_submit_error', { reason: 'server_' + res.status });
-              showError(form, form.dataset.errorMessage || msg);
               form.dataset.sending = '';
-              if (btn) btn.disabled = false;
+              sending(false);
+              showError(form, String(message));
             });
-          })
-          .catch(function () {
-            // Network / CSP failure: degrade to the original native POST so the
-            // inquiry still reaches Formspree (worst case = the old redirect UX).
+          }, function () {
+            // Only a rejected fetch reaches this handler. A rendering or analytics
+            // exception after an accepted submission cannot send the form again.
             window.dispatchEvent(new Event('tianyuan:form-error'));
-            fire(form, 'form_submit_error', { reason: 'network_fallback' });
+            fire(form, 'form_submit_error', { reason: feedback ? 'network_unconfirmed' : 'network_fallback' });
             form.dataset.sending = '';
-            if (btn) btn.disabled = false;
-            form.dataset.fallback = '1';
-            form.submit();
+            sending(false);
+            if (feedback) {
+              const notice = feedback.querySelector('[data-unconfirmed]');
+              showError(form, notice?.textContent?.trim() || 'Could not confirm submission.');
+            } else {
+              form.dataset.fallback = '1';
+              form.submit();
+            }
           });
       });
     });

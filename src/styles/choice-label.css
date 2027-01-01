@@ -1,0 +1,54 @@
+.wrapped-choice { position: relative; }
+.wrapped-choice select {
+  padding-inline: .875rem 2.5rem;
+  background-position: right .875rem center;
+  min-height: 3rem;
+}
+.wrapped-choice select:dir(rtl) { background-position: left .875rem center; }
+/* The native select remains the only interactive control. Its visible text can wrap. */
+.wrapped-choice[data-ready] select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  transition: none;
+  opacity: 0;
+}
+[data-choice-label]:not([hidden]) {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .75rem;
+  padding: .6875rem .875rem;
+  padding-inline-end: 2.5rem;
+  background: #f8fafc;
+  color: #0e2a47;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+[data-choice-label]::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 1.1rem;
+  top: calc(50% - .35rem);
+  width: .5rem;
+  height: .5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+select:focus-visible + [data-choice-label] { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+
+/* Contact fields use the lighter border and smaller radius of the full form. */
+#contact-form [data-choice-label]:not([hidden]) {
+  background: white;
+  border-color: #e8e2d8;
+  border-radius: .5rem;
+  color: #4a453e;
+  font-size: .875rem;
+}
+@media (forced-colors: active) {
+  .wrapped-choice[data-ready] select { opacity: 1; position: static; }
+  .wrapped-choice [data-choice-label]:not([hidden]) { display: none; }
+}

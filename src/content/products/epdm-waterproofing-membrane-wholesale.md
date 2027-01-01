@@ -2,17 +2,22 @@
 title: "EPDM Rubber Membrane Manufacturer | Cold-Bonded Seams"
 displayName: "EPDM Waterproofing Membrane"
 catalog_summary: "Rubber sheets in vulcanized and non-vulcanized grades. Confirm the seam system."
+updatedDate: "2027-01-01T05:11:14+08:00"
+hero_specs: ["Type Options","Thickness","Reinforcement Options"]
+project_checks: ["bridge"]
+quote_prompt: "Send the roof area and sheet thickness. List any seam tapes, primers or adhesives you want priced separately."
 category: "polymer-membranes"
 featured: true
 order: 85
 meta_description: "Compare JL1 vulcanized and JF1 non-vulcanized EPDM sheet for a waterproofing enquiry. Check grade, thickness, seam system and roll weight."
 main_image: "https://img.tyuanwaterproof.com/products/epdm-rubber-waterproofing-membrane.webp"
+image_alt: "Black EPDM rubber membrane unrolled to show the sheet and roll edge"
 image: "https://img.tyuanwaterproof.com/products/epdm-rubber-waterproofing-membrane.webp"
 
 technical_scope: "EPDM, JL1 Vulcanized, 1.5mm, Standard Black"
 technical_disclaimer: "The table lists JL1 reference limits. Request a dated report for the exact thickness, construction and batch. Reinforced sheets and JF1 require separate checks."
 
-hero_description: "TY-SHIELD™ EPDM rubber waterproofing membrane is available in vulcanized and non-vulcanized versions. Specify the grade, thickness and reinforcement. For a roof, include the seam tape or adhesive, primer and attachment method in the quotation."
+hero_description: "For EPDM roofing, specify the rubber grade and seam system together. Include the primer, seam tape or adhesive in the quote request."
 
 hero_tags:
   - "Cold-Bonded Seams"
@@ -35,29 +40,38 @@ spec_table:
     value: "Non-reinforced standard; polyester scrim on request"
   - label: "Typical Applications"
     value: "Roofing, bridge decks and project-specific liners"
-  - label: "Standard Roll Size"
-    value: "20m × 1.5m (at 1.5mm)"
+  - label: "Example roll size"
+    value: "20 m × 1.5 m at 1.5 mm. Confirm availability for the selected width."
 
 features:
   - title: "Weathering of Exposed EPDM"
+    icon: "sun"
     text: "For exposed roofs, ask for weathering and ozone test results for the proposed grade. Check the approved exposure of the flashings and accessories as well."
   - title: "Movement at Roof Details"
+    icon: "ruler"
     text: "Elongation at break describes a sheet sample. For a moving joint, ask for the detail drawing and the movement it accommodates."
   - title: "Cold-Bonded Seams, No Open Flame"
+    icon: "layers"
     text: "EPDM laps can use primer and splice tape or a specified adhesive. Solvent vapours can still pose a risk. Check ventilation and ignition precautions in each safety data sheet."
   - title: "Repairing an Existing Roof"
+    icon: "wrench"
     text: "Identify the existing sheet and age, and send photos of the damage. Confirm cleaning, compatibility and the repair detail before ordering patches."
 
 applications:
   - title: "Single-Ply Roofing"
+    icon: "house"
     text: "Large-area cold-applied roofing on commercial and industrial buildings, including retrofit over existing decks where open flame is not permitted."
   - title: "Bridge Decks & Infrastructure"
-    text: "Absorbs deck movement and thermal expansion on bridges, viaducts, and parking structures where rigid membranes crack."
+    icon: "construction"
+    text: "For bridge and parking decks, check movement at joints, the proposed protection layers and evidence of adhesion for the specified system."
   - title: "Pond and Reservoir Liners"
+    icon: "waves"
     text: "Specify the water use before choosing a liner. Check the sheet and all joint materials for that use."
   - title: "Tunnels & Underground Structures"
+    icon: "traintrack"
     text: "Flexible liner for tunnels and underground structures subject to settlement and hydrostatic pressure. See our tunnel membrane selection guide."
   - title: "Inverted & Green Roofs"
+    icon: "leaf"
     text: "Serves as the waterproofing layer beneath protection boards or green-roof build-ups, where resistance to biological and chemical exposure matters."
 
 technical_data:
@@ -160,12 +174,16 @@ supply_info:
 
 packaging:
   - title: "Core-Wound Under Tension"
+    icon: "package"
     text: "Vulcanized EPDM has rubber memory — it wants to spring back. Rolls are wound on rigid cardboard cores under controlled tension and held with PE film so they arrive round, not oval, and unroll flat on site."
   - title: "Palletized & Corner-Protected"
+    icon: "boxes"
     text: "At 1.5mm thickness, the example roll is 1.5m wide and 20m long. Confirm the net weight per roll and add cores, wrapping and pallets when checking gross weight."
   - title: "Shipping Documents"
+    icon: "file"
     text: "List the sheet, primer and adhesive separately. Check current safety data sheets and confirm transport classification, packaging and declarations with the carrier for the shipment."
   - title: "OEM Labeling at the Mill"
+    icon: "tag"
     text: "Brand, specification, and batch data printed directly on the wrapper or embossed on the sheet edge — your labeling, our production line."
 
 loading_data:
@@ -181,12 +199,12 @@ loading_data:
     value: "Examples only. Check pallet sizes, stacking, packed weight and route limits before booking."
 
 guide_links:
-  - title: "Tunnel Waterproofing Membrane Selection Guide"
-    href: "/blog/tunnel-waterproofing-membrane-selection/"
-  - title: "Self-Adhesive vs Torch-Applied Membrane: Selection Guide"
-    href: "/blog/self-adhesive-vs-torch-applied-membrane-comparison/"
-  - title: "How to Read a Membrane TDS"
-    href: "/blog/how-to-read-sbs-membrane-tds/"
+  - title: "Roof waterproofing systems"
+    href: "/applications/roof-waterproofing/"
+  - title: "Joint & Detail Sealing"
+    href: "/applications/joint-detail-sealing/"
+  - title: "Technical Data"
+    href: "/technical/"
 
 faqs:
   - question: "What is the difference between vulcanized and non-vulcanized EPDM?"
@@ -202,13 +220,10 @@ faqs:
   - question: "Can EPDM be installed in cold weather?"
     answer: "Check all components first. The sheet’s low-temperature flexibility test gives no installation limit for primers, tapes or adhesives. Verify air and surface temperatures and stop bonding on wet or frosted surfaces."
 
+related_note: "For hot-air welded seams, compare the roof sheets below with the proposed EPDM system. Check the accessories for each material."
 related_products:
-  - title: "TPO Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/tpo-waterproof-membrane.webp"
-    href: "/products/tpo-waterproofing-membrane-manufacturer/"
-  - title: "PVC Waterproofing Membrane"
-    image: "https://img.tyuanwaterproof.com/products/pvc-waterproof-membrane.webp"
-    href: "/products/pvc-waterproofing-membrane-manufacturer/"
+  - href: "/products/tpo-waterproofing-membrane-manufacturer/"
+  - href: "/products/pvc-waterproofing-membrane-manufacturer/"
 
 downloads:
   - title: "EPDM Technical Data Sheet (TDS)"
@@ -254,7 +269,7 @@ A fish pond and a drinking water tank need separate checks. Send the water use, 
 
 For a Canadian example, see [Health Canada’s guidance on materials in contact with drinking water](https://www.canada.ca/en/health-canada/services/environmental-workplace-health/water-quality/drinking-water/products-materials-that-come-into-contact-drinking-water.html). This page does not establish certification for the offered liner.
 
-For underground structures, see our [tunnel waterproofing membrane selection guide](/blog/tunnel-waterproofing-membrane-selection/). For a welded sheet, compare [PVC waterproofing membrane](/products/pvc-waterproofing-membrane-manufacturer/).
+[Compare PVC, pre-applied HDPE and SBS for tunnel projects](/blog/tunnel-waterproofing-membrane-selection/#compare-pvc-pre-applied-hdpe-and-sbs-by-construction-sequence). Check EPDM separately against the project specification. For a welded sheet, compare [PVC waterproofing membrane](/products/pvc-waterproofing-membrane-manufacturer/).
 
 <h3 id="engineered-for-the-most-demanding-environments">Which Documents Cover the Roof System?</h3>
 

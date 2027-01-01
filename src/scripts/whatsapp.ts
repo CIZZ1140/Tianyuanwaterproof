@@ -29,6 +29,7 @@ const quickItem = document.querySelector<HTMLInputElement>(
   '#quick-item input[type="checkbox"]',
 );
 const quickCategory = quickItem && select("#interested-product");
+const quickIntent = quickItem && select("#quick-intent");
 const filters = all("[data-category-filter]");
 const selectedKeys = new Set<string>();
 let explicitIntent = false;
@@ -49,6 +50,7 @@ function context(link: HTMLElement) {
     return {
       message: label("general", missingPage.dataset.recoveryLanguage || lang),
       topic: "",
+      selectedGrade: "",
       slug: "",
       intent: "general",
       variant: "default",
@@ -170,12 +172,22 @@ function context(link: HTMLElement) {
           kind
         ] || intent;
   }
+  const grade = document.querySelector<HTMLSelectElement>('[data-inquiry-grade] select[name]');
+  const picked = grade?.selectedOptions[0];
+  const selectedGrade = slug && picked?.dataset.product === slug && !grade?.disabled
+    ? picked.textContent?.trim() || "" : "";
+  if (selectedGrade) details.push(selectedGrade);
+  // Only a predefined purpose is shared. Form text and contact fields are private.
+  if (quickIntent && slug && (quickIntent.value !== "quote" || link.closest("#inquiry"))) {
+    intent = quickIntent.value;
+  }
   if (action) intent = action;
   const detail = details.filter(Boolean).join(" · ");
   const message = compose(lang, intent, topic, detail);
   return {
     message,
     topic,
+    selectedGrade,
     slug,
     intent,
     variant: detail ? "selected" : "default",
@@ -339,6 +351,8 @@ if (form && category) {
           ? t("item") + ": " + info.topic
           : ""
         : info.message,
+      // The full template already includes the grade when there is no custom note.
+      message ? info.selectedGrade : "",
       size ? t("size") + ": " + size : "",
       message,
     ]

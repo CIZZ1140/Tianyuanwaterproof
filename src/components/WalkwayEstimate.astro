@@ -1,0 +1,157 @@
+---
+import { Calculator } from 'lucide-astro';
+---
+
+<section id="roll-estimate" aria-labelledby="roll-title" tabindex="-1"
+  class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm [overflow-wrap:anywhere] sm:p-9">
+  <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
+    <div>
+      <h2 id="roll-title" class="flex items-start gap-3 text-xl font-black text-slate-950 sm:text-2xl">
+        <Calculator aria-hidden="true" class="mt-0.5 h-6 w-6 shrink-0 text-blue-700" />
+        <span>How many TPO walkway rolls do I need?</span>
+      </h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-700">Group pieces by width. Include any trimming allowance in each length. Every piece must fit on one roll without a joint.</p>
+      <p data-roll-note class="mt-4 rounded-xl bg-blue-50 px-4 py-3 text-sm font-semibold leading-6 text-blue-950">With 20 m rolls, 3 separate pieces of 11 m need 3 rolls. Dividing 33 m by the roll length and rounding up gives only 2.</p>
+      <p class="mt-3 text-sm leading-6 text-slate-600">Use the confirmed roll length. Check the cutting plan and minimum order with the supplier.</p>
+    </div>
+    <div data-walkway-tool data-quote-tool hidden class="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+      <div class="grid items-start gap-3 sm:grid-cols-2">
+        <div>
+          <label for="roll-size" class="block text-sm font-bold text-slate-800">Roll length (m)</label>
+          <input type="text" id="roll-size" value="20" inputmode="decimal" dir="ltr" autocomplete="off"
+            aria-describedby="roll-units" spellcheck="false"
+            class="mt-2 min-h-12 w-full min-w-0 rounded-lg border border-slate-400 bg-white px-3 text-base tabular-nums text-slate-950 focus-visible:outline-blue-700 aria-[invalid=true]:border-red-700" />
+        </div>
+        <div>
+          <label for="roll-cuts" class="block text-sm font-bold text-slate-800">Piece lengths (m)</label>
+          <textarea id="roll-cuts" rows="3" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="roll-units"
+            class="mt-2 block min-h-24 w-full min-w-0 resize-y rounded-lg border border-slate-400 bg-white px-3 py-2 text-base tabular-nums text-slate-950 focus-visible:outline-blue-700 aria-[invalid=true]:border-red-700"></textarea>
+        </div>
+      </div>
+      <p id="roll-units" class="mt-3 text-sm leading-6 text-slate-600">Enter one piece per line, up to 16 pieces. Use up to 2 decimal places and omit thousands separators.</p>
+      <div class="mt-3 flex flex-wrap gap-2 text-sm font-bold">
+        <button data-roll-example type="button" class="min-h-11 rounded-lg bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">
+          <span data-example-label>Load example</span>
+          <span data-restore-label hidden>Restore my inputs</span>
+        </button>
+        <button data-roll-clear type="button" class="min-h-11 rounded-lg border border-slate-300 bg-white px-4 py-2 text-navy hover:border-blue-700">Clear lengths</button>
+      </div>
+      <div data-roll-output class="mt-4">
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <p id="roll-length-error" hidden class="mb-3 text-sm font-semibold text-red-800">Enter a positive roll length with up to 6 digits before the decimal point.</p>
+          <p id="roll-piece-error" hidden class="mb-3 text-sm font-semibold text-red-800">Check each piece. Enter a positive number in metres, without units.</p>
+          <p id="roll-long-error" hidden class="mb-3 text-sm font-semibold text-red-800">A piece is longer than the roll. Check the lengths before ordering.</p>
+          <p id="roll-many-error" hidden class="mb-3 text-sm font-semibold text-red-800">This planner accepts up to 16 pieces of one width.</p>
+          <dl class="grid gap-2 sm:grid-cols-3">
+            <div class="rounded-xl border border-slate-200 bg-white px-3 py-3 text-navy">
+              <dt class="text-sm font-semibold">Total length (m)</dt>
+              <dd class="mt-1 text-xl font-bold tabular-nums"><bdi dir="ltr" data-roll-value="total">—</bdi></dd>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white px-3 py-3 text-navy">
+              <dt class="text-sm font-semibold">Rolls by total length</dt>
+              <dd class="mt-1 text-xl font-bold tabular-nums"><bdi dir="ltr" data-roll-value="minimum">—</bdi></dd>
+            </div>
+            <div class="rounded-xl bg-navy px-3 py-3 text-white">
+              <dt class="text-sm font-semibold">Rolls for whole pieces</dt>
+              <dd class="mt-1 text-xl font-bold tabular-nums"><bdi dir="ltr" data-roll-value="actual">—</bdi></dd>
+            </div>
+          </dl>
+        </div>
+        <table data-roll-plan hidden class="mt-4 w-full table-fixed border-collapse text-start text-sm tabular-nums text-slate-800">
+          <caption class="mb-2 text-start text-base font-bold text-navy">Cutting plan by roll</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="w-1/4">Roll</th>
+              <th scope="col" class="w-5/12">Cuts (m)</th>
+              <th scope="col" class="w-1/3">Offcut (m)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  p { text-wrap: pretty; }
+  [data-roll-plan] :global(:is(td,th)) { border-bottom: 1px solid #cbd5e1; padding: .6rem .35rem; text-align: start; }
+  [data-roll-plan] thead { background: #e2eaf5; }
+  [data-roll-plan] tbody { background: #fff; }
+</style>
+<script>
+  import { walkwayRolls } from '../lib/walkway-rolls.mjs';
+
+  for (const tool of document.querySelectorAll<HTMLElement>('[data-walkway-tool]')) {
+    const size = tool.querySelector<HTMLInputElement>('#roll-size')!;
+    const lengths = tool.querySelector<HTMLTextAreaElement>('#roll-cuts')!;
+    const plan = tool.querySelector<HTMLTableElement>('[data-roll-plan]')!;
+    const format = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 2 });
+    const metres = (cm: number) => format.format(cm / 100);
+    const value = (key: string, text: string) => {
+      tool.querySelector<HTMLElement>('[data-roll-value="' + key + '"]')!.textContent = text;
+    };
+    function update() {
+      const result = walkwayRolls(size.value, lengths.value);
+      let invalid: HTMLInputElement | HTMLTextAreaElement | null = null;
+      let message = '';
+      for (const warning of tool.querySelectorAll<HTMLElement>('[id$="-error"]')) {
+        warning.hidden = warning.id !== 'roll-' + result.error + '-error';
+        if (!warning.hidden) {
+          message = warning.id;
+          invalid = result.error === 'length' ? size : lengths;
+        }
+      }
+      for (const field of [size, lengths]) {
+        field.setAttribute('aria-invalid', String(invalid === field));
+        field.setAttribute('aria-describedby', invalid === field ? 'roll-units ' + message : 'roll-units');
+      }
+      const { cuts } = result;
+      value('total', cuts ? metres(result.total) : '—');
+      value('minimum', cuts ? format.format(result.minimumByLength) : '—');
+      value('actual', cuts ? format.format(cuts.length) : '—');
+      plan.hidden = !cuts;
+      const body = plan.tBodies[0];
+      body.replaceChildren();
+      if (!cuts) return;
+      for (const [i, cut] of cuts.entries()) {
+        const row = body.insertRow();
+        const header = document.createElement('th');
+        header.scope = 'row';
+        header.textContent = format.format(i + 1);
+        row.append(header);
+        for (const content of [cut.pieces.map(metres).join(' + '), metres(cut.left)]) {
+          const cell = row.insertCell();
+          const number = document.createElement('bdi');
+          number.dir = 'ltr';
+          number.textContent = content;
+          cell.append(number);
+        }
+      }
+    }
+    tool.addEventListener('input', update);
+    window.addEventListener('pageshow', update);
+    const loadLabel = tool.querySelector<HTMLElement>('[data-example-label]')!;
+    const restoreLabel = tool.querySelector<HTMLElement>('[data-restore-label]')!;
+    let saved: [string, string] | undefined;
+    tool.querySelector('[data-roll-example]')!.addEventListener('click', () => {
+      if (saved) {
+        [size.value, lengths.value] = saved;
+        saved = undefined;
+      } else {
+        saved = [size.value, lengths.value];
+        size.value = size.defaultValue;
+        lengths.value = '11\n11\n11';
+      }
+      loadLabel.hidden = Boolean(saved);
+      restoreLabel.hidden = !saved;
+      update();
+    });
+    tool.querySelector('[data-roll-clear]')!.addEventListener('click', () => {
+      lengths.value = '';
+      update();
+      lengths.focus();
+    });
+    tool.hidden = false;
+    update();
+  }
+</script>

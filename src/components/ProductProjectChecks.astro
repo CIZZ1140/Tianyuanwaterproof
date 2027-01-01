@@ -1,0 +1,43 @@
+---
+import { ArrowRight } from 'lucide-astro';
+
+interface Props {
+  ids?: string[];
+}
+
+// Point to the exact decision or drawing on an existing application page.
+// A project detail does not imply approval of a specific product or assembly.
+const guides: Record<string, { href: string; title: string }> = {
+  roof: { href: '/applications/roof-waterproofing/#system-selection', title: 'Compare flat roof waterproofing systems' },
+  metal: { href: '/applications/industrial-building/#application-build-up', title: 'Metal roof laps and flashings' },
+  underground: { href: '/applications/underground-waterproofing/#application-build-up', title: 'Slab-to-wall transition checks' },
+  wet: { href: '/applications/bathroom-waterproofing/#application-build-up', title: 'Tiled wet-area corners and drains' },
+  tunnel: { href: '/applications/tunnel-waterproofing/#application-build-up', title: 'Drained and full-round tunnel layouts' },
+  bridge: { href: '/applications/bridge-infrastructure/#application-build-up', title: 'Bridge deck waterproofing beneath an overlay' },
+  joints: { href: '/applications/joint-detail-sealing/#application-build-up', title: 'Flashing and movement joints' },
+  tapes: { href: '/applications/joint-detail-sealing/#system-selection', title: 'Compare tapes for joints and flashing' },
+};
+const { ids = [] } = Astro.props;
+const selected = ids.map((id, index) => {
+  if (!Object.hasOwn(guides, id) || ids.indexOf(id) !== index) {
+    throw new Error('Check product project reference ' + id);
+  }
+  return guides[id];
+});
+---
+
+{selected.length > 0 && (
+  <aside data-project-checks aria-labelledby="project-checks-title" class="mt-6 min-w-0 rounded-2xl border border-slate-200 bg-slate-50 px-4 pb-2 pt-4 [overflow-wrap:anywhere] sm:px-5">
+    <h3 id="project-checks-title" class="text-sm font-extrabold text-slate-950">{'Project details to review'}</h3>
+    <ul class="mt-2 divide-y divide-slate-200">
+      {selected.map(item => (
+        <li>
+          <a href={item.href} class="flex min-h-12 items-center justify-between gap-3 py-2 text-sm font-semibold leading-6 text-blue-800 underline decoration-blue-300 underline-offset-4 hover:decoration-current">
+            <span class="min-w-0">{item.title}</span>
+            <ArrowRight aria-hidden="true" class="h-4 w-4 shrink-0 rtl:rotate-180" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}

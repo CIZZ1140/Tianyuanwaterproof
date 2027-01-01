@@ -25,7 +25,7 @@
 /* Wide tables create nested scroll containers that can clip the first heading's scroll margin. */
 @supports selector(html:has(h2:target)) {
   html:has(:is([data-article-content], .product-editorial-content) :is(h2, h3, h4):target) {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: var(--product-offset, 6rem);
   }
   :is([data-article-content], .product-editorial-content) :is(h2, h3, h4):target {
     scroll-margin-top: 1rem;
@@ -109,8 +109,25 @@ body > nav[data-file-overlap]:not(:focus-within) { visibility: hidden; }
     font-size: 1rem;
   }
   /* Keep the contact dock off active fields while a buyer is typing. */
-  body:has(form[data-ajax]:focus-within, [data-quote-tool]:focus-within) > nav:has([data-floating-quote]) {
+  body:has(form[data-ajax]:not(#quick-inquiry-form):focus-within, [data-quote-tool]:focus-within) > nav:has([data-floating-quote]) {
     visibility: hidden;
+  }
+}
+
+/* Keyboard scrolling can finish before the panel observer runs. Keep the
+   dock off active controls without trapping it on a fragment or receipt. */
+body:has(#quick-inquiry-form :is(input, select, textarea, button):focus) > nav[data-reader-actions] { visibility: hidden; }
+
+/* Keep the product-specific guidance with its message field when the
+   browser scrolls a focused textarea below the fixed header. */
+@media (max-width: 1023px), (max-height: 540px) {
+  html:has(:is(#quick-quote-prompt, #quote-prompt):not([hidden]) + textarea:focus) {
+    scroll-padding-top: min(10rem, 40vh);
+  }
+}
+@media (max-height: 540px) {
+  :is(#quick-quote-prompt, #quote-prompt):not([hidden]) + textarea {
+    height: clamp(5.5rem, 24vh, 7rem);
   }
 }
 
@@ -162,4 +179,66 @@ main figure.detail-illustration > a > span::after { content: '↗'; }
   .table-spec th { @apply bg-slate-100 px-4 py-3 text-left font-bold text-slate-900; }
   .table-spec td { @apply border-t border-slate-200 px-4 py-3 text-slate-700; }
   .input { @apply w-full rounded-[0.9rem] border border-[#dbe4f0] bg-white px-4 py-3.5 text-base font-semibold text-slate-900 outline-none transition-all focus:border-accent focus:ring-4 focus:ring-accent/10; }
+}
+
+/* Keep the existing dock for readers away from the in-page actions.
+   Never remove keyboard focus when its corresponding controls enter view. */
+body > nav[data-inline-contact]:not(:focus-within) { visibility: hidden; }
+
+/* The first mobile contact options are in the product itself. With scripts
+   disabled the dock keeps its ordinary link to the contact page. */
+@media (width < 1024px) and (scripting: enabled) {
+  body > nav[data-before-actions]:not(:focus-within) { visibility: hidden; }
+}
+[data-product-top] { display: none; }
+@media (min-width: 1024px) {
+  [data-product-top]:not([hidden]) { display: grid; flex: none; }
+}
+@media (min-width: 1872px) {
+  [data-product-top] { height: 3.5rem; width: 3.5rem; }
+}
+@media (1024px <= width < 1872px) {
+  [data-product-top]:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: auto;
+    padding-inline: 1rem;
+    border-radius: .75rem;
+    font-size: .875rem;
+    font-weight: 600;
+    box-shadow: none;
+  }
+  [data-product-top]::after { content: attr(aria-label); }
+}
+
+#quick-inquiry-form:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 6px; }
+
+/* Account for both sticky rows, including fragments inside table wrappers.
+   Short screens only pin the site header. */
+@media (min-height: 36rem) {
+  html:has([data-product-nav]) {
+    --product-offset: calc(var(--product-header-height, 5rem) + 4rem);
+    scroll-padding-top: var(--product-offset);
+  }
+  html:has([data-product-nav]) [data-product-sections] :is(section, h2, h3, h4)[id] {
+    scroll-margin-top: 0;
+  }
+  html:has([data-product-nav]) :is(#main-content, #inquiry) { scroll-margin-top: 0; }
+}
+@media (max-height: 35.999rem) {
+  [data-product-sections] :is(#product-applications, #product-faq, #pure-polyurea, #hybrid-polyurea), #quick-inquiry-form { scroll-margin-top: 6rem; }
+}
+
+/* Give the submission result the same room as the active inquiry form. */
+[data-inquiry-result] { overflow-wrap: anywhere; }
+[data-inquiry-result]:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 3px; }
+/* On product pages the panel observer also covers the receipt. A reader
+   scrolling back to the specifications can use the dock again. */
+body:has([data-inquiry-result]:focus, #contact-form:focus-within):not(:has([data-product-nav])) > nav:has([data-floating-quote]) {
+  visibility: hidden;
+}
+html:has([data-inquiry-result]:focus) {
+  scroll-padding-top: var(--product-header-height, 5rem);
+  scroll-padding-bottom: env(safe-area-inset-bottom, 0px);
 }

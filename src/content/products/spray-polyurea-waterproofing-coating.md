@@ -2,6 +2,10 @@
 title: "Spray Polyurea Waterproof Coating | Pure & Hybrid A+B"
 displayName: "Spray Polyurea Waterproof Coating"
 catalog_summary: "Pure or hybrid spray systems for waterproofing and protective linings."
+updatedDate: "2027-01-01T05:50:40+08:00"
+hero_specs: ["Grade Options","Pure — Tensile Strength","Hybrid — Tensile Strength"]
+project_checks: ["bridge"]
+quote_prompt: "Describe the surface to be lined and its area. If known, include the target thickness and your spray equipment model."
 category: "waterproof-coatings"
 detail_layout: coating-v1
 coating_details:
@@ -9,7 +13,7 @@ coating_details:
   - image: /images/coating-polyurea-application-v1.webp
     title: Engineered deck waterproofing — application illustration
     alt: 'Illustration: Engineered deck waterproofing'
-  intro: Two-component spray coating for waterproofing and protective lining. Compare pure polyurea and polyurethane-polyurea hybrid grades.
+  intro: "Compare tensile strength and elongation for spray linings. Both grades require heated, high-pressure A+B equipment."
   overview: For engineered decks, underground works and protective lining. Share the substrate, service conditions and required finish for selection.
   notice: Requires heated, high-pressure plural-component spray equipment. Initial setting time is not the return-to-service time. Confirm exposure
     and approval requirements for each project.
@@ -22,7 +26,7 @@ coating_details:
     text: Specify protection, surfacing and inspection requirements with the coating.
 featured: true
 order: 55
-meta_description: "Compare pure and hybrid spray polyurea waterproof coating by gel time, tensile strength, elongation and A+B spray setup. Request a project-specific quote."
+meta_description: "Compare pure and hybrid spray polyurea waterproof coatings by solids, tensile strength and elongation. Check A+B spray equipment and request a project quote."
 product_category: "Waterproof Coatings"
 image: "https://img.tyuanwaterproof.com/products/spray-polyurea-coating-v3.webp"
 main_image: "https://img.tyuanwaterproof.com/products/spray-polyurea-coating-v3.webp"
@@ -223,16 +227,12 @@ downloads:
     description: "Request mixing, spray-equipment and substrate instructions."
     type: "PDF"
     href: ""
+related_note: "Compare curing method and application equipment for the proposed coating. Check the required primer and finish for each system."
 related_products:
-  - title: "Spray Quick-Setting Rubber Asphalt Coating"
-    image: "https://img.tyuanwaterproof.com/products/spraying-quick-setting-rubber-asphalt-v2.webp"
-    href: "/products/spraying-quick-setting-rubber-asphalt-waterproof-coating/"
-  - title: "Polyurethane Waterproof Coating"
-    image: "https://img.tyuanwaterproof.com/products/pu-waterproof-coating.webp"
-    href: "/products/polyurethane-waterproof-coating-factory/"
-  - title: "Polymer Cement JS Waterproof Coating"
-    image: "https://img.tyuanwaterproof.com/products/js-polymer-cement-coating.webp"
-    href: "/products/polymer-cement-js-waterproof-coating-factory/"
+  - href: "/products/spraying-quick-setting-rubber-asphalt-waterproof-coating/"
+  - href: "/products/two-component-polyurethane-waterproof-coating/"
+  - href: "/products/epoxy-floor-coating-manufacturer/"
+  - href: "/products/polyurethane-waterproof-coating-factory/"
 faqs:
   - question: "How do pure and hybrid spray polyurea differ?"
     answer: "They are separate A+B formulations with different technical indices. The pure grade lists 100% solids, ≥20 MPa tensile strength and ≥600% elongation; the hybrid lists ≥98% solids, ≥22 MPa and ≥500%. Compare the chosen grade against the project's flexibility, hardness, spray and service requirements."

@@ -10,7 +10,9 @@ table[data-compare-table] {
   font-variant-numeric: tabular-nums;
 }
 [data-compare-table] [data-column-label] { display: none; }
-[data-compare-table] [data-spec-expression] { white-space: nowrap; }
+[data-compare-table] [data-spec-expression],
+[data-product-specs] [data-spec-expression],
+:is([data-product-sections], [data-product-hero]) [data-spec-expression] { white-space: nowrap; }
 [data-compare-table] :is(th, td) { text-align: start; vertical-align: top; }
 [data-compare-table] tbody th { font-weight: 700; }
 #coating-detail [data-compare-table] { overflow-wrap: normal; }
@@ -219,3 +221,15 @@ table[data-compare-table] {
   }
   #coating-detail #limits[data-compare-table="grades"] .chosen [data-column-label] { color: #0d456e; }
 }
+
+/* Highlight only a sheet row whose code was checked against its visible label.
+   General lab values and unrelated comparison tables retain their styling. */
+[data-sheet-codes] table[data-compare-table] tbody tr[data-grade-row][aria-current="true"] > td {
+  background-color: #e8f2ff;
+  color: #123475;
+}
+[data-sheet-codes] table[data-compare-table] tbody tr[data-grade-row][aria-current="true"] > th {
+  background-color: #163d79;
+  color: #fff;
+}
+[data-sheet-codes] tr[aria-current="true"] th :is(strong, b) { color: inherit; }

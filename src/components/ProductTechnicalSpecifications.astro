@@ -1,8 +1,11 @@
 ---
+import { gradesFor } from "../lib/product-grades";
+import PolyureaComparison from "./PolyureaComparison.astro";
+import GradePicker from "./GradePicker.astro";
 import TechnicalMatrix from "./TechnicalMatrix.astro";
 
 const {
-  data, title, technicalData, technicalDataHybrid, embedded = false,
+  data, title, slug, technicalData, technicalDataHybrid, embedded = false,
   isBitumenTapeIndexTable, isButylTapeIndexTable, isEpoxyFloorIndexTable,
   isJsGradeTable, isLaminatedShingleIndexTable, isNonCuringIndexTable,
   isPolymerAsphaltGradeTable, isPolyureaGradeTable, isPuCatalogTable,
@@ -51,6 +54,12 @@ const primary = [
     ? [{ key: "requirement", label: requirementHeading(), fallback: "—" }] : []),
   ...(!data.reference_only && !indexOnly ? [{ ...result, label: valueHeading() }] : []),
 ];
+const grades = isPolyureaGradeTable ? [] : gradesFor(slug).filter(grade => grade.column);
+for (const grade of grades) {
+  if (!primary.some(col => col.key === grade.column && col.label === grade.label)) {
+    throw new Error("Grade does not match the technical table for " + slug + ": " + grade.label);
+  }
+}
 const hybrid = [
   { key: "label", label: "Test Item" }, unit,
   { key: "standard", label: isPolyureaGradeTable ? "Test Condition" : "Test Method", fallback: "—" },
@@ -69,16 +78,21 @@ const headingClass = "text-xl font-black text-slate-950 sm:text-2xl mb-4 trackin
 
 {technicalData.length > 0 && (
   <section id="technical-specifications" class={sectionClass}>
-    <h2 class={headingClass}>{isPolyureaGradeTable ? "Technical specifications — pure polyurea" : "Technical specifications"}</h2>
+    <h2 class={headingClass}>{isPolyureaGradeTable ? "Pure and hybrid spray polyurea" : "Technical specifications"}</h2>
+    {isPolyureaGradeTable && (
+      <PolyureaComparison slug={slug} pure={technicalData} hybrid={technicalDataHybrid} specs={data.spec_table} />
+      <h3 class={headingClass} id="pure-polyurea">Technical specifications — pure polyurea</h3>
+    )}
     {data.technical_scope && <p class="mb-6 text-sm font-medium text-slate-600">{data.technical_scope.replace(/\s*\(Representative Configuration\)/g, "")}</p>}
-    <TechnicalMatrix kind="primary" caption={`Technical specifications of ${title}`} columns={primary} rows={technicalData} />
+    {grades.length > 0 && <GradePicker slug={slug} grades={grades} />}
+    <TechnicalMatrix kind="primary" grades={grades} caption={`Technical specifications of ${title}`} columns={primary} rows={technicalData} />
     {data.technical_disclaimer && <p class="mt-4 text-sm font-medium text-slate-600">{data.technical_disclaimer}</p>}
   </section>
 )}
 
 {technicalDataHybrid.length > 0 && (
   <section class={sectionClass}>
-    <h2 class={headingClass}>Technical specifications — hybrid polyurea</h2>
+    <h2 class={headingClass} id={isPolyureaGradeTable ? "hybrid-polyurea" : undefined}>Technical specifications — hybrid polyurea</h2>
     <TechnicalMatrix kind="hybrid" caption="Technical specifications — Hybrid Polyurea" columns={hybrid} rows={technicalDataHybrid} />
   </section>
 )}
